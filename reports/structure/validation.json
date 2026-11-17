@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-17",
+  "status": "PASS",
+  "relocation_integrity": {
+    "files_checked": 1142,
+    "byte_changes": 0,
+    "status": "PASS"
+  },
+  "regression_suite": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+    "tests": 8,
+    "result": "PASS",
+    "execution": "Outside sandbox for loopback HTTP and Streamlit checks"
+  },
+  "literature_validation": {
+    "available_reports": 29,
+    "inventoried_articles": 29,
+    "figure_views": 293,
+    "pending_articles": 0,
+    "errors": [],
+    "status": "PASS"
+  },
+  "python_files_syntax_checked": 53,
+  "site_local_links": "PASS",
+  "documentation_links": "PASS",
+  "legacy_cli_help": "PASS (smoke test and UI export launchers)",
+  "live_preview_legacy_urls": "PASS (project, backlog, library, article and source image on port 8768)",
+  "canonical_metadata_unchanged_after_rebuild": {
+    "research/literature/inventory.json": true,
+    "research/literature/manifests/figure-views.json": true
+  },
+  "retained_artifacts": "Reviewed analysis JSON, document/figure binaries, lockfiles and simulator config hashes checked by regression suite; original data, vendor sources and installed runtimes retained.",
+  "preexisting_edits": "P05-D011 and P8.11 retained in moved specifications/backlog; task count 82.",
+  "commit_or_push": "Not performed; not requested for this restructuring."
+}

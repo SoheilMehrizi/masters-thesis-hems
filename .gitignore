@@ -231,3 +231,9 @@ outputs/
 
 # Regenerable literature build diagnostics
 reports/literature/build_stderr.txt
+
+# Repository development helpers are source, not an installed Python lib folder.
+!agent/lib/
+!agent/lib/*.py
+!agent/lib/literature/
+!agent/lib/literature/*.py

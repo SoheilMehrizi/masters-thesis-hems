@@ -1,14 +1,11 @@
-# Digital-Twin-Guided Diagnostic Adaptation for Fast and Reliable Preference-Aware Home Energy Management Using LLM-Based Multi-Agent Systems
-
-
-
-
+# Causal Diagnosis and Digital-Twin-Guided Adaptation for Preference-Aware Home Energy Management with LLM Agents
 
 ## Reproducible CityLearn HEMS research setup
 
-Project navigation: [research proposal](docs/HEMS_Research_Landing_Final_Title_Updated.html),
-[literature library](docs/literature/index.html), and
-[interactive backlog](docs/PROJECT_BACKLOG.html).
+Project navigation: [research proposal](docs/site/index.html),
+[literature library](docs/site/literature/index.html), and
+[interactive backlog](docs/site/backlog.html).
+Project layout: [structure guide](docs/PROJECT_STRUCTURE.md), [environment definitions](environments/README.md).
 Read [agent/agent.md](agent/agent.md) for shared research context, implementation
 status, scientific boundaries, contributor rules, and handoff instructions.
 [Agent tooling](agent/README.md) contains the library/backlog workflow and scripts;
@@ -25,24 +22,24 @@ Open PowerShell and run:
 
 ```powershell
 cd A:\projects\masters-thesis-hems
-.\.venv\Scripts\python.exe scripts\smoke_test.py
+.\.venv\Scripts\python.exe scripts\simulation\smoke_test.py
 ```
 
 This runs 48 hourly transitions with a fixed HVAC action of 0.2 and all other
 actions zero, prints the final observed indoor temperature, and saves the full
-trajectory to `reports/example_rollout.json`. It is a smoke-test input, not an
+trajectory to `reports/setup/example_rollout.json`. It is a smoke-test input, not an
 optimized controller. It does not train a model or modify the recovered data.
 Using the full Python executable avoids PowerShell activation-policy issues.
 
 Run the complete validation suite:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\validate_setup.py
+.\.venv\Scripts\python.exe scripts\simulation\validate_setup.py
 ```
 
 Each check prints PASS, FAIL, or BLOCKED. The command exits nonzero if any check
-does not pass. Read `reports/setup_validation.md` for the status of P1.1–P1.3,
-and `reports/validation_results.json` for evidence and error tracebacks.
+does not pass. Read `reports/setup/setup_validation.md` for the status of P1.1–P1.3,
+and `reports/setup/validation_results.json` for evidence and error tracebacks.
 The same integration checks can be run through Python's test runner:
 
 ```powershell
@@ -52,16 +49,16 @@ The same integration checks can be run through Python's test runner:
 Change a bounded example's window and HVAC input:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\smoke_test.py --start 0 --steps 48 --hvac 0.2
+.\.venv\Scripts\python.exe scripts\simulation\smoke_test.py --start 0 --steps 48 --hvac 0.2
 ```
 
-Inspect `reports/loaded_environment.json` for the actual action names and bounds.
+Inspect `reports/setup/loaded_environment.json` for the actual action names and bounds.
 For this combined HVAC action, positive values request heating and negative
 values request cooling; 0.2 requests 20% of rated heating electrical power once
 dynamic control is active. The validation
 suite checks a winter heating comparison using the recovered frozen scenario.
 Steps 0–13 are history warm-up; a lack of action response there is expected.
-Each example run replaces `reports/example_rollout.json`; copy it if you need
+Each example run replaces `reports/setup/example_rollout.json`; copy it if you need
 to retain multiple runs. Indices are zero-based simulation hours, not verified
 civil timestamps.
 
@@ -71,13 +68,13 @@ Install the optional UI dependencies into the existing environment:
 
 ```powershell
 $env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'
-.\.tools\bin\uv.exe pip install --python .venv/Scripts/python.exe -r requirements-ui.lock
+.\.tools\bin\uv.exe pip install --python .venv/Scripts/python.exe -r environments/simulation/requirements-ui.lock
 ```
 
 Start the dashboard:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/start_dashboard.ps1
+powershell -ExecutionPolicy Bypass -File scripts/ui/start_dashboard.ps1
 ```
 
 Open http://127.0.0.1:8501 in your browser. Use the sidebar to select the
@@ -97,7 +94,7 @@ baseline configuration or recovered data. Download or back up important runs.
 To export without the dashboard:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/export_ui.py --start 0 --steps 48 --hvac 0.2
+.\.venv\Scripts\python.exe scripts/ui/export_ui.py --start 0 --steps 48 --hvac 0.2
 ```
 
 Open [CityLearn UI](https://citylearnui.netlify.app/), click **Choose folders**,
@@ -143,7 +140,7 @@ remain byte-for-byte intact. Strict artifact checking is enabled by default.
 
 ## Configuration and evidence
 
-`configs/simulator.json` holds relative source/schema paths, the building ID,
+`configs/simulation/simulator.json` holds relative source/schema paths, the building ID,
 seed, interface, time window, Python environment, rendering mode, thread count,
 and artifact-checking policy. Keep the default configuration for the baseline
 audit. Use the example command's options for exploratory bounded runs.
@@ -154,17 +151,17 @@ audit. Use the example command's options for exploratory bounded runs.
 | `data/recovered/` | Original package contents, excluded from Git |
 | `vendor/CityLearn/` | Official source, editable installation, excluded from Git |
 | `.python/`, `.venv/`, `.tools/` | Local Python runtime, environment and setup utility |
-| `src/hems_sim/environment.py` | Portable loader and bounded rollout |
-| `src/hems_sim/validation.py` | Executable data/source/model/rollout checks |
-| `requirements.lock` | Exact installed runtime and build dependency versions |
-| `reports/environment_manifest.json` | Python, packages, source commit and run settings |
-| `reports/dataset_manifest.json` | Recovered file sizes, hashes and package provenance |
-| `reports/building_audit.json` | Actual data columns, schema references and device definitions |
-| `reports/model_audit.json` | Weight hash, input features, tensor shapes and history length |
-| `reports/loaded_environment.json` | Loaded action/observation interface and equipment ratings |
-| `reports/smoke_rollout.json`, `reports/thermal_smoke.json` | Executed trajectories and thermal comparison |
-| `reports/setup_validation.md` | Current status and scientific limitations |
-| `reports/implementation_notes.md` | Installation commands, deviations and troubleshooting |
+| `src/hems_sim/simulation/environment.py` | Portable loader and bounded rollout |
+| `src/hems_sim/validation/setup.py` | Executable data/source/model/rollout checks |
+| `environments/simulation/requirements.lock` | Exact installed runtime and build dependency versions |
+| `reports/setup/environment_manifest.json` | Python, packages, source commit and run settings |
+| `reports/setup/dataset_manifest.json` | Recovered file sizes, hashes and package provenance |
+| `reports/setup/building_audit.json` | Actual data columns, schema references and device definitions |
+| `reports/setup/model_audit.json` | Weight hash, input features, tensor shapes and history length |
+| `reports/setup/loaded_environment.json` | Loaded action/observation interface and equipment ratings |
+| `reports/setup/smoke_rollout.json`, `reports/setup/thermal_smoke.json` | Executed trajectories and thermal comparison |
+| `reports/setup/setup_validation.md` | Current status and scientific limitations |
+| `reports/setup/implementation_notes.md` | Installation commands, deviations and troubleshooting |
 
 ## Recreate the setup on Windows
 
@@ -173,12 +170,12 @@ the supplied archive at `exports/custom_alameda_complete.zip`.
 
 ```powershell
 cd A:\projects\masters-thesis-hems
-powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+powershell -ExecutionPolicy Bypass -File scripts\setup\setup.ps1
 ```
 
 This installs pinned uv 0.13.7 into `.tools`, obtains Python 3.11.9 into
 `.python`, creates `.venv`, clones and checks the official release, installs
-`requirements.lock`, installs both local packages in editable mode, checks
+`environments/simulation/requirements.lock`, installs both local packages in editable mode, checks
 dependencies, verifies/extracts the archive, and runs validation. It stops on
 errors and refuses a mismatching existing CityLearn checkout. It does not reset
 repositories or overwrite modified recovered artifacts. Network access is

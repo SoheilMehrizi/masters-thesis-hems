@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
-Set-Location (Split-Path $PSScriptRoot -Parent)
-& .\.venv\Scripts\python.exe -m streamlit run scripts/dashboard.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
+$ErrorActionPreference = "Stop"
+$projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+& (Join-Path $projectRoot 'scripts/ui/start_dashboard.ps1') @args
 exit $LASTEXITCODE

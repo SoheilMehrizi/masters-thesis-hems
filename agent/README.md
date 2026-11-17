@@ -1,84 +1,86 @@
 # Agent workspace
 
-Shared instructions and repository-local research tooling for collaborators and
-coding agents. Start with [agent.md](agent.md). The root `AGENTS.md` points here
-so future agents can discover the instructions.
+Start with [agent.md](agent.md) for research scope, current decisions, scientific
+boundaries and handoff. Root AGENTS.md remains the discovery entry point.
+This directory contains development assistance; research runtime agents belong
+in the application package when implemented.
 
-## Layout
+## Categorized tooling
 
-| Location | Purpose |
+Paths below are relative to agent/.
+
+| Location | Responsibility |
 | --- | --- |
-| `agent.md` | Research context, specifications, status, evidence rules and handoff |
-| `scripts/build_literature_site.py` | Main library builder; invokes its renderer helpers |
-| `scripts/build_huang_report.py` | First-pair report helper, invoked by the main builder |
-| `scripts/render_literature_analyses.py` | Reviewed JSON reports, bibliography and research-role map |
-| `scripts/enhance_figure_presentation.py` | Card previews and structured figure presentation |
-| `scripts/prepare_literature_assets.py` | Extract supplied PDF text and render original source pages |
-| `scripts/prepare_figure_views.py` | Checked figure crops, previews and evidence manifest |
-| `scripts/validate_literature_site.py` | Local source links, anchors, citations and coverage checks |
-| `scripts/build_backlog_page.py` | Generate the interactive backlog from its Markdown source |
-| `scripts/serve_literature.ps1` | Loopback-only documentation preview server |
-| `scripts/author_*.py`, `scripts/review_group_data.py` | Authored record-generation helpers; intentional regeneration only |
-| `requirements.txt` | Python dependencies for the document-analysis/build tools |
+| scripts/literature/ | Library build, source preparation, figure views and checks |
+| scripts/literature/authoring/ | Historical record generators; deliberate use only |
+| scripts/documents/ | Persian proposals, diagram sources and Word rendering |
+| scripts/backlog/ | Generate the tracker from canonical Markdown |
+| scripts/preview/ | Loopback documentation preview launcher |
+| lib/project_paths.py | Shared tooling paths and metadata publication |
+| lib/literature/ | Render helpers invoked by the main library builder |
+| lib/preview_server.py | Canonical routes, legacy redirects and retained reports |
 
-The authoring helpers can overwrite manual source corrections. Treat reviewed
-`reports/literature/analyses/*.json` as canonical. Do not execute all scripts in
-this folder as a batch. Renderer helpers are executed by the main builder and
-are not standalone entry points.
+Reviewed records in research/literature/analyses/ are authoritative. Historical
+author_*.py and review_group_data.py can overwrite manual corrections. Do not
+run them as a batch or as a prerequisite to rebuilding the site. Renderer files
+under lib/literature/ require the main builder's namespace.
 
 ## Commands
 
-Run from the repository root with a Python environment containing the packages
-in `agent/requirements.txt`. The simulator `.venv` has its own pinned runtime;
-check dependencies before using it for document work.
+Run from the repository root. Literature dependencies are defined in
+environments/agent-tools/requirements.txt. The simulator .venv retains its pinned
+runtime. Document authoring uses bundled Codex workspace dependencies resolved
+through the dependency loader. No installed environments were moved or upgraded.
 
-```powershell
-python agent/scripts/build_literature_site.py
-python agent/scripts/validate_literature_site.py
-python agent/scripts/build_backlog_page.py
+~~~powershell
+python agent/scripts/literature/build_literature_site.py
+python agent/scripts/literature/validate_literature_site.py
+python agent/scripts/backlog/build_backlog_page.py
 
-# Re-render source assets only when needed (requires pdftoppm on PATH)
-python agent/scripts/prepare_literature_assets.py
+# Only when source evidence or checked figure views change
+python agent/scripts/literature/prepare_literature_assets.py
+python agent/scripts/literature/prepare_figure_views.py article-24 article-25
 
-# Rebuild selected figure views, keeping other manifest records
-python agent/scripts/prepare_figure_views.py article-24 article-25
+powershell -ExecutionPolicy Bypass -File agent/scripts/preview/serve_literature.ps1
+~~~
 
-# Serve docs at http://127.0.0.1:8768/
-powershell -ExecutionPolicy Bypass -File agent/scripts/serve_literature.ps1
-```
+Project preview: http://127.0.0.1:8768/site/index.html
+Library: http://127.0.0.1:8768/site/literature/index.html
+Old URLs redirect. Reuse port 8768 to preserve browser-storage origin; notes and
+checks remain browser-local and exportable.
 
-The source literature path is configured in `build_literature_site.py` and
-recorded in `docs/literature/inventory.json`. The preview launcher uses the
-project's `.venv/Scripts/python.exe`. Poppler's `pdftoppm` is required for new
-source-page rendering; Node.js is useful for JavaScript syntax checks.
+## Sources and outputs
 
-## Data and outputs
+- Canonical inventory: research/literature/inventory.json
+- Reviewed records: research/literature/analyses/
+- Retained source text: research/literature/extracted_text/
+- Canonical figure/provenance manifests: research/literature/manifests/
+- Published pages and metadata snapshots: docs/site/literature/
+- P0 specifications: docs/research/
+- Backlog source: docs/planning/PROJECT_BACKLOG.md
+- Retained validation: reports/setup/, reports/literature/, reports/proposals/
+- Regenerable previews and temporary runs: ignored outputs/
 
-### Persian research proposal
+The original PDF directory remains external, recorded in the inventory and
+configured in the literature builder. Poppler is required for rendering new
+source pages; bundled Node.js/Sharp is used for diagram rasterization.
 
-`scripts/build_research_proposal.py` preserves the original three-page proposal.
-`scripts/build_research_proposal_expanded.py` builds the expanded Word proposal
-from the agreed P0 decisions and reuses the checked reference list. Diagram SVG
-sources are generated by `scripts/build_proposal_diagrams.py` under
-`docs/proposals/assets/`; render them to PNG with bundled Node.js and `sharp`
-before building the expanded document. Keep SVG sources for future edits.
+## Persian proposal workflow
 
-Use the runtime paths returned by the document workspace dependency loader.
-On this Windows host, `scripts/render_proposal_word.py` uses the packaged
-`render_docx.py` PNG pipeline with native Word PDF export through
-`scripts/export_docx_word.ps1` because LibreOffice is absent. It renders a temporary
-copy so the deliverable stays unlocked. Word automation may require execution
-outside the sandbox. Inspect every generated page before delivery. Word/PDF/PNG
-previews and validation records under `reports/proposals/` are internal QA;
-deliver only the requested DOCX unless additional formats are requested.
+scripts/documents/build_research_proposal.py builds the three-page version;
+scripts/documents/build_research_proposal_expanded.py builds the seven-page
+version and reuses its checked reference list. The diagram builder
+scripts/documents/build_proposal_diagrams.py writes SVG sources into
+docs/proposals/assets/. Rasterize them with bundled Sharp before document builds.
 
-- `docs/` retains the user-facing proposal, library, source-page assets and tracker.
-- `reports/literature/analyses/` retains reviewed article data and project roles.
-- `reports/literature/` retains source extracts and validation evidence.
-- `scripts/` retains simulator setup, recovery, smoke/validation and dashboard commands.
-- `src/`, `configs/` and `tests/` retain the simulation application and its checks.
+On this Windows host, scripts/documents/render_proposal_word.py uses packaged
+render_docx.py with native Word export through export_docx_word.ps1 because
+LibreOffice is absent. It opens a temporary copy. Word automation may require
+execution outside the sandbox. Put previews under
+outputs/document_previews/proposals/ and inspect every page before delivery.
+Retain final verification records under reports/proposals/; old render evidence
+does not verify a changed document.
 
-These project deliverables remain in their established locations so their links
-and provenance stay intact. Installed Codex skills and runtime libraries are
-managed outside the repository; this folder contains the project-specific
-instructions and helpers used with them, not copies of those installations.
+Former public command paths are thin compatibility launchers. Use categorized
+paths for new instructions. See [the structure guide](../docs/PROJECT_STRUCTURE.md)
+and reports/structure/ for migration evidence and checks.
