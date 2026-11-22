@@ -1,0 +1,121 @@
+{
+  "recorded_at_utc": "2026-11-22T08:49:31.924150+00:00",
+  "seed": 2022,
+  "citylearn_commit": "fd86484b8b438f03eb40c3ec06dc90caa349842d",
+  "results": [
+    {
+      "scenario": "custom",
+      "start": 0,
+      "transitions": 48,
+      "command": 0.2,
+      "run_paths": [
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084904Z-4ae1ddd6\\result.json",
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084916Z-d971bf70\\result.json"
+      ],
+      "terminal_observed_net_kwh": 1.8812875747680664,
+      "terminal_exported_net_kwh": 1.7808512449264526,
+      "kpi_checks": {
+        "energy_grid_total_import_control_kwh": 101.80644488334656,
+        "energy_grid_total_export_control_kwh": 15.914471626281738,
+        "energy_grid_total_net_exchange_control_kwh": 85.89197325706482,
+        "cost_total_control_eur": 22.876956157386303
+      },
+      "status": "PASS"
+    },
+    {
+      "scenario": "custom",
+      "start": 4344,
+      "transitions": 48,
+      "command": -0.2,
+      "run_paths": [
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084917Z-620d9b57\\result.json",
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084918Z-059c196f\\result.json"
+      ],
+      "terminal_observed_net_kwh": 1.047050952911377,
+      "terminal_exported_net_kwh": 1.0417017936706543,
+      "kpi_checks": {
+        "energy_grid_total_import_control_kwh": 43.19046640396118,
+        "energy_grid_total_export_control_kwh": 73.07940125465393,
+        "energy_grid_total_net_exchange_control_kwh": -29.88893485069275,
+        "cost_total_control_eur": 8.630369566148147
+      },
+      "status": "PASS"
+    },
+    {
+      "scenario": "custom",
+      "start": 8687,
+      "transitions": 48,
+      "command": 0.0,
+      "run_paths": [
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084920Z-7cec92a1\\result.json",
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084921Z-252e83fa\\result.json"
+      ],
+      "terminal_observed_net_kwh": 0.7289491295814514,
+      "terminal_exported_net_kwh": 0.4705013930797577,
+      "kpi_checks": {
+        "energy_grid_total_import_control_kwh": 62.730879068374634,
+        "energy_grid_total_export_control_kwh": 49.994703352451324,
+        "energy_grid_total_net_exchange_control_kwh": 12.73617571592331,
+        "cost_total_control_eur": 13.155578419566154
+      },
+      "status": "PASS"
+    },
+    {
+      "scenario": "frozen",
+      "start": 0,
+      "transitions": 48,
+      "command": 0.2,
+      "run_paths": [
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084923Z-ed42507f\\result.json",
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084924Z-73f9d1ec\\result.json"
+      ],
+      "terminal_observed_net_kwh": 1.8812875747680664,
+      "terminal_exported_net_kwh": 1.7808512449264526,
+      "kpi_checks": {
+        "energy_grid_total_import_control_kwh": 101.80644488334656,
+        "energy_grid_total_export_control_kwh": 15.914471626281738,
+        "energy_grid_total_net_exchange_control_kwh": 85.89197325706482,
+        "cost_total_control_eur": 0.0
+      },
+      "status": "PASS"
+    },
+    {
+      "scenario": "frozen",
+      "start": 4344,
+      "transitions": 48,
+      "command": -0.2,
+      "run_paths": [
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084926Z-c8813a8c\\result.json",
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084927Z-2e926dc8\\result.json"
+      ],
+      "terminal_observed_net_kwh": 1.047050952911377,
+      "terminal_exported_net_kwh": 1.0417017936706543,
+      "kpi_checks": {
+        "energy_grid_total_import_control_kwh": 43.19046640396118,
+        "energy_grid_total_export_control_kwh": 73.07940125465393,
+        "energy_grid_total_net_exchange_control_kwh": -29.88893485069275,
+        "cost_total_control_eur": 0.0
+      },
+      "status": "PASS"
+    },
+    {
+      "scenario": "frozen",
+      "start": 8687,
+      "transitions": 48,
+      "command": 0.0,
+      "run_paths": [
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084929Z-f51034a5\\result.json",
+        "outputs\\p19\\0c05bbb604444a0982b46336b37af3a6\\20261122T084930Z-e3ac666a\\result.json"
+      ],
+      "terminal_observed_net_kwh": 0.7289491295814514,
+      "terminal_exported_net_kwh": 0.4705013930797577,
+      "kpi_checks": {
+        "energy_grid_total_import_control_kwh": 62.730879068374634,
+        "energy_grid_total_export_control_kwh": 49.994703352451324,
+        "energy_grid_total_net_exchange_control_kwh": 12.73617571592331,
+        "cost_total_control_eur": 0.0
+      },
+      "status": "PASS"
+    }
+  ]
+}

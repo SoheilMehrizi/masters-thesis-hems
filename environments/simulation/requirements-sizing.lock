@@ -1,0 +1,2 @@
+# Optional isolated P1.4 dependency, matching recovered requirements-lock.txt.
+NREL-PySAM==7.1.1.post1

@@ -1,6 +1,6 @@
 # Research implementation backlog
 
-Updated: 2026-11-17
+Updated: 2026-11-22
 
 Track completion by changing `- [ ]` to `- [x]`. Complete work task by task, following the researcher's instructions. This checklist records the full research scope; it does not authorize implementation or finalize unresolved methodological choices.
 
@@ -8,17 +8,17 @@ Checked items have saved verification evidence. Unchecked items are pending or n
 
 ## Current position and next task
 
-P1.1–P1.3 are complete according to [saved setup validation](../../reports/setup/setup_validation.md) and [implementation notes](../../reports/setup/implementation_notes.md). These checks were not rerun when this backlog was created. The complete simulator milestone remains open.
+P1.1–P1.3 are complete according to [saved setup validation](../../reports/setup/setup_validation.md) and [implementation notes](../../reports/setup/implementation_notes.md). These checks were not rerun when this backlog was created. The P1 simulator milestone is complete for the validated scenarios and documented scope.
 
-**P0 design is complete**, confirmed by the researcher on 2026-11-16. **Next task: P1.4 — reproduce and verify fixed annual equipment sizing.** Numeric experiment manifests and implementation validation gates remain mandatory.
+**P0 design is complete**, confirmed by the researcher on 2026-11-16. **Next task: P2.2 — implement and validate preference-drift scenarios.** Numeric experiment manifests and implementation validation gates remain mandatory.
 
 P0.1 is complete following researcher confirmation of the [versioned research specification](../research/RESEARCH_SPECIFICATION.md). Confirmed: causal diagnosis/corrective intervention is central; Jev is optional; the first study uses one home with HVAC, EV charging, PV, stationary battery and fixed loads. LLMs interpret, diagnose using an explicit Dynamic SCM, and select interventions; a constrained optimizer computes schedules with independent validation. Use a frozen Reference Twin and versioned Operational Twin. Default to electricity-cost minimization unless explicitly confirmed resident priorities override it. Validated HVAC/EV rescheduling is automatic within unchanged requirements. The selected title, natural-language input, occupied-home 22.5–23.5°C example band, EV clarification and infeasibility negotiation are recorded. The companion P0.2–P0.5 designs are also complete; exact numerical settings and executable components remain subject to their recorded validation gates.
 
 The [interactive literature library](../site/literature/index.html) now contains analyses of all 29 unique local articles, including six Jev decision-model studies and their [roles in our research and baseline recommendations](../site/literature/research-map.html). This literature deliverable supports P0; it does not finalize specification choices or mark P0 tasks complete.
 
-**Next simulator task: P1.4 — reproduce and verify fixed annual equipment sizing.**
+**Next task: P2.2 — implement and validate preference-drift scenarios.**
 
-Acceptance: trace the original full-year sizing procedure; reproduce and compare HVAC, PV, and battery ratings against the recovered reference; verify that episode resets and seasonal windows retain the frozen ratings; document discrepancies and evidence. Loading the recorded ratings alone does not complete this task.
+P1.4–P1.9 and P2.1 have saved validation evidence in the decision log below.
 
 ## Completion rule
 
@@ -49,12 +49,12 @@ P0.2 completed design decisions P02-D001–D012: use explicit confirmed preferen
 - [x] P1.1 Pin and verify CityLearn 3.2.0 and the audited source commit.
 - [x] P1.2 Recover and audit the Custom Alameda artifacts; verify all 29 recorded payload hashes.
 - [x] P1.3 Load and verify the selected building, schema, and LSTM dynamics.
-- [ ] P1.4 Reproduce and verify fixed annual equipment sizing.
-- [ ] P1.5 Verify synthetic EV schedules and time-of-use tariffs, including departure-target feasibility and interval boundaries.
-- [ ] P1.6 Validate observations, actions, resets, and LSTM warm-up across intended episode windows.
-- [ ] P1.7 Reproduce the winter and summer thermal-response reference experiments.
-- [ ] P1.8 Validate EV, battery, PV, and energy-balance behavior.
-- [ ] P1.9 Validate determinism, logging, and KPI interpretation across the benchmark.
+- [x] P1.4 Reproduce and verify fixed annual equipment sizing.
+- [x] P1.5 Verify synthetic EV schedules and time-of-use tariffs, including departure-target feasibility and interval boundaries.
+- [x] P1.6 Validate observations, actions, resets, and LSTM warm-up across intended episode windows.
+- [x] P1.7 Reproduce the winter and summer thermal-response reference experiments.
+- [x] P1.8 Validate EV, battery, PV, and energy-balance behavior.
+- [x] P1.9 Validate determinism, logging, and KPI interpretation across the benchmark.
 
 Evidence for P1.1–P1.3: [setup validation](../../reports/setup/setup_validation.md). The existing 48-transition winter smoke test does not complete P1.7. Synthetic inputs and unverified forecast issue times/calendar timezone must remain explicitly documented.
 
@@ -62,7 +62,7 @@ Deliverable: reproducible, validated simulation foundation.
 
 ## P2 — Degradation-injection benchmark
 
-- [ ] P2.1 Define and validate healthy reference scenarios.
+- [x] P2.1 Define and validate healthy reference scenarios.
 - [ ] P2.2 Implement and validate preference-drift scenarios.
 - [ ] P2.3 Implement and validate forecast-error scenarios without future-data leakage.
 - [ ] P2.4 Implement and validate Digital Twin model-mismatch scenarios.
@@ -172,7 +172,7 @@ Deliverable: reviewable publication and reproducibility package. Submission/publ
 
 ## Milestone checklist
 
-- [ ] M1 — Complete simulation foundation verified (P1).
+- [x] M1 — Complete simulation foundation verified (P1).
 - [ ] M2 — Degradation benchmark validated (P2).
 - [ ] M3 — Control baselines established (P3).
 - [ ] M4 — Twins and causal diagnosis validated (P4–P5).
@@ -187,6 +187,13 @@ Add a row whenever a task is completed, deferred, blocked, or materially re-scop
 
 | Task | Status | Evidence / decision | Recorded date |
 |---|---|---|---|
+| P2.1 | Complete | [Healthy reference fixtures](../../reports/setup/healthy_reference_validation.md): two nominal seasonal cases, exact replay and 288 validated transitions | 2026-11-22 |
+| P1.9 | Complete | [Replay, logs and KPI audit](../../reports/setup/run_kpi_validation.md): six cases, 18 runs, 864 transitions and terminal observation caveat | 2026-11-22 |
+| P1.8 | Complete | [Nominal device and AC-bus audit](../../reports/setup/energy_balance_validation.md): six cases, 432 transitions; bounded nominal scope and exclusions recorded | 2026-11-22 |
+| P1.7 | Complete | [Seasonal reproduction](../../reports/setup/seasonal_response_validation.md): both retained maxima exact; 10/10 checks, six runs | 2026-11-22 |
+| P1.6 | Complete | [Episode contract audit](../../reports/setup/episode_contract_validation.md): both scenarios, three seasonal windows plus three warm-up boundary windows; 12/12 cases | 2026-11-21 |
+| P1.5 | Complete | [Annual input audit and sampled charging witnesses](../../reports/setup/ev_tariff_validation.md): 11/11 checks; 18/18 charging-policy departures met, 0/9 zero-charge controls met; timing/forecast limitations recorded | 2026-11-21 |
+| P1.4 | Complete | [Annual sizing reproduction and frozen-window checks](../../reports/setup/annual_sizing_validation.md); isolated PySAM dependency approved | 2026-11-21 |
 | P1.1 | Complete | [Saved validation](../../reports/setup/setup_validation.md): version and source provenance | 2026-11-13 |
 | P1.2 | Complete | [Saved validation](../../reports/setup/setup_validation.md): recovered payload integrity | 2026-11-13 |
 | P1.3 | Complete | [Saved validation](../../reports/setup/setup_validation.md): model, initialization, rollout, replay, thermal response | 2026-11-13 |

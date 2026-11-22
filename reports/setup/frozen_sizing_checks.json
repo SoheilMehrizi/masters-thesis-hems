@@ -1,0 +1,241 @@
+{
+  "recorded_at_utc": "2026-11-21T09:55:18.638174+00:00",
+  "checks": [
+    {
+      "window": [
+        0,
+        72
+      ],
+      "reset": 0,
+      "ratings": {
+        "cooling_device": {
+          "nominal_power": 3.1479172706604004
+        },
+        "heating_device": {
+          "nominal_power": 7.029416561126709
+        },
+        "dhw_device": {
+          "nominal_power": 13.984025001525879
+        },
+        "electrical_storage": {
+          "nominal_power": 1.61,
+          "capacity": 9.899999999999999
+        },
+        "pv": {
+          "nominal_power": 10.08
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "window": [
+        0,
+        72
+      ],
+      "reset": 1,
+      "ratings": {
+        "cooling_device": {
+          "nominal_power": 3.1479172706604004
+        },
+        "heating_device": {
+          "nominal_power": 7.029416561126709
+        },
+        "dhw_device": {
+          "nominal_power": 13.984025001525879
+        },
+        "electrical_storage": {
+          "nominal_power": 1.61,
+          "capacity": 9.899999999999999
+        },
+        "pv": {
+          "nominal_power": 10.08
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "window": [
+        0,
+        72
+      ],
+      "reset": 2,
+      "ratings": {
+        "cooling_device": {
+          "nominal_power": 3.1479172706604004
+        },
+        "heating_device": {
+          "nominal_power": 7.029416561126709
+        },
+        "dhw_device": {
+          "nominal_power": 13.984025001525879
+        },
+        "electrical_storage": {
+          "nominal_power": 1.61,
+          "capacity": 9.899999999999999
+        },
+        "pv": {
+          "nominal_power": 10.08
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "window": [
+        4344,
+        4416
+      ],
+      "reset": 0,
+      "ratings": {
+        "cooling_device": {
+          "nominal_power": 3.1479172706604004
+        },
+        "heating_device": {
+          "nominal_power": 7.029416561126709
+        },
+        "dhw_device": {
+          "nominal_power": 13.984025001525879
+        },
+        "electrical_storage": {
+          "nominal_power": 1.61,
+          "capacity": 9.899999999999999
+        },
+        "pv": {
+          "nominal_power": 10.08
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "window": [
+        4344,
+        4416
+      ],
+      "reset": 1,
+      "ratings": {
+        "cooling_device": {
+          "nominal_power": 3.1479172706604004
+        },
+        "heating_device": {
+          "nominal_power": 7.029416561126709
+        },
+        "dhw_device": {
+          "nominal_power": 13.984025001525879
+        },
+        "electrical_storage": {
+          "nominal_power": 1.61,
+          "capacity": 9.899999999999999
+        },
+        "pv": {
+          "nominal_power": 10.08
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "window": [
+        4344,
+        4416
+      ],
+      "reset": 2,
+      "ratings": {
+        "cooling_device": {
+          "nominal_power": 3.1479172706604004
+        },
+        "heating_device": {
+          "nominal_power": 7.029416561126709
+        },
+        "dhw_device": {
+          "nominal_power": 13.984025001525879
+        },
+        "electrical_storage": {
+          "nominal_power": 1.61,
+          "capacity": 9.899999999999999
+        },
+        "pv": {
+          "nominal_power": 10.08
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "window": [
+        8687,
+        8759
+      ],
+      "reset": 0,
+      "ratings": {
+        "cooling_device": {
+          "nominal_power": 3.1479172706604004
+        },
+        "heating_device": {
+          "nominal_power": 7.029416561126709
+        },
+        "dhw_device": {
+          "nominal_power": 13.984025001525879
+        },
+        "electrical_storage": {
+          "nominal_power": 1.61,
+          "capacity": 9.899999999999999
+        },
+        "pv": {
+          "nominal_power": 10.08
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "window": [
+        8687,
+        8759
+      ],
+      "reset": 1,
+      "ratings": {
+        "cooling_device": {
+          "nominal_power": 3.1479172706604004
+        },
+        "heating_device": {
+          "nominal_power": 7.029416561126709
+        },
+        "dhw_device": {
+          "nominal_power": 13.984025001525879
+        },
+        "electrical_storage": {
+          "nominal_power": 1.61,
+          "capacity": 9.899999999999999
+        },
+        "pv": {
+          "nominal_power": 10.08
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "window": [
+        8687,
+        8759
+      ],
+      "reset": 2,
+      "ratings": {
+        "cooling_device": {
+          "nominal_power": 3.1479172706604004
+        },
+        "heating_device": {
+          "nominal_power": 7.029416561126709
+        },
+        "dhw_device": {
+          "nominal_power": 13.984025001525879
+        },
+        "electrical_storage": {
+          "nominal_power": 1.61,
+          "capacity": 9.899999999999999
+        },
+        "pv": {
+          "nominal_power": 10.08
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "scope": "Recovered frozen ratings at initialization/reset across seasonal windows.",
+  "limitation": "Annual autosizing and PV profile reproduction remain unverified."
+}

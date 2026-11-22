@@ -1,0 +1,7249 @@
+{
+  "recorded_at_utc": "2026-11-21T16:38:31.636853+00:00",
+  "checks": [
+    {
+      "check": "provenance",
+      "status": "PASS",
+      "evidence": {
+        "commit": "fd86484b8b438f03eb40c3ec06dc90caa349842d",
+        "files": {
+          "schema.json": "8745722212ec54232ca2c09f5f3f848e83b9ac621dfcd9de95dee43f336fcb4f",
+          "building.csv": "597a1e23f0ef53a99359b4f55889adddfad225bb0fad7fea220a70ed84d32237",
+          "ev_schedule.csv": "4893bf87aa3ee0e281e23bbbc99ec7d17123176fc9af2e4f133b161a69d0f5de",
+          "synthetic_tariff.csv": "dbe0d9932a95c2646c897e43402cc0804a30509bdf11defd22748a7539e61251"
+        }
+      }
+    },
+    {
+      "check": "annual_schedule_tariff_and_forecast_boundaries",
+      "status": "PASS",
+      "evidence": {
+        "rows": 8760,
+        "connected_rows": 5110,
+        "incoming_rows": 365,
+        "departure_boundaries": [
+          7,
+          31,
+          55,
+          79,
+          103,
+          127,
+          151,
+          175,
+          199,
+          223,
+          247,
+          271,
+          295,
+          319,
+          343,
+          367,
+          391,
+          415,
+          439,
+          463,
+          487,
+          511,
+          535,
+          559,
+          583,
+          607,
+          631,
+          655,
+          679,
+          703,
+          727,
+          751,
+          775,
+          799,
+          823,
+          847,
+          871,
+          895,
+          919,
+          943,
+          967,
+          991,
+          1015,
+          1039,
+          1063,
+          1087,
+          1111,
+          1135,
+          1159,
+          1183,
+          1207,
+          1231,
+          1255,
+          1279,
+          1303,
+          1327,
+          1351,
+          1375,
+          1399,
+          1423,
+          1447,
+          1471,
+          1495,
+          1519,
+          1543,
+          1567,
+          1591,
+          1615,
+          1639,
+          1663,
+          1687,
+          1711,
+          1735,
+          1759,
+          1783,
+          1807,
+          1831,
+          1855,
+          1879,
+          1903,
+          1927,
+          1951,
+          1975,
+          1999,
+          2023,
+          2047,
+          2071,
+          2095,
+          2119,
+          2143,
+          2167,
+          2191,
+          2215,
+          2239,
+          2263,
+          2287,
+          2311,
+          2335,
+          2359,
+          2383,
+          2407,
+          2431,
+          2455,
+          2479,
+          2503,
+          2527,
+          2551,
+          2575,
+          2599,
+          2623,
+          2647,
+          2671,
+          2695,
+          2719,
+          2743,
+          2767,
+          2791,
+          2815,
+          2839,
+          2863,
+          2887,
+          2911,
+          2935,
+          2959,
+          2983,
+          3007,
+          3031,
+          3055,
+          3079,
+          3103,
+          3127,
+          3151,
+          3175,
+          3199,
+          3223,
+          3247,
+          3271,
+          3295,
+          3319,
+          3343,
+          3367,
+          3391,
+          3415,
+          3439,
+          3463,
+          3487,
+          3511,
+          3535,
+          3559,
+          3583,
+          3607,
+          3631,
+          3655,
+          3679,
+          3703,
+          3727,
+          3751,
+          3775,
+          3799,
+          3823,
+          3847,
+          3871,
+          3895,
+          3919,
+          3943,
+          3967,
+          3991,
+          4015,
+          4039,
+          4063,
+          4087,
+          4111,
+          4135,
+          4159,
+          4183,
+          4207,
+          4231,
+          4255,
+          4279,
+          4303,
+          4327,
+          4351,
+          4375,
+          4399,
+          4423,
+          4447,
+          4471,
+          4495,
+          4519,
+          4543,
+          4567,
+          4591,
+          4615,
+          4639,
+          4663,
+          4687,
+          4711,
+          4735,
+          4759,
+          4783,
+          4807,
+          4831,
+          4855,
+          4879,
+          4903,
+          4927,
+          4951,
+          4975,
+          4999,
+          5023,
+          5047,
+          5071,
+          5095,
+          5119,
+          5143,
+          5167,
+          5191,
+          5215,
+          5239,
+          5263,
+          5287,
+          5311,
+          5335,
+          5359,
+          5383,
+          5407,
+          5431,
+          5455,
+          5479,
+          5503,
+          5527,
+          5551,
+          5575,
+          5599,
+          5623,
+          5647,
+          5671,
+          5695,
+          5719,
+          5743,
+          5767,
+          5791,
+          5815,
+          5839,
+          5863,
+          5887,
+          5911,
+          5935,
+          5959,
+          5983,
+          6007,
+          6031,
+          6055,
+          6079,
+          6103,
+          6127,
+          6151,
+          6175,
+          6199,
+          6223,
+          6247,
+          6271,
+          6295,
+          6319,
+          6343,
+          6367,
+          6391,
+          6415,
+          6439,
+          6463,
+          6487,
+          6511,
+          6535,
+          6559,
+          6583,
+          6607,
+          6631,
+          6655,
+          6679,
+          6703,
+          6727,
+          6751,
+          6775,
+          6799,
+          6823,
+          6847,
+          6871,
+          6895,
+          6919,
+          6943,
+          6967,
+          6991,
+          7015,
+          7039,
+          7063,
+          7087,
+          7111,
+          7135,
+          7159,
+          7183,
+          7207,
+          7231,
+          7255,
+          7279,
+          7303,
+          7327,
+          7351,
+          7375,
+          7399,
+          7423,
+          7447,
+          7471,
+          7495,
+          7519,
+          7543,
+          7567,
+          7591,
+          7615,
+          7639,
+          7663,
+          7687,
+          7711,
+          7735,
+          7759,
+          7783,
+          7807,
+          7831,
+          7855,
+          7879,
+          7903,
+          7927,
+          7951,
+          7975,
+          7999,
+          8023,
+          8047,
+          8071,
+          8095,
+          8119,
+          8143,
+          8167,
+          8191,
+          8215,
+          8239,
+          8263,
+          8287,
+          8311,
+          8335,
+          8359,
+          8383,
+          8407,
+          8431,
+          8455,
+          8479,
+          8503,
+          8527,
+          8551,
+          8575,
+          8599,
+          8623,
+          8647,
+          8671,
+          8695,
+          8719,
+          8743
+        ],
+        "arrival_boundaries": [
+          17,
+          41,
+          65,
+          89,
+          113,
+          137,
+          161,
+          185,
+          209,
+          233,
+          257,
+          281,
+          305,
+          329,
+          353,
+          377,
+          401,
+          425,
+          449,
+          473,
+          497,
+          521,
+          545,
+          569,
+          593,
+          617,
+          641,
+          665,
+          689,
+          713,
+          737,
+          761,
+          785,
+          809,
+          833,
+          857,
+          881,
+          905,
+          929,
+          953,
+          977,
+          1001,
+          1025,
+          1049,
+          1073,
+          1097,
+          1121,
+          1145,
+          1169,
+          1193,
+          1217,
+          1241,
+          1265,
+          1289,
+          1313,
+          1337,
+          1361,
+          1385,
+          1409,
+          1433,
+          1457,
+          1481,
+          1505,
+          1529,
+          1553,
+          1577,
+          1601,
+          1625,
+          1649,
+          1673,
+          1697,
+          1721,
+          1745,
+          1769,
+          1793,
+          1817,
+          1841,
+          1865,
+          1889,
+          1913,
+          1937,
+          1961,
+          1985,
+          2009,
+          2033,
+          2057,
+          2081,
+          2105,
+          2129,
+          2153,
+          2177,
+          2201,
+          2225,
+          2249,
+          2273,
+          2297,
+          2321,
+          2345,
+          2369,
+          2393,
+          2417,
+          2441,
+          2465,
+          2489,
+          2513,
+          2537,
+          2561,
+          2585,
+          2609,
+          2633,
+          2657,
+          2681,
+          2705,
+          2729,
+          2753,
+          2777,
+          2801,
+          2825,
+          2849,
+          2873,
+          2897,
+          2921,
+          2945,
+          2969,
+          2993,
+          3017,
+          3041,
+          3065,
+          3089,
+          3113,
+          3137,
+          3161,
+          3185,
+          3209,
+          3233,
+          3257,
+          3281,
+          3305,
+          3329,
+          3353,
+          3377,
+          3401,
+          3425,
+          3449,
+          3473,
+          3497,
+          3521,
+          3545,
+          3569,
+          3593,
+          3617,
+          3641,
+          3665,
+          3689,
+          3713,
+          3737,
+          3761,
+          3785,
+          3809,
+          3833,
+          3857,
+          3881,
+          3905,
+          3929,
+          3953,
+          3977,
+          4001,
+          4025,
+          4049,
+          4073,
+          4097,
+          4121,
+          4145,
+          4169,
+          4193,
+          4217,
+          4241,
+          4265,
+          4289,
+          4313,
+          4337,
+          4361,
+          4385,
+          4409,
+          4433,
+          4457,
+          4481,
+          4505,
+          4529,
+          4553,
+          4577,
+          4601,
+          4625,
+          4649,
+          4673,
+          4697,
+          4721,
+          4745,
+          4769,
+          4793,
+          4817,
+          4841,
+          4865,
+          4889,
+          4913,
+          4937,
+          4961,
+          4985,
+          5009,
+          5033,
+          5057,
+          5081,
+          5105,
+          5129,
+          5153,
+          5177,
+          5201,
+          5225,
+          5249,
+          5273,
+          5297,
+          5321,
+          5345,
+          5369,
+          5393,
+          5417,
+          5441,
+          5465,
+          5489,
+          5513,
+          5537,
+          5561,
+          5585,
+          5609,
+          5633,
+          5657,
+          5681,
+          5705,
+          5729,
+          5753,
+          5777,
+          5801,
+          5825,
+          5849,
+          5873,
+          5897,
+          5921,
+          5945,
+          5969,
+          5993,
+          6017,
+          6041,
+          6065,
+          6089,
+          6113,
+          6137,
+          6161,
+          6185,
+          6209,
+          6233,
+          6257,
+          6281,
+          6305,
+          6329,
+          6353,
+          6377,
+          6401,
+          6425,
+          6449,
+          6473,
+          6497,
+          6521,
+          6545,
+          6569,
+          6593,
+          6617,
+          6641,
+          6665,
+          6689,
+          6713,
+          6737,
+          6761,
+          6785,
+          6809,
+          6833,
+          6857,
+          6881,
+          6905,
+          6929,
+          6953,
+          6977,
+          7001,
+          7025,
+          7049,
+          7073,
+          7097,
+          7121,
+          7145,
+          7169,
+          7193,
+          7217,
+          7241,
+          7265,
+          7289,
+          7313,
+          7337,
+          7361,
+          7385,
+          7409,
+          7433,
+          7457,
+          7481,
+          7505,
+          7529,
+          7553,
+          7577,
+          7601,
+          7625,
+          7649,
+          7673,
+          7697,
+          7721,
+          7745,
+          7769,
+          7793,
+          7817,
+          7841,
+          7865,
+          7889,
+          7913,
+          7937,
+          7961,
+          7985,
+          8009,
+          8033,
+          8057,
+          8081,
+          8105,
+          8129,
+          8153,
+          8177,
+          8201,
+          8225,
+          8249,
+          8273,
+          8297,
+          8321,
+          8345,
+          8369,
+          8393,
+          8417,
+          8441,
+          8465,
+          8489,
+          8513,
+          8537,
+          8561,
+          8585,
+          8609,
+          8633,
+          8657,
+          8681,
+          8705,
+          8729,
+          8753
+        ],
+        "complete_sessions": 364,
+        "first_partial_connected_hours": 7,
+        "last_partial_connected_hours": 7,
+        "peak_rows": 1825,
+        "offpeak_rows": 6935,
+        "peak_labels": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "forecast_tail": "clamped to final row; not wrapped",
+        "complete_session_hours": 14,
+        "complete_session_offpeak_hours": 11
+      }
+    },
+    {
+      "check": "window_0_72_maximum",
+      "status": "PASS",
+      "evidence": {
+        "window": [
+          0,
+          72
+        ],
+        "policy": "maximum",
+        "departures": [
+          {
+            "last_connected_step": 6,
+            "departure_step": 7,
+            "soc": 0.9999958872795105,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 30,
+            "departure_step": 31,
+            "soc": 0.9999918341636658,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 54,
+            "departure_step": 55,
+            "soc": 0.9999878406524658,
+            "target": 0.8,
+            "met": true
+          }
+        ],
+        "charger_kwh": 125.35970053076744,
+        "charger_cost": 33.23121101081371
+      }
+    },
+    {
+      "check": "window_0_72_offpeak",
+      "status": "PASS",
+      "evidence": {
+        "window": [
+          0,
+          72
+        ],
+        "policy": "offpeak",
+        "departures": [
+          {
+            "last_connected_step": 6,
+            "departure_step": 7,
+            "soc": 0.9999958872795105,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 30,
+            "departure_step": 31,
+            "soc": 0.9999918341636658,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 54,
+            "departure_step": 55,
+            "soc": 0.9999878406524658,
+            "target": 0.8,
+            "met": true
+          }
+        ],
+        "charger_kwh": 121.7909092605114,
+        "charger_cost": 21.92236366689205
+      }
+    },
+    {
+      "check": "window_0_72_zero",
+      "status": "PASS",
+      "evidence": {
+        "window": [
+          0,
+          72
+        ],
+        "policy": "zero",
+        "departures": [
+          {
+            "last_connected_step": 6,
+            "departure_step": 7,
+            "soc": 0.25,
+            "target": 0.8,
+            "met": false
+          },
+          {
+            "last_connected_step": 30,
+            "departure_step": 31,
+            "soc": 0.30000001192092896,
+            "target": 0.8,
+            "met": false
+          },
+          {
+            "last_connected_step": 54,
+            "departure_step": 55,
+            "soc": 0.30000001192092896,
+            "target": 0.8,
+            "met": false
+          }
+        ],
+        "charger_kwh": 0.0,
+        "charger_cost": 0.0
+      }
+    },
+    {
+      "check": "window_4344_4416_maximum",
+      "status": "PASS",
+      "evidence": {
+        "window": [
+          4344,
+          4416
+        ],
+        "policy": "maximum",
+        "departures": [
+          {
+            "last_connected_step": 4350,
+            "departure_step": 4351,
+            "soc": 0.9999958872795105,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 4374,
+            "departure_step": 4375,
+            "soc": 0.9999918341636658,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 4398,
+            "departure_step": 4399,
+            "soc": 0.9999878406524658,
+            "target": 0.8,
+            "met": true
+          }
+        ],
+        "charger_kwh": 125.35970053076744,
+        "charger_cost": 33.23121101081371
+      }
+    },
+    {
+      "check": "window_4344_4416_offpeak",
+      "status": "PASS",
+      "evidence": {
+        "window": [
+          4344,
+          4416
+        ],
+        "policy": "offpeak",
+        "departures": [
+          {
+            "last_connected_step": 4350,
+            "departure_step": 4351,
+            "soc": 0.9999958872795105,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 4374,
+            "departure_step": 4375,
+            "soc": 0.9999918341636658,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 4398,
+            "departure_step": 4399,
+            "soc": 0.9999878406524658,
+            "target": 0.8,
+            "met": true
+          }
+        ],
+        "charger_kwh": 121.7909092605114,
+        "charger_cost": 21.92236366689205
+      }
+    },
+    {
+      "check": "window_4344_4416_zero",
+      "status": "PASS",
+      "evidence": {
+        "window": [
+          4344,
+          4416
+        ],
+        "policy": "zero",
+        "departures": [
+          {
+            "last_connected_step": 4350,
+            "departure_step": 4351,
+            "soc": 0.25,
+            "target": 0.8,
+            "met": false
+          },
+          {
+            "last_connected_step": 4374,
+            "departure_step": 4375,
+            "soc": 0.30000001192092896,
+            "target": 0.8,
+            "met": false
+          },
+          {
+            "last_connected_step": 4398,
+            "departure_step": 4399,
+            "soc": 0.30000001192092896,
+            "target": 0.8,
+            "met": false
+          }
+        ],
+        "charger_kwh": 0.0,
+        "charger_cost": 0.0
+      }
+    },
+    {
+      "check": "window_8687_8759_maximum",
+      "status": "PASS",
+      "evidence": {
+        "window": [
+          8687,
+          8759
+        ],
+        "policy": "maximum",
+        "departures": [
+          {
+            "last_connected_step": 8694,
+            "departure_step": 8695,
+            "soc": 0.9999958872795105,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 8718,
+            "departure_step": 8719,
+            "soc": 0.9999918341636658,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 8742,
+            "departure_step": 8743,
+            "soc": 0.9999878406524658,
+            "target": 0.8,
+            "met": true
+          }
+        ],
+        "charger_kwh": 125.35970053076744,
+        "charger_cost": 33.23121101081371
+      }
+    },
+    {
+      "check": "window_8687_8759_offpeak",
+      "status": "PASS",
+      "evidence": {
+        "window": [
+          8687,
+          8759
+        ],
+        "policy": "offpeak",
+        "departures": [
+          {
+            "last_connected_step": 8694,
+            "departure_step": 8695,
+            "soc": 0.9999958872795105,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 8718,
+            "departure_step": 8719,
+            "soc": 0.9999918341636658,
+            "target": 0.8,
+            "met": true
+          },
+          {
+            "last_connected_step": 8742,
+            "departure_step": 8743,
+            "soc": 0.9999878406524658,
+            "target": 0.8,
+            "met": true
+          }
+        ],
+        "charger_kwh": 115.49788710474968,
+        "charger_cost": 20.78961967885494
+      }
+    },
+    {
+      "check": "window_8687_8759_zero",
+      "status": "PASS",
+      "evidence": {
+        "window": [
+          8687,
+          8759
+        ],
+        "policy": "zero",
+        "departures": [
+          {
+            "last_connected_step": 8694,
+            "departure_step": 8695,
+            "soc": 0.25,
+            "target": 0.8,
+            "met": false
+          },
+          {
+            "last_connected_step": 8718,
+            "departure_step": 8719,
+            "soc": 0.30000001192092896,
+            "target": 0.8,
+            "met": false
+          },
+          {
+            "last_connected_step": 8742,
+            "departure_step": 8743,
+            "soc": 0.30000001192092896,
+            "target": 0.8,
+            "met": false
+          }
+        ],
+        "charger_kwh": 0.0,
+        "charger_cost": 0.0
+      }
+    }
+  ],
+  "runs": [
+    {
+      "window": [
+        0,
+        72
+      ],
+      "policy": "maximum",
+      "departures": [
+        {
+          "last_connected_step": 6,
+          "departure_step": 7,
+          "soc": 0.9999958872795105,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 30,
+          "departure_step": 31,
+          "soc": 0.9999918341636658,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 54,
+          "departure_step": 55,
+          "soc": 0.9999878406524658,
+          "target": 0.8,
+          "met": true
+        }
+      ],
+      "charger_kwh": 125.35970053076744,
+      "charger_cost": 33.23121101081371,
+      "trace": [
+        {
+          "global_step": 0,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.41081345081329346,
+          "charger_kwh": 7.077388286590576,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 1,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.5699591636657715,
+          "charger_kwh": 6.996236324310303,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 2,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7274502515792847,
+          "charger_kwh": 6.915925979614258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 3,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.8832998275756836,
+          "charger_kwh": 6.836450576782227,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9739851951599121,
+          "charger_kwh": 4.007026672363281,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 5,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 1.196770191192627,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 6,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 7,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9998903274536133,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9449160695075989,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 9,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9185934066772461,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 10,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 11,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 12,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 13,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 14,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 15,
+          "hour_label": 16,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 16,
+          "hour_label": 17,
+          "state": 2,
+          "command": 1.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 17,
+          "hour_label": 18,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 18,
+          "hour_label": 19,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 19,
+          "hour_label": 20,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 20,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 21,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 22,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.35238102078437805,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 23,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 24,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 25,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 26,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 27,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 28,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 29,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 30,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 31,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 32,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9819573760032654,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 33,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5891744494438171,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 34,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.7238314747810364,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 35,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5015205144882202,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 36,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.414882630109787,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 37,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4992319941520691,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 38,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6024695634841919,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 39,
+          "hour_label": 16,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5031232833862305,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 40,
+          "hour_label": 17,
+          "state": 2,
+          "command": 1.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 41,
+          "hour_label": 18,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 42,
+          "hour_label": 19,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 43,
+          "hour_label": 20,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 44,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 45,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 46,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.3521973490715027,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 47,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 48,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 49,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 50,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 51,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 52,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 53,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 54,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 55,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 56,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9233312606811523,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 57,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.8671584725379944,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 58,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 59,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9745452404022217,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 60,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6868817210197449,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 61,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4202471077442169,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 62,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4903148114681244,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 63,
+          "hour_label": 16,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.43469175696372986,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 64,
+          "hour_label": 17,
+          "state": 2,
+          "command": 1.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 65,
+          "hour_label": 18,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 66,
+          "hour_label": 19,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 67,
+          "hour_label": 20,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 68,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 69,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 70,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999839067459106,
+          "charger_kwh": 0.3520137071609497,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 71,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999839067459106,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        }
+      ]
+    },
+    {
+      "window": [
+        0,
+        72
+      ],
+      "policy": "offpeak",
+      "departures": [
+        {
+          "last_connected_step": 6,
+          "departure_step": 7,
+          "soc": 0.9999958872795105,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 30,
+          "departure_step": 31,
+          "soc": 0.9999918341636658,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 54,
+          "departure_step": 55,
+          "soc": 0.9999878406524658,
+          "target": 0.8,
+          "met": true
+        }
+      ],
+      "charger_kwh": 121.7909092605114,
+      "charger_cost": 21.92236366689205,
+      "trace": [
+        {
+          "global_step": 0,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.41081345081329346,
+          "charger_kwh": 7.077388286590576,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 1,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.5699591636657715,
+          "charger_kwh": 6.996236324310303,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 2,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7274502515792847,
+          "charger_kwh": 6.915925979614258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 3,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.8832998275756836,
+          "charger_kwh": 6.836450576782227,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9739851951599121,
+          "charger_kwh": 4.007026672363281,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 5,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 1.196770191192627,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 6,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 7,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9998903274536133,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9449160695075989,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 9,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9185934066772461,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 10,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 11,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 12,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 13,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 14,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 15,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 16,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 17,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 18,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 19,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 20,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 21,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 22,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 23,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 24,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 25,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.35238102078437805,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 26,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 27,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 28,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 29,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 30,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 31,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 32,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9819573760032654,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 33,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5891744494438171,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 34,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.7238314747810364,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 35,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5015205144882202,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 36,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.414882630109787,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 37,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4992319941520691,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 38,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6024695634841919,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 39,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.5031232833862305,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 40,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 41,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 42,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 43,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 44,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 45,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 46,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 47,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 48,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 49,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.3521973490715027,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 50,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 51,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 52,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 53,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 54,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 55,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 56,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9233312606811523,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 57,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.8671584725379944,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 58,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 59,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9745452404022217,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 60,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6868817210197449,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 61,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4202471077442169,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 62,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4903148114681244,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 63,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.43469175696372986,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 64,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 65,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 66,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 67,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 68,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 69,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 70,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 71,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        }
+      ]
+    },
+    {
+      "window": [
+        0,
+        72
+      ],
+      "policy": "zero",
+      "departures": [
+        {
+          "last_connected_step": 6,
+          "departure_step": 7,
+          "soc": 0.25,
+          "target": 0.8,
+          "met": false
+        },
+        {
+          "last_connected_step": 30,
+          "departure_step": 31,
+          "soc": 0.30000001192092896,
+          "target": 0.8,
+          "met": false
+        },
+        {
+          "last_connected_step": 54,
+          "departure_step": 55,
+          "soc": 0.30000001192092896,
+          "target": 0.8,
+          "met": false
+        }
+      ],
+      "charger_kwh": 0.0,
+      "charger_cost": 0.0,
+      "trace": [
+        {
+          "global_step": 0,
+          "hour_label": 1,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 1,
+          "hour_label": 2,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 2,
+          "hour_label": 3,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 3,
+          "hour_label": 4,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4,
+          "hour_label": 5,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 5,
+          "hour_label": 6,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 6,
+          "hour_label": 7,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 7,
+          "hour_label": 8,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.2499736100435257,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8,
+          "hour_label": 9,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.23622998595237732,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 9,
+          "hour_label": 10,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.22964930534362793,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 10,
+          "hour_label": 11,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3208056688308716,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 11,
+          "hour_label": 12,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.33890610933303833,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 12,
+          "hour_label": 13,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3904746472835541,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 13,
+          "hour_label": 14,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.41397979855537415,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 14,
+          "hour_label": 15,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.45871421694755554,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 15,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.49297991394996643,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 16,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 17,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 18,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 19,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 20,
+          "hour_label": 21,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 21,
+          "hour_label": 22,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 22,
+          "hour_label": 23,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 23,
+          "hour_label": 24,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 24,
+          "hour_label": 1,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 25,
+          "hour_label": 2,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 26,
+          "hour_label": 3,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 27,
+          "hour_label": 4,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 28,
+          "hour_label": 5,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 29,
+          "hour_label": 6,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 30,
+          "hour_label": 7,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 31,
+          "hour_label": 8,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.32266882061958313,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 32,
+          "hour_label": 9,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.316847026348114,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 33,
+          "hour_label": 10,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.19010820984840393,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 34,
+          "hour_label": 11,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.2335578203201294,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 35,
+          "hour_label": 12,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.1618250012397766,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 36,
+          "hour_label": 13,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.13386966288089752,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 37,
+          "hour_label": 14,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.1610865741968155,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 38,
+          "hour_label": 15,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.19439812004566193,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 39,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.16234217584133148,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 40,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 41,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 42,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 43,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 44,
+          "hour_label": 21,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 45,
+          "hour_label": 22,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 46,
+          "hour_label": 23,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 47,
+          "hour_label": 24,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 48,
+          "hour_label": 1,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 49,
+          "hour_label": 2,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 50,
+          "hour_label": 3,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 51,
+          "hour_label": 4,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 52,
+          "hour_label": 5,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 53,
+          "hour_label": 6,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 54,
+          "hour_label": 7,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 55,
+          "hour_label": 8,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.301134318113327,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 56,
+          "hour_label": 9,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.27804672718048096,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 57,
+          "hour_label": 10,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.2611311674118042,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 58,
+          "hour_label": 11,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3132159411907196,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 59,
+          "hour_label": 12,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3052431046962738,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 60,
+          "hour_label": 13,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.21514230966567993,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 61,
+          "hour_label": 14,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.1316280961036682,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 62,
+          "hour_label": 15,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.15357442200183868,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 63,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.13615238666534424,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 64,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 65,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 66,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 67,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 68,
+          "hour_label": 21,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 69,
+          "hour_label": 22,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 70,
+          "hour_label": 23,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 71,
+          "hour_label": 24,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        }
+      ]
+    },
+    {
+      "window": [
+        4344,
+        4416
+      ],
+      "policy": "maximum",
+      "departures": [
+        {
+          "last_connected_step": 4350,
+          "departure_step": 4351,
+          "soc": 0.9999958872795105,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 4374,
+          "departure_step": 4375,
+          "soc": 0.9999918341636658,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 4398,
+          "departure_step": 4399,
+          "soc": 0.9999878406524658,
+          "target": 0.8,
+          "met": true
+        }
+      ],
+      "charger_kwh": 125.35970053076744,
+      "charger_cost": 33.23121101081371,
+      "trace": [
+        {
+          "global_step": 4344,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.41081345081329346,
+          "charger_kwh": 7.077388286590576,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4345,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.5699591636657715,
+          "charger_kwh": 6.996236324310303,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4346,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7274502515792847,
+          "charger_kwh": 6.915925979614258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4347,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.8832998275756836,
+          "charger_kwh": 6.836450576782227,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4348,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9739851951599121,
+          "charger_kwh": 4.007026672363281,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4349,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 1.196770191192627,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4350,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4351,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9998903274536133,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4352,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9449160695075989,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4353,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9185934066772461,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4354,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4355,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4356,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4357,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4358,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4359,
+          "hour_label": 16,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4360,
+          "hour_label": 17,
+          "state": 2,
+          "command": 1.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4361,
+          "hour_label": 18,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4362,
+          "hour_label": 19,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4363,
+          "hour_label": 20,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4364,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4365,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4366,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.35238102078437805,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4367,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4368,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4369,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4370,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4371,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4372,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4373,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4374,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4375,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4376,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9819573760032654,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4377,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5891744494438171,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4378,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.7238314747810364,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4379,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5015205144882202,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4380,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.414882630109787,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4381,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4992319941520691,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4382,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6024695634841919,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4383,
+          "hour_label": 16,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5031232833862305,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4384,
+          "hour_label": 17,
+          "state": 2,
+          "command": 1.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4385,
+          "hour_label": 18,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4386,
+          "hour_label": 19,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4387,
+          "hour_label": 20,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4388,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4389,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4390,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.3521973490715027,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4391,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4392,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4393,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4394,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4395,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4396,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4397,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4398,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4399,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4400,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9233312606811523,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4401,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.8671584725379944,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4402,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4403,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9745452404022217,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4404,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6868817210197449,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4405,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4202471077442169,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4406,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4903148114681244,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4407,
+          "hour_label": 16,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.43469175696372986,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4408,
+          "hour_label": 17,
+          "state": 2,
+          "command": 1.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4409,
+          "hour_label": 18,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4410,
+          "hour_label": 19,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4411,
+          "hour_label": 20,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4412,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4413,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4414,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999839067459106,
+          "charger_kwh": 0.3520137071609497,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4415,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999839067459106,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        }
+      ]
+    },
+    {
+      "window": [
+        4344,
+        4416
+      ],
+      "policy": "offpeak",
+      "departures": [
+        {
+          "last_connected_step": 4350,
+          "departure_step": 4351,
+          "soc": 0.9999958872795105,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 4374,
+          "departure_step": 4375,
+          "soc": 0.9999918341636658,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 4398,
+          "departure_step": 4399,
+          "soc": 0.9999878406524658,
+          "target": 0.8,
+          "met": true
+        }
+      ],
+      "charger_kwh": 121.7909092605114,
+      "charger_cost": 21.92236366689205,
+      "trace": [
+        {
+          "global_step": 4344,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.41081345081329346,
+          "charger_kwh": 7.077388286590576,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4345,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.5699591636657715,
+          "charger_kwh": 6.996236324310303,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4346,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7274502515792847,
+          "charger_kwh": 6.915925979614258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4347,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.8832998275756836,
+          "charger_kwh": 6.836450576782227,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4348,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9739851951599121,
+          "charger_kwh": 4.007026672363281,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4349,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 1.196770191192627,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4350,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4351,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9998903274536133,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4352,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9449160695075989,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4353,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9185934066772461,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4354,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4355,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4356,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4357,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4358,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4359,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4360,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4361,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4362,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4363,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4364,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4365,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4366,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4367,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4368,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4369,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.35238102078437805,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4370,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4371,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4372,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4373,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4374,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4375,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4376,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9819573760032654,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4377,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5891744494438171,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4378,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.7238314747810364,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4379,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5015205144882202,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4380,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.414882630109787,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4381,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4992319941520691,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4382,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6024695634841919,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4383,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.5031232833862305,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4384,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4385,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4386,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4387,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4388,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4389,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4390,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4391,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4392,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4393,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.3521973490715027,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4394,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4395,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4396,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4397,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4398,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4399,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4400,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9233312606811523,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4401,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.8671584725379944,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4402,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4403,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9745452404022217,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4404,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6868817210197449,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4405,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4202471077442169,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4406,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4903148114681244,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4407,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.43469175696372986,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4408,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4409,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4410,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4411,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4412,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4413,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4414,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4415,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        }
+      ]
+    },
+    {
+      "window": [
+        4344,
+        4416
+      ],
+      "policy": "zero",
+      "departures": [
+        {
+          "last_connected_step": 4350,
+          "departure_step": 4351,
+          "soc": 0.25,
+          "target": 0.8,
+          "met": false
+        },
+        {
+          "last_connected_step": 4374,
+          "departure_step": 4375,
+          "soc": 0.30000001192092896,
+          "target": 0.8,
+          "met": false
+        },
+        {
+          "last_connected_step": 4398,
+          "departure_step": 4399,
+          "soc": 0.30000001192092896,
+          "target": 0.8,
+          "met": false
+        }
+      ],
+      "charger_kwh": 0.0,
+      "charger_cost": 0.0,
+      "trace": [
+        {
+          "global_step": 4344,
+          "hour_label": 1,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4345,
+          "hour_label": 2,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4346,
+          "hour_label": 3,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4347,
+          "hour_label": 4,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4348,
+          "hour_label": 5,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4349,
+          "hour_label": 6,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4350,
+          "hour_label": 7,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4351,
+          "hour_label": 8,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.2499736100435257,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4352,
+          "hour_label": 9,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.23622998595237732,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4353,
+          "hour_label": 10,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.22964930534362793,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4354,
+          "hour_label": 11,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3208056688308716,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4355,
+          "hour_label": 12,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.33890610933303833,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4356,
+          "hour_label": 13,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3904746472835541,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4357,
+          "hour_label": 14,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.41397979855537415,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4358,
+          "hour_label": 15,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.45871421694755554,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4359,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.49297991394996643,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4360,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4361,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4362,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4363,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4364,
+          "hour_label": 21,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4365,
+          "hour_label": 22,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4366,
+          "hour_label": 23,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4367,
+          "hour_label": 24,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4368,
+          "hour_label": 1,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4369,
+          "hour_label": 2,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4370,
+          "hour_label": 3,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4371,
+          "hour_label": 4,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4372,
+          "hour_label": 5,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4373,
+          "hour_label": 6,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4374,
+          "hour_label": 7,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4375,
+          "hour_label": 8,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.32266882061958313,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4376,
+          "hour_label": 9,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.316847026348114,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4377,
+          "hour_label": 10,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.19010820984840393,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4378,
+          "hour_label": 11,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.2335578203201294,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4379,
+          "hour_label": 12,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.1618250012397766,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4380,
+          "hour_label": 13,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.13386966288089752,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4381,
+          "hour_label": 14,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.1610865741968155,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4382,
+          "hour_label": 15,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.19439812004566193,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4383,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.16234217584133148,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4384,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4385,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4386,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4387,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4388,
+          "hour_label": 21,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4389,
+          "hour_label": 22,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4390,
+          "hour_label": 23,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4391,
+          "hour_label": 24,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4392,
+          "hour_label": 1,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4393,
+          "hour_label": 2,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4394,
+          "hour_label": 3,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4395,
+          "hour_label": 4,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4396,
+          "hour_label": 5,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4397,
+          "hour_label": 6,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4398,
+          "hour_label": 7,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4399,
+          "hour_label": 8,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.301134318113327,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4400,
+          "hour_label": 9,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.27804672718048096,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4401,
+          "hour_label": 10,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.2611311674118042,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4402,
+          "hour_label": 11,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3132159411907196,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4403,
+          "hour_label": 12,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3052431046962738,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4404,
+          "hour_label": 13,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.21514230966567993,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4405,
+          "hour_label": 14,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.1316280961036682,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4406,
+          "hour_label": 15,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.15357442200183868,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4407,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.13615238666534424,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4408,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4409,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4410,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4411,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 4412,
+          "hour_label": 21,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4413,
+          "hour_label": 22,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4414,
+          "hour_label": 23,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 4415,
+          "hour_label": 24,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        }
+      ]
+    },
+    {
+      "window": [
+        8687,
+        8759
+      ],
+      "policy": "maximum",
+      "departures": [
+        {
+          "last_connected_step": 8694,
+          "departure_step": 8695,
+          "soc": 0.9999958872795105,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 8718,
+          "departure_step": 8719,
+          "soc": 0.9999918341636658,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 8742,
+          "departure_step": 8743,
+          "soc": 0.9999878406524658,
+          "target": 0.8,
+          "met": true
+        }
+      ],
+      "charger_kwh": 125.35970053076744,
+      "charger_cost": 33.23121101081371,
+      "trace": [
+        {
+          "global_step": 8687,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.41081345081329346,
+          "charger_kwh": 7.077388286590576,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8688,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.5699591636657715,
+          "charger_kwh": 6.996236324310303,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8689,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7274502515792847,
+          "charger_kwh": 6.915925979614258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8690,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.8832998275756836,
+          "charger_kwh": 6.836450576782227,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8691,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9739851951599121,
+          "charger_kwh": 4.007026672363281,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8692,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 1.196770191192627,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8693,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8694,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8695,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9998903274536133,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8696,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9449160695075989,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8697,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9185934066772461,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8698,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8699,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8700,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8701,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8702,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8703,
+          "hour_label": 16,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8704,
+          "hour_label": 17,
+          "state": 2,
+          "command": 1.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8705,
+          "hour_label": 18,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8706,
+          "hour_label": 19,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8707,
+          "hour_label": 20,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8708,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8709,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8710,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.35238102078437805,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8711,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8712,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8713,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8714,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8715,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8716,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8717,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8718,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8719,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8720,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9819573760032654,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8721,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5891744494438171,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8722,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.7238314747810364,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8723,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5015205144882202,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8724,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.414882630109787,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8725,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4992319941520691,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8726,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6024695634841919,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8727,
+          "hour_label": 16,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5031232833862305,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8728,
+          "hour_label": 17,
+          "state": 2,
+          "command": 1.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8729,
+          "hour_label": 18,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8730,
+          "hour_label": 19,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8731,
+          "hour_label": 20,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8732,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8733,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8734,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.3521973490715027,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8735,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8736,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8737,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8738,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8739,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8740,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8741,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8742,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8743,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8744,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9233312606811523,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8745,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.8671584725379944,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8746,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8747,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9745452404022217,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8748,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6868817210197449,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8749,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4202471077442169,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8750,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4903148114681244,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8751,
+          "hour_label": 16,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.43469175696372986,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8752,
+          "hour_label": 17,
+          "state": 2,
+          "command": 1.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8753,
+          "hour_label": 18,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8754,
+          "hour_label": 19,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8755,
+          "hour_label": 20,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8756,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8757,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8758,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999839067459106,
+          "charger_kwh": 0.3520137071609497,
+          "tariff": 0.18
+        }
+      ]
+    },
+    {
+      "window": [
+        8687,
+        8759
+      ],
+      "policy": "offpeak",
+      "departures": [
+        {
+          "last_connected_step": 8694,
+          "departure_step": 8695,
+          "soc": 0.9999958872795105,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 8718,
+          "departure_step": 8719,
+          "soc": 0.9999918341636658,
+          "target": 0.8,
+          "met": true
+        },
+        {
+          "last_connected_step": 8742,
+          "departure_step": 8743,
+          "soc": 0.9999878406524658,
+          "target": 0.8,
+          "met": true
+        }
+      ],
+      "charger_kwh": 115.49788710474968,
+      "charger_cost": 20.78961967885494,
+      "trace": [
+        {
+          "global_step": 8687,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.41081345081329346,
+          "charger_kwh": 7.077388286590576,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8688,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.5699591636657715,
+          "charger_kwh": 6.996236324310303,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8689,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7274502515792847,
+          "charger_kwh": 6.915925979614258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8690,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.8832998275756836,
+          "charger_kwh": 6.836450576782227,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8691,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9739851951599121,
+          "charger_kwh": 4.007026672363281,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8692,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 1.196770191192627,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8693,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8694,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999958872795105,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8695,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9998903274536133,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8696,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9449160695075989,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8697,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9185934066772461,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8698,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8699,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8700,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8701,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8702,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8703,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8704,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8705,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8706,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8707,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8708,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8709,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8710,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8711,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8712,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8713,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.35238102078437805,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8714,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8715,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8716,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8717,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8718,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999918341636658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8719,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8720,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9819573760032654,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8721,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5891744494438171,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8722,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.7238314747810364,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8723,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.5015205144882202,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8724,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.414882630109787,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8725,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4992319941520691,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8726,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6024695634841919,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8727,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.5031232833862305,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8728,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8729,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8730,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8731,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8732,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8733,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8734,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8735,
+          "hour_label": 24,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9204241633415222,
+          "charger_kwh": 6.293022155761719,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8736,
+          "hour_label": 1,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9924291968345642,
+          "charger_kwh": 3.2167775630950928,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8737,
+          "hour_label": 2,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.3521973490715027,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8738,
+          "hour_label": 3,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8739,
+          "hour_label": 4,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8740,
+          "hour_label": 5,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8741,
+          "hour_label": 6,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8742,
+          "hour_label": 7,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.9999878406524658,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8743,
+          "hour_label": 8,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8744,
+          "hour_label": 9,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9233312606811523,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8745,
+          "hour_label": 10,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.8671584725379944,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8746,
+          "hour_label": 11,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 1.0,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8747,
+          "hour_label": 12,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.9745452404022217,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8748,
+          "hour_label": 13,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.6868817210197449,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8749,
+          "hour_label": 14,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4202471077442169,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8750,
+          "hour_label": 15,
+          "state": 0,
+          "command": 1.0,
+          "soc_after": 0.4903148114681244,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8751,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.43469175696372986,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8752,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8753,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8754,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8755,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8756,
+          "hour_label": 21,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.4602954089641571,
+          "charger_kwh": 7.052156448364258,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8757,
+          "hour_label": 22,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.6189271211624146,
+          "charger_kwh": 6.97126579284668,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8758,
+          "hour_label": 23,
+          "state": 1,
+          "command": 1.0,
+          "soc_after": 0.7759082913398743,
+          "charger_kwh": 6.891214847564697,
+          "tariff": 0.18
+        }
+      ]
+    },
+    {
+      "window": [
+        8687,
+        8759
+      ],
+      "policy": "zero",
+      "departures": [
+        {
+          "last_connected_step": 8694,
+          "departure_step": 8695,
+          "soc": 0.25,
+          "target": 0.8,
+          "met": false
+        },
+        {
+          "last_connected_step": 8718,
+          "departure_step": 8719,
+          "soc": 0.30000001192092896,
+          "target": 0.8,
+          "met": false
+        },
+        {
+          "last_connected_step": 8742,
+          "departure_step": 8743,
+          "soc": 0.30000001192092896,
+          "target": 0.8,
+          "met": false
+        }
+      ],
+      "charger_kwh": 0.0,
+      "charger_cost": 0.0,
+      "trace": [
+        {
+          "global_step": 8687,
+          "hour_label": 24,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8688,
+          "hour_label": 1,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8689,
+          "hour_label": 2,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8690,
+          "hour_label": 3,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8691,
+          "hour_label": 4,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8692,
+          "hour_label": 5,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8693,
+          "hour_label": 6,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8694,
+          "hour_label": 7,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.25,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8695,
+          "hour_label": 8,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.2499736100435257,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8696,
+          "hour_label": 9,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.23622998595237732,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8697,
+          "hour_label": 10,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.22964930534362793,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8698,
+          "hour_label": 11,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3208056688308716,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8699,
+          "hour_label": 12,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.33890610933303833,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8700,
+          "hour_label": 13,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3904746472835541,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8701,
+          "hour_label": 14,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.41397979855537415,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8702,
+          "hour_label": 15,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.45871421694755554,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8703,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.49297991394996643,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8704,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8705,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8706,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8707,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8708,
+          "hour_label": 21,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8709,
+          "hour_label": 22,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8710,
+          "hour_label": 23,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8711,
+          "hour_label": 24,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8712,
+          "hour_label": 1,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8713,
+          "hour_label": 2,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8714,
+          "hour_label": 3,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8715,
+          "hour_label": 4,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8716,
+          "hour_label": 5,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8717,
+          "hour_label": 6,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8718,
+          "hour_label": 7,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8719,
+          "hour_label": 8,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.32266882061958313,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8720,
+          "hour_label": 9,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.316847026348114,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8721,
+          "hour_label": 10,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.19010820984840393,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8722,
+          "hour_label": 11,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.2335578203201294,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8723,
+          "hour_label": 12,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.1618250012397766,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8724,
+          "hour_label": 13,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.13386966288089752,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8725,
+          "hour_label": 14,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.1610865741968155,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8726,
+          "hour_label": 15,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.19439812004566193,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8727,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.16234217584133148,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8728,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8729,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8730,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8731,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8732,
+          "hour_label": 21,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8733,
+          "hour_label": 22,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8734,
+          "hour_label": 23,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8735,
+          "hour_label": 24,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8736,
+          "hour_label": 1,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8737,
+          "hour_label": 2,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8738,
+          "hour_label": 3,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8739,
+          "hour_label": 4,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8740,
+          "hour_label": 5,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8741,
+          "hour_label": 6,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8742,
+          "hour_label": 7,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8743,
+          "hour_label": 8,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.301134318113327,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8744,
+          "hour_label": 9,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.27804672718048096,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8745,
+          "hour_label": 10,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.2611311674118042,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8746,
+          "hour_label": 11,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3132159411907196,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8747,
+          "hour_label": 12,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.3052431046962738,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8748,
+          "hour_label": 13,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.21514230966567993,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8749,
+          "hour_label": 14,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.1316280961036682,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8750,
+          "hour_label": 15,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.15357442200183868,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8751,
+          "hour_label": 16,
+          "state": 0,
+          "command": 0.0,
+          "soc_after": 0.13615238666534424,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8752,
+          "hour_label": 17,
+          "state": 2,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8753,
+          "hour_label": 18,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8754,
+          "hour_label": 19,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8755,
+          "hour_label": 20,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.35
+        },
+        {
+          "global_step": 8756,
+          "hour_label": 21,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8757,
+          "hour_label": 22,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        },
+        {
+          "global_step": 8758,
+          "hour_label": 23,
+          "state": 1,
+          "command": 0.0,
+          "soc_after": 0.30000001192092896,
+          "charger_kwh": 0.0,
+          "tariff": 0.18
+        }
+      ]
+    }
+  ],
+  "episode_seed": 2022,
+  "validator_sha256": "d51661ef67cc66cdad8e7e927129ea1dccf4320ca944b17855fa3db9e14c1c90",
+  "scope": "Full annual input audit plus sampled simulator charging witnesses and zero-charge controls.",
+  "limitations": [
+    "Civil timezone and hour-start/hour-end mapping remain unverified.",
+    "Sampled windows are not a continuous full-year EV rollout.",
+    "Forecast columns are synthetic future-price lookups, with end-of-year clamping.",
+    "No controller optimization, real tariff validation or real driving validation."
+  ]
+}

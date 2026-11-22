@@ -1,0 +1,246 @@
+{
+  "recorded_at_utc": "2026-11-21T09:57:14.760444+00:00",
+  "citylearn_commit": "fd86484b8b438f03eb40c3ec06dc90caa349842d",
+  "sizing_seed": 102040,
+  "python": "3.11.9 (main, Aug 14 2024, 04:18:20) [MSC v.1929 64 bit (AMD64)]",
+  "output_directory": "A:\\projects\\masters-thesis-hems\\outputs\\sizing\\20261121T095701143940Z",
+  "dependency": "NREL-PySAM==7.1.1.post1",
+  "checks": [
+    {
+      "device": "cooling_device",
+      "field": "nominal_power",
+      "expected": 3.1479172706604004,
+      "actual": 3.1479172706604004,
+      "status": "PASS"
+    },
+    {
+      "device": "cooling_device",
+      "field": "efficiency",
+      "expected": 0.2704278632024285,
+      "actual": 0.2704278632024285,
+      "status": "PASS"
+    },
+    {
+      "device": "cooling_device",
+      "field": "target_cooling_temperature",
+      "expected": 9.112835896072855,
+      "actual": 9.112835896072855,
+      "status": "PASS"
+    },
+    {
+      "device": "cooling_device",
+      "field": "target_heating_temperature",
+      "expected": 48.52139316012143,
+      "actual": 48.52139316012143,
+      "status": "PASS"
+    },
+    {
+      "device": "heating_device",
+      "field": "nominal_power",
+      "expected": 7.029416561126709,
+      "actual": 7.029416561126709,
+      "status": "PASS"
+    },
+    {
+      "device": "heating_device",
+      "field": "efficiency",
+      "expected": 0.2868753172307438,
+      "actual": 0.2868753172307438,
+      "status": "PASS"
+    },
+    {
+      "device": "heating_device",
+      "field": "target_cooling_temperature",
+      "expected": 9.606259516922314,
+      "actual": 9.606259516922314,
+      "status": "PASS"
+    },
+    {
+      "device": "heating_device",
+      "field": "target_heating_temperature",
+      "expected": 49.34376586153719,
+      "actual": 49.34376586153719,
+      "status": "PASS"
+    },
+    {
+      "device": "dhw_device",
+      "field": "nominal_power",
+      "expected": 13.984025001525879,
+      "actual": 13.984025001525879,
+      "status": "PASS"
+    },
+    {
+      "device": "dhw_device",
+      "field": "efficiency",
+      "expected": 0.9109843900920663,
+      "actual": 0.9109843900920663,
+      "status": "PASS"
+    },
+    {
+      "device": "electrical_storage",
+      "field": "capacity",
+      "expected": 9.899999999999999,
+      "actual": 9.899999999999999,
+      "status": "PASS"
+    },
+    {
+      "device": "electrical_storage",
+      "field": "nominal_power",
+      "expected": 1.61,
+      "actual": 1.61,
+      "status": "PASS"
+    },
+    {
+      "device": "electrical_storage",
+      "field": "efficiency",
+      "expected": 0.9288256259699021,
+      "actual": 0.9288256259699021,
+      "status": "PASS"
+    },
+    {
+      "device": "electrical_storage",
+      "field": "depth_of_discharge",
+      "expected": 1.0,
+      "actual": 1.0,
+      "status": "PASS"
+    },
+    {
+      "device": "electrical_storage",
+      "field": "loss_coefficient",
+      "expected": 0.0015981699999999543,
+      "actual": 0.0015981699999999543,
+      "status": "PASS"
+    },
+    {
+      "device": "electrical_storage",
+      "field": "capacity_loss_coefficient",
+      "expected": 4.242882921613989e-05,
+      "actual": 4.242882921613989e-05,
+      "status": "PASS"
+    },
+    {
+      "device": "electrical_storage",
+      "field": "power_efficiency_curve",
+      "expected": [
+        [
+          0.0,
+          0.8062355196278347
+        ],
+        [
+          0.28603203246237763,
+          0.8526768009263298
+        ],
+        [
+          0.6860320324623777,
+          0.9169426084718713
+        ],
+        [
+          0.7860320324623776,
+          0.9288256259699021
+        ],
+        [
+          1.0,
+          0.8924245872034577
+        ]
+      ],
+      "actual": [
+        [
+          0.0,
+          0.8062355196278347
+        ],
+        [
+          0.28603203246237763,
+          0.8526768009263298
+        ],
+        [
+          0.6860320324623777,
+          0.9169426084718713
+        ],
+        [
+          0.7860320324623776,
+          0.9288256259699021
+        ],
+        [
+          1.0,
+          0.8924245872034577
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "device": "electrical_storage",
+      "field": "capacity_power_curve",
+      "expected": [
+        [
+          0.0,
+          0.9680160162311888
+        ],
+        [
+          0.7860320324623776,
+          0.9180160162311888
+        ],
+        [
+          1.0,
+          0.23603203246237767
+        ]
+      ],
+      "actual": [
+        [
+          0.0,
+          0.9680160162311888
+        ],
+        [
+          0.7860320324623776,
+          0.9180160162311888
+        ],
+        [
+          1.0,
+          0.23603203246237767
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "device": "pv",
+      "field": "nominal_power",
+      "expected": 10.08,
+      "actual": 10.08,
+      "status": "PASS"
+    },
+    {
+      "device": "pv",
+      "field": "efficiency",
+      "expected": 0.9590970172265051,
+      "actual": 0.9590970172265051,
+      "status": "PASS"
+    },
+    {
+      "device": "pv",
+      "field": "generation_mode",
+      "expected": "per_kw",
+      "actual": "per_kw",
+      "status": "PASS"
+    },
+    {
+      "check": "complete_annual_building_data",
+      "rows": 8760,
+      "status": "PASS",
+      "pv_max_absolute_difference": 0.0
+    }
+  ],
+  "source_data_hashes": {
+    "data\\datasets\\ca_alameda_county_neighborhood\\schema.json": "3bff715d5f4f06093ea76f9df2a53be6823f9ad4f95b387f246f8bbc9383cf67",
+    "data\\datasets\\ca_alameda_county_neighborhood\\resstock-amy2018-2021-release-1-102040.csv": "01fc5c7141c14eafb003898f3b2ab946d2cdeccedc3ee3e8db889de9721fbb73",
+    "data\\datasets\\ca_alameda_county_neighborhood\\resstock-amy2018-2021-release-1-102040.pth": "7a7fde3e0ecf74e16735601bc4d60146588be6ff2c92e711b9cd01dc9c6c0ce1",
+    "data\\datasets\\ca_alameda_county_neighborhood\\weather.csv": "e2e8fa839cfc38fd99ca1aa0a4ea74f4d2659267a432f263ab1245bcfefffc08",
+    "data\\datasets\\ca_alameda_county_neighborhood\\weather.epw": "2c2eeda305cbba5d126fec20405455324d9e3950085de06dcb19e7bf942ea75a",
+    "data\\datasets\\ca_alameda_county_neighborhood\\dynamics_error_summary.csv": "9ba4d38896223696c3869487c090508e5faa3b5e0309acca1a4c39f82c8144a5"
+  },
+  "script_hashes": {
+    "probe.py": "90e822166e5b321282a486536e79d881651dd53b01402605e4a186afb7bd607c",
+    "freeze_sizing.py": "14d1189062ad212d4bda7086f54df00a70b74931306ee28a727871751f6e472d"
+  },
+  "reference_schema_sha256": "80fa6992047b22f488c187c22cffb7d39cf9af6b7209ffda064e5cd41194a610",
+  "generated_schema_sha256": "caa536d7f8a2048a2a81b7be87bcb36f025b1dd2783e5b03bd9a6c6c9b638317",
+  "note": "Schemas have different root paths; device attributes compared exactly. UUIDs are not ratings."
+}

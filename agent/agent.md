@@ -1,6 +1,6 @@
 # HEMS research project — contributor and agent context
 
-Last updated: 2026-11-17. This file provides a portable handoff for collaborators
+Last updated: 2026-11-22. This file provides a portable handoff for collaborators
 and coding agents. Read it before changing this repository. It summarizes the
 current project; it does not resolve the open P0 research decisions.
 
@@ -17,8 +17,8 @@ Digital Twin tests can select effective interventions faster and with fewer
 constraint violations under changing preferences and operational degradation.
 These are research questions, not demonstrated results.
 
-**P0 design is complete**, confirmed on 2026-11-16. **Next task: P1.4,
-reproduce and verify fixed annual equipment sizing.**
+**P0 design is complete**, confirmed on 2026-11-16. **Next task: P2.2,
+implement and validate preference-drift scenarios.**
 The [research specification](../docs/research/RESEARCH_SPECIFICATION.md) records confirmed
 decisions separately from open questions. On 2026-11-16, the researcher confirmed
 causal diagnosis and corrective intervention as the central contribution, Jev as
@@ -259,3 +259,74 @@ On handoff, report completed work, checks/evidence, unresolved decisions, and th
 next task. **P0 design is complete. Next task: P1.4, reproduce and verify fixed
 annual equipment sizing.** Preserve source artifacts and document comparison
 against recovered reference ratings; loading the ratings alone is insufficient.
+
+## P1.4 completion — 2026-11-21
+
+This update supersedes earlier next-task references to P1.4 above. The researcher
+approved isolated NREL-PySAM 7.1.1.post1 installation. The unchanged original
+annual sizing scripts reproduced all 21 device attributes and the complete
+8,760-row building data exactly (22/22 comparisons). Nine seasonal/reset rating
+checks passed. See `reports/setup/annual_sizing_validation.md` for evidence and
+repeat commands. Sizing uses official seed 102040; episode resets use 2022.
+P1.4 is complete; next is P1.5, synthetic EV schedules and tariff validation.
+No P1.5 work was started. The frozen scenario remains a sizing reference, not
+a physically calibrated Twin.
+
+## P1.5 completion — 2026-11-21
+
+This update supersedes earlier next-task references. P1.5 is complete with
+11/11 executable checks: all 8,760 synthetic input rows and nine 72-transition
+policy/window runs. Maximum and off-peak charging met 18/18 checked departures;
+zero-charge controls met 0/9. See `reports/setup/ev_tariff_validation.md` and
+`scripts/simulation/validate_ev_tariff.py`. Runtime arrival SOC is 30%, but an
+episode starting already connected uses initial SOC 25%. Dataset labels 1–24
+are mapped by `% 24`; civil timezone and interval-start/end interpretation remain
+unverified. Tariff forecasts use +6/+12/+24-row lookups clamped at year end.
+No source/data/scenario parameters changed. These are sampled dynamic witnesses,
+not full-year closed-loop feasibility or an optimized controller. Next: P1.6.
+
+## P1.6 completion — 2026-11-21
+
+This update supersedes earlier next-task references. P1.6 is complete: 12/12
+cases across custom/frozen scenarios, 24 episodes, 840 transitions. All 44 custom
+and 35 frozen observation channels were checked, with no bounds violations.
+Same-instance explicit seed-2022 reset replay was exact; thermal arrays, LSTM
+buffer and recurrent tensors reset correctly. First prediction occurs at local
+step 13 after buffer filling, but HVAC command control begins at 14. Retain the
+0–13 HVAC warm-up exclusion; EV/battery actions are already active then.
+See `reports/setup/episode_contract_validation.md` and the executable
+`scripts/simulation/validate_episode_contract.py`. No vendor/configuration changes
+were made. Scope is fixed hourly flat-interface windows, not arbitrary windows
+or full-year determinism. Next task: P1.7 thermal-response reference reproduction.
+
+## P1.7 completion — 2026-11-22
+
+P1.7 reproduced retained winter/summer maxima exactly: 6.253870010375977 and
+8.733892440795898 degrees C. Ten checks passed across six 72-transition runs.
+See `reports/setup/seasonal_response_validation.md`. Original full trajectories
+are absent; only retained maxima and direction are historically compared.
+No physical calibration is claimed. Next task is P1.8, superseding prior pointers.
+
+## P1.8 completion — 2026-11-22
+
+Six nominal grid-connected device/accounting cases passed, 432 transitions.
+See `reports/setup/energy_balance_validation.md` for scope, tolerances and
+exclusions. Battery transfer, EV charger conversion, PV scaling and AC-bus
+balance pass across both scenarios and three seasonal windows. Standby/aging
+laws, outages and faults are not independently validated by these checks.
+Next is P1.9; this supersedes earlier next-task pointers.
+
+## P1.9 completion — 2026-11-22
+
+P1.9 and M1 are complete for the documented simulator scope. Six cases passed
+across 18 runs and 864 transitions. Same-seed logs, community exports and KPI
+exports matched. Control energy and cost totals reconcile. At termination use
+the native interval export for the final net-energy value. See
+`reports/setup/run_kpi_validation.md`. Next is P2.1.
+
+## P2.1 completion — 2026-11-22
+
+Two nominal development fixtures passed across 288 transitions with exact
+replay. See `reports/setup/healthy_reference_validation.md`. Fixture commands
+exercise devices without assigning feasibility or control-success labels.
+Next is P2.2.
