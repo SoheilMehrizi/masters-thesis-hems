@@ -6,6 +6,7 @@ sys.path.insert(0, str(_PROJECT_ROOT / 'agent/lib'))
 from project_paths import ROOT as PROJECT_ROOT, LITERATURE_INVENTORY, FIGURE_MANIFEST, publish_literature_metadata
 import json
 import re
+import math
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -74,7 +75,45 @@ for identity in available:
     for img in document.images:
         if '<' in img.get('alt',''):errors.append(f'{identity}: markup inside image alt text')
 if available!=record_ids:errors.append('Landing status does not match available report records')
-result={'available_reports':len(available),'inventoried_articles':len(inventory),'figure_views':figure_count,'pending_articles':len(inventory)-len(available),'errors':errors,'status':'PASS' if not errors else 'FAIL'}
+visuals=json.loads((ROOT/'research/literature/analyses/visuals.json').read_text(encoding='utf-8'))
+if set(visuals)!=available:errors.append('Architecture/chart coverage does not match reports')
+chart_count=0
+for identity,visual in visuals.items():
+    document=documents[f'{identity}.html']
+    for anchor in ('architecture-map','metric-charts'):
+        if anchor not in document.ids:errors.append(f'{identity}: missing {anchor}')
+    if document.classes['architecture-flow']!=1:errors.append(f'{identity}: missing architecture diagram')
+    charts=visual['charts'];chart_count+=len(charts)
+    if document.classes['metric-chart']!=len(charts):errors.append(f'{identity}: chart count mismatch')
+    if document.classes['chart-row']!=sum(len(c['rows']) for c in charts):errors.append(f'{identity}: chart row count mismatch')
+    def check_pair(value):
+        if not isinstance(value,list) or len(value)!=2 or not all(isinstance(s,str) and s.strip() for s in value):
+            errors.append(f'{identity}: incomplete bilingual visual label')
+    architecture=visual['architecture']
+    for node in architecture['nodes']:check_pair(node)
+    if len(architecture.get('details',[]))!=len(architecture['nodes']):errors.append(f'{identity}: incomplete node details')
+    for detail in architecture.get('details',[]):check_pair(detail)
+    for class_name in ('architecture-node','architecture-detail'):
+        if document.classes[class_name]!=len(architecture['nodes']):errors.append(f'{identity}: incomplete {class_name}')
+    check_pair(architecture['note'])
+    if not charts:check_pair(visual.get('unavailable'))
+    pages=next(x['pages'] for x in inventory if x['id']==identity)
+    for item in [architecture,*charts]:
+        if not item.get('pages') or any(not isinstance(p,int) or not 1<=p<=pages for p in item['pages']):
+            errors.append(f'{identity}: invalid visual source pages')
+    for chart in charts:
+        for field in ('title','unit','note'):check_pair(chart[field])
+        for field in ('value_unit','delta_unit'):check_pair(chart[field])
+        if chart['kind'] not in ('comparison','distribution','metrics'):errors.append(f'{identity}: invalid chart kind')
+        if chart['direction'] not in ('higher','lower',None):errors.append(f'{identity}: invalid chart direction')
+        if chart['direction'] and (not isinstance(chart['reference'],int) or not 0<=chart['reference']<len(chart['rows'])):
+            errors.append(f'{identity}: invalid reference row')
+        if not chart['rows']:errors.append(f'{identity}: empty chart')
+        for row in chart['rows']:
+            check_pair(row[:2])
+            if len(row)!=3 or not isinstance(row[2],(int,float)) or not math.isfinite(row[2]):
+                errors.append(f'{identity}: nonnumeric chart value')
+result={'available_reports':len(available),'inventoried_articles':len(inventory),'figure_views':figure_count,'architecture_diagrams':len(visuals),'metric_charts':chart_count,'pending_articles':len(inventory)-len(available),'errors':errors,'status':'PASS' if not errors else 'FAIL'}
 (ROOT/'reports/literature/site_validation.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result,indent=2))
 if errors:raise SystemExit(1)

@@ -132,4 +132,9 @@ for html_path in OUT.glob('*.html'):
             with Image.open(image_path) as original:image_sizes[str(image_path)]=original.size
         w,h=image_sizes[str(image_path)]
         return tag[:-1]+f' width="{w}" height="{h}">'
-    html_path.write_text(re.sub(r'<img\b[^>]*>',reserve_image,html_path.read_text(encoding='utf-8')),encoding='utf-8')
+    # Avoid reopening a freshly read report for truncation on Windows, where
+    # preview/indexing readers may briefly retain a handle to the same file.
+    resized_content=re.sub(r'<img\b[^>]*>',reserve_image,html_path.read_text(encoding='utf-8'))
+    temporary_path=html_path.with_suffix('.html.tmp')
+    temporary_path.write_text(resized_content,encoding='utf-8')
+    temporary_path.replace(html_path)

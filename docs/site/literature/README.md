@@ -1,5 +1,30 @@
 # Local bilingual literature library
 
+## Interactive architecture and numerical comparisons — 2026-11-17
+
+All 29 reports include a bilingual redraw with four selectable components.
+Selecting a component reveals its source-grounded explanation; Enter/Space activate
+the buttons and Escape closes the selected explanation. Without JavaScript, all
+explanations remain visible. The diagrams summarize the method/conceptual workflow;
+they do not assert an executable implementation or causal graph.
+
+The visual dataset contains 67 numerical views. Comparable results use labeled
+bar charts with units, tick marks, direction of improvement, an explicit reference
+row and signed differences (row minus reference). Differences are descriptive,
+not significance tests. Independent endpoints use metric cards; review counts and
+accounting corrections are explicitly descriptive. Three reviews without a common
+experimental benchmark show an evidence-limit notice instead of invented results.
+The selector supports one comparison at a time or all views; print shows all views.
+
+Canonical data: `research/literature/analyses/visuals.json`. Renderer and shared
+interaction/style sources: `agent/lib/literature/render_analysis_visuals.py` and
+`analysis-visuals.{css,js}` in the same directory. Rebuild only through the main
+literature builder. Validation checks coverage, bilingual labels, component details,
+numeric values, reference indices, source-page ranges, generated counts and links.
+Only explicitly reported values are transcribed; curves and unprinted uncertainty
+are not estimated. This is selected numerical coverage, not a full transcription
+of every source table.
+
 Open `index.html` in a browser. The website runs without a server or network dependencies. Language selection supports English, Persian, and both together. Search titles/DOIs and filter by category.
 
 ## First delivery — 2026-11-13

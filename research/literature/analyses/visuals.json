@@ -1,0 +1,4792 @@
+{
+  "la-upahem": {
+    "architecture": {
+      "pages": [
+        3,
+        6,
+        7,
+        8,
+        13,
+        19
+      ],
+      "nodes": [
+        [
+          "Preferences & memory",
+          "ترجیحات و حافظه"
+        ],
+        [
+          "Generate reward/state candidates",
+          "تولید نامزد پاداش و حالت"
+        ],
+        [
+          "SAC training & KPI evaluation",
+          "آموزش SAC و ارزیابی شاخص‌ها"
+        ],
+        [
+          "Analyze, select & deploy policy",
+          "تحلیل، انتخاب و اجرای سیاست"
+        ]
+      ],
+      "note": [
+        "Analysis feeds revisions and warm-start selection back into offline generation; deployment uses the selected policy.",
+        "تحلیل به تولید آفلاین و انتخاب شروع گرم بازخورد می‌دهد؛ در استقرار سیاست منتخب اجرا می‌شود."
+      ],
+      "details": [
+        [
+          "Natural-language preferences define the adaptation task. Retrieval supplies the latest three iterations as memory; training trajectories are reserved for Result Analysis, not Code Generation.",
+          "ترجیحات زبان طبیعی مسئله انطباق را تعریف می‌کنند. حافظه سه تکرار اخیر بازیابی می‌شود؛ مسیرهای آموزش به تحلیل نتایج داده می‌شوند و ورودی تولید کد نیستند."
+        ],
+        [
+          "Code Generation proposes candidate reward functions and state modifiers together. Generated code must satisfy the reported class/interface and runtime checks before training.",
+          "تولیدکننده کد، تابع پاداش و اصلاح‌گر حالت را با هم پیشنهاد می‌کند. کد باید پیش از آموزش، بررسی رابط کلاس‌ها و آزمون اجرای گزارش‌شده را بگذراند."
+        ],
+        [
+          "SAC trains candidate policies in the simulated HEMS. KPI values and trajectories become evidence for preference alignment and policy validity; this stage is numerical training, not language-only planning.",
+          "SAC سیاست‌های نامزد را در مدیریت انرژی شبیه‌سازی‌شده آموزش می‌دهد. مقادیر شاخص‌ها و مسیرها شواهد هم‌راستایی ترجیح و اعتبار سیاست‌اند؛ این مرحله آموزش عددی است."
+        ],
+        [
+          "Result Analysis supplies corrective feedback; Optimal Performance Search selects a warm-start and the final policy. The selected policy runs without deployment-time LLM calls in the reported setup.",
+          "تحلیل نتایج بازخورد اصلاحی می‌دهد؛ جست‌وجوی بهترین عملکرد، شروع گرم و سیاست نهایی را انتخاب می‌کند. در تنظیم گزارش‌شده، سیاست نهایی بدون فراخوانی مدل زبانی هنگام استقرار اجرا می‌شود."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Ablation · failure rate",
+          "حذف مؤلفه · نرخ شکست"
+        ],
+        "unit": [
+          "% · lower is better",
+          "درصد · کمتر بهتر"
+        ],
+        "rows": [
+          [
+            "Full",
+            "کامل",
+            5.4
+          ],
+          [
+            "No feedback",
+            "بدون بازخورد",
+            16.3
+          ],
+          [
+            "No warm-start",
+            "بدون شروع گرم",
+            8.1
+          ],
+          [
+            "Static H1",
+            "تفسیر ایستا H1",
+            34.3
+          ]
+        ],
+        "pages": [
+          13
+        ],
+        "note": [
+          "Reported aggregate ablation; uncertainty magnitudes are not transcribed.",
+          "مقایسه تجمیعی حذف مؤلفه؛ اندازه عدم‌قطعیت رونویسی نشده است."
+        ],
+        "direction": "lower",
+        "reference": 3,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      },
+      {
+        "title": [
+          "Ablation · WIR",
+          "حذف مؤلفه · WIR"
+        ],
+        "unit": [
+          "ratio · higher is better",
+          "نسبت · بیشتر بهتر"
+        ],
+        "rows": [
+          [
+            "Full",
+            "کامل",
+            0.13
+          ],
+          [
+            "No feedback",
+            "بدون بازخورد",
+            0.06
+          ],
+          [
+            "No warm-start",
+            "بدون شروع گرم",
+            0.04
+          ],
+          [
+            "Static H1",
+            "تفسیر ایستا H1",
+            -0.01
+          ]
+        ],
+        "pages": [
+          13
+        ],
+        "note": [
+          "Reported aggregate ablation; uncertainty magnitudes are not transcribed.",
+          "مقایسه تجمیعی حذف مؤلفه؛ اندازه عدم‌قطعیت رونویسی نشده است."
+        ],
+        "direction": "higher",
+        "reference": 3,
+        "kind": "comparison",
+        "value_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "meaning": [
+          "Weighted relative KPI improvement against the fixed D1 reference. Zero is the reference level; negative values indicate deterioration.",
+          "بهبود نسبی وزن‌دار شاخص‌ها نسبت به مرجع ثابت D1؛ صفر سطح مرجع و مقدار منفی نشان‌دهنده بدترشدن است."
+        ]
+      },
+      {
+        "title": [
+          "Ablation · RCR",
+          "حذف مؤلفه · RCR"
+        ],
+        "unit": [
+          "ratio · higher is better",
+          "نسبت · بیشتر بهتر"
+        ],
+        "rows": [
+          [
+            "Full",
+            "کامل",
+            0.84
+          ],
+          [
+            "No feedback",
+            "بدون بازخورد",
+            0.65
+          ],
+          [
+            "No warm-start",
+            "بدون شروع گرم",
+            0.68
+          ],
+          [
+            "Static H1",
+            "تفسیر ایستا H1",
+            0.61
+          ]
+        ],
+        "pages": [
+          13
+        ],
+        "note": [
+          "Reported aggregate ablation; uncertainty magnitudes are not transcribed.",
+          "مقایسه تجمیعی حذف مؤلفه؛ اندازه عدم‌قطعیت رونویسی نشده است."
+        ],
+        "direction": "higher",
+        "reference": 3,
+        "kind": "comparison",
+        "value_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "axis_max": 1,
+        "delta_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "meaning": [
+          "Fraction of micro-preference rules satisfied. A value of 1 means full compliance with the evaluated rules.",
+          "سهم قواعد ترجیح خرد رعایت‌شده؛ مقدار ۱ به معنی رعایت کامل قواعد ارزیابی‌شده است."
+        ]
+      },
+      {
+        "title": [
+          "LLM token use",
+          "مصرف توکن مدل زبانی"
+        ],
+        "unit": [
+          "thousand tokens",
+          "هزار توکن"
+        ],
+        "rows": [
+          [
+            "LA-UPAHEM",
+            "روش پیشنهادی",
+            57.3
+          ],
+          [
+            "H1",
+            "H1",
+            2.15
+          ],
+          [
+            "H2",
+            "H2",
+            296.1
+          ],
+          [
+            "H3",
+            "H3",
+            5486.4
+          ]
+        ],
+        "pages": [
+          13
+        ],
+        "note": [
+          "Table 6, stated 15-day cycle; not monetary cost.",
+          "جدول ۶، چرخه ۱۵روزه گزارش‌شده؛ این مقدار هزینه پولی نیست."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "K tokens",
+          "هزار توکن"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "K tokens",
+          "هزار توکن"
+        ]
+      },
+      {
+        "title": [
+          "P1 · WIR",
+          "ترجیح P1 · WIR"
+        ],
+        "unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "rows": [
+          [
+            "D1",
+            "D1",
+            0
+          ],
+          [
+            "D2/D3",
+            "D2/D3",
+            -0.03
+          ],
+          [
+            "H1",
+            "H1",
+            -0.11
+          ],
+          [
+            "H2",
+            "H2",
+            -0.06
+          ],
+          [
+            "H3",
+            "H3",
+            -0.06
+          ],
+          [
+            "Ours",
+            "پیشنهادی",
+            0.04
+          ]
+        ],
+        "pages": [
+          10
+        ],
+        "note": [
+          "Printed Figure 3 labels; higher is better.",
+          "برچسب‌های چاپ‌شده شکل ۳؛ بیشتر بهتر است."
+        ],
+        "direction": "higher",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "meaning": [
+          "Weighted relative KPI improvement against the fixed D1 reference. Zero is the reference level; negative values indicate deterioration.",
+          "بهبود نسبی وزن‌دار شاخص‌ها نسبت به مرجع ثابت D1؛ صفر سطح مرجع و مقدار منفی نشان‌دهنده بدترشدن است."
+        ]
+      },
+      {
+        "title": [
+          "P2 · WIR",
+          "ترجیح P2 · WIR"
+        ],
+        "unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "rows": [
+          [
+            "D1",
+            "D1",
+            0
+          ],
+          [
+            "D2/D3",
+            "D2/D3",
+            0.11
+          ],
+          [
+            "H1",
+            "H1",
+            0.06
+          ],
+          [
+            "H2",
+            "H2",
+            0.12
+          ],
+          [
+            "H3",
+            "H3",
+            0.02
+          ],
+          [
+            "Ours",
+            "پیشنهادی",
+            0.15
+          ]
+        ],
+        "pages": [
+          10
+        ],
+        "note": [
+          "Printed Figure 3 labels; higher is better.",
+          "برچسب‌های چاپ‌شده شکل ۳؛ بیشتر بهتر است."
+        ],
+        "direction": "higher",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "meaning": [
+          "Weighted relative KPI improvement against the fixed D1 reference. Zero is the reference level; negative values indicate deterioration.",
+          "بهبود نسبی وزن‌دار شاخص‌ها نسبت به مرجع ثابت D1؛ صفر سطح مرجع و مقدار منفی نشان‌دهنده بدترشدن است."
+        ]
+      },
+      {
+        "title": [
+          "P3 · WIR",
+          "ترجیح P3 · WIR"
+        ],
+        "unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "rows": [
+          [
+            "D1",
+            "D1",
+            0
+          ],
+          [
+            "D2/D3",
+            "D2/D3",
+            0.14
+          ],
+          [
+            "H1",
+            "H1",
+            0.02
+          ],
+          [
+            "H2",
+            "H2",
+            0.08
+          ],
+          [
+            "H3",
+            "H3",
+            0.04
+          ],
+          [
+            "Ours",
+            "پیشنهادی",
+            0.2
+          ]
+        ],
+        "pages": [
+          10
+        ],
+        "note": [
+          "Printed Figure 3 labels; higher is better.",
+          "برچسب‌های چاپ‌شده شکل ۳؛ بیشتر بهتر است."
+        ],
+        "direction": "higher",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "meaning": [
+          "Weighted relative KPI improvement against the fixed D1 reference. Zero is the reference level; negative values indicate deterioration.",
+          "بهبود نسبی وزن‌دار شاخص‌ها نسبت به مرجع ثابت D1؛ صفر سطح مرجع و مقدار منفی نشان‌دهنده بدترشدن است."
+        ]
+      },
+      {
+        "title": [
+          "Candidate count · WIR",
+          "شمار نامزد · WIR"
+        ],
+        "unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "rows": [
+          [
+            "n=1",
+            "n=1",
+            0.04
+          ],
+          [
+            "n=3",
+            "n=3",
+            0.09
+          ],
+          [
+            "n=5",
+            "n=5",
+            0.13
+          ],
+          [
+            "n=7",
+            "n=7",
+            0.13
+          ],
+          [
+            "n=9",
+            "n=9",
+            0.13
+          ]
+        ],
+        "pages": [
+          13
+        ],
+        "note": [
+          "Five iterations; increasing candidate count also increases computation.",
+          "پنج تکرار؛ افزایش شمار نامزد، محاسبات را نیز افزایش می‌دهد."
+        ],
+        "direction": "higher",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "meaning": [
+          "Weighted relative KPI improvement against the fixed D1 reference. Zero is the reference level; negative values indicate deterioration.",
+          "بهبود نسبی وزن‌دار شاخص‌ها نسبت به مرجع ثابت D1؛ صفر سطح مرجع و مقدار منفی نشان‌دهنده بدترشدن است."
+        ]
+      },
+      {
+        "title": [
+          "Candidate count · RCR",
+          "شمار نامزد · RCR"
+        ],
+        "unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "rows": [
+          [
+            "n=1",
+            "n=1",
+            0.58
+          ],
+          [
+            "n=3",
+            "n=3",
+            0.76
+          ],
+          [
+            "n=5",
+            "n=5",
+            0.84
+          ],
+          [
+            "n=7",
+            "n=7",
+            0.85
+          ],
+          [
+            "n=9",
+            "n=9",
+            0.87
+          ]
+        ],
+        "pages": [
+          13
+        ],
+        "note": [
+          "Five iterations; increasing candidate count also increases computation.",
+          "پنج تکرار؛ افزایش شمار نامزد، محاسبات را نیز افزایش می‌دهد."
+        ],
+        "direction": "higher",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "axis_max": 1,
+        "delta_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "meaning": [
+          "Fraction of micro-preference rules satisfied. A value of 1 means full compliance with the evaluated rules.",
+          "سهم قواعد ترجیح خرد رعایت‌شده؛ مقدار ۱ به معنی رعایت کامل قواعد ارزیابی‌شده است."
+        ]
+      },
+      {
+        "title": [
+          "Candidate count · failure",
+          "شمار نامزد · شکست"
+        ],
+        "unit": [
+          "%",
+          "درصد"
+        ],
+        "rows": [
+          [
+            "n=1",
+            "n=1",
+            18.3
+          ],
+          [
+            "n=3",
+            "n=3",
+            8.5
+          ],
+          [
+            "n=5",
+            "n=5",
+            5.4
+          ],
+          [
+            "n=7",
+            "n=7",
+            5.1
+          ],
+          [
+            "n=9",
+            "n=9",
+            4.7
+          ]
+        ],
+        "pages": [
+          13
+        ],
+        "note": [
+          "Five iterations; increasing candidate count also increases computation.",
+          "پنج تکرار؛ افزایش شمار نامزد، محاسبات را نیز افزایش می‌دهد."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      }
+    ]
+  },
+  "article-02": {
+    "architecture": {
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        13
+      ],
+      "nodes": [
+        [
+          "HVAC observations",
+          "مشاهدات HVAC"
+        ],
+        [
+          "EECL structure learning",
+          "یادگیری ساختار EECL"
+        ],
+        [
+          "Expert probability parameters",
+          "پارامترهای احتمالاتی خبره"
+        ],
+        [
+          "Bayesian fault inference",
+          "استنتاج بیزی خطا"
+        ]
+      ],
+      "note": [
+        "Learned structure and expert probability parameters are distinct inputs to diagnosis.",
+        "ساختار آموخته‌شده و پارامترهای احتمالاتی خبره دو ورودی متمایز تشخیص‌اند."
+      ],
+      "details": [
+        [
+          "The virtual HVAC testbed provides fault and fault-free observations. Random-forest importance ranks candidate evidence variables before structure construction.",
+          "بستر مجازی HVAC مشاهده سالم و خطادار فراهم می‌کند. اهمیت ویژگی جنگل تصادفی، متغیرهای شاهد را پیش از ساخت شبکه رتبه‌بندی می‌کند."
+        ],
+        [
+          "EECL normalizes evidence against its healthy baseline and measures co-evolving symptoms with Eigen-Entropy. Probability of necessity drives iterative feature removal and fault–evidence connections.",
+          "EECL شاهد را نسبت به مبنای سالم نرمال می‌کند و هم‌تکاملی نشانه‌ها را با آنتروپی ویژه می‌سنجد. احتمال ضرورت، حذف تکراری ویژگی و اتصال خطا به شاهد را هدایت می‌کند."
+        ],
+        [
+          "Prior and conditional probabilities are predefined from the cited parameterization. Learning the graph structure does not mean that all network parameters are learned from data.",
+          "پیشین‌ها و احتمال‌های شرطی بر اساس پارامترگذاری منبع ارجاع‌شده از پیش تعیین می‌شوند. یادگیری ساختار به معنی یادگیری همه پارامترهای شبکه از داده نیست."
+        ],
+        [
+          "Observed evidence updates fault posteriors. The maximum-posterior fault is the predicted label; IA, AIA and sensor-normalized SIA measure different aspects of the result.",
+          "شواهد مشاهده‌شده پسین خطاها را به‌روز می‌کنند. خطای دارای بیشترین پسین برچسب پیش‌بینی است؛ IA، AIA و SIA جنبه‌های متفاوت نتیجه را می‌سنجند."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "AIA",
+          "دقت میانگین جداسازی"
+        ],
+        "unit": [
+          "%",
+          "درصد"
+        ],
+        "rows": [
+          [
+            "ε=.001–.004",
+            "ε=.001–.004",
+            78
+          ],
+          [
+            "ε=.005",
+            "ε=.005",
+            91
+          ]
+        ],
+        "pages": [
+          8
+        ],
+        "note": [
+          "Sensitivity settings; SIA is AIA divided by evidence-node count, not a calibrated probability.",
+          "تنظیمات حساسیت؛ SIA تقسیم AIA بر تعداد شاهد است و احتمال کالیبره نیست."
+        ],
+        "direction": "higher",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ],
+        "meaning": [
+          "Average isolation accuracy across fault classes. This measures correct fault identification, without dividing by the number of sensors.",
+          "میانگین دقت جداسازی بین کلاس‌های خطا؛ شناسایی صحیح خطا را بدون تقسیم بر تعداد حسگرها می‌سنجد."
+        ]
+      },
+      {
+        "title": [
+          "SIA",
+          "دقت به‌ازای شاهد"
+        ],
+        "unit": [
+          "% per evidence node",
+          "درصد به‌ازای گره شاهد"
+        ],
+        "rows": [
+          [
+            "ε=.001–.004",
+            "ε=.001–.004",
+            4.11
+          ],
+          [
+            "ε=.005",
+            "ε=.005",
+            11.38
+          ]
+        ],
+        "pages": [
+          8
+        ],
+        "note": [
+          "Sensitivity settings; SIA is AIA divided by evidence-node count, not a calibrated probability.",
+          "تنظیمات حساسیت؛ SIA تقسیم AIA بر تعداد شاهد است و احتمال کالیبره نیست."
+        ],
+        "direction": "higher",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "% / node",
+          "درصد/گره"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ],
+        "meaning": [
+          "AIA divided by the number of evidence nodes. It measures sensor efficiency; it is not the probability that a diagnosis is correct.",
+          "AIA تقسیم بر تعداد گره‌های شاهد؛ کارایی استفاده از حسگر را می‌سنجد و احتمال درست‌بودن تشخیص نیست."
+        ]
+      },
+      {
+        "title": [
+          "Evidence nodes",
+          "گره‌های شاهد"
+        ],
+        "unit": [
+          "count",
+          "تعداد"
+        ],
+        "rows": [
+          [
+            "ε=.001–.004",
+            "ε=.001–.004",
+            19
+          ],
+          [
+            "ε=.005",
+            "ε=.005",
+            8
+          ]
+        ],
+        "pages": [
+          8
+        ],
+        "note": [
+          "Sensitivity settings; SIA is AIA divided by evidence-node count, not a calibrated probability.",
+          "تنظیمات حساسیت؛ SIA تقسیم AIA بر تعداد شاهد است و احتمال کالیبره نیست."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "count",
+          "تعداد"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "count",
+          "تعداد"
+        ]
+      },
+      {
+        "title": [
+          "Baseline AIA",
+          "دقت میانگین خط‌مبناها"
+        ],
+        "unit": [
+          "% · higher is better",
+          "درصد · بیشتر بهتر"
+        ],
+        "rows": [
+          [
+            "EECL",
+            "EECL",
+            91
+          ],
+          [
+            "Expert BN",
+            "شبکه خبره",
+            100
+          ],
+          [
+            "MIKK2",
+            "MIKK2",
+            78
+          ]
+        ],
+        "pages": [
+          10,
+          11
+        ],
+        "note": [
+          "Expert BN has higher AIA; EECL uses fewer evidence nodes. SIA is not a calibrated correctness probability.",
+          "شبکه خبره AIA بیشتری دارد؛ EECL شاهد کمتری مصرف می‌کند. SIA احتمال کالیبره صحت نیست."
+        ],
+        "direction": "higher",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ],
+        "meaning": [
+          "Average isolation accuracy across fault classes. This measures correct fault identification, without dividing by the number of sensors.",
+          "میانگین دقت جداسازی بین کلاس‌های خطا؛ شناسایی صحیح خطا را بدون تقسیم بر تعداد حسگرها می‌سنجد."
+        ]
+      },
+      {
+        "title": [
+          "Baseline SIA",
+          "دقت به‌ازای شاهد خط‌مبناها"
+        ],
+        "unit": [
+          "% per evidence node",
+          "درصد به‌ازای گره شاهد"
+        ],
+        "rows": [
+          [
+            "EECL",
+            "EECL",
+            11.38
+          ],
+          [
+            "Expert BN",
+            "شبکه خبره",
+            8.33
+          ],
+          [
+            "MIKK2",
+            "MIKK2",
+            4.11
+          ]
+        ],
+        "pages": [
+          10,
+          11
+        ],
+        "note": [
+          "Expert BN has higher AIA; EECL uses fewer evidence nodes. SIA is not a calibrated correctness probability.",
+          "شبکه خبره AIA بیشتری دارد؛ EECL شاهد کمتری مصرف می‌کند. SIA احتمال کالیبره صحت نیست."
+        ],
+        "direction": "higher",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "% / node",
+          "درصد/گره"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ],
+        "meaning": [
+          "AIA divided by the number of evidence nodes. It measures sensor efficiency; it is not the probability that a diagnosis is correct.",
+          "AIA تقسیم بر تعداد گره‌های شاهد؛ کارایی استفاده از حسگر را می‌سنجد و احتمال درست‌بودن تشخیص نیست."
+        ]
+      },
+      {
+        "title": [
+          "Unique evidence nodes",
+          "شاهدهای یکتای خط‌مبناها"
+        ],
+        "unit": [
+          "count",
+          "تعداد"
+        ],
+        "rows": [
+          [
+            "EECL",
+            "EECL",
+            8
+          ],
+          [
+            "Expert BN",
+            "شبکه خبره",
+            12
+          ],
+          [
+            "MIKK2",
+            "MIKK2",
+            19
+          ]
+        ],
+        "pages": [
+          10,
+          11
+        ],
+        "note": [
+          "Expert BN has higher AIA; EECL uses fewer evidence nodes. SIA is not a calibrated correctness probability.",
+          "شبکه خبره AIA بیشتری دارد؛ EECL شاهد کمتری مصرف می‌کند. SIA احتمال کالیبره صحت نیست."
+        ],
+        "direction": "lower",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "count",
+          "تعداد"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "count",
+          "تعداد"
+        ]
+      },
+      {
+        "title": [
+          "Cooling-valve fault IA",
+          "دقت خطای شیر سرمایش"
+        ],
+        "unit": [
+          "%",
+          "درصد"
+        ],
+        "rows": [
+          [
+            "EECL",
+            "EECL",
+            98
+          ],
+          [
+            "Expert BN",
+            "شبکه خبره",
+            100
+          ],
+          [
+            "MIKK2",
+            "MIKK2",
+            52
+          ]
+        ],
+        "pages": [
+          10,
+          11
+        ],
+        "note": [
+          "Expert BN has higher AIA; EECL uses fewer evidence nodes. SIA is not a calibrated correctness probability.",
+          "شبکه خبره AIA بیشتری دارد؛ EECL شاهد کمتری مصرف می‌کند. SIA احتمال کالیبره صحت نیست."
+        ],
+        "direction": "higher",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      },
+      {
+        "title": [
+          "Outdoor-damper fault IA",
+          "دقت خطای دمپر بیرونی"
+        ],
+        "unit": [
+          "%",
+          "درصد"
+        ],
+        "rows": [
+          [
+            "EECL",
+            "EECL",
+            84
+          ],
+          [
+            "Expert BN",
+            "شبکه خبره",
+            100
+          ],
+          [
+            "MIKK2",
+            "MIKK2",
+            81
+          ]
+        ],
+        "pages": [
+          10,
+          11
+        ],
+        "note": [
+          "Expert BN has higher AIA; EECL uses fewer evidence nodes. SIA is not a calibrated correctness probability.",
+          "شبکه خبره AIA بیشتری دارد؛ EECL شاهد کمتری مصرف می‌کند. SIA احتمال کالیبره صحت نیست."
+        ],
+        "direction": "higher",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      },
+      {
+        "title": [
+          "Duct-leakage fault IA",
+          "دقت خطای نشت کانال"
+        ],
+        "unit": [
+          "%",
+          "درصد"
+        ],
+        "rows": [
+          [
+            "EECL",
+            "EECL",
+            90
+          ],
+          [
+            "Expert BN",
+            "شبکه خبره",
+            100
+          ],
+          [
+            "MIKK2",
+            "MIKK2",
+            100
+          ]
+        ],
+        "pages": [
+          10,
+          11
+        ],
+        "note": [
+          "Expert BN has higher AIA; EECL uses fewer evidence nodes. SIA is not a calibrated correctness probability.",
+          "شبکه خبره AIA بیشتری دارد؛ EECL شاهد کمتری مصرف می‌کند. SIA احتمال کالیبره صحت نیست."
+        ],
+        "direction": "higher",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      }
+    ]
+  },
+  "article-03": {
+    "architecture": {
+      "pages": [
+        3,
+        7,
+        8,
+        9
+      ],
+      "nodes": [
+        [
+          "BMS & engineering documents",
+          "داده BMS و اسناد مهندسی"
+        ],
+        [
+          "Resampling & symptom detection",
+          "بازنمونه‌برداری و تشخیص نشانه"
+        ],
+        [
+          "Noisy-OR diagnostic network",
+          "شبکه تشخیصی Noisy-OR"
+        ],
+        [
+          "Posterior fault probabilities",
+          "احتمال پسین خطاها"
+        ]
+      ],
+      "note": [
+        "Engineering knowledge constructs the DAG; exact variable elimination updates fault posteriors from observations.",
+        "دانش مهندسی گراف را می‌سازد؛ حذف متغیر دقیق، پسین خطا را از مشاهدات به‌روز می‌کند."
+      ],
+      "details": [
+        [
+          "BMS history supplies measured operation; P&ID and control documents specify expected relationships. Historical data without fault labels cannot establish diagnostic accuracy.",
+          "تاریخچه BMS عملکرد اندازه‌گیری‌شده و اسناد P&ID و کنترل، روابط مورد انتظار را فراهم می‌کنند. تاریخچه بدون برچسب خطا برای اثبات دقت تشخیص کافی نیست."
+        ],
+        [
+          "Measurements are resampled to ten minutes, with change-only controls forward-filled and missing samples excluded. Threshold and hourly-mode rules convert measurements into binary symptoms.",
+          "اندازه‌گیری‌ها به ده دقیقه بازنمونه‌برداری می‌شوند؛ کنترل‌های فقط‌تغییر با مقدار قبلی پر و نمونه‌های گمشده حذف می‌شوند. قواعد آستانه و نمای ساعتی، داده را به نشانه دودویی تبدیل می‌کنند."
+        ],
+        [
+          "The engineering DAG contains 43 fault nodes, 50 symptom nodes and 177 edges. Noisy-OR reduces the conditional-probability table specification burden.",
+          "گراف مهندسی شامل ۴۳ گره خطا، ۵۰ گره نشانه و ۱۷۷ یال است. Noisy-OR حجم تعریف جدول احتمال شرطی را کاهش می‌دهد."
+        ],
+        [
+          "Exact Variable Elimination in pgmpy computes posterior probabilities. A fault is declared at a posterior of at least 50%; validation excludes sensor faults from partial performance scoring.",
+          "حذف متغیر دقیق در pgmpy احتمال پسین را محاسبه می‌کند. آستانه اعلام خطا حداقل ۵۰٪ است؛ خطای حسگر از امتیازدهی اعتبارسنجی جزئی کنار گذاشته شده است."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Diagnostic metrics",
+          "متریک‌های تشخیص"
+        ],
+        "unit": [
+          "%",
+          "درصد"
+        ],
+        "rows": [
+          [
+            "CR",
+            "طبقه‌بندی صحیح",
+            87.8
+          ],
+          [
+            "MR",
+            "عدم‌کشف",
+            29.2
+          ],
+          [
+            "FAR",
+            "هشدار کاذب",
+            3.8
+          ],
+          [
+            "Precision",
+            "دقت مثبت",
+            90.4
+          ],
+          [
+            "F1",
+            "F1",
+            79.4
+          ],
+          [
+            "Balanced accuracy",
+            "دقت متوازن",
+            83.5
+          ]
+        ],
+        "pages": [
+          12
+        ],
+        "note": [
+          "Uniform CPT and σ thresholds, means over prior combinations; sensor faults excluded. Different metrics, not different competing methods.",
+          "CPT یکنواخت و آستانه σ، میانگین ترکیب پیشین‌ها؛ بدون خطای حسگر. این‌ها معیارهای متفاوت‌اند، نه روش‌های رقیب."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "metrics",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      },
+      {
+        "title": [
+          "Miss-rate sensitivity",
+          "حساسیت نرخ عدم‌کشف"
+        ],
+        "unit": [
+          "% · lower is better",
+          "درصد · کمتر بهتر"
+        ],
+        "rows": [
+          [
+            "σ",
+            "σ",
+            29.2
+          ],
+          [
+            "0.5σ",
+            "0.5σ",
+            27.5
+          ]
+        ],
+        "pages": [
+          12
+        ],
+        "note": [
+          "Partial validation; all reported miss rates exceed 25%.",
+          "اعتبارسنجی جزئی؛ همه نرخ‌های عدم‌کشف گزارش‌شده بیش از ۲۵٪ هستند."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      }
+    ]
+  },
+  "article-04": {
+    "architecture": {
+      "pages": [
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "nodes": [
+        [
+          "Sensors & heterogeneous graph",
+          "حسگرها و گراف ناهمگن"
+        ],
+        [
+          "Physics / DTW sensing + Bi-LSTM",
+          "پایش فیزیکی و DTW با Bi-LSTM"
+        ],
+        [
+          "Reverse-walk diagnosis",
+          "تشخیص با پیمایش معکوس"
+        ],
+        [
+          "PPO exploration + Twin validation",
+          "جست‌وجوی PPO و اعتبارسنجی همزاد"
+        ]
+      ],
+      "note": [
+        "Replay updates sensing and optimization. Explorer and validator are not demonstrated LLM agents.",
+        "بازپخش، پایش و بهینه‌سازی را به‌روز می‌کند؛ جست‌وجوگر و اعتبارسنج، عامل زبانی اثبات‌شده نیستند."
+      ],
+      "details": [
+        [
+          "Rooms, equipment, walls and sensors form heterogeneous nodes. Thermal, airflow, equipment and occupancy relationships supply explicit graph edges.",
+          "اتاق، تجهیز، دیوار و حسگر گره‌های ناهمگن‌اند. روابط حرارتی، جریان هوا، تجهیزات و حضور، یال‌های صریح را فراهم می‌کنند."
+        ],
+        [
+          "Physics-informed graph attention and an implicit DTW similarity graph are combined through adaptive gating and Bi-LSTM. Graph weights update hourly and structure daily using recent history.",
+          "توجه گرافی مبتنی بر فیزیک با گراف ضمنی شباهت DTW، دروازه تطبیقی و Bi-LSTM ترکیب می‌شود. وزن‌ها ساعتی و ساختار روزانه با تاریخچه اخیر به‌روز می‌شوند."
+        ],
+        [
+          "Reverse random walks start at anomalous sensors and propagate upstream. A contribution score ranks candidate causes; the top three nodes form the structured diagnosis.",
+          "پیمایش تصادفی معکوس از حسگر ناهنجار به بالادست می‌رود. امتیاز مشارکت، علت‌های نامزد را رتبه‌بندی می‌کند؛ سه گره برتر تشخیص ساختاریافته را می‌سازند."
+        ],
+        [
+          "PPO explores add, replace and remove retrofit actions under compatibility constraints. A lightweight Twin checks candidate schemes against reported saving, ROI and feasibility thresholds.",
+          "PPO کنش افزودن، جایگزینی و حذف بازسازی را با قیود سازگاری جست‌وجو می‌کند. همزاد سبک، طرح‌ها را با آستانه‌های صرفه‌جویی، بازده سرمایه و شدنی‌بودن بررسی می‌کند."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Sensing MAPE · separate conditions",
+          "خطای پایش · شرایط متفاوت"
+        ],
+        "unit": [
+          "%",
+          "درصد"
+        ],
+        "rows": [
+          [
+            "60% missingness",
+            "۶۰٪ داده گمشده",
+            6.5
+          ],
+          [
+            "After seven replay rounds",
+            "پس از هفت دور بازپخش",
+            5.2
+          ]
+        ],
+        "pages": [
+          1,
+          23
+        ],
+        "note": [
+          "Different reported conditions; not a paired head-to-head comparison.",
+          "شرایط گزارش‌شده متفاوت‌اند؛ مقایسه زوجی مستقیم نیست."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "metrics",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ],
+        "meaning": [
+          "Mean absolute percentage prediction error. The two conditions shown differ, so their values do not isolate a single treatment effect.",
+          "میانگین درصد خطای مطلق پیش‌بینی؛ شرایط دو مقدار متفاوت است و اختلاف آن‌ها اثر خالص یک مداخله را جدا نمی‌کند."
+        ]
+      },
+      {
+        "title": [
+          "Reported STAR outcomes",
+          "نتایج گزارش‌شده STAR"
+        ],
+        "unit": [
+          "% · separate endpoints",
+          "درصد · معیارهای مستقل"
+        ],
+        "rows": [
+          [
+            "Hidden-anomaly recall",
+            "بازیابی ناهنجاری پنهان",
+            92
+          ],
+          [
+            "Typical energy saving",
+            "صرفه‌جویی معمول انرژی",
+            22
+          ],
+          [
+            "Feasible solutions",
+            "راه‌حل‌های شدنی",
+            92
+          ],
+          [
+            "ROI after replay",
+            "بازده سرمایه پس از بازپخش",
+            10.2
+          ]
+        ],
+        "pages": [
+          1,
+          16,
+          18,
+          19,
+          22,
+          23
+        ],
+        "note": [
+          "Endpoints have different denominators; bars do not rank methods.",
+          "مخرج معیارها متفاوت است؛ میله‌ها رتبه‌بندی روش‌ها نیستند."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "metrics",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      }
+    ]
+  },
+  "article-05": {
+    "architecture": {
+      "pages": [
+        3,
+        7,
+        9,
+        20
+      ],
+      "nodes": [
+        [
+          "Brick + control ontology",
+          "آنتولوژی Brick و کنترل"
+        ],
+        [
+          "Operational data + virtual sensor",
+          "داده عملیاتی و حسگر مجازی"
+        ],
+        [
+          "Rule execution tools",
+          "ابزار اجرای قواعد"
+        ],
+        [
+          "Agent diagnosis & O&M advice",
+          "تشخیص عامل و توصیه نگهداری"
+        ]
+      ],
+      "note": [
+        "Ontology and rules are engineering inputs; virtual-sensor uncertainty can create apparent sensor faults.",
+        "آنتولوژی و قواعد ورودی مهندسی‌اند؛ عدم‌قطعیت حسگر مجازی می‌تواند خطای ظاهری حسگر ایجاد کند."
+      ],
+      "details": [
+        [
+          "Brick identifies equipment, points and locations; a control ontology adds controller, sensor, actuator, plant and setpoint relations. These semantic structures are supplied engineering knowledge.",
+          "Brick تجهیزات، نقاط و مکان‌ها را مشخص می‌کند؛ آنتولوژی کنترل، روابط کنترل‌گر، حسگر، عملگر، فرایند و نقطه تنظیم را می‌افزاید. این ساختارها دانش مهندسی ورودی‌اند."
+        ],
+        [
+          "Operational measurements and thresholds feed the rules. An MLP estimates supply-air temperature from assumed fault-free inputs; its uncertainty can mimic sensor faults.",
+          "اندازه‌گیری عملیاتی و آستانه‌ها ورودی قواعد‌اند. MLP دمای هوای رفت را با ورودی‌های فرضاً سالم تخمین می‌زند؛ عدم‌قطعیت آن می‌تواند شبیه خطای حسگر ظاهر شود."
+        ],
+        [
+          "Python tools query ontology relationships and evaluate actuator, sensor, load, other-loop and setpoint rules. Reported fault counts describe these rule outputs.",
+          "ابزارهای پایتون روابط آنتولوژی را پرس‌وجو و قواعد عملگر، حسگر، بار، حلقه دیگر و نقطه تنظیم را ارزیابی می‌کنند. تعداد خطاهای گزارش‌شده، خروجی این قواعد است."
+        ],
+        [
+          "A LangChain agent coordinates the tools and produces diagnostic and maintenance advice. Apparent sensor faults are omitted from O&M suggestions because of virtual-model uncertainty.",
+          "عامل LangChain ابزارها را هماهنگ و توضیح تشخیص و نگهداری تولید می‌کند. به دلیل عدم‌قطعیت مدل مجازی، خطاهای ظاهری حسگر از پیشنهاد نگهداری حذف می‌شوند."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Weekly rule-output categories",
+          "دسته‌های خروجی قواعد هفتگی"
+        ],
+        "unit": [
+          "records",
+          "رکورد"
+        ],
+        "rows": [
+          [
+            "Sensor",
+            "حسگر",
+            26
+          ],
+          [
+            "Actuator",
+            "عملگر",
+            38
+          ],
+          [
+            "Load",
+            "بار",
+            1260
+          ],
+          [
+            "Other loop",
+            "حلقه دیگر",
+            1373
+          ],
+          [
+            "Setpoint",
+            "نقطه تنظیم",
+            276
+          ],
+          [
+            "Healthy",
+            "سالم",
+            1456
+          ]
+        ],
+        "pages": [
+          19,
+          20
+        ],
+        "note": [
+          "4,429 records; categories are rule outputs, not verified diagnostic accuracy.",
+          "۴۴۲۹ رکورد؛ دسته‌ها خروجی قواعد هستند و دقت تأییدشده تشخیص نیستند."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "distribution",
+        "value_unit": [
+          "count",
+          "تعداد"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "count",
+          "تعداد"
+        ]
+      },
+      {
+        "title": [
+          "Daily rule-output categories",
+          "دسته‌های خروجی قواعد روزانه"
+        ],
+        "unit": [
+          "records",
+          "رکورد"
+        ],
+        "rows": [
+          [
+            "Sensor",
+            "حسگر",
+            7
+          ],
+          [
+            "Load",
+            "بار",
+            407
+          ],
+          [
+            "Chilled water",
+            "آب سرد",
+            234
+          ]
+        ],
+        "pages": [
+          19,
+          20
+        ],
+        "note": [
+          "648 flagged records out of 660.",
+          "۶۴۸ رکورد علامت‌گذاری‌شده از ۶۶۰ رکورد."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "distribution",
+        "value_unit": [
+          "count",
+          "تعداد"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "count",
+          "تعداد"
+        ]
+      }
+    ]
+  },
+  "article-06": {
+    "architecture": {
+      "pages": [
+        7,
+        8,
+        9,
+        11,
+        12
+      ],
+      "nodes": [
+        [
+          "Rule-based Decomposer",
+          "تجزیه‌گر قاعده‌محور"
+        ],
+        [
+          "LLM Resolver",
+          "حل‌گر زبانی"
+        ],
+        [
+          "Projector + deterministic Checker",
+          "ترمیم‌گر و بررسی‌گر قطعی"
+        ],
+        [
+          "Grounded Critic → revision",
+          "منتقد مستند ← بازنگری"
+        ]
+      ],
+      "note": [
+        "Checker facts feed Critic revisions to the Resolver; retain the best feasible candidate.",
+        "واقعیت‌های بررسی‌گر برای بازنگری به منتقد و حل‌گر برمی‌گردند؛ بهترین نامزد حفظ می‌شود."
+      ],
+      "details": [
+        [
+          "The main Decomposer is deterministic and rule-based. It identifies the temporal structure of the 24-hour task before numerical schedule generation.",
+          "تجزیه‌گر اصلی قطعی و قاعده‌محور است. ساختار زمانی مسئله ۲۴ساعته را پیش از تولید برنامه عددی مشخص می‌کند."
+        ],
+        [
+          "The Resolver is an LLM that proposes a numerical schedule in structured JSON. Natural-language preferences condition the proposal but do not guarantee hard feasibility.",
+          "حل‌گر یک مدل زبانی است که برنامه عددی را در JSON ساختاریافته پیشنهاد می‌کند. ترجیح زبانی پیشنهاد را هدایت می‌کند ولی شدنی‌بودن سخت را تضمین نمی‌کند."
+        ],
+        [
+          "The Projector repairs candidate schedules. The deterministic Checker computes balance, device and constraint residuals, producing concrete facts for acceptance and critique.",
+          "ترمیم‌گر برنامه نامزد را اصلاح می‌کند. بررسی‌گر قطعی، باقیمانده توازن، تجهیز و قیود را محاسبه و شواهد مشخص پذیرش و نقد را تولید می‌کند."
+        ],
+        [
+          "The Critic translates checker facts into revision instructions for the Resolver. Revisions are bounded; the pipeline retains its best-so-far candidate, and residual failures still require a hard gate or fallback.",
+          "منتقد واقعیت‌های بررسی‌گر را به دستور بازنگری حل‌گر تبدیل می‌کند. شمار بازنگری محدود و بهترین نامزد حفظ می‌شود؛ شکست باقی‌مانده همچنان به دروازه قطعی یا راهکار جایگزین نیاز دارد."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Forecast-noise strict feasibility",
+          "شدنی‌بودن سخت با نویز پیش‌بینی"
+        ],
+        "unit": [
+          "successful cases / 27",
+          "موارد موفق از ۲۷"
+        ],
+        "rows": [
+          [
+            "DARC",
+            "DARC",
+            16
+          ],
+          [
+            "Point MILP",
+            "MILP نقطه‌ای",
+            0
+          ],
+          [
+            "Robust MILP",
+            "MILP مقاوم",
+            11
+          ]
+        ],
+        "pages": [
+          16
+        ],
+        "note": [
+          "Same forecast-noise suite.",
+          "مجموعه یکسان آزمون نویز پیش‌بینی."
+        ],
+        "direction": "higher",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "/ 27",
+          "از ۲۷"
+        ],
+        "axis_max": 27,
+        "delta_unit": [
+          "cases",
+          "مورد"
+        ],
+        "axis_steps": 3
+      },
+      {
+        "title": [
+          "Standard-task feasibility",
+          "شدنی‌بودن مسئله استاندارد"
+        ],
+        "unit": [
+          "successful cases / 12",
+          "موارد موفق از ۱۲"
+        ],
+        "rows": [
+          [
+            "MILP",
+            "MILP",
+            12
+          ],
+          [
+            "DARC",
+            "DARC",
+            8
+          ],
+          [
+            "No Critic",
+            "بدون منتقد",
+            2
+          ],
+          [
+            "Heuristic Projector",
+            "ترمیم‌گر ابتکاری",
+            0
+          ]
+        ],
+        "pages": [
+          17,
+          18
+        ],
+        "note": [
+          "Fully specified standard task; not the forecast-noise suite.",
+          "مسئله استاندارد کاملاً مشخص؛ مستقل از آزمون نویز پیش‌بینی."
+        ],
+        "direction": "higher",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "/ 12",
+          "از ۱۲"
+        ],
+        "axis_max": 12,
+        "delta_unit": [
+          "cases",
+          "مورد"
+        ],
+        "axis_steps": 4
+      },
+      {
+        "title": [
+          "Mean forecast residual",
+          "میانگین باقیمانده پیش‌بینی"
+        ],
+        "unit": [
+          "kWh · lower is better",
+          "کیلووات‌ساعت · کمتر بهتر"
+        ],
+        "rows": [
+          [
+            "DARC",
+            "DARC",
+            10.9
+          ],
+          [
+            "Robust MILP",
+            "MILP مقاوم",
+            4.6
+          ]
+        ],
+        "pages": [
+          16
+        ],
+        "note": [
+          "Feasibility frequency and residual magnitude give different rankings.",
+          "فراوانی شدنی‌بودن و بزرگی باقیمانده رتبه یکسانی نمی‌دهند."
+        ],
+        "direction": "lower",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "kWh",
+          "کیلووات‌ساعت"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "kWh",
+          "کیلووات‌ساعت"
+        ]
+      },
+      {
+        "title": [
+          "Transformer preference violation",
+          "نقض ترجیح ترانسفورماتور"
+        ],
+        "unit": [
+          "kWh · lower is better",
+          "کیلووات‌ساعت · کمتر بهتر"
+        ],
+        "rows": [
+          [
+            "MILP-base",
+            "MILP پایه",
+            616
+          ],
+          [
+            "DARC-pref",
+            "DARC با ترجیح",
+            217
+          ],
+          [
+            "Optimizer-pref",
+            "بهینه‌ساز با ترجیح",
+            0
+          ]
+        ],
+        "pages": [
+          14,
+          15
+        ],
+        "note": [
+          "Mean preference violation; the optimizer receives manually formalized preferences.",
+          "میانگین نقض ترجیح؛ بهینه‌ساز ترجیح را به‌صورت دستی فرمول‌بندی‌شده دریافت می‌کند."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "kWh",
+          "کیلووات‌ساعت"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "kWh",
+          "کیلووات‌ساعت"
+        ]
+      },
+      {
+        "title": [
+          "Preference cost premium",
+          "افزایش هزینه رعایت ترجیح"
+        ],
+        "unit": [
+          "% above baseline",
+          "درصد نسبت به پایه"
+        ],
+        "rows": [
+          [
+            "DARC-pref",
+            "DARC با ترجیح",
+            12.2
+          ],
+          [
+            "Optimizer-pref",
+            "بهینه‌ساز با ترجیح",
+            2.3
+          ]
+        ],
+        "pages": [
+          14,
+          15
+        ],
+        "note": [
+          "Cost tradeoff for the transformer preference comparison.",
+          "مصالحه هزینه در مقایسه ترجیح ترانسفورماتور."
+        ],
+        "direction": "lower",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      },
+      {
+        "title": [
+          "Standard-task cost",
+          "هزینه مسئله استاندارد"
+        ],
+        "unit": [
+          "reported cost units",
+          "واحد هزینه گزارش‌شده"
+        ],
+        "rows": [
+          [
+            "MILP",
+            "MILP",
+            2658
+          ],
+          [
+            "DARC",
+            "DARC",
+            3027
+          ]
+        ],
+        "pages": [
+          17,
+          18
+        ],
+        "note": [
+          "Read with standard-task feasibility: MILP 12/12, DARC 8/12.",
+          "همراه شدنی‌بودن خوانده شود: MILP برابر ۱۲ از ۱۲ و DARC برابر ۸ از ۱۲."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "cost units",
+          "واحد هزینه"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "cost units",
+          "واحد هزینه"
+        ]
+      },
+      {
+        "title": [
+          "Original judge score",
+          "امتیاز داور اصلی"
+        ],
+        "unit": [
+          "score / 5",
+          "امتیاز از ۵"
+        ],
+        "rows": [
+          [
+            "Full Critic",
+            "منتقد کامل",
+            4.1
+          ],
+          [
+            "Checker facts",
+            "واقعیت‌های بررسی‌گر",
+            3.77
+          ],
+          [
+            "Ungrounded",
+            "بدون پشتوانه",
+            2.47
+          ]
+        ],
+        "pages": [
+          17,
+          18
+        ],
+        "note": [
+          "Constructed flawed plans and an anchored rubric; not causal-identification accuracy.",
+          "طرح‌های معیوب ساخته‌شده و معیار امتیازدهی؛ نه دقت شناسایی علّی."
+        ],
+        "direction": "higher",
+        "reference": 2,
+        "kind": "comparison",
+        "value_unit": [
+          "/ 5",
+          "از ۵"
+        ],
+        "axis_max": 5,
+        "delta_unit": [
+          "points",
+          "امتیاز"
+        ],
+        "axis_steps": 5
+      },
+      {
+        "title": [
+          "Qwen judge replication",
+          "تکرار داوری با Qwen"
+        ],
+        "unit": [
+          "score / 5",
+          "امتیاز از ۵"
+        ],
+        "rows": [
+          [
+            "Full Critic",
+            "منتقد کامل",
+            4.42
+          ],
+          [
+            "Checker facts",
+            "واقعیت‌های بررسی‌گر",
+            4.62
+          ]
+        ],
+        "pages": [
+          18
+        ],
+        "note": [
+          "Cross-family replication reverses the aggregate ordering of these two variants.",
+          "تکرار با خانواده دیگر ترتیب تجمیعی این دو نسخه را معکوس می‌کند."
+        ],
+        "direction": "higher",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "/ 5",
+          "از ۵"
+        ],
+        "axis_max": 5,
+        "delta_unit": [
+          "points",
+          "امتیاز"
+        ],
+        "axis_steps": 5
+      }
+    ]
+  },
+  "article-07": {
+    "architecture": {
+      "pages": [
+        4,
+        5
+      ],
+      "nodes": [
+        [
+          "Prices + EV calendar",
+          "قیمت‌ها و تقویم خودرو"
+        ],
+        [
+          "ReAct orchestrator",
+          "هماهنگ‌کننده ReAct"
+        ],
+        [
+          "Appliance specialists + window sums",
+          "متخصصان وسایل و مجموع پنجره‌ها"
+        ],
+        [
+          "Validated binary schedules",
+          "زمان‌بندی دودویی اعتبارسنجی‌شده"
+        ]
+      ],
+      "note": [
+        "Three specialists cover washing machine, dishwasher and EV; numerical window sums are deterministic tools.",
+        "سه متخصص لباس‌شویی، ظرف‌شویی و خودرو را پوشش می‌دهند؛ مجموع پنجره ابزار عددی قطعی است."
+      ],
+      "details": [
+        [
+          "Austrian electricity prices and EV availability constraints from calendar entries define the scheduling inputs. The day is represented by 96 fifteen-minute price slots.",
+          "قیمت برق اتریش و قیود دسترس‌پذیری خودرو از رویدادهای تقویم، ورودی زمان‌بندی‌اند. روز با ۹۶ بازه پانزده‌دقیقه‌ای نمایش داده می‌شود."
+        ],
+        [
+          "One ReAct orchestrator selects tools, requests specialist help and decides when to finish. Multi-appliance completion depends on following the full tool workflow.",
+          "یک هماهنگ‌کننده ReAct ابزار را انتخاب، کار را به متخصص واگذار و پایان را تعیین می‌کند. تکمیل چند وسیله وابسته به طی‌کردن کامل گردش ابزارهاست."
+        ],
+        [
+          "Single-turn specialists cover washing machine, dishwasher and EV. Exhaustive deterministic window sums identify the costs of admissible start windows.",
+          "متخصصان تک‌مرحله‌ای لباس‌شویی، ظرف‌شویی و خودرو را پوشش می‌دهند. مجموع پنجره قطعی و جامع، هزینه پنجره‌های مجاز شروع را محاسبه می‌کند."
+        ],
+        [
+          "The scheduling tool validates indices and emits a 96-element binary schedule. Successful completion and cost-optimal scheduling are distinct reported outcomes.",
+          "ابزار زمان‌بندی شاخص‌ها را اعتبارسنجی و برنامه دودویی ۹۶عضوی تولید می‌کند. تکمیل موفق و زمان‌بندی با هزینه بهینه دو خروجی متفاوت‌اند."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Three-appliance completion",
+          "تکمیل زمان‌بندی سه وسیله"
+        ],
+        "unit": [
+          "successful runs / 5",
+          "اجرای موفق از ۵"
+        ],
+        "rows": [
+          [
+            "Llama",
+            "Llama",
+            5
+          ],
+          [
+            "Qwen",
+            "Qwen",
+            1
+          ],
+          [
+            "GPT-OSS",
+            "GPT-OSS",
+            0
+          ]
+        ],
+        "pages": [
+          5,
+          6
+        ],
+        "note": [
+          "Llama schedules all appliances optimally; Qwen’s one completed run has a nonoptimal EV schedule.",
+          "Llama همه وسایل را بهینه زمان‌بندی می‌کند؛ برنامه خودرو در تنها اجرای کامل Qwen بهینه نیست."
+        ],
+        "direction": "higher",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "/ 5",
+          "از ۵"
+        ],
+        "axis_max": 5,
+        "delta_unit": [
+          "cases",
+          "مورد"
+        ],
+        "axis_steps": 5
+      }
+    ]
+  },
+  "article-08": {
+    "architecture": {
+      "pages": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "nodes": [
+        [
+          "Resident language",
+          "زبان ساکن"
+        ],
+        [
+          "Semantic contract + authorization",
+          "قرارداد معنایی و مجوز"
+        ],
+        [
+          "Confirmation / CIPU update",
+          "تأیید یا به‌روزرسانی CIPU"
+        ],
+        [
+          "Constrained MPC",
+          "کنترل پیش‌بین مقید"
+        ]
+      ],
+      "note": [
+        "Vague feedback requires negotiation and confirmation; the LLM does not compute the numerical control schedule.",
+        "بازخورد مبهم نیازمند مذاکره و تأیید است؛ مدل زبانی برنامه عددی کنترل را محاسبه نمی‌کند."
+      ],
+      "details": [
+        [
+          "Explicit instructions and vague feedback enter through natural language. Their different certainty levels determine whether immediate action or negotiation is appropriate.",
+          "دستور صریح و بازخورد مبهم از زبان طبیعی وارد می‌شوند. تفاوت قطعیت آن‌ها تعیین می‌کند اقدام فوری یا مذاکره مناسب است."
+        ],
+        [
+          "The LLM parses semantic events. Schema validity and deterministic authorization check domain, payload and cross-field consistency before an event becomes eligible for action.",
+          "مدل زبانی رویداد معنایی را استخراج می‌کند. اعتبار طرح‌واره و مجوز قطعی، دامنه، محتوای رویداد و سازگاری بین فیلدها را پیش از مجازشدن اقدام بررسی می‌کنند."
+        ],
+        [
+          "Vague feedback requires negotiation and confirmation. Accepted events drive projected, trust-region-stabilized CIPU updates of comfort, priorities and EV targets.",
+          "بازخورد مبهم نیازمند مذاکره و تأیید است. رویداد پذیرفته‌شده، به‌روزرسانی CIPU برای آسایش، اولویت و هدف خودرو را با تصویر روی قیود و ناحیه اعتماد هدایت می‌کند."
+        ],
+        [
+          "MPC computes device schedules using thermal dynamics, EV availability/SOC and comfort/safety constraints. Numerical control is separate from language interpretation.",
+          "MPC برنامه تجهیزات را با دینامیک حرارتی، حضور و شارژ خودرو و قیود آسایش و ایمنی محاسبه می‌کند. کنترل عددی از تفسیر زبان جداست."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Balanced-profile cost",
+          "هزینه پروفایل متوازن"
+        ],
+        "unit": [
+          "EUR · lower is better",
+          "یورو · کمتر بهتر"
+        ],
+        "rows": [
+          [
+            "Survey MPC",
+            "MPC پرسش‌نامه‌ای",
+            220.91
+          ],
+          [
+            "Proposed",
+            "پیشنهادی",
+            215.2
+          ]
+        ],
+        "pages": [
+          17,
+          18
+        ],
+        "note": [
+          "Balanced profile only.",
+          "فقط پروفایل متوازن."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "€",
+          "یورو"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "€",
+          "یورو"
+        ]
+      },
+      {
+        "title": [
+          "Balanced-profile complaints",
+          "شکایت‌های پروفایل متوازن"
+        ],
+        "unit": [
+          "reported mean count",
+          "میانگین تعداد گزارش‌شده"
+        ],
+        "rows": [
+          [
+            "Survey MPC",
+            "MPC پرسش‌نامه‌ای",
+            67.67
+          ],
+          [
+            "Proposed",
+            "پیشنهادی",
+            18
+          ]
+        ],
+        "pages": [
+          17,
+          18
+        ],
+        "note": [
+          "Reported simulation means.",
+          "میانگین‌های شبیه‌سازی گزارش‌شده."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "count",
+          "تعداد"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "count",
+          "تعداد"
+        ]
+      },
+      {
+        "title": [
+          "Event exact match",
+          "تطابق دقیق رویداد"
+        ],
+        "unit": [
+          "% · higher is better",
+          "درصد · بیشتر بهتر"
+        ],
+        "rows": [
+          [
+            "Contract interface",
+            "رابط قراردادی",
+            100
+          ],
+          [
+            "Rule-based",
+            "قاعده‌محور",
+            67.55
+          ]
+        ],
+        "pages": [
+          19,
+          20,
+          21
+        ],
+        "note": [
+          "Frozen 188-utterance benchmark; not unrestricted natural language.",
+          "معیار ثابت ۱۸۸ عبارت؛ نه زبان طبیعی نامحدود."
+        ],
+        "direction": "higher",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      },
+      {
+        "title": [
+          "Mean improvements vs Survey MPC",
+          "بهبودهای میانگین نسبت به MPC پرسش‌نامه‌ای"
+        ],
+        "unit": [
+          "% · separate endpoints",
+          "درصد · معیارهای مستقل"
+        ],
+        "rows": [
+          [
+            "Cost reduction",
+            "کاهش هزینه",
+            2.43
+          ],
+          [
+            "Energy reduction",
+            "کاهش انرژی",
+            1.68
+          ],
+          [
+            "L1 distance reduction",
+            "کاهش فاصله L1",
+            22.5
+          ],
+          [
+            "Complaint reduction",
+            "کاهش شکایت",
+            74.46
+          ],
+          [
+            "Comfort-range increase",
+            "افزایش نسبت بازه آسایش",
+            2.4
+          ]
+        ],
+        "pages": [
+          17,
+          18
+        ],
+        "note": [
+          "Means across profiles; these endpoints have separate definitions and denominators.",
+          "میانگین پروفایل‌ها؛ تعریف و مخرج معیارها مستقل است."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "metrics",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      }
+    ]
+  },
+  "article-09": {
+    "architecture": {
+      "pages": [
+        12,
+        13,
+        15,
+        16,
+        17
+      ],
+      "nodes": [
+        [
+          "Measurements & forecasts",
+          "اندازه‌گیری و پیش‌بینی"
+        ],
+        [
+          "Adaptive Twin state/model",
+          "حالت و مدل همزاد تطبیقی"
+        ],
+        [
+          "Two MASAC actors",
+          "دو کنشگر MASAC"
+        ],
+        [
+          "Feasible-action projection",
+          "تصویر کنش روی ناحیه مجاز"
+        ]
+      ],
+      "note": [
+        "Projected actions enter execution, replay and centralized twin-Q critics.",
+        "کنش‌های مجازشده وارد اجرا، حافظه بازپخش و منتقدهای متمرکز twin-Q می‌شوند."
+      ],
+      "details": [
+        [
+          "Measurements and forecasts provide the controller’s operational information. Forecast-noise sensitivity tests perturb observations rather than proving realism of physical faults.",
+          "اندازه‌گیری و پیش‌بینی اطلاعات عملیاتی کنترل‌گر را فراهم می‌کنند. آزمون حساسیت، مشاهدات پیش‌بینی را اغتشاش می‌دهد و واقع‌گرایی خطای فیزیکی را اثبات نمی‌کند."
+        ],
+        [
+          "Twin layers cover acquisition, virtual modeling, calibration, forecasting and decision interaction. Measurements correct virtual states and degradation-sensitive parameters.",
+          "لایه‌های همزاد شامل دریافت، مدل مجازی، کالیبراسیون، پیش‌بینی و تعامل تصمیم‌اند. اندازه‌گیری، حالت مجازی و پارامتر حساس به افت را تصحیح می‌کند."
+        ],
+        [
+          "Two Gaussian-policy actors propose actions; centralized twin-Q critics support training. Replay and critic evaluation use projected feasible actions rather than raw commands.",
+          "دو کنشگر با سیاست گاوسی کنش پیشنهاد می‌کنند؛ منتقدهای twin-Q متمرکز آموزش را پشتیبانی می‌کنند. بازپخش و ارزیابی منتقد از کنش مجازشده استفاده می‌کنند."
+        ],
+        [
+          "Projection applies device power and SOC bounds, zeroes unavailable-EV power and coordinates grid limits. Signed powers prevent simultaneous charging and discharging by construction.",
+          "تصویر کنش حدود توان و شارژ را اعمال، توان خودروی غایب را صفر و حدود شبکه را هماهنگ می‌کند. توان علامت‌دار از شارژ و تخلیه هم‌زمان جلوگیری می‌کند."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "35-day total cost",
+          "هزینه کل ۳۵ روز"
+        ],
+        "unit": [
+          "reported cost units",
+          "واحد هزینه گزارش‌شده"
+        ],
+        "rows": [
+          [
+            "MASAC",
+            "MASAC",
+            365.8245
+          ],
+          [
+            "TD3",
+            "TD3",
+            391.4694
+          ],
+          [
+            "Rule-based",
+            "قاعده‌محور",
+            374.6889
+          ],
+          [
+            "Single-agent SAC",
+            "SAC تک‌عامل",
+            372.0309
+          ]
+        ],
+        "pages": [
+          25,
+          26,
+          30,
+          31
+        ],
+        "note": [
+          "All three main controllers report 100% departure and terminal success and zero grid violations; single-agent SAC is an ablation.",
+          "سه کنترل‌گر اصلی موفقیت خروج و انتهای دوره ۱۰۰٪ و نقض شبکه صفر دارند؛ SAC تک‌عامل آزمون حذف مؤلفه است."
+        ],
+        "direction": "lower",
+        "reference": 2,
+        "kind": "comparison",
+        "value_unit": [
+          "cost units",
+          "واحد هزینه"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "cost units",
+          "واحد هزینه"
+        ]
+      },
+      {
+        "title": [
+          "Forecast-noise cost",
+          "هزینه با نویز پیش‌بینی"
+        ],
+        "unit": [
+          "reported cost units",
+          "واحد هزینه گزارش‌شده"
+        ],
+        "rows": [
+          [
+            "No noise",
+            "بدون نویز",
+            365.8245
+          ],
+          [
+            "30% noise",
+            "نویز ۳۰٪",
+            384.729
+          ]
+        ],
+        "pages": [
+          31
+        ],
+        "note": [
+          "30% noise: reported ±0.5962; feasibility remains 100%/100%/0%. The bar shows the mean only.",
+          "نویز ۳۰٪: عدم‌قطعیت گزارش‌شده ±۰٫۵۹۶۲؛ شدنی‌بودن ۱۰۰٪/۱۰۰٪/۰٪ حفظ می‌شود. میله فقط میانگین را نشان می‌دهد."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "cost units",
+          "واحد هزینه"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "cost units",
+          "واحد هزینه"
+        ]
+      },
+      {
+        "title": [
+          "Peak grid import",
+          "اوج واردات شبکه"
+        ],
+        "unit": [
+          "kW · lower is better",
+          "کیلووات · کمتر بهتر"
+        ],
+        "rows": [
+          [
+            "MASAC",
+            "MASAC",
+            10
+          ],
+          [
+            "Rule-based",
+            "قاعده‌محور",
+            5.71
+          ]
+        ],
+        "pages": [
+          25,
+          26,
+          28,
+          29
+        ],
+        "note": [
+          "Lower cost does not imply lower peak demand.",
+          "هزینه کمتر به معنی اوج تقاضای کمتر نیست."
+        ],
+        "direction": "lower",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "kW",
+          "کیلووات"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "kW",
+          "کیلووات"
+        ]
+      }
+    ]
+  },
+  "article-10": {
+    "architecture": {
+      "pages": [
+        4,
+        6,
+        7,
+        8,
+        10
+      ],
+      "nodes": [
+        [
+          "Home devices & measurements",
+          "تجهیزات خانه و اندازه‌گیری"
+        ],
+        [
+          "Twin data / virtual environments",
+          "محیط داده و مجازی همزاد"
+        ],
+        [
+          "Updated LSTM forecasts",
+          "پیش‌بینی به‌روز LSTM"
+        ],
+        [
+          "Constrained cost optimization",
+          "بهینه‌سازی مقید هزینه"
+        ]
+      ],
+      "note": [
+        "Measurements refresh forecasting inputs and parameters; optimization enforces physical device and balance equations.",
+        "اندازه‌گیری ورودی و پارامتر پیش‌بینی را تازه می‌کند؛ بهینه‌سازی معادلات تجهیز و توازن را رعایت می‌کند."
+      ],
+      "details": [
+        [
+          "The modeled home includes PV, fixed and shiftable appliances, heat pump, battery and V2G EV. Measurements describe current physical operation.",
+          "خانه مدل‌شده شامل خورشیدی، وسایل ثابت و جابه‌جاپذیر، پمپ حرارتی، باتری و خودروی V2G است. اندازه‌گیری‌ها عملکرد فیزیکی جاری را توصیف می‌کنند."
+        ],
+        [
+          "Physical, data, analytical, virtual and communication environments form the Twin. Real measurements refresh its forecasting inputs and parameters.",
+          "محیط فیزیکی، داده، تحلیل، مجازی و ارتباطی همزاد را می‌سازند. اندازه‌گیری واقعی ورودی و پارامتر پیش‌بینی را تازه می‌کند."
+        ],
+        [
+          "The reported two-layer LSTM uses a 24-step input window. Forecast targets include PV, occupancy, load and EV availability/SOC.",
+          "LSTM دولایه گزارش‌شده پنجره ورودی ۲۴گامی دارد. هدف‌های پیش‌بینی شامل خورشیدی، حضور، بار و دسترس‌پذیری و شارژ خودرو هستند."
+        ],
+        [
+          "Optimization minimizes grid transactions and storage operation/degradation costs. Energy balance, SOC, thermal dynamics and uninterrupted appliance cycles constrain the solution.",
+          "بهینه‌سازی هزینه تبادل شبکه و بهره‌برداری و افت ذخیره‌ساز را کمینه می‌کند. توازن انرژی، شارژ، دینامیک حرارتی و چرخه بی‌وقفه وسیله، راه‌حل را محدود می‌کنند."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Objective · 15 min",
+          "تابع هدف · ۱۵ دقیقه"
+        ],
+        "unit": [
+          "EUR · lower is better",
+          "یورو · کمتر بهتر"
+        ],
+        "rows": [
+          [
+            "Digital Twin",
+            "همزاد دیجیتال",
+            3.56
+          ],
+          [
+            "Conventional",
+            "متعارف",
+            3.93
+          ]
+        ],
+        "pages": [
+          10,
+          11
+        ],
+        "note": [
+          "Keep time resolutions separate.",
+          "تفکیک زمانی آزمایش‌ها جدا نگه داشته شده است."
+        ],
+        "direction": "lower",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "€",
+          "یورو"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "€",
+          "یورو"
+        ]
+      },
+      {
+        "title": [
+          "Objective · 1 min",
+          "تابع هدف · ۱ دقیقه"
+        ],
+        "unit": [
+          "EUR · lower is better",
+          "یورو · کمتر بهتر"
+        ],
+        "rows": [
+          [
+            "Digital Twin",
+            "همزاد دیجیتال",
+            3.31
+          ],
+          [
+            "Conventional",
+            "متعارف",
+            3.63
+          ]
+        ],
+        "pages": [
+          10,
+          11
+        ],
+        "note": [
+          "Keep time resolutions separate.",
+          "تفکیک زمانی آزمایش‌ها جدا نگه داشته شده است."
+        ],
+        "direction": "lower",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "€",
+          "یورو"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "€",
+          "یورو"
+        ]
+      }
+    ]
+  },
+  "article-11": {
+    "architecture": {
+      "pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "nodes": [
+        [
+          "Resident interaction + memory",
+          "تعامل ساکن و حافظه"
+        ],
+        [
+          "Two-round preference elicitation",
+          "استخراج دومرحله‌ای ترجیح"
+        ],
+        [
+          "DDPG + LLM reference actions",
+          "DDPG و کنش مرجع زبانی"
+        ],
+        [
+          "ConstrainAction → devices",
+          "اعمال قیود و اجرای تجهیزات"
+        ]
+      ],
+      "note": [
+        "Triggers select interaction and action blending; daily generalized knowledge sharing is separate from private raw information.",
+        "محرک‌ها تعامل و ترکیب کنش را فعال می‌کنند؛ اشتراک دانش روزانه از اطلاعات خام خصوصی جداست."
+      ],
+      "details": [
+        [
+          "Manual adjustment, seasonal changes and a neighbor-change threshold can trigger interaction. Transient memory retains three turns of context.",
+          "تنظیم دستی، تغییر فصل و آستانه تغییر همسایه می‌توانند تعامل را فعال کنند. حافظه موقت سه نوبت بافت را نگه می‌دارد."
+        ],
+        [
+          "The first elicitation round identifies season, parameter and direction. A second round uses historical memory to produce a numerical JSON preference update.",
+          "دور نخست استخراج، فصل، پارامتر و جهت را تشخیص می‌دهد. دور دوم با حافظه تاریخی به‌روزرسانی عددی ترجیح در JSON تولید می‌کند."
+        ],
+        [
+          "DDPG supplies the base control actions. When triggered, an LLM reference action is blended with the base; otherwise exploration noise is added.",
+          "DDPG کنش کنترل پایه را می‌دهد. هنگام تحریک، کنش مرجع زبانی با پایه ترکیب می‌شود؛ در حالت دیگر نویز اکتشاف افزوده می‌شود."
+        ],
+        [
+          "ConstrainAction clips HVAC and battery actions and enforces a continuous, nonrepeated daily laundry cycle. Generalized shared knowledge is separated from private raw system data.",
+          "ConstrainAction کنش تهویه و باتری را محدود و چرخه لباس‌شویی روزانه پیوسته و غیرتکراری را اعمال می‌کند. دانش تعمیم‌یافته مشترک از داده خام خصوصی جداست."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Reported improvement vs fixed-preference DDPG",
+          "بهبود نسبت به DDPG با ترجیح ثابت"
+        ],
+        "unit": [
+          "% · distinct endpoints",
+          "درصد · معیارهای مستقل"
+        ],
+        "rows": [
+          [
+            "Cost improvement",
+            "بهبود هزینه",
+            28.8
+          ],
+          [
+            "Comfort improvement",
+            "بهبود آسایش",
+            9.3
+          ]
+        ],
+        "pages": [
+          8,
+          9
+        ],
+        "note": [
+          "These are different reported endpoints, not one pooled score.",
+          "این‌ها معیارهای مستقل‌اند و امتیاز تجمیعی نیستند."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "metrics",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      }
+    ]
+  },
+  "article-12": {
+    "architecture": {
+      "pages": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "nodes": [
+        [
+          "Brick / RDF building data",
+          "داده ساختمان Brick و RDF"
+        ],
+        [
+          "Imputation + occupancy + PMV",
+          "تکمیل داده، حضور و PMV"
+        ],
+        [
+          "Energy / comfort binning",
+          "دسته‌بندی انرژی و آسایش"
+        ],
+        [
+          "Rule-based HOS signatures",
+          "امضاهای HOS قاعده‌محور"
+        ]
+      ],
+      "note": [
+        "Some models and bins update every three days; PMV correction and classifier rules remain fixed.",
+        "بخشی از مدل‌ها و دسته‌ها هر سه روز به‌روز می‌شوند؛ تصحیح PMV و قواعد ثابت می‌مانند."
+      ],
+      "details": [
+        [
+          "Brick/RDF maps spaces, equipment and control points, then exports the semantic relationships as TTL. This supplies consistent identifiers for the analysis pipeline.",
+          "Brick/RDF فضا، تجهیز و نقاط کنترل را نگاشت و روابط معنایی را به TTL صادر می‌کند. این لایه شناسه سازگار تحلیل را فراهم می‌کند."
+        ],
+        [
+          "Three virtual models impute missing energy, estimate occupancy from schedules and CO2, and correct PMV with a Bayesian-MCMC gray-box model.",
+          "سه مدل مجازی، انرژی گمشده را تکمیل، حضور را با برنامه و CO2 تخمین و PMV را با مدل جعبه‌خاکستری بیزی-MCMC تصحیح می‌کنند."
+        ],
+        [
+          "Fixed PMV comfort boundaries and GMM/K-means energy categories transform continuous data into operating states. Relative energy bins can update with new observations.",
+          "مرز ثابت آسایش PMV و دسته‌بندی انرژی GMM/K-means داده پیوسته را به حالت عملیاتی تبدیل می‌کنند. دسته‌های نسبی انرژی با مشاهدات جدید به‌روز می‌شوند."
+        ],
+        [
+          "Rules combine occupancy, energy/PV and comfort into eight HOS signatures. Classifier rules and PMV correction stay fixed while some upstream models update every three days.",
+          "قواعد حضور، انرژی/خورشیدی و آسایش را در هشت امضای HOS ترکیب می‌کنند. قواعد طبقه‌بند و تصحیح PMV ثابت و بخشی از مدل‌های بالادستی سه‌روزه به‌روز می‌شوند."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "PMV correction MAE",
+          "خطای مطلق تصحیح PMV"
+        ],
+        "unit": [
+          "MAE · lower is better",
+          "خطای مطلق · کمتر بهتر"
+        ],
+        "rows": [
+          [
+            "Constant",
+            "ثابت",
+            0.0446
+          ],
+          [
+            "Linear",
+            "خطی",
+            0.041
+          ],
+          [
+            "Quadratic",
+            "درجه دو",
+            0.0384
+          ],
+          [
+            "Cubic",
+            "درجه سه",
+            0.0666
+          ]
+        ],
+        "pages": [
+          7
+        ],
+        "note": [
+          "Correction model comparison.",
+          "مقایسه مدل‌های تصحیح."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "MAE",
+          "خطای مطلق"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "MAE",
+          "خطای مطلق"
+        ],
+        "meaning": [
+          "Mean absolute difference between corrected PMV and the reference. A smaller value means less prediction error.",
+          "میانگین قدر مطلق اختلاف PMV تصحیح‌شده و مرجع؛ مقدار کمتر یعنی خطای پیش‌بینی کمتر."
+        ]
+      }
+    ]
+  },
+  "article-13": {
+    "architecture": {
+      "pages": [
+        4,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        15
+      ],
+      "nodes": [
+        [
+          "Sensors + symbolic/neural Twin",
+          "حسگرها و همزاد نمادین–عصبی"
+        ],
+        [
+          "Monitoring & diagnosis agents",
+          "عامل‌های پایش و تشخیص"
+        ],
+        [
+          "Decision / resource planning",
+          "تصمیم و برنامه‌ریزی منابع"
+        ],
+        [
+          "Execution → memory feedback",
+          "اجرا و بازخورد به حافظه"
+        ]
+      ],
+      "note": [
+        "A central agentic Twin orchestrates the agents; Q-learning addresses maintenance resource decisions.",
+        "همزاد عاملی مرکزی هماهنگ‌کننده است؛ یادگیری Q تصمیم‌های منابع نگهداری را پوشش می‌دهد."
+      ],
+      "details": [
+        [
+          "Sensor dynamics are combined with thermodynamic and ontology knowledge in a hybrid symbolic–neural Twin. The application is industrial boiler maintenance.",
+          "دینامیک حسگر با دانش ترمودینامیک و آنتولوژی در همزاد نمادین–عصبی ترکیب می‌شود. کاربرد، نگهداری بویلر صنعتی است."
+        ],
+        [
+          "Monitoring and diagnostic agents interpret operating indicators and detect faults. A central agentic Twin coordinates their responsibilities and evidence.",
+          "عامل پایش و تشخیص شاخص‌های عملیاتی را تفسیر و خطا را شناسایی می‌کنند. همزاد عاملی مرکزی مسئولیت و شواهد آن‌ها را هماهنگ می‌کند."
+        ],
+        [
+          "Goal/constraint planning and Q-learning resource decisions select maintenance responses. The reward balances efficiency, safety, downtime and cost.",
+          "برنامه‌ریزی هدف و قید و تصمیم منابع با یادگیری Q پاسخ نگهداری را انتخاب می‌کنند. پاداش کارایی، ایمنی، توقف و هزینه را متوازن می‌کند."
+        ],
+        [
+          "Execution may adjust fuel–air ratio, blow soot or shut down. Outcomes update long-term, short-term and working memory for future planning.",
+          "اجرا می‌تواند نسبت سوخت و هوا را تنظیم، دوده‌زدایی یا خاموش کند. نتیجه برای برنامه‌ریزی آینده به حافظه بلندمدت، کوتاه‌مدت و کاری برمی‌گردد."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Model updating",
+          "به‌روزرسانی مدل"
+        ],
+        "unit": [
+          "hours",
+          "ساعت"
+        ],
+        "rows": [
+          [
+            "Before",
+            "پیش از تغییر",
+            48
+          ],
+          [
+            "After",
+            "پس از تغییر",
+            2.3
+          ]
+        ],
+        "pages": [
+          14,
+          15,
+          16
+        ],
+        "note": [
+          "Reported industrial case results; not a residential control benchmark.",
+          "نتایج مورد صنعتی گزارش‌شده؛ معیار کنترل مسکونی نیست."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "h",
+          "ساعت"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "h",
+          "ساعت"
+        ]
+      },
+      {
+        "title": [
+          "Fault-warning lead time",
+          "پیش‌آگاهی خطا"
+        ],
+        "unit": [
+          "hours",
+          "ساعت"
+        ],
+        "rows": [
+          [
+            "Before",
+            "پیش از تغییر",
+            24
+          ],
+          [
+            "After",
+            "پس از تغییر",
+            72
+          ]
+        ],
+        "pages": [
+          14,
+          15,
+          16
+        ],
+        "note": [
+          "Reported industrial case results; not a residential control benchmark.",
+          "نتایج مورد صنعتی گزارش‌شده؛ معیار کنترل مسکونی نیست."
+        ],
+        "direction": "higher",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "h",
+          "ساعت"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "h",
+          "ساعت"
+        ]
+      },
+      {
+        "title": [
+          "Collaborative performance",
+          "عملکرد همکاری"
+        ],
+        "unit": [
+          "%",
+          "درصد"
+        ],
+        "rows": [
+          [
+            "Before",
+            "پیش از تغییر",
+            82.2
+          ],
+          [
+            "After",
+            "پس از تغییر",
+            95.5
+          ]
+        ],
+        "pages": [
+          14,
+          15,
+          16
+        ],
+        "note": [
+          "Reported industrial case results; not a residential control benchmark.",
+          "نتایج مورد صنعتی گزارش‌شده؛ معیار کنترل مسکونی نیست."
+        ],
+        "direction": "higher",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      },
+      {
+        "title": [
+          "18-month diagnostic accuracy",
+          "دقت تشخیص طی ۱۸ ماه"
+        ],
+        "unit": [
+          "%",
+          "درصد"
+        ],
+        "rows": [
+          [
+            "Before",
+            "پیش از تغییر",
+            89.2
+          ],
+          [
+            "After",
+            "پس از تغییر",
+            97.3
+          ]
+        ],
+        "pages": [
+          14,
+          15,
+          16
+        ],
+        "note": [
+          "Reported industrial case results; not a residential control benchmark.",
+          "نتایج مورد صنعتی گزارش‌شده؛ معیار کنترل مسکونی نیست."
+        ],
+        "direction": "higher",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": 100,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      },
+      {
+        "title": [
+          "Calibration cycle",
+          "چرخه کالیبراسیون"
+        ],
+        "unit": [
+          "days",
+          "روز"
+        ],
+        "rows": [
+          [
+            "Before",
+            "پیش از تغییر",
+            30
+          ],
+          [
+            "After",
+            "پس از تغییر",
+            5.8
+          ]
+        ],
+        "pages": [
+          14,
+          15,
+          16
+        ],
+        "note": [
+          "Reported industrial case results; not a residential control benchmark.",
+          "نتایج مورد صنعتی گزارش‌شده؛ معیار کنترل مسکونی نیست."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "days",
+          "روز"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "days",
+          "روز"
+        ]
+      }
+    ]
+  },
+  "article-14": {
+    "architecture": {
+      "pages": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "nodes": [
+        [
+          "Home Assistant / IoT",
+          "Home Assistant و اینترنت اشیا"
+        ],
+        [
+          "Backend + LSTM forecast",
+          "خدمات پشتی و پیش‌بینی LSTM"
+        ],
+        [
+          "Language automation request",
+          "درخواست زبانی خودکارسازی"
+        ],
+        [
+          "Rule / Energy Checkers + UI",
+          "بررسی قواعد و انرژی و رابط کاربر"
+        ]
+      ],
+      "note": [
+        "The three-layer system links devices, backend and frontend; uncertain indirect conflicts are presented as possibilities.",
+        "سامانه سه‌لایه تجهیزات، خدمات پشتی و رابط را متصل می‌کند؛ تعارض غیرمستقیم نامطمئن به‌صورت احتمال بیان می‌شود."
+      ],
+      "details": [
+        [
+          "Home Assistant connects smart-home devices and IoT observations. Device descriptions provide the environmental effects needed for conflict analysis.",
+          "Home Assistant وسایل هوشمند و مشاهدات اینترنت اشیا را متصل می‌کند. توصیف تجهیزات اثرهای محیطی لازم برای تحلیل تعارض را فراهم می‌کند."
+        ],
+        [
+          "FastAPI and PyMongo support backend data services. A TensorFlow LSTM supplies a 12-hour consumption forecast.",
+          "FastAPI و PyMongo خدمات داده پشتی را فراهم می‌کنند. LSTM در TensorFlow پیش‌بینی مصرف ۱۲ساعته می‌دهد."
+        ],
+        [
+          "Natural-language requests become structured automation descriptions. The generated description proceeds through backend checks instead of directly commanding equipment.",
+          "درخواست زبانی به توصیف ساختاریافته خودکارسازی تبدیل می‌شود. این توصیف پیش از فرمان تجهیز از بررسی‌های خدمات پشتی می‌گذرد."
+        ],
+        [
+          "The Rule Checker tests direct and indirect conflicts; the Energy Checker evaluates power and duration in minute blocks. The interface explains problems and possible alternatives.",
+          "بررسی‌گر قواعد تعارض مستقیم و غیرمستقیم و بررسی‌گر انرژی توان و مدت را در بلوک دقیقه‌ای می‌سنجد. رابط مسئله و گزینه‌های ممکن را توضیح می‌دهد."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Automation conflict reports",
+          "گزارش تعارض خودکارسازی"
+        ],
+        "unit": [
+          "entries / 34",
+          "مورد از ۳۴"
+        ],
+        "rows": [
+          [
+            "No conflict",
+            "بدون تعارض",
+            17
+          ],
+          [
+            "Conflict",
+            "تعارض",
+            16
+          ],
+          [
+            "Uncertain",
+            "نامطمئن",
+            1
+          ]
+        ],
+        "pages": [
+          19,
+          20,
+          21,
+          22
+        ],
+        "note": [
+          "Diary-study outputs, not measured energy savings or classification accuracy.",
+          "خروجی مطالعه دفترچه روزانه؛ نه صرفه‌جویی اندازه‌گیری‌شده یا دقت طبقه‌بندی."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "distribution",
+        "value_unit": [
+          "count",
+          "تعداد"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "count",
+          "تعداد"
+        ]
+      }
+    ]
+  },
+  "article-15": {
+    "architecture": {
+      "pages": [
+        3,
+        4,
+        6,
+        24
+      ],
+      "nodes": [
+        [
+          "Literature search & screening",
+          "جست‌وجو و غربال منابع"
+        ],
+        [
+          "Quality assessment & coding",
+          "ارزیابی کیفیت و کدگذاری"
+        ],
+        [
+          "Agent roles & layer placement",
+          "نقش عامل‌ها و جای‌گذاری لایه‌ها"
+        ],
+        [
+          "Conceptual six-layer architecture",
+          "معماری مفهومی شش‌لایه"
+        ]
+      ],
+      "note": [
+        "This redraw shows the evidence-to-design workflow; the complete proposed stack is not experimentally validated.",
+        "این طرح گردش کار شواهد تا طراحی است؛ کل معماری پیشنهادی اعتبارسنجی آزمایشی نشده است."
+      ],
+      "details": [
+        [
+          "The review searches four named databases over its stated 2019–2026 window. Screening excludes reviews from the final primary-evidence synthesis.",
+          "مرور چهار پایگاه نام‌برده را در بازه اعلام‌شده ۲۰۱۹ تا ۲۰۲۶ جست‌وجو می‌کند. غربال، مرورها را از ترکیب نهایی شواهد اولیه کنار می‌گذارد."
+        ],
+        [
+          "Quality assessment considers relevance, technical clarity, validation and reproducibility. Coding records LLM role, tools, semantic grounding, Twin integration and governance.",
+          "ارزیابی کیفیت، ارتباط، وضوح فنی، اعتبارسنجی و بازتولیدپذیری را می‌سنجد. کدگذاری نقش مدل، ابزار، پشتوانه معنایی، ادغام همزاد و حکمرانی را ثبت می‌کند."
+        ],
+        [
+          "Three agent-role categories and primary/secondary layer placement organize the reviewed evidence. This is a taxonomy, not an experimentally ranked set of controllers.",
+          "سه دسته نقش عامل و جای‌گذاری لایه اصلی و فرعی، شواهد را سازمان می‌دهند. این طبقه‌بندی است، نه رتبه‌بندی آزمایشی کنترل‌گرها."
+        ],
+        [
+          "The synthesis motivates a six-layer conceptual architecture. No common numerical energy-saving or recovery result validates the entire proposed stack.",
+          "ترکیب شواهد معماری مفهومی شش‌لایه را پیشنهاد می‌کند. نتیجه عددی مشترک صرفه‌جویی یا بازیابی، کل معماری پیشنهادی را اعتبارسنجی نکرده است."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Review selection flow",
+          "روند انتخاب منابع مرور"
+        ],
+        "unit": [
+          "records · not performance",
+          "رکورد · نه عملکرد"
+        ],
+        "rows": [
+          [
+            "Initial",
+            "اولیه",
+            123
+          ],
+          [
+            "After screening",
+            "پس از غربال",
+            81
+          ],
+          [
+            "Included",
+            "وارد ترکیب",
+            61
+          ]
+        ],
+        "pages": [
+          4,
+          6,
+          24
+        ],
+        "note": [
+          "Nested review stages; counts must not be summed.",
+          "مراحل تو‌در‌توی مرور؛ تعدادها نباید جمع شوند."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "distribution",
+        "value_unit": [
+          "count",
+          "تعداد"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "count",
+          "تعداد"
+        ]
+      }
+    ]
+  },
+  "article-16": {
+    "architecture": {
+      "pages": [
+        6,
+        7,
+        13,
+        14
+      ],
+      "nodes": [
+        [
+          "Environmental / personal sensing",
+          "پایش محیط و فرد"
+        ],
+        [
+          "Communications + edge/cloud",
+          "ارتباطات و لبه/ابر"
+        ],
+        [
+          "Building Twin + Human Twin",
+          "همزاد ساختمان و همزاد انسان"
+        ],
+        [
+          "Prediction, control & interface",
+          "پیش‌بینی، کنترل و رابط کاربر"
+        ]
+      ],
+      "note": [
+        "Conceptual hybrid DT-B / DT-H stack; not an executable reference controller.",
+        "ترکیب مفهومی DT-B و DT-H است؛ کنترل‌گر مرجع اجرایی نیست."
+      ],
+      "details": [
+        [
+          "Environmental and personal sensors measure building and occupant conditions. Sensor choice involves standards, privacy, energy use and multimodal fusion.",
+          "حسگر محیطی و شخصی وضعیت ساختمان و ساکن را اندازه می‌گیرند. انتخاب حسگر به استاندارد، حریم خصوصی، انرژی و ادغام چندوجهی مربوط است."
+        ],
+        [
+          "Communications transport observations to edge or cloud processing. The conceptual stack organizes these enabling layers rather than specifying one deployed implementation.",
+          "ارتباطات مشاهدات را به پردازش لبه یا ابر می‌رساند. طرح، لایه‌های توانمندساز را سازمان می‌دهد و یک پیاده‌سازی مستقر مشخص نمی‌کند."
+        ],
+        [
+          "DT-B represents the building while DT-H represents the occupant. Their hybrid links energy behavior to individual comfort and health.",
+          "DT-B نماینده ساختمان و DT-H نماینده ساکن است. ترکیب آن‌ها رفتار انرژی را به آسایش و سلامت فرد متصل می‌کند."
+        ],
+        [
+          "Predictive models, optimization, actuation and user interfaces turn the conceptual representation into possible services. Reported literature ranges are not a shared controlled experiment.",
+          "مدل پیش‌بینی، بهینه‌سازی، اجرا و رابط، نمایش مفهومی را به خدمات بالقوه تبدیل می‌کنند. دامنه‌های عددی منابع، آزمایش کنترل‌شده مشترک نیستند."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Section 2 review selection",
+          "انتخاب منابع در بخش ۲"
+        ],
+        "unit": [
+          "records · not performance",
+          "رکورد · نه عملکرد"
+        ],
+        "rows": [
+          [
+            "Initial",
+            "اولیه",
+            300
+          ],
+          [
+            "Title/abstract",
+            "عنوان و چکیده",
+            279
+          ],
+          [
+            "Full texts sought",
+            "متن کامل درخواست‌شده",
+            268
+          ],
+          [
+            "Assessed",
+            "ارزیابی‌شده",
+            256
+          ],
+          [
+            "Included",
+            "پذیرفته‌شده",
+            229
+          ]
+        ],
+        "pages": [
+          3,
+          4
+        ],
+        "note": [
+          "The introduction instead states 180 publications and a different search window; the inconsistency is unresolved.",
+          "مقدمه در مقابل از ۱۸۰ انتشار و بازه متفاوت سخن می‌گوید؛ ناسازگاری حل نشده است."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "distribution",
+        "value_unit": [
+          "count",
+          "تعداد"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "count",
+          "تعداد"
+        ]
+      }
+    ]
+  },
+  "article-17": {
+    "architecture": {
+      "pages": [
+        3,
+        6,
+        10,
+        11,
+        12,
+        20,
+        21
+      ],
+      "nodes": [
+        [
+          "CAD / specifications / sensors",
+          "نقشه، مشخصات و حسگرها"
+        ],
+        [
+          "Retriever + Programmer agents",
+          "عامل بازیابی و برنامه‌نویس"
+        ],
+        [
+          "OpenStudio / EnergyPlus + GA",
+          "شبیه‌سازی و کالیبراسیون ژنتیک"
+        ],
+        [
+          "Analyze, interpret & human review",
+          "تحلیل، تفسیر و مرور انسانی"
+        ]
+      ],
+      "note": [
+        "Numerical simulation evaluates calibration candidates; agents exchange structured information and generated code.",
+        "شبیه‌سازی عددی نامزدهای کالیبراسیون را ارزیابی می‌کند؛ عامل‌ها داده ساختاریافته و کد مبادله می‌کنند."
+      ],
+      "details": [
+        [
+          "CAD/DXF geometry, specifications, schedules and sensor data supply building information. Parameters and calibration bounds are retrieved or confirmed before simulation.",
+          "هندسه CAD/DXF، مشخصات، برنامه‌ها و داده حسگر اطلاعات ساختمان را می‌دهند. پارامتر و حدود کالیبراسیون پیش از شبیه‌سازی بازیابی یا تأیید می‌شوند."
+        ],
+        [
+          "GPT-4-based Retriever and Programmer agents transform structured information into JSON and OpenStudio code. Generated code constructs the EnergyPlus model.",
+          "عامل‌های بازیابی و برنامه‌نویس مبتنی بر GPT-4 اطلاعات را به JSON و کد OpenStudio تبدیل می‌کنند. کد، مدل EnergyPlus را می‌سازد."
+        ],
+        [
+          "EnergyPlus performs numerical building simulation. A genetic algorithm calibrates parameters against 2018 heating measurements, with the simulator evaluating candidates.",
+          "EnergyPlus شبیه‌سازی عددی ساختمان را انجام می‌دهد. الگوریتم ژنتیک پارامترها را با اندازه‌گیری گرمایش ۲۰۱۸ کالیبره و شبیه‌ساز نامزدها را ارزیابی می‌کند."
+        ],
+        [
+          "Result Analyzer, Interpreter and Reviewer agents interpret outputs, with human review retained. Retrofit savings remain model-based estimates rather than measured installation outcomes.",
+          "عامل تحلیل نتایج، مفسر و مرورگر خروجی را تفسیر می‌کنند و مرور انسانی حفظ می‌شود. صرفه‌جویی بازسازی برآورد مدل است، نه نتیجه اندازه‌گیری پس از نصب."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Simulated retrofit energy cost",
+          "هزینه انرژی بازسازی شبیه‌سازی‌شده"
+        ],
+        "unit": [
+          "GBP",
+          "پوند بریتانیا"
+        ],
+        "rows": [
+          [
+            "Before retrofit",
+            "پیش از بازسازی",
+            16164.25
+          ],
+          [
+            "After retrofit",
+            "پس از بازسازی",
+            9026.32
+          ]
+        ],
+        "pages": [
+          12,
+          14
+        ],
+        "note": [
+          "Model-based estimates; not measured post-installation savings.",
+          "برآورد مدل؛ نه صرفه‌جویی اندازه‌گیری‌شده پس از نصب."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "£",
+          "پوند"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "£",
+          "پوند"
+        ]
+      },
+      {
+        "title": [
+          "Simulated carbon tax",
+          "مالیات کربن شبیه‌سازی‌شده"
+        ],
+        "unit": [
+          "GBP",
+          "پوند بریتانیا"
+        ],
+        "rows": [
+          [
+            "Before retrofit",
+            "پیش از بازسازی",
+            7813.19
+          ],
+          [
+            "After retrofit",
+            "پس از بازسازی",
+            1621.49
+          ]
+        ],
+        "pages": [
+          12
+        ],
+        "note": [
+          "Same model-based retrofit scenario.",
+          "همان سناریوی بازسازی مبتنی بر مدل."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "£",
+          "پوند"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "£",
+          "پوند"
+        ]
+      }
+    ]
+  },
+  "article-18": {
+    "architecture": {
+      "pages": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "nodes": [
+        [
+          "Physical PV assets",
+          "تجهیزات فیزیکی خورشیدی"
+        ],
+        [
+          "IoT data integration",
+          "یکپارچه‌سازی داده اینترنت اشیا"
+        ],
+        [
+          "Virtual model & simulation",
+          "مدل مجازی و شبیه‌سازی"
+        ],
+        [
+          "Diagnostics / maintenance / control",
+          "تشخیص، نگهداری و کنترل"
+        ]
+      ],
+      "note": [
+        "The review organizes potential Twin functions; it does not establish a common calibrated causal diagnosis model.",
+        "مرور، کارکردهای بالقوه همزاد را سازمان می‌دهد؛ مدل مشترک کالیبره تشخیص علّی ارائه نمی‌کند."
+      ],
+      "details": [
+        [
+          "Physical PV assets include panels, inverters, trackers and associated infrastructure. These are the real systems represented by the Twin.",
+          "تجهیزات واقعی شامل پنل، اینورتر، ردیاب و زیرساخت مربوط‌اند. همزاد این سامانه‌های فیزیکی را نمایش می‌دهد."
+        ],
+        [
+          "IoT measurements and connectivity integrate physical observations with processing services. The review discusses enabling technologies rather than a single shared dataset.",
+          "اندازه‌گیری اینترنت اشیا و ارتباطات، مشاهده فیزیکی را با خدمات پردازش یکپارچه می‌کنند. مرور فناوری توانمندساز را بررسی می‌کند، نه یک داده‌مجموعه مشترک."
+        ],
+        [
+          "Virtual models simulate or predict PV behavior. Comparing these expectations against sensors can reveal deviations, subject to model and measurement quality.",
+          "مدل مجازی رفتار خورشیدی را شبیه‌سازی یا پیش‌بینی می‌کند. مقایسه انتظار با حسگر می‌تواند انحراف را با توجه به کیفیت مدل و اندازه‌گیری آشکار کند."
+        ],
+        [
+          "Potential services include remote monitoring, diagnosis, predictive maintenance and optimization. The review does not calibrate a common fault-to-intervention decision model.",
+          "خدمات بالقوه شامل پایش دور، تشخیص، نگهداری پیش‌بین و بهینه‌سازی است. مرور یک مدل مشترک تصمیم از خطا تا مداخله را کالیبره نمی‌کند."
+        ]
+      ]
+    },
+    "charts": [],
+    "unavailable": [
+      "This review does not report a new, common controlled benchmark. Its conceptual comparisons and original source figures are retained below; no synthetic performance bars are created.",
+      "این مرور، آزمایش کنترل‌شده مشترک و جدیدی گزارش نمی‌کند. مقایسه‌های مفهومی و شکل‌های اصلی در ادامه حفظ شده‌اند؛ نمودار عملکرد ساختگی تولید نشده است."
+    ]
+  },
+  "article-19": {
+    "architecture": {
+      "pages": [
+        4,
+        5,
+        6,
+        10,
+        11,
+        13,
+        14
+      ],
+      "nodes": [
+        [
+          "Web of Science search",
+          "جست‌وجوی Web of Science"
+        ],
+        [
+          "Deduplicate & filter",
+          "حذف تکرار و پالایش"
+        ],
+        [
+          "Classify forecasting / LLM studies",
+          "طبقه‌بندی پیش‌بینی و مطالعات زبانی"
+        ],
+        [
+          "Agentic Twin synthesis",
+          "ترکیب مفهومی همزاد عاملی"
+        ]
+      ],
+      "note": [
+        "Review workflow and conceptual synthesis, not a newly tested controller.",
+        "گردش کار مرور و ترکیب مفهومی است؛ کنترل‌گر تازه‌آزموده‌شده نیست."
+      ],
+      "details": [
+        [
+          "Web of Science topic searches combine model-family and energy-system terms. The stated search targets 2021–2025 English articles and proceedings.",
+          "جست‌وجوی موضوعی Web of Science اصطلاح خانواده مدل و سامانه انرژی را ترکیب می‌کند. دامنه اعلام‌شده مقاله و کنفرانس انگلیسی ۲۰۲۱ تا ۲۰۲۵ است."
+        ],
+        [
+          "Deduplication and filtering reduce 8,550 raw records to 99 included papers. False positives about electrical transformers or model energy consumption are manually removed.",
+          "حذف تکرار و پالایش ۸۵۵۰ رکورد خام را به ۹۹ مقاله می‌رساند. موارد نامرتبط ترانسفورماتور برقی یا مصرف انرژی مدل دستی حذف می‌شوند."
+        ],
+        [
+          "Forecasting architectures and LLM applications are classified in separate tables. Metrics from different source studies do not form a common leaderboard.",
+          "معماری پیش‌بینی و کاربرد مدل زبانی در جدول‌های جدا طبقه‌بندی می‌شوند. متریک مطالعات مختلف یک رتبه‌بندی مشترک نمی‌سازد."
+        ],
+        [
+          "The review synthesizes implications for agentic Twins and energy applications. Its proposed design perspective is distinct from newly executed controller experiments.",
+          "مرور پیامدها را برای همزاد عاملی و کاربرد انرژی ترکیب می‌کند. دیدگاه طراحی پیشنهادی از آزمایش تازه اجراشده کنترل‌گر متمایز است."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Review selection flow",
+          "روند انتخاب منابع مرور"
+        ],
+        "unit": [
+          "records · not performance",
+          "رکورد · نه عملکرد"
+        ],
+        "rows": [
+          [
+            "Raw",
+            "خام",
+            8550
+          ],
+          [
+            "Unique",
+            "یکتا",
+            7270
+          ],
+          [
+            "Filtered",
+            "پالایش‌شده",
+            1492
+          ],
+          [
+            "Included",
+            "پذیرفته‌شده",
+            99
+          ]
+        ],
+        "pages": [
+          4,
+          5,
+          6
+        ],
+        "note": [
+          "Nested review stages, not experimental outcomes.",
+          "مراحل تو‌در‌توی مرور؛ نه نتایج آزمایش."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "distribution",
+        "value_unit": [
+          "count",
+          "تعداد"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "count",
+          "تعداد"
+        ]
+      }
+    ]
+  },
+  "article-20": {
+    "architecture": {
+      "pages": [
+        8,
+        11,
+        14,
+        18,
+        19,
+        23,
+        24,
+        25
+      ],
+      "nodes": [
+        [
+          "Perception & memory",
+          "ادراک و حافظه"
+        ],
+        [
+          "Reasoning & planning",
+          "استدلال و برنامه‌ریزی"
+        ],
+        [
+          "Tools / optimization / Twin tests",
+          "ابزار، بهینه‌سازی و آزمون همزاد"
+        ],
+        [
+          "Safety validation & action",
+          "اعتبارسنجی ایمنی و اجرا"
+        ]
+      ],
+      "note": [
+        "Runtime monitoring closes the conceptual loop; fast protection is separated from slower EMS and market decisions.",
+        "پایش اجرا حلقه مفهومی را می‌بندد؛ حفاظت سریع از تصمیم‌های کندتر انرژی و بازار جداست."
+      ],
+      "details": [
+        [
+          "Perception gathers system observations; memory retains context for subsequent decisions. This is a conceptual agent-loop component rather than a specified sensor contract.",
+          "ادراک مشاهده سامانه را جمع و حافظه بافت تصمیم بعدی را نگه می‌دارد. این جزء حلقه مفهومی عامل است، نه قرارداد مشخص حسگر."
+        ],
+        [
+          "Reasoning and planning organize objectives and possible actions. The review separates slow EMS and market decisions from fast protection and stability control.",
+          "استدلال و برنامه‌ریزی هدف و کنش ممکن را سازمان می‌دهند. مرور تصمیم کند مدیریت انرژی و بازار را از حفاظت و پایداری سریع جدا می‌کند."
+        ],
+        [
+          "Optimization, learned policies and Twin scenarios provide numerical support. LLMs are positioned as tool and human-interface orchestrators, not replacements for every solver.",
+          "بهینه‌سازی، سیاست آموخته و سناریوی همزاد پشتیبانی عددی می‌دهند. مدل زبانی هماهنگ‌کننده ابزار و رابط انسانی است، نه جایگزین همه حل‌گرها."
+        ],
+        [
+          "Simulation, validation, safety envelopes and runtime monitoring support supervised progression toward autonomy. The complete architecture has no new common benchmark outcome.",
+          "شبیه‌سازی، اعتبارسنجی، حدود ایمنی و پایش اجرا پیشرفت نظارت‌شده به خودکاری را پشتیبانی می‌کنند. کل معماری نتیجه معیار مشترک جدید ندارد."
+        ]
+      ]
+    },
+    "charts": [],
+    "unavailable": [
+      "This review does not report a new, common controlled benchmark. Its conceptual comparisons and original source figures are retained below; no synthetic performance bars are created.",
+      "این مرور، آزمایش کنترل‌شده مشترک و جدیدی گزارش نمی‌کند. مقایسه‌های مفهومی و شکل‌های اصلی در ادامه حفظ شده‌اند؛ نمودار عملکرد ساختگی تولید نشده است."
+    ]
+  },
+  "article-21": {
+    "architecture": {
+      "pages": [
+        1,
+        3,
+        7,
+        8
+      ],
+      "nodes": [
+        [
+          "Search AI / ML grid literature",
+          "جست‌وجوی ادبیات هوش مصنوعی شبکه"
+        ],
+        [
+          "Select in-depth studies",
+          "انتخاب مطالعات عمیق"
+        ],
+        [
+          "Map methods and applications",
+          "نگاشت روش‌ها و کاربردها"
+        ],
+        [
+          "Synthesize enabling paradigms",
+          "ترکیب فناوری‌های توانمندساز"
+        ]
+      ],
+      "note": [
+        "Review workflow: the 96-study synthesis and 123-reference bibliometric map are different sets.",
+        "گردش کار مرور: ترکیب ۹۶ مطالعه و نگاشت ۱۲۳ مرجع دو مجموعه متفاوت‌اند."
+      ],
+      "details": [
+        [
+          "The review searches AI/ML, grid and power-system terms, primarily in Scopus. The main publication window is 2020–2025.",
+          "مرور عمدتاً در Scopus اصطلاح هوش مصنوعی، شبکه و سامانه قدرت را جست‌وجو می‌کند. بازه اصلی انتشار ۲۰۲۰ تا ۲۰۲۵ است."
+        ],
+        [
+          "Eligibility produces 96 papers for deep synthesis. This count is distinct from the 123 references represented in the bibliometric map.",
+          "شرایط پذیرش ۹۶ مقاله برای ترکیب عمیق فراهم می‌کند. این شمار از ۱۲۳ مرجع نگاشت کتاب‌سنجی جداست."
+        ],
+        [
+          "Applications and algorithm families are organized through qualitative tables and a VOSviewer co-occurrence map. Different source metrics remain study-specific.",
+          "کاربرد و خانواده الگوریتم با جدول کیفی و نگاشت هم‌رخدادی VOSviewer سازمان می‌یابند. متریک منابع مختلف اختصاصی همان مطالعه می‌ماند."
+        ],
+        [
+          "The synthesis discusses enabling paradigms and research gaps. It does not provide a new equal-condition comparison of controllers.",
+          "ترکیب شواهد فناوری توانمندساز و شکاف پژوهش را بررسی می‌کند. مقایسه جدید کنترل‌گرها با شرایط برابر ارائه نمی‌شود."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Distinct review outputs",
+          "خروجی‌های متمایز مرور"
+        ],
+        "unit": [
+          "papers / references",
+          "مقاله یا مرجع"
+        ],
+        "rows": [
+          [
+            "Deep synthesis",
+            "ترکیب عمیق",
+            96
+          ],
+          [
+            "Bibliometric map",
+            "نگاشت کتاب‌سنجی",
+            123
+          ]
+        ],
+        "pages": [
+          5,
+          6,
+          8,
+          32
+        ],
+        "note": [
+          "Different sets, not sequential screening stages or a common denominator.",
+          "مجموعه‌های متفاوت؛ نه مراحل متوالی غربال یا مخرج مشترک."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "distribution",
+        "value_unit": [
+          "count",
+          "تعداد"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "count",
+          "تعداد"
+        ]
+      }
+    ]
+  },
+  "article-22": {
+    "architecture": {
+      "pages": [
+        6,
+        10,
+        11,
+        15
+      ],
+      "nodes": [
+        [
+          "Challenge datasets & phases",
+          "داده‌ها و مراحل رقابت"
+        ],
+        [
+          "Participant control policies",
+          "سیاست‌های کنترلی شرکت‌کنندگان"
+        ],
+        [
+          "CityLearn evaluation",
+          "ارزیابی CityLearn"
+        ],
+        [
+          "Cost / carbon / grid score",
+          "امتیاز هزینه، کربن و شبکه"
+        ]
+      ],
+      "note": [
+        "Competition outcomes are not an equal-compute controlled comparison of algorithms.",
+        "نتایج رقابت، مقایسه کنترل‌شده الگوریتم‌ها با محاسبات برابر نیست."
+      ],
+      "details": [
+        [
+          "The competition supplies phase-specific datasets and score functions. Participant and submission counts describe the competition population.",
+          "رقابت داده و تابع امتیاز مخصوص مراحل را فراهم می‌کند. تعداد شرکت‌کننده و ارسال، جمعیت رقابت را توصیف می‌کند."
+        ],
+        [
+          "Participants develop control policies, including advanced and adaptive control. Future load and PV information is used by four of the five leading solutions.",
+          "شرکت‌کنندگان سیاست کنترل، شامل کنترل پیشرفته و تطبیقی، توسعه می‌دهند. چهار روش از پنج روش برتر اطلاعات آینده بار و خورشیدی را در نظر می‌گیرند."
+        ],
+        [
+          "CityLearn evaluates submitted policies under the challenge protocol. Different participant compute and development effort prevent an equal-compute algorithm interpretation.",
+          "CityLearn سیاست ارسالی را با پروتکل رقابت ارزیابی می‌کند. تفاوت محاسبات و تلاش توسعه مانع تفسیر مقایسه الگوریتم با منابع برابر است."
+        ],
+        [
+          "Normalized cost, carbon and grid outcomes contribute to the overall score. Reported participant medians are aggregate statistics, not the performance of a specific named baseline.",
+          "هزینه، کربن و شاخص شبکه نرمال‌شده در امتیاز کل نقش دارند. میانه شرکت‌کنندگان آمار تجمیعی است، نه عملکرد خط‌مبنای مشخص."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Participant medians",
+          "میانه‌های شرکت‌کنندگان"
+        ],
+        "unit": [
+          "normalized score",
+          "امتیاز نرمال‌شده"
+        ],
+        "rows": [
+          [
+            "Cost C",
+            "هزینه C",
+            0.792
+          ],
+          [
+            "Carbon G",
+            "کربن G",
+            0.94
+          ],
+          [
+            "Grid D",
+            "شبکه D",
+            0.996
+          ],
+          [
+            "Overall",
+            "کل",
+            0.907
+          ]
+        ],
+        "pages": [
+          15
+        ],
+        "note": [
+          "Aggregate competition metrics; not scores of one named controller.",
+          "متریک‌های تجمیعی رقابت؛ نه امتیاز یک کنترل‌گر مشخص."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "metrics",
+        "value_unit": [
+          "score",
+          "امتیاز"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "score",
+          "امتیاز"
+        ]
+      }
+    ]
+  },
+  "article-23": {
+    "architecture": {
+      "pages": [
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "nodes": [
+        [
+          "Energy assets & sensors",
+          "تجهیزات انرژی و حسگرها"
+        ],
+        [
+          "Communication / data layer",
+          "لایه ارتباط و داده"
+        ],
+        [
+          "Digital models & analytics",
+          "مدل دیجیتال و تحلیل"
+        ],
+        [
+          "Diagnosis / maintenance / optimization",
+          "تشخیص، نگهداری و بهینه‌سازی"
+        ]
+      ],
+      "note": [
+        "Layered conceptual synthesis across energy types and lifecycle stages; no shared new controller experiment.",
+        "ترکیب مفهومی لایه‌ای در انواع انرژی و چرخه عمر؛ فاقد آزمایش مشترک کنترل‌گر جدید."
+      ],
+      "details": [
+        [
+          "Physical renewable-energy assets and sensors supply observations across energy types and lifecycle stages. The review spans multiple source case studies.",
+          "تجهیزات انرژی تجدیدپذیر و حسگرها در انواع انرژی و مراحل عمر مشاهده می‌دهند. مرور چندین مطالعه موردی را پوشش می‌دهد."
+        ],
+        [
+          "Communication and data layers connect measurements to digital services, supported by IoT and cloud/edge infrastructure.",
+          "لایه ارتباط و داده، اندازه‌گیری را با پشتیبانی اینترنت اشیا و زیرساخت ابر و لبه به خدمات دیجیتال وصل می‌کند."
+        ],
+        [
+          "Digital models and analytics represent behavior and extract information. Listed equations illustrate model families, not one newly calibrated shared model.",
+          "مدل دیجیتال و تحلیل رفتار را نمایش و اطلاعات را استخراج می‌کنند. معادلات، خانواده مدل را نشان می‌دهند، نه یک مدل مشترک تازه‌کالیبره‌شده."
+        ],
+        [
+          "Monitoring, diagnosis, predictive maintenance and optimization are organized as potential functional roles. Headline gains remain secondary source-case claims.",
+          "پایش، تشخیص، نگهداری پیش‌بین و بهینه‌سازی نقش‌های کارکردی بالقوه‌اند. بهبودهای عنوان‌شده ادعای ثانویه مطالعات منبع باقی می‌مانند."
+        ]
+      ]
+    },
+    "charts": [],
+    "unavailable": [
+      "This review does not report a new, common controlled benchmark. Its conceptual comparisons and original source figures are retained below; no synthetic performance bars are created.",
+      "این مرور، آزمایش کنترل‌شده مشترک و جدیدی گزارش نمی‌کند. مقایسه‌های مفهومی و شکل‌های اصلی در ادامه حفظ شده‌اند؛ نمودار عملکرد ساختگی تولید نشده است."
+    ]
+  },
+  "article-24": {
+    "architecture": {
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "nodes": [
+        [
+          "Building fields + grouped splits",
+          "ویژگی ساختمان و تقسیم گروهی"
+        ],
+        [
+          "Optional five-neighbor retrieval",
+          "بازیابی اختیاری پنج همسایه"
+        ],
+        [
+          "Jev / LLM / local baselines",
+          "Jev، مدل زبانی و خط‌مبناهای محلی"
+        ],
+        [
+          "19 probabilities → scoring",
+          "۱۹ احتمال و امتیازدهی"
+        ]
+      ],
+      "note": [
+        "The common pretrained-model comparison uses 200 buildings; larger local-baseline tests are separate.",
+        "مقایسه مشترک مدل‌های پیش‌آموخته روی ۲۰۰ ساختمان است؛ آزمون بزرگ‌تر خط‌مبناهای محلی جداست."
+      ],
+      "details": [
+        [
+          "Latest labeled audit submissions produce building-level samples. Grouped, type-stratified splits keep buildings separate; recommendation and saving fields are excluded from inputs.",
+          "آخرین گزارش برچسب‌دار نمونه سطح ساختمان می‌سازد. تقسیم گروهی و نوع‌لایه‌بندی‌شده ساختمان‌ها را جدا و فیلد توصیه و صرفه‌جویی را از ورودی حذف می‌کند."
+        ],
+        [
+          "Optional retrieval supplies the same five nearest training buildings to pretrained arms and neighbor voting. Retrieval-on and retrieval-off conditions must remain distinct.",
+          "بازیابی اختیاری همان پنج ساختمان نزدیک آموزش را به مدل پیش‌آموخته و رأی همسایه می‌دهد. شرایط با بازیابی و بدون آن باید جدا بمانند."
+        ],
+        [
+          "Jev returns category probabilities; LLMs emit validated JSON probabilities with bounded resends. XGBoost and neighbor/prevalence baselines offer local comparisons.",
+          "Jev احتمال دسته می‌دهد؛ مدل زبانی احتمال JSON اعتبارسنجی‌شده با ارسال مجدد محدود تولید می‌کند. XGBoost و همسایه و فراوانی، خط‌مبنای محلی‌اند."
+        ],
+        [
+          "Nineteen binary recommendation categories are scored with probabilistic metrics. The common 200-building comparison is separate from the larger 1,460-building local evaluation.",
+          "۱۹ دسته دودویی توصیه با معیار احتمالاتی امتیاز می‌گیرند. مقایسه مشترک ۲۰۰ساختمانی از ارزیابی محلی بزرگ‌تر ۱۴۶۰ساختمانی جداست."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Common-set Brier · no retrieval",
+          "امتیاز Brier مجموعه مشترک · بدون بازیابی"
+        ],
+        "unit": [
+          "Brier · lower is better",
+          "Brier · کمتر بهتر"
+        ],
+        "rows": [
+          [
+            "Jev",
+            "Jev",
+            0.1546
+          ],
+          [
+            "Claude",
+            "Claude",
+            0.1327
+          ],
+          [
+            "GPT",
+            "GPT",
+            0.1466
+          ]
+        ],
+        "pages": [
+          7,
+          16
+        ],
+        "note": [
+          "Common comparison of 200 buildings.",
+          "مقایسه مشترک ۲۰۰ ساختمان."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "Brier",
+          "Brier"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "Brier",
+          "Brier"
+        ],
+        "meaning": [
+          "Mean squared error of predicted probabilities against binary labels. Smaller values indicate more accurate probability predictions.",
+          "میانگین مربع اختلاف احتمال پیش‌بینی‌شده و برچسب دودویی؛ مقدار کمتر یعنی پیش‌بینی احتمالاتی دقیق‌تر."
+        ]
+      },
+      {
+        "title": [
+          "Common-set Brier · retrieval context",
+          "Brier مجموعه مشترک · بافت بازیابی"
+        ],
+        "unit": [
+          "Brier · lower is better",
+          "Brier · کمتر بهتر"
+        ],
+        "rows": [
+          [
+            "Jev + retrieval",
+            "Jev با بازیابی",
+            0.1066
+          ],
+          [
+            "XGBoost",
+            "XGBoost",
+            0.0899
+          ]
+        ],
+        "pages": [
+          7,
+          16
+        ],
+        "note": [
+          "XGBoost is a local supervised baseline, not a retrieval-augmented LLM.",
+          "XGBoost خط‌مبنای محلی نظارت‌شده است؛ مدل زبانی دارای بازیابی نیست."
+        ],
+        "direction": "lower",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "Brier",
+          "Brier"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "Brier",
+          "Brier"
+        ],
+        "meaning": [
+          "Mean squared error of predicted probabilities against binary labels. Smaller values indicate more accurate probability predictions.",
+          "میانگین مربع اختلاف احتمال پیش‌بینی‌شده و برچسب دودویی؛ مقدار کمتر یعنی پیش‌بینی احتمالاتی دقیق‌تر."
+        ]
+      }
+    ]
+  },
+  "article-25": {
+    "architecture": {
+      "pages": [
+        3,
+        4,
+        5,
+        9,
+        16,
+        18
+      ],
+      "nodes": [
+        [
+          "Harness state + typed decisions",
+          "حالت هارنس و تصمیم نوع‌دار"
+        ],
+        [
+          "Shadow calibration",
+          "کالیبراسیون سایه"
+        ],
+        [
+          "Decision-specific threshold gate",
+          "دروازه آستانه اختصاصی تصمیم"
+        ],
+        [
+          "Accept choice / defer to LLM",
+          "پذیرش انتخاب یا ارجاع به مدل زبانی"
+        ]
+      ],
+      "note": [
+        "Eight replacement points and five integration modes; free-text generation remains generative.",
+        "هشت نقطه جایگزینی و پنج شیوه ادغام؛ تولید متن آزاد همچنان بر عهده مدل مولد است."
+      ],
+      "details": [
+        [
+          "Typed interfaces expose tool, argument, action, memory, reflection, stop and routing decisions. Bounded selection is separate from unrestricted text generation.",
+          "رابط نوع‌دار تصمیم ابزار، آرگومان، کنش، حافظه، بازاندیشی، توقف و مسیریابی را آشکار می‌کند. انتخاب محدود از تولید متن آزاد جداست."
+        ],
+        [
+          "Shadow runs on calibration tasks estimate advantage in confidence bins. Decision-specific thresholds are fitted under the paper’s stated assumptions.",
+          "اجرای سایه روی وظیفه کالیبراسیون، مزیت را در بازه اطمینان تخمین می‌زند. آستانه اختصاصی تصمیم با فرض‌های مقاله تنظیم می‌شود."
+        ],
+        [
+          "A cascade accepts the top option only above its fitted threshold; otherwise it defers. Different integration modes include replacement, assistance, guarding and triggering.",
+          "آبشار فقط بالاتر از آستانه تنظیم‌شده گزینه نخست را می‌پذیرد؛ در غیر این صورت ارجاع می‌دهد. شیوه‌ها شامل جایگزینی، کمک، نگهبانی و تحریک‌اند."
+        ],
+        [
+          "Accepted choices rejoin the harness; rejected choices use the original LLM path. Adapter failure also returns to the original harness and is not a security boundary.",
+          "انتخاب پذیرفته‌شده به هارنس برمی‌گردد؛ انتخاب ردشده از مسیر اصلی مدل زبانی استفاده می‌کند. شکست آداپتور نیز به مسیر اصلی بازمی‌گردد و مرز امنیتی نیست."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Reported cost savings · different integrations",
+          "صرفه‌جویی هزینه · ادغام‌های متفاوت"
+        ],
+        "unit": [
+          "%",
+          "درصد"
+        ],
+        "rows": [
+          [
+            "Jev + Flash fitted cascade",
+            "آبشار تنظیم‌شده Jev و Flash",
+            14.2
+          ],
+          [
+            "Trained Stage-2 4B replacement",
+            "جایگزین آموزش‌دیده مرحله دوم 4B",
+            81.1
+          ]
+        ],
+        "pages": [
+          6,
+          7,
+          8,
+          40,
+          41
+        ],
+        "note": [
+          "Single cascade preserves outcomes on 500 tasks; selected Jev combination later fails non-inferiority. Stage-2 replacement passes. Different configurations, not interchangeable guarantees.",
+          "آبشار منفرد روی ۵۰۰ وظیفه خروجی را حفظ می‌کند؛ ترکیب منتخب Jev بعداً عدم‌کهتری را رد می‌کند. جایگزین مرحله دوم قبول می‌شود. پیکربندی‌ها متفاوت‌اند."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "metrics",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      }
+    ]
+  },
+  "article-26": {
+    "architecture": {
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "nodes": [
+        [
+          "Observable state + typed actions",
+          "حالت مشاهده‌پذیر و کنش نوع‌دار"
+        ],
+        [
+          "Jev choice + confidence",
+          "انتخاب Jev و اطمینان"
+        ],
+        [
+          "Threshold + executability gate",
+          "آستانه و بررسی قابلیت اجرا"
+        ],
+        [
+          "Execute / strong-LLM fallback",
+          "اجرا یا ارجاع به مدل قوی"
+        ]
+      ],
+      "note": [
+        "A cheap generative executor supplies external-task arguments and text; bounded choice is separate from generation.",
+        "مجری مولد ارزان آرگومان و متن وظایف خارجی را می‌سازد؛ انتخاب محدود از تولید جداست."
+      ],
+      "details": [
+        [
+          "At each step, Jev receives only observable state and a typed set of available actions. Hidden evaluator labels are not a decision input.",
+          "در هر گام Jev فقط حالت مشاهده‌پذیر و مجموعه نوع‌دار کنش موجود را می‌گیرد. برچسب پنهان ارزیاب ورودی تصمیم نیست."
+        ],
+        [
+          "Jev returns a discrete choice and confidence. It does not generate free-form arguments or response text.",
+          "Jev انتخاب گسسته و اطمینان برمی‌گرداند. آرگومان آزاد یا متن پاسخ تولید نمی‌کند."
+        ],
+        [
+          "The gate checks both confidence against τ and executability. Failing either condition sends the step to a stronger LLM.",
+          "دروازه هم اطمینان نسبت به τ و هم قابلیت اجرا را بررسی می‌کند. شکست هر شرط، گام را به مدل قوی‌تر می‌فرستد."
+        ],
+        [
+          "Accepted bounded actions execute directly; external tasks still need a cheap generative executor. Reported success and complete cost must be read together.",
+          "کنش محدود پذیرفته‌شده مستقیم اجرا می‌شود؛ وظیفه خارجی همچنان مجری مولد ارزان می‌خواهد. موفقیت و هزینه کامل باید با هم خوانده شوند."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "External τ² success",
+          "موفقیت در آزمون خارجی τ²"
+        ],
+        "unit": [
+          "success fraction",
+          "نسبت موفقیت"
+        ],
+        "rows": [
+          [
+            "REFLEX",
+            "REFLEX",
+            0.85
+          ],
+          [
+            "Strong-only",
+            "فقط مدل قوی",
+            0.9
+          ]
+        ],
+        "pages": [
+          7,
+          18
+        ],
+        "note": [
+          "Success difference remains unresolved; per-episode cost is reported 3.7× lower, not necessarily cost per success.",
+          "اختلاف موفقیت نامعین است؛ هزینه هر اپیزود ۳٫۷ برابر کمتر گزارش شده، نه لزوماً هزینه هر موفقیت."
+        ],
+        "direction": "higher",
+        "reference": 1,
+        "kind": "comparison",
+        "value_unit": [
+          "ratio",
+          "نسبت"
+        ],
+        "axis_max": 1,
+        "delta_unit": [
+          "ratio",
+          "نسبت"
+        ]
+      }
+    ]
+  },
+  "article-27": {
+    "architecture": {
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        12,
+        13,
+        15
+      ],
+      "nodes": [
+        [
+          "Frozen states / questions",
+          "حالت‌ها و پرسش‌های ثابت"
+        ],
+        [
+          "Choice / Score / Noul",
+          "انتخاب، امتیاز و احتمال دودویی"
+        ],
+        [
+          "Matched single-pass competitors",
+          "رقبای هم‌تراز تک‌گذری"
+        ],
+        [
+          "Dataset-specific evaluation",
+          "ارزیابی اختصاصی هر داده‌مجموعه"
+        ]
+      ],
+      "note": [
+        "LLM comparisons use option logits without thinking or generation; sequential-agent results are separate.",
+        "مقایسه زبانی با لاجیت گزینه‌ها بدون تفکر یا تولید انجام می‌شود؛ نتایج عامل ترتیبی جداست."
+      ],
+      "details": [
+        [
+          "A frozen template defines shared state and questions per dataset, after pilots on non-evaluation examples. No in-context examples are used in the main protocol.",
+          "قالب ثابت هر داده‌مجموعه پس از پایلوت خارج از ارزیابی، حالت و پرسش مشترک را تعریف می‌کند. در پروتکل اصلی نمونه درون‌بافتی استفاده نمی‌شود."
+        ],
+        [
+          "Choice returns option probabilities; Score returns a rubric distribution and weighted score; Noul returns a binary probability. These interfaces solve different output contracts.",
+          "Choice احتمال گزینه، Score توزیع سطح معیار و امتیاز وزن‌دار و Noul احتمال دودویی می‌دهد. این رابط‌ها قرارداد خروجی متفاوت دارند."
+        ],
+        [
+          "Qwen and Gemma competitors use exact option-code logits in one pass, without thinking or text generation. This is not unrestricted LLM reasoning performance.",
+          "رقبای Qwen و Gemma در یک گذر از لاجیت کد دقیق گزینه، بدون تفکر یا تولید متن استفاده می‌کنند. این عملکرد استدلال نامحدود مدل زبانی نیست."
+        ],
+        [
+          "Accuracy, F1, AUPRC, balanced accuracy and correlation are kept dataset-specific. Separate sequential-agent tests expose repeated steps and delivered-success limitations.",
+          "دقت، F1، AUPRC، دقت متوازن و همبستگی اختصاصی داده‌مجموعه می‌مانند. آزمون عامل ترتیبی جدا محدودیت گام تکراری و موفقیت تحویل‌شده را نشان می‌دهد."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "ALFWorld sequential endpoints",
+          "معیارهای ترتیبی ALFWorld"
+        ],
+        "unit": [
+          "% · distinct denominators",
+          "درصد · مخرج‌های متفاوت"
+        ],
+        "rows": [
+          [
+            "Success",
+            "موفقیت",
+            35.1
+          ],
+          [
+            "Repeated steps",
+            "گام تکراری",
+            44.7
+          ]
+        ],
+        "pages": [
+          12,
+          13,
+          15
+        ],
+        "note": [
+          "Success and repeated-step fractions measure different outcomes; they do not sum to 100%.",
+          "نسبت موفقیت و گام تکراری دو خروجی متفاوت‌اند؛ مجموع آن‌ها ۱۰۰٪ نیست."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "metrics",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      }
+    ]
+  },
+  "article-28": {
+    "architecture": {
+      "pages": [
+        1,
+        2,
+        3,
+        9,
+        10
+      ],
+      "nodes": [
+        [
+          "Shared states & questions",
+          "حالت‌ها و پرسش‌های مشترک"
+        ],
+        [
+          "LAYA / Jev decision endpoints",
+          "رابط تصمیم LAYA و Jev"
+        ],
+        [
+          "Calibration / controls / held-out tests",
+          "کالیبراسیون، کنترل و آزمون کنارگذاشته"
+        ],
+        [
+          "Audit full-system value",
+          "ممیزی ارزش کل سامانه"
+        ]
+      ],
+      "note": [
+        "Confidence scales and overlapping case sets require separate accounting; DeepSeek is a control reference.",
+        "مقیاس اطمینان و هم‌پوشانی موارد نیازمند حسابداری جداست؛ DeepSeek مرجع کنترل است."
+      ],
+      "details": [
+        [
+          "LAYA and Jev receive byte-identical states and question objects. A separate generative control necessarily uses different prompt packaging.",
+          "LAYA و Jev حالت و شیء پرسش بایت‌به‌بایت یکسان می‌گیرند. کنترل مولد جدا ناگزیر بسته‌بندی پرامپت متفاوت دارد."
+        ],
+        [
+          "Choice confidence is maximum option probability; binary confidence is max(p,1−p). LAYA’s entropy confidence has a different scale and is not substituted.",
+          "اطمینان انتخاب، بیشینه احتمال گزینه و اطمینان دودویی max(p,1−p) است. اطمینان آنتروپی LAYA مقیاس متفاوت دارد و جایگزین نمی‌شود."
+        ],
+        [
+          "Calibration and held-out controls test threshold reliability across routing, tool, RAG and safety tracks. Overlapping case constructions must not be counted as independent samples.",
+          "کالیبراسیون و کنترل کنارگذاشته، اعتبار آستانه را در مسیریابی، ابزار، RAG و ایمنی می‌سنجند. ساختارهای هم‌پوشان نباید نمونه مستقل شمرده شوند."
+        ],
+        [
+          "The audit separates local decision accuracy from complete-system value. Corrected safety savings replace a retired headline claim, and nominal risk targets can fail on held-out data.",
+          "ممیزی دقت تصمیم محلی را از ارزش کل سامانه جدا می‌کند. صرفه‌جویی تصحیح‌شده جای ادعای کنارگذاشته را می‌گیرد و هدف اسمی ریسک ممکن است در آزمون شکست بخورد."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "Safety savings accounting correction",
+          "تصحیح حسابداری صرفه‌جویی ایمنی"
+        ],
+        "unit": [
+          "%",
+          "درصد"
+        ],
+        "rows": [
+          [
+            "Retired claim",
+            "ادعای کنارگذاشته‌شده",
+            23.9
+          ],
+          [
+            "Corrected accounting",
+            "حسابداری تصحیح‌شده",
+            4.3
+          ]
+        ],
+        "pages": [
+          3,
+          4,
+          6
+        ],
+        "note": [
+          "The 23.9% claim is retired; this chart visualizes the correction, not two valid competing estimates.",
+          "ادعای ۲۳٫۹٪ کنار گذاشته شده؛ نمودار تصحیح را نشان می‌دهد، نه دو برآورد معتبر رقیب."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "distribution",
+        "value_unit": [
+          "%",
+          "٪"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      }
+    ]
+  },
+  "article-29": {
+    "architecture": {
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "nodes": [
+        [
+          "Text observations + admissible actions",
+          "مشاهده متنی و کنش مجاز"
+        ],
+        [
+          "Original / Jev / LLM-Choice integration",
+          "ادغام اصلی، Jev یا انتخاب زبانی"
+        ],
+        [
+          "Agent execution & recovery",
+          "اجرا و بازیابی عامل"
+        ],
+        [
+          "Delivered success / cost / time",
+          "موفقیت تحویل‌شده، هزینه و زمان"
+        ]
+      ],
+      "note": [
+        "Budgets match within each family; FastAgent batching differs, so B–J measures the integration as a whole.",
+        "بودجه درون هر خانواده برابر است؛ دسته‌بندی فراخوانی FastAgent متفاوت است و B–J کل ادغام را می‌سنجد."
+      ],
+      "details": [
+        [
+          "ALFWorld and AndroidWorld supply text-only observations and fixed task sets. Runs repeat within each agent family under matched family-specific budgets.",
+          "ALFWorld و AndroidWorld مشاهده متنی و وظیفه ثابت می‌دهند. اجرا درون هر خانواده عامل با بودجه خاص همان خانواده تکرار می‌شود."
+        ],
+        [
+          "Original, Jev and ALFWorld-only LLM-Choice arms separate model replacement from selection-interface changes. Auxiliary generation/reflection remains generative.",
+          "نسخه اصلی، Jev و LLM-Choice مخصوص ALFWorld تغییر مدل را از تغییر رابط انتخاب تفکیک می‌کنند. تولید کمکی و بازاندیشی همچنان مولد است."
+        ],
+        [
+          "Selected commands or UI actions drive the agent environment. Recovery behavior and FastAgent’s differing batching can alter complete trajectories.",
+          "فرمان یا کنش رابط منتخب محیط عامل را پیش می‌برد. رفتار بازیابی و دسته‌بندی متفاوت FastAgent می‌تواند کل مسیر را تغییر دهد."
+        ],
+        [
+          "Evaluation reports delivered success, cost per success and time per success with paired uncertainty. Cheaper individual decisions need not reduce the cost of a completed task.",
+          "ارزیابی موفقیت تحویل‌شده، هزینه و زمان هر موفقیت را با عدم‌قطعیت زوجی گزارش می‌کند. تصمیم منفرد ارزان‌تر لزوماً هزینه وظیفه تکمیل‌شده را کم نمی‌کند."
+        ]
+      ]
+    },
+    "charts": [
+      {
+        "title": [
+          "T3A cost per delivered success",
+          "هزینه هر موفقیت تحویل‌شده T3A"
+        ],
+        "unit": [
+          "mUSD / success",
+          "میلی‌دلار به‌ازای موفقیت"
+        ],
+        "rows": [
+          [
+            "Original",
+            "اصلی",
+            68.7
+          ],
+          [
+            "Jev integration",
+            "ادغام Jev",
+            73.97
+          ]
+        ],
+        "pages": [
+          6,
+          7,
+          14
+        ],
+        "note": [
+          "Paired-difference interval spans zero; the increase is not established as statistically conclusive.",
+          "فاصله اختلاف زوجی شامل صفر است؛ افزایش از نظر آماری قطعی اثبات نشده است."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "mUSD / success",
+          "میلی‌دلار/موفقیت"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "mUSD / success",
+          "میلی‌دلار/موفقیت"
+        ],
+        "meaning": [
+          "Total accounted cost divided by delivered successes. Cheaper individual decisions can still increase this value if more tasks fail.",
+          "هزینه کل حساب‌شده تقسیم بر موفقیت‌های تحویل‌شده؛ اگر وظایف بیشتری شکست بخورند، تصمیم ارزان‌تر هم می‌تواند این مقدار را افزایش دهد."
+        ]
+      },
+      {
+        "title": [
+          "FastAgent time per success",
+          "زمان هر موفقیت FastAgent"
+        ],
+        "unit": [
+          "seconds / success",
+          "ثانیه به‌ازای موفقیت"
+        ],
+        "rows": [
+          [
+            "Original",
+            "اصلی",
+            239.4
+          ],
+          [
+            "Jev integration",
+            "ادغام Jev",
+            377.8
+          ]
+        ],
+        "pages": [
+          6,
+          7,
+          14
+        ],
+        "note": [
+          "Positive paired-difference interval; integration changes also include tool batching.",
+          "فاصله اختلاف زوجی مثبت؛ تغییر ادغام شامل دسته‌بندی فراخوانی ابزار نیز هست."
+        ],
+        "direction": "lower",
+        "reference": 0,
+        "kind": "comparison",
+        "value_unit": [
+          "s / success",
+          "ثانیه/موفقیت"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "s / success",
+          "ثانیه/موفقیت"
+        ],
+        "meaning": [
+          "Total accounted time divided by successful tasks. Includes the impact of failures and recovery on delivered outcomes.",
+          "زمان کل حساب‌شده تقسیم بر وظایف موفق؛ اثر شکست و بازیابی بر خروجی تحویل‌شده را هم منعکس می‌کند."
+        ]
+      },
+      {
+        "title": [
+          "Delivered-success loss",
+          "کاهش موفقیت تحویل‌شده"
+        ],
+        "unit": [
+          "percentage points",
+          "واحد درصد"
+        ],
+        "rows": [
+          [
+            "T3A",
+            "T3A",
+            13.22
+          ],
+          [
+            "FastAgent",
+            "FastAgent",
+            18.1
+          ]
+        ],
+        "pages": [
+          4,
+          14
+        ],
+        "note": [
+          "Loss from original to Jev integration; not relative percentage reductions.",
+          "کاهش از نسخه اصلی به ادغام Jev؛ نه درصد کاهش نسبی."
+        ],
+        "direction": null,
+        "reference": null,
+        "kind": "metrics",
+        "value_unit": [
+          "pp",
+          "واحد درصد"
+        ],
+        "axis_max": null,
+        "delta_unit": [
+          "pp",
+          "واحد درصد"
+        ]
+      }
+    ]
+  }
+}

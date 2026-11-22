@@ -143,4 +143,6 @@ exec(compile((ROOT/'agent/lib/literature/build_huang_report.py').read_text(encod
 
 exec(compile((ROOT/'agent/lib/literature/render_literature_analyses.py').read_text(encoding='utf-8'), 'render_literature_analyses.py', 'exec'), globals())
 
+exec(compile((ROOT/'agent/lib/literature/render_analysis_visuals.py').read_text(encoding='utf-8'), 'render_analysis_visuals.py', 'exec'), globals())
+
 publish_literature_metadata()
