@@ -1,6 +1,6 @@
 # P0.5 — Hypotheses and evaluation
 
-Version: 1.1 — agreed evaluation design with model-comparison clarification, 2026-11-17.
+Version: 1.2 — revised RQ1–RQ5 and selected Jev decision points, 2026-11-20.
 Status: P0.5 complete; P0 design complete. Numeric protocol must be frozen before evaluation.
 
 Builds on the [research scope](RESEARCH_SPECIFICATION.md),
@@ -24,6 +24,23 @@ not literature findings or demonstrated improvements.
 | P05-D009 | Require frozen reproducibility manifests and complete run/approval logs. | Record failures, retries and human-response delays. Later tuning creates a new study version; simulated responses require an explicit policy. |
 | P05-D010 | Confirm the consolidated hypotheses, endpoint formulas, statistical plan and reproducibility/realization gates; complete P0 design. | P0.5 is complete as a design task. Numerical manifests, source-specific fidelity, schemas and simulator validation remain required before evaluation. Next implementation task: P1.4. |
 | P05-D011 | Compare alternative language-model backbones, including Gemini, GPT and Qwen families, and optional Jev substitutions in specified modules after the core works; preserve the overall workflow, memory policy and output contract. | Evaluate quality, recovery, cost and latency together. Exact model versions, replacement points and budgets must be frozen later; this does not authorize arbitrary architecture changes or claim identical generated outputs. |
+
+## Revision of 2026-11-20
+
+P05-D012: the researcher accepted D1 workflow routing, D2 diagnostic-tool choice
+and D5 intervention selection as separate Jev studies in LLM-only, Replace and
+calibrated Cascade modes, followed by a frozen selected combination on held-out
+episodes. D3/D4/D6 are not replaced in the initial study. The causal core precedes
+this supplementary study. Probe execution is accepted in principle within the
+simulator; numeric bounded-policy validation remains required.
+
+The [revised English questions and hypotheses](../proposals/RESEARCH_REVISIONS_EN.md)
+and [mathematical scoring/statistical protocol](METRICS_PROTOCOL.md) specify the
+current five-question mapping. H1 is full versus diagnosis-free recovery; H2a/b
+are SCM versus rule/Bayesian diagnosis; H3 is Twin ranking; H4 is probing; H5 is
+Jev non-inferiority plus cost superiority. The earlier single-action H4 becomes
+supplementary H-S1. Numeric manifests and statistical implementation remain gates.
+Benchmark construction is specified in [BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md).
 
 ## Agreed evaluation plan
 
@@ -74,9 +91,11 @@ are confirmed below; additional paper-derived HEMS reproductions remain candidat
 | ID | Testable direction, not a claimed result | Controlled comparison |
 | --- | --- | --- |
 | H1, primary | Full system has higher verified recovery success rate | Full system versus diagnosis-free LLM replanning |
-| H2 | Twin-tested selection improves intervention outcomes | Full system versus removal of hypothetical Twin intervention ranking |
-| H3 | Selective probing improves recovery/diagnosis, with probe overhead reported as a separate tradeoff | Probing-enabled versus passive-only, after bounded policy approval |
-| H4 | Conditional multi-step plans improve recovery | Same controller/evidence with plan restricted to a single action |
+| H2a/H2b | Dynamic SCM improves verified recovery over each diagnostic alternative | Matched rule-based / Bayesian diagnostic substitutions |
+| H3 | Twin-rollout ranking improves verified recovery; finite-candidate regret is secondary | Full versus no hypothetical Twin ranking |
+| H4 | Selective probing improves recovery on a fixed probe-eligible cohort | Active versus passive-only; diagnostic outcomes and probe burden secondary |
+| H5, supplementary | Jev retains recovery within a frozen margin while reducing inference cost | D1/D2/D5 LLM-only versus Replace/Cascade separately, then frozen combination |
+| H-S1, supplementary | Conditional multi-step plans improve recovery | Same controller with plans restricted to a single action |
 
 Removing Twin intervention ranking does not remove the optimizer's predictive
 model or actual outcome measurements. Removing the SCM must not retain its
@@ -158,7 +177,7 @@ development pilot to set repeat counts and a practically meaningful target effec
 do not invent a numerical improvement claim in advance of that design work.
 
 Choose the exact interval/test implementation before final evaluation. Treat H1
-as the primary comparison; H2–H4 are secondary contribution tests. Declare
+as the primary comparison; H2a/H2b, H3 and H4 are secondary contribution tests; H5 and H-S1 are supplementary. Declare
 multiplicity handling for confirmatory secondary tests and label exploratory
 analyses. Record stochastic LLM settings and repeated-run seeds; determinism of
 the simulator does not guarantee identical external-model responses.
@@ -284,7 +303,7 @@ tolerances and exact inference implementation must be frozen before evaluation.
   Record actual spending only with applicable provider/tariff provenance.
 
 For pooled comparisons, freeze family/severity weights; also show stratified
-results. H1 is the primary confirmatory contrast; H2–H4 are secondary. Fix the
+results. H1 is the primary confirmatory contrast; H2a/H2b, H3 and H4 are secondary; H5 and H-S1 are supplementary. Fix the
 interval estimator, dependence grouping and multiplicity rule before final runs.
 
 ## Mandatory realization gates after design approval

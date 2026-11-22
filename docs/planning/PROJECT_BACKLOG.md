@@ -18,7 +18,25 @@ The [interactive literature library](../site/literature/index.html) now contains
 
 **Next task: P2.2 — implement and validate preference-drift scenarios.**
 
-P1.4–P1.9 and P2.1 have saved validation evidence in the decision log below.
+P1.4 completed on 2026-11-21: original annual sizing reproduced with 22/22 exact comparisons and 9/9 seasonal/reset rating checks. See [sizing validation](../../reports/setup/annual_sizing_validation.md). P1.5 completed on 2026-11-21: 11/11 checks passed, covering all annual input rows and nine simulator policy/window runs. See [EV/tariff validation](../../reports/setup/ev_tariff_validation.md). Dataset-label boundaries are verified; civil-clock mapping and full-year closed-loop feasibility are not claimed.
+
+P1.6 completed on 2026-11-21: [episode contract validation](../../reports/setup/episode_contract_validation.md), 12/12 cases, 24 episodes and 840 transitions. First LSTM prediction is at local step 13; HVAC action control begins at 14. All exposed channels mapped, reset replay exact, and no observation-bound violations in the tested windows.
+
+## Research revision agreed on 2026-11-20
+
+The researcher approved separate D1 (workflow routing), D2 (diagnostic-tool choice)
+and D5 (intervention choice) studies using LLM-only, Jev Replace and calibrated
+Jev Cascade, followed by a frozen selected combination on held-out episodes.
+D3/D4/D6 remain unchanged in the initial Jev study. This follows the working core.
+The current RQ1–RQ5 numbering supersedes the earlier H2–H4 mapping; single-action
+and topology studies remain supplementary. No implementation task is completed
+by this scope revision, and the next simulator task remains P1.4.
+
+Design artifacts: [English proposal sections](../proposals/RESEARCH_REVISIONS_EN.md),
+[formula protocol](../research/METRICS_PROTOCOL.md),
+[benchmark design and source audit](../research/BENCHMARK_DESIGN.md),
+[architecture](../research/ARCHITECTURE_REVIEW.md), and
+[platform requirements](../research/PLATFORM_SPECIFICATION.md).
 
 ## Completion rule
 
@@ -71,6 +89,12 @@ Deliverable: reproducible, validated simulation foundation.
 - [ ] P2.7 Implement simultaneous and cascading degradation scenarios.
 - [ ] P2.8 Define and enforce limited-observability conditions.
 - [ ] P2.9 Isolate hidden ground truth and establish paired counterfactual evaluation.
+- [ ] P2.10 Complete benchmark artifact/license and novelty-overlap audit, including HomeBench, preference-to-constraint data, PersonalHomeBench, SmartBench, Trail/Trek, LBNL FDD and energy-scheduling resources; retain a versioned coverage matrix.
+- [ ] P2.11 Implement executable episode/input, private evaluator and run-result schemas; use request_feasibility with feasible/infeasible/undetermined evidence and separate recovery_eligibility; keep selected interventions and plans as run outputs.
+- [ ] P2.12 Build seeded, stratified scenario sampling and English request generation from structured contracts; human-check semantics and ambiguity, retain annotation disagreement and rejected-generation reasons.
+- [ ] P2.13 Establish independent feasibility/recoverability witnesses and conditional certificates; replay witness plans, retain undetermined cases and freeze common reactive/prevention cohorts before controller outcomes.
+- [ ] P2.14 Enforce grouped fitting/calibration/development/test splits across physical windows, seeds and all paraphrases; audit future/history leakage and reserve selected combinations/severities for generalization.
+- [ ] P2.15 Package benchmark generator, data card, provenance/licenses, hashes, scorer and baseline evidence; require reproducible replay and multiple-valid-plan scoring before claiming a dataset contribution.
 
 Deliverable: versioned benchmark with documented onset times, severities, mechanisms, and information boundaries.
 
@@ -110,6 +134,7 @@ Deliverable: isolated, versioned dual-Twin subsystem.
 - [ ] P5.8 Implement the agreed diagnostic baselines.
 - [ ] P5.9 Evaluate selective safe tests using decision value, cost, and risk.
 - [ ] P5.10 Validate causal/interventional predictions and uncertainty calibration.
+- [ ] P5.11 Version a physics-informed causal graph with mechanisms, units, time lags, observed/latent variables and uncertainty; validate supported interventional edges and expose graph metadata to the dashboard.
 
 Deliverable: probabilistic causal diagnosis engine with a structured diagnosis-to-planner contract.
 
@@ -127,7 +152,7 @@ Deliverable: probabilistic causal diagnosis engine with a structured diagnosis-t
 
 Deliverable: safe intervention workflow covering structural, safety, sandbox, and runtime validation gates.
 
-## P7 — Agentic architectures
+## P7 — Agentic architectures and research platform
 
 - [ ] P7.1 Define shared prompts, tool permissions, model configuration, and contracts.
 - [ ] P7.2 Implement the centralized architecture.
@@ -136,8 +161,23 @@ Deliverable: safe intervention workflow covering structural, safety, sandbox, an
 - [ ] P7.5 Integrate common SCM and Twin interfaces across architectures.
 - [ ] P7.6 Test failure handling, fallback, and authority boundaries.
 - [ ] P7.7 Instrument matched computational budgets, tokens, latency, and cost.
+- [ ] P7.8 Implement typed D1/D2/D5 strategy adapters for LLM-only, Jev Replace and Cascade; record candidate sets, invalid outputs, abstention and fallback without bypassing validation.
+- [ ] P7.9 Collect development decision traces including error-recovery states; calibrate gates separately by point, freeze thresholds and audit training/test isolation before Jev evaluation.
+- [ ] P7.10 Establish FastAPI domain services, repository interfaces and PostgreSQL migrations; test runtime/evaluator access separation and immutable manifests.
+- [ ] P7.11 Implement LangGraph workflow state, checkpoints, bounded loops and approval pauses with LangChain model/tool adapters; verify retry/idempotency and worker restart behavior.
+- [ ] P7.12 Dockerize React, API, experiment worker and PostgreSQL with health checks, persistent volumes, dependency pins and backend secret injection; validate clean startup and documented reproduction.
+- [ ] P7.13 Build the React English/Persian shell with RTL, accessible controls, unit/time formatting and responsive layouts; verify both language journeys.
+- [ ] P7.14 Build graphical house/Twin state and weather/device/power charts; distinguish observations, estimates and predictions with timestamps and missing-data states.
+- [ ] P7.15 Build the interactive architecture and causal-graph views; expose D1/D2/D5 choices, supported ablations and edge mechanisms; reject incompatible variants in backend.
+- [ ] P7.16 Build the preference/confirmation interface and clickable workflow trace with step inputs, outputs, evidence, errors and verification; automatically execute only validated plans.
+- [ ] P7.17 Connect dashboard execution to CityLearn through backend adapters; show aligned Twin predictions versus plant outcomes and detailed success/failure reasons; test state isolation and clock/sign/unit mappings.
+- [ ] P7.18 Build the experiment laboratory for method/scenario selection and all manifest parameters, queued jobs, stop/resume and configuration export; persist immutable run configurations.
+- [ ] P7.19 Build comparison filters and charts for all supported baselines/ablations using backend metrics, paired intervals, cohort denominators and failed-run visibility.
+- [ ] P7.20 Build backend LLM/Jev connection settings and schema checks with secret redaction, model/threshold versioning and timeout/fallback controls.
+- [ ] P7.21 Evaluate whether Redis queues/cache or pgvector retrieval are needed; document the decision, version cache keys and use Chroma only with a justified alternative design.
+- [ ] P7.22 Verify the complete bilingual request-to-plan-to-simulator-to-metrics journey, replay traces, worker recovery, invalid configuration handling and hidden-truth isolation.
 
-Deliverable: three comparable agent architectures. Their implementation order can be chosen task by task.
+Deliverable: hierarchical core first, supplementary comparable topologies, and a bilingual containerized research platform. See [platform acceptance criteria](../research/PLATFORM_SPECIFICATION.md). P7.10–P7.13 establish platform foundations; P7.14–P7.20 depend on relevant P1–P6 service contracts and validated capabilities. P7.8–P7.9 precede Jev experiments after the core works. No frontend scientific computation. Mock displays must be labeled until connected to real backend runs.
 
 ## P8 — Experiments
 
@@ -151,9 +191,13 @@ Deliverable: three comparable agent architectures. Their implementation order ca
 - [ ] P8.8 Run agreed ablations that test the contribution claims.
 - [ ] P8.9 Run robustness, model-mismatch, missing-data, and out-of-distribution tests.
 - [ ] P8.10 Complete statistical analysis, confidence intervals, and failure/negative-result analysis.
-- [ ] P8.11 Compare fixed-workflow LLM backbones and optional Jev module substitutions; report recovery/quality, cost, latency, and output-contract failures.
+- [ ] P8.11 Compare fixed-workflow LLM backbones and selected Jev D1/D2/D5 substitutions; test each Replace/Cascade condition separately and a development-selected combination on fresh held-out episodes.
+- [ ] P8.12 Implement the formula-based scorer with hand-calculated fixtures for recovery, deadline misses, failures, negotiation, safety violations, empty denominators and incomplete verification windows.
+- [ ] P8.13 Freeze RQ1–RQ5 contrasts, Jev non-inferiority margin, inference-cost accounting, paired cluster inference, multiplicity families and pilot-based sample size before final evaluation.
+- [ ] P8.14 Validate common-state finite-candidate intervention replay and omission-based avoidability labels; freeze continuation policies, outcome normalization and assessability reporting.
+- [ ] P8.15 Produce separate end-to-end language-interface, reactive recovery, prevention, infeasibility, healthy-control and unknown-cause results with all assigned controller failures retained.
 
-P05-D011 clarification (2026-11-17): compare Gemini/GPT/Qwen-family candidates with exact versions selected later. Preserve architecture, memory policy and initial evidence, tools and output schemas. Closed-loop generated memories and trajectories may differ; use separate fixed-evidence replay to compare identical decision inputs. Freeze substitution points and budgets; optional Jev experiments follow the working core. See the [controlled comparison protocol](../research/EVALUATION_SPECIFICATION.md#controlled-model-and-module-comparisons).
+P05-D011 clarification (2026-11-17): compare Gemini/GPT/Qwen-family candidates with exact versions selected later. Preserve architecture, memory policy and initial evidence, tools and output schemas. Closed-loop generated memories and trajectories may differ; use separate fixed-evidence replay to compare identical decision inputs. The 2026-11-20 decision selects D1/D2/D5 and LLM-only/Replace/Cascade; freeze exact models, thresholds and budgets later. Jev experiments follow the working core. See the [controlled comparison protocol](../research/EVALUATION_SPECIFICATION.md#controlled-model-and-module-comparisons).
 
 Deliverable: reproducible experimental evidence. Freeze the protocol before final evaluation; do not tune on the test set.
 
@@ -187,6 +231,7 @@ Add a row whenever a task is completed, deferred, blocked, or materially re-scop
 
 | Task | Status | Evidence / decision | Recorded date |
 |---|---|---|---|
+| P0.5 / P2 / P7 / P8 / P9 | Design revision | 2026-11-20 researcher agreement: selected Jev points/modes, revised English research sections, formula protocol, benchmark construction and bilingual platform scope; implementation remains pending | 2026-11-20 |
 | P2.1 | Complete | [Healthy reference fixtures](../../reports/setup/healthy_reference_validation.md): two nominal seasonal cases, exact replay and 288 validated transitions | 2026-11-22 |
 | P1.9 | Complete | [Replay, logs and KPI audit](../../reports/setup/run_kpi_validation.md): six cases, 18 runs, 864 transitions and terminal observation caveat | 2026-11-22 |
 | P1.8 | Complete | [Nominal device and AC-bus audit](../../reports/setup/energy_balance_validation.md): six cases, 432 transitions; bounded nominal scope and exclusions recorded | 2026-11-22 |

@@ -1,6 +1,6 @@
 # HEMS research project — contributor and agent context
 
-Last updated: 2026-11-22. This file provides a portable handoff for collaborators
+Last updated: 2026-11-21. This file provides a portable handoff for collaborators
 and coding agents. Read it before changing this repository. It summarizes the
 current project; it does not resolve the open P0 research decisions.
 
@@ -259,6 +259,25 @@ On handoff, report completed work, checks/evidence, unresolved decisions, and th
 next task. **P0 design is complete. Next task: P1.4, reproduce and verify fixed
 annual equipment sizing.** Preserve source artifacts and document comparison
 against recovered reference ratings; loading the ratings alone is insufficient.
+
+## Researcher update of 2026-11-20
+
+The researcher approved D1 workflow routing, D2 diagnostic-tool selection and D5
+intervention selection for separate LLM-only/Jev Replace/calibrated Cascade studies,
+then a frozen selected combination on held-out episodes, after the core works.
+The current RQ1–RQ5 mapping and mathematical endpoints are recorded in
+`docs/proposals/RESEARCH_REVISIONS_EN.md` and `docs/research/METRICS_PROTOCOL.md`
+(paths relative to the repository root). H2 now compares rule/Bayesian diagnosis;
+H3 tests Twin ranking; H4 probing; H5 Jev quality/efficiency. Single-action tests
+remain supplementary. The benchmark construction plan is in
+`docs/research/BENCHMARK_DESIGN.md`; the bilingual React/FastAPI/PostgreSQL,
+LangGraph/LangChain and Docker platform plan is in
+`docs/research/PLATFORM_SPECIFICATION.md`. Computation stays in the backend.
+English benchmark requests, one simulated home, physics-informed initial causal
+graph and bounded simulated probes are agreed; numeric policies remain validation
+gates. Only contribution, gap, question and hypothesis manuscript sections may be
+revised. This is a documentation/design update, not implementation completion.
+The next simulator task remains P1.4; proceed task by task.
 
 ## P1.4 completion — 2026-11-21
 
