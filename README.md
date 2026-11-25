@@ -3,6 +3,7 @@
 ## Reproducible CityLearn HEMS research setup
 
 Project navigation: [research proposal](docs/site/index.html),
+[experiment workflow](docs/site/index.html#experiments), [user manual](agent/USER_MANUAL.md),
 [literature library](docs/site/literature/index.html), and
 [interactive backlog](docs/site/backlog.html).
 Project layout: [structure guide](docs/PROJECT_STRUCTURE.md), [environment definitions](environments/README.md).
@@ -11,10 +12,13 @@ status, scientific boundaries, contributor rules, and handoff instructions.
 [Agent tooling](agent/README.md) contains the library/backlog workflow and scripts;
 the root [AGENTS.md](AGENTS.md) provides the discovery entry point.
 
-This project implements P1.1–P1.3: CityLearn 3.2.0 at commit
+The simulator foundation uses CityLearn 3.2.0 at commit
 `fd86484b8b438f03eb40c3ec06dc90caa349842d`, recovery of the supplied Custom
 Alameda package, and bounded validation of building
 `resstock-amy2018-2021-release-1-102040` and its LSTM thermal model.
+The development benchmark, controller baselines, Digital Twins and joint
+diagnostic inference have scoped validation evidence. The [project handoff](agent/PROJECT_HANDOFF.md)
+records which workflows are available and which research gates are pending.
 
 ### Start using the installed environment
 

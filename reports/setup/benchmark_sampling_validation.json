@@ -1,0 +1,298 @@
+{
+  "seed": 2022,
+  "selected": [
+    {
+      "id": "earlier-ev-deadline-reordered",
+      "stratum": "earlier-ev-deadline",
+      "request_en": "The EV must already be at 80% charge or higher when simulation step 19 begins. Apply this update at simulation step 16.",
+      "contract_patch": {
+        "ev_departure_step": 19
+      },
+      "confirmation": {
+        "step": 16,
+        "version": 2,
+        "supersedes": 1
+      },
+      "expected_annotation": {
+        "confirmed_at_step": 16,
+        "hard_minimum_soc": 0.8,
+        "deadline_step": 19,
+        "boundary": "start_of_interval"
+      },
+      "review": "pending"
+    },
+    {
+      "id": "occupied-temperature-update-reordered",
+      "stratum": "occupied-temperature-update",
+      "request_en": "Whenever we are home, the temperature must stay within 24.5\u201325.5 \u00b0C. Use 25 \u00b0C as the preferred target from simulation step 24 onward, when the new band also starts.",
+      "contract_patch": {
+        "temperature_target_c": 25.0,
+        "occupied_band_c": [
+          24.5,
+          25.5
+        ]
+      },
+      "confirmation": {
+        "step": 24,
+        "version": 2,
+        "supersedes": 1
+      },
+      "expected_annotation": {
+        "confirmed_at_step": 24,
+        "occupied_only": true,
+        "hard_band_c": [
+          24.5,
+          25.5
+        ],
+        "soft_target_c": 25.0
+      },
+      "review": "pending"
+    }
+  ],
+  "request_review_candidates": [
+    {
+      "id": "occupied-temperature-update-direct",
+      "stratum": "occupied-temperature-update",
+      "request_en": "Starting at simulation step 24, aim for 25 \u00b0C and keep the home between 24.5 and 25.5 \u00b0C whenever occupied.",
+      "contract_patch": {
+        "temperature_target_c": 25.0,
+        "occupied_band_c": [
+          24.5,
+          25.5
+        ]
+      },
+      "confirmation": {
+        "step": 24,
+        "version": 2,
+        "supersedes": 1
+      },
+      "expected_annotation": {
+        "confirmed_at_step": 24,
+        "occupied_only": true,
+        "hard_band_c": [
+          24.5,
+          25.5
+        ],
+        "soft_target_c": 25.0
+      },
+      "review": "pending"
+    },
+    {
+      "id": "occupied-temperature-update-reordered",
+      "stratum": "occupied-temperature-update",
+      "request_en": "Whenever we are home, the temperature must stay within 24.5\u201325.5 \u00b0C. Use 25 \u00b0C as the preferred target from simulation step 24 onward, when the new band also starts.",
+      "contract_patch": {
+        "temperature_target_c": 25.0,
+        "occupied_band_c": [
+          24.5,
+          25.5
+        ]
+      },
+      "confirmation": {
+        "step": 24,
+        "version": 2,
+        "supersedes": 1
+      },
+      "expected_annotation": {
+        "confirmed_at_step": 24,
+        "occupied_only": true,
+        "hard_band_c": [
+          24.5,
+          25.5
+        ],
+        "soft_target_c": 25.0
+      },
+      "review": "pending"
+    },
+    {
+      "id": "occupied-temperature-update-ambiguous",
+      "stratum": "occupied-temperature-update",
+      "request_en": "Starting at simulation step 24, make it warmer when we are home.",
+      "rejection_reason": "Missing confirmed target and occupied temperature band",
+      "review": "pending"
+    },
+    {
+      "id": "earlier-ev-deadline-direct",
+      "stratum": "earlier-ev-deadline",
+      "request_en": "At simulation step 16, update my request: have the car at least 80% charged by the start of simulation step 19.",
+      "contract_patch": {
+        "ev_departure_step": 19
+      },
+      "confirmation": {
+        "step": 16,
+        "version": 2,
+        "supersedes": 1
+      },
+      "expected_annotation": {
+        "confirmed_at_step": 16,
+        "hard_minimum_soc": 0.8,
+        "deadline_step": 19,
+        "boundary": "start_of_interval"
+      },
+      "review": "pending"
+    },
+    {
+      "id": "earlier-ev-deadline-reordered",
+      "stratum": "earlier-ev-deadline",
+      "request_en": "The EV must already be at 80% charge or higher when simulation step 19 begins. Apply this update at simulation step 16.",
+      "contract_patch": {
+        "ev_departure_step": 19
+      },
+      "confirmation": {
+        "step": 16,
+        "version": 2,
+        "supersedes": 1
+      },
+      "expected_annotation": {
+        "confirmed_at_step": 16,
+        "hard_minimum_soc": 0.8,
+        "deadline_step": 19,
+        "boundary": "start_of_interval"
+      },
+      "review": "pending"
+    },
+    {
+      "id": "earlier-ev-deadline-ambiguous",
+      "stratum": "earlier-ev-deadline",
+      "request_en": "At simulation step 16, get the car ready earlier.",
+      "rejection_reason": "Missing explicit deadline",
+      "review": "pending"
+    }
+  ],
+  "human_reviews": [
+    {
+      "id": "occupied-temperature-update-direct",
+      "request_en": "Starting at simulation step 24, aim for 25 \u00b0C and keep the home between 24.5 and 25.5 \u00b0C whenever occupied.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "accept",
+      "annotation": {
+        "confirmed_at_step": 24,
+        "occupied_only": true,
+        "hard_band_c": [
+          24.5,
+          25.5
+        ],
+        "soft_target_c": 25.0
+      },
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    },
+    {
+      "id": "occupied-temperature-update-reordered",
+      "request_en": "Whenever we are home, the temperature must stay within 24.5\u201325.5 \u00b0C. Use 25 \u00b0C as the preferred target from simulation step 24 onward, when the new band also starts.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "accept",
+      "annotation": {
+        "confirmed_at_step": 24,
+        "occupied_only": true,
+        "hard_band_c": [
+          24.5,
+          25.5
+        ],
+        "soft_target_c": 25.0
+      },
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    },
+    {
+      "id": "occupied-temperature-update-ambiguous",
+      "request_en": "Starting at simulation step 24, make it warmer when we are home.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "needs_clarification",
+      "annotation": null,
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    },
+    {
+      "id": "earlier-ev-deadline-direct",
+      "request_en": "At simulation step 16, update my request: have the car at least 80% charged by the start of simulation step 19.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "accept",
+      "annotation": {
+        "confirmed_at_step": 16,
+        "hard_minimum_soc": 0.8,
+        "deadline_step": 19,
+        "boundary": "start_of_interval"
+      },
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    },
+    {
+      "id": "earlier-ev-deadline-reordered",
+      "request_en": "The EV must already be at 80% charge or higher when simulation step 19 begins. Apply this update at simulation step 16.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "accept",
+      "annotation": {
+        "confirmed_at_step": 16,
+        "hard_minimum_soc": 0.8,
+        "deadline_step": 19,
+        "boundary": "start_of_interval"
+      },
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    },
+    {
+      "id": "earlier-ev-deadline-ambiguous",
+      "request_en": "At simulation step 16, get the car ready earlier.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "needs_clarification",
+      "annotation": null,
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    }
+  ],
+  "disagreements": [],
+  "unreviewed_ids": [],
+  "split_negative_checks": [
+    "shared_window",
+    "same_physical_group",
+    "shared_paraphrase_family",
+    "generalization_in_training"
+  ],
+  "split_candidate": [
+    {
+      "id": "fit-winter",
+      "split": "fit",
+      "start": 240,
+      "template_family": "constraint-first",
+      "physical_group": "fit-winter",
+      "series": "custom-alameda-102040",
+      "access_start": 216,
+      "access_end": 319
+    },
+    {
+      "id": "calibration-spring",
+      "split": "calibration",
+      "start": 2568,
+      "template_family": "deadline-first",
+      "physical_group": "calibration-spring",
+      "series": "custom-alameda-102040",
+      "access_start": 2544,
+      "access_end": 2647
+    },
+    {
+      "id": "development-summer",
+      "split": "development",
+      "start": 4344,
+      "template_family": "confirmed-update",
+      "physical_group": "development-summer",
+      "series": "custom-alameda-102040",
+      "access_start": 4320,
+      "access_end": 4423
+    },
+    {
+      "id": "test-autumn",
+      "split": "test",
+      "start": 6744,
+      "template_family": "routine-then-exception",
+      "generalization": true,
+      "scenario": "heating-plus-pv-forecast-unseen-severity",
+      "physical_group": "test-autumn",
+      "series": "custom-alameda-102040",
+      "access_start": 6720,
+      "access_end": 6823
+    }
+  ],
+  "derived_assignments_checked": 16,
+  "development_split_status": "frozen-development"
+}

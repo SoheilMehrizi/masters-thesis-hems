@@ -1,0 +1,5 @@
+{
+  "base_url": "https://api.gapgpt.ir/v1",
+  "model": "gapgpt-qwen-3.6",
+  "protocol": "responses"
+}

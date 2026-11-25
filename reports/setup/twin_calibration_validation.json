@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "scope": "synthetic thermal residuals, temporary registry",
+  "checks": [
+    "eligible evidence and cutoff",
+    "order-independent fit",
+    "disjoint calibration data",
+    "independent passing and failing reports",
+    "validation without activation",
+    "approval signature and reviewer",
+    "expiry and report binding",
+    "transactional promotion",
+    "historical version pinning",
+    "authorized rollback",
+    "stale approval after rollback",
+    "restart persistence and frozen reference"
+  ],
+  "candidate": {
+    "version_id": "alameda-operational-v1-30d66cf26eeaf73548545149bb969db776d47e2915f11cdc1aec977c88ebe239",
+    "reference_model_id": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+    "parent_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+    "parameters": {
+      "thermal_offset_c": 1.0,
+      "battery_transfer_efficiency_scale": 1.0
+    },
+    "evidence_ids": [
+      "79659c1d7ba38a420de1a601a6e64d064d7e1fb3d4314f49806e1b4665e41f70",
+      "7fa2f6266903cec67030af6fcb45bf15ec54fff32f7c2c8fdc1d67e5fa94e3ec"
+    ],
+    "decision_step": 24
+  },
+  "validation": {
+    "report_id": "ef4d53b96666bfc676314d5e27cc06a6d8fbdc78ab91502179166505d5120449",
+    "candidate_id": "alameda-operational-v1-30d66cf26eeaf73548545149bb969db776d47e2915f11cdc1aec977c88ebe239",
+    "base_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+    "base_revision": 0,
+    "evaluated_step": 60,
+    "policy": {
+      "minimum_samples": 2,
+      "minimum_mae_gain_c": 0.5,
+      "maximum_error_c": 0.2
+    },
+    "evidence_ids": [
+      "25fab66ef29fcfb8cf8a3c1d021f9aba04e6cb6784c5811014b0d3052c8db4a1",
+      "9b1dd423213883defff41e9f873979df2d60f34af29b2a61f0b43d9ecb064199"
+    ],
+    "baseline_mae_c": 1.0,
+    "candidate_mae_c": 0.10000000000000003,
+    "candidate_max_error_c": 0.10000000000000009,
+    "passed": true
+  },
+  "failed_validation": {
+    "report_id": "ad12526f604cb3add62da4f1aa738e5dc7b17c8c6c3724fd9f6f9bfe0ac7873b",
+    "candidate_id": "alameda-operational-v1-30d66cf26eeaf73548545149bb969db776d47e2915f11cdc1aec977c88ebe239",
+    "base_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+    "base_revision": 0,
+    "evaluated_step": 60,
+    "policy": {
+      "minimum_samples": 2,
+      "minimum_mae_gain_c": 0.5,
+      "maximum_error_c": 0.2
+    },
+    "evidence_ids": [
+      "1960e9b0d8bebe0bf40357d74389662f5f05860edd9743283f09e256f0432ddf",
+      "75b13c0ae03348b43cc0bab63ca952ed81e8aa81cb3ba01b95ead1f50871ad91"
+    ],
+    "baseline_mae_c": 1.1,
+    "candidate_mae_c": 2.1,
+    "candidate_max_error_c": 2.2,
+    "passed": false
+  },
+  "events": [
+    {
+      "revision": 1,
+      "kind": "promote",
+      "from_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+      "to_id": "alameda-operational-v1-30d66cf26eeaf73548545149bb969db776d47e2915f11cdc1aec977c88ebe239",
+      "step": 61,
+      "approval": {
+        "action": "promote",
+        "actor": "synthetic-reviewer",
+        "from_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+        "to_version": "alameda-operational-v1-30d66cf26eeaf73548545149bb969db776d47e2915f11cdc1aec977c88ebe239",
+        "base_revision": 0,
+        "report_id": "ef4d53b96666bfc676314d5e27cc06a6d8fbdc78ab91502179166505d5120449",
+        "issued_step": 60,
+        "expires_step": 65
+      }
+    },
+    {
+      "revision": 2,
+      "kind": "rollback",
+      "from_id": "alameda-operational-v1-30d66cf26eeaf73548545149bb969db776d47e2915f11cdc1aec977c88ebe239",
+      "to_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+      "step": 63,
+      "approval": {
+        "action": "rollback",
+        "actor": "synthetic-reviewer",
+        "from_version": "alameda-operational-v1-30d66cf26eeaf73548545149bb969db776d47e2915f11cdc1aec977c88ebe239",
+        "to_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+        "base_revision": 1,
+        "report_id": null,
+        "issued_step": 62,
+        "expires_step": 65
+      }
+    }
+  ],
+  "final_activation": [
+    "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+    2,
+    63
+  ],
+  "reference_unchanged": true
+}

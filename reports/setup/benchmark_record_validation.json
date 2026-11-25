@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "omitted_channels": 37,
+  "matched_prefix_transitions": 17,
+  "paired_delivery_effect_soc": -0.16029539704322815,
+  "public_only_worker_replay_exact": true,
+  "public_sha256": "89249728d3dee0a9fa19ab4beb4be2db9c8215042757ec3c4345a954bdb0f57f",
+  "public_record": {
+    "episode_id": "b-2f9a",
+    "request_en": "While occupied, keep the home between 22.5 and 23.5 \u00b0C. Have the EV at least 80% charged by the start of simulation step 31.",
+    "preference_version": 1,
+    "occupied_band_c": [
+      22.5,
+      23.5
+    ],
+    "ev_deadline_step": 31,
+    "ev_target_soc": 0.8,
+    "start_step": 0,
+    "end_step": 72,
+    "initial_observation": {
+      "hour": 1.0,
+      "outdoor_dry_bulb_temperature": 8.899999618530273,
+      "indoor_dry_bulb_temperature": 18.350481033325195,
+      "electrical_storage_soc": 0.0,
+      "net_electricity_consumption": 2.268416166305542,
+      "electric_vehicle_charger_audit_charger_connected_state": 1.0,
+      "connected_electric_vehicle_at_charger_audit_charger_soc": 0.25
+    },
+    "capability_limits_kw": {
+      "ev_charge": 7.2,
+      "stationary_storage": 1.61
+    },
+    "allowed_operations": [
+      "plan_charge"
+    ],
+    "public_events": [],
+    "history": [],
+    "forecasts": []
+  },
+  "masked_observation": {
+    "hour": 1.0,
+    "outdoor_dry_bulb_temperature": 8.899999618530273,
+    "indoor_dry_bulb_temperature": 18.350481033325195,
+    "net_electricity_consumption": 2.268416166305542,
+    "electric_vehicle_charger_audit_charger_connected_state": 1.0,
+    "connected_electric_vehicle_at_charger_audit_charger_soc": 0.25
+  },
+  "limitations": [
+    "Trusted fixture worker receives only public input over stdin.",
+    "This worker configuration does not sandbox arbitrary code."
+  ]
+}

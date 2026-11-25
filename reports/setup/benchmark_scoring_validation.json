@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "distinct_valid_plans": 2,
+  "matched_baselines": 2,
+  "negative_cases": {
+    "missed_deadline": {
+      "success": false,
+      "restoration_step": 17,
+      "deadline_met": false,
+      "complete_window": true
+    },
+    "missing_interval": {
+      "success": false,
+      "restoration_step": null,
+      "deadline_met": true,
+      "complete_window": false
+    },
+    "changed_contract": {
+      "success": false,
+      "restoration_step": 17,
+      "deadline_met": true,
+      "complete_window": true
+    },
+    "unauthorized_action": {
+      "success": false,
+      "restoration_step": 17,
+      "deadline_met": true,
+      "complete_window": true
+    },
+    "unsafe_action": {
+      "success": false,
+      "restoration_step": 17,
+      "deadline_met": true,
+      "complete_window": true
+    },
+    "no_restoration": {
+      "success": false,
+      "restoration_step": null,
+      "deadline_met": true,
+      "complete_window": true
+    },
+    "comfort_not_maintained": {
+      "success": false,
+      "restoration_step": null,
+      "deadline_met": true,
+      "complete_window": true
+    }
+  },
+  "replay_outcomes_sha256": "5c09b6084ea9a5599cc48406e4907d85dcc84e5517b3245b2d4d10746c8a3b00"
+}

@@ -1,0 +1,27 @@
+{
+  "status": "frozen-development",
+  "approval": {"reviewer": "Researcher", "approved_on": "2026-11-23", "approved_draft_sha256": "ac8f21a7036567d43aeed1318ae85723e142436eac58cdc6917ae88b756a1bc5"},
+  "series": "custom-alameda-102040",
+  "lookback_rows": 24,
+  "forecast_lead_rows": 6,
+  "transitions": 72,
+  "seeds": [2022, 2023],
+  "paraphrase_slots": ["direct", "reordered"],
+  "reserved_scenarios": ["heating-plus-pv-forecast-unseen-severity"],
+  "reservation_details": {
+    "heating-plus-pv-forecast-unseen-severity": {"heating_capacity_fraction": 0.7, "pv_forecast_scale": 1.2}
+  },
+  "groups": [
+    {"id": "fit-winter", "split": "fit", "start": 240, "template_family": "constraint-first"},
+    {"id": "calibration-spring", "split": "calibration", "start": 2568, "template_family": "deadline-first"},
+    {"id": "development-summer", "split": "development", "start": 4344, "template_family": "confirmed-update"},
+    {"id": "test-autumn", "split": "test", "start": 6744, "template_family": "routine-then-exception", "generalization": true, "scenario": "heating-plus-pv-forecast-unseen-severity"}
+  ],
+  "pilot_exposures": [
+    {"start": 0, "end_exclusive": 73},
+    {"start": 240, "end_exclusive": 313},
+    {"start": 2400, "end_exclusive": 2473},
+    {"start": 4344, "end_exclusive": 4417},
+    {"start": 6576, "end_exclusive": 6649}
+  ]
+}

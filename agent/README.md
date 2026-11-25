@@ -5,6 +5,13 @@ boundaries and handoff. Root AGENTS.md remains the discovery entry point.
 This directory contains development assistance; research runtime agents belong
 in the application package when implemented.
 
+| Handoff document | Use it for |
+| --- | --- |
+| [User manual](USER_MANUAL.md) | Start the dashboard, run and compare simulations, reproduce research checks and read the results |
+| [Project handoff](PROJECT_HANDOFF.md) | Research design, code map, verified results, environment and current blockers |
+| [Completed tasks](COMPLETED_TASKS.md) | All 48 completed tasks with scoped status and evidence links |
+| [Remaining tasks](REMAINING_TASKS.md) | All 60 open tasks with deliverables and required validation. Start at P5.6. |
+
 ## Categorized tooling
 
 Paths below are relative to agent/.

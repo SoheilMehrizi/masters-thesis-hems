@@ -1,8 +1,11 @@
 # HEMS research project — contributor and agent context
 
-Last updated: 2026-11-21. This file provides a portable handoff for collaborators
-and coding agents. Read it before changing this repository. It summarizes the
-current project; it does not resolve the open P0 research decisions.
+Last updated 2026-11-24. Read this file before changing the repository.
+
+- [Project handoff](PROJECT_HANDOFF.md) describes the research, implementation, verified results and current blockers.
+- [Completed tasks](COMPLETED_TASKS.md) links all 48 completed backlog items to their evidence.
+- [Remaining tasks](REMAINING_TASKS.md) specifies deliverables and acceptance evidence for all 60 open items.
+- [User manual](USER_MANUAL.md) explains how to run the dashboard and reproduce the available experiments.
 
 All paths below are relative to the repository root. Project-specific workflow
 scripts live in `agent/scripts/`; see `agent/README.md` for the tooling map.
@@ -17,8 +20,8 @@ Digital Twin tests can select effective interventions faster and with fewer
 constraint violations under changing preferences and operational degradation.
 These are research questions, not demonstrated results.
 
-**P0 design is complete**, confirmed on 2026-11-16. **Next task: P2.2,
-implement and validate preference-drift scenarios.**
+**P0 design is complete**, confirmed on 2026-11-16. **Next task: P5.6,
+implement unknown-cause and abstention behavior with justified thresholds.**
 The [research specification](../docs/research/RESEARCH_SPECIFICATION.md) records confirmed
 decisions separately from open questions. On 2026-11-16, the researcher confirmed
 causal diagnosis and corrective intervention as the central contribution, Jev as
@@ -100,8 +103,8 @@ and bounded recent history plus logged bounded retrieval; numeric budgets requir
 pilots and freezing before comparison. P0.3 and P0.4 designs are complete;
 the component contracts are recorded in docs/research/COMPONENT_CONTRACTS.md. Frozen
 Reference Twin parameters are distinct from its observation-based state updates.
-P1.1–P1.3 have saved validation evidence. The P0 review is complete; P1.4 is next;
-it requires reproducing fixed annual equipment sizing, not just loading ratings.
+P1–P4 and P5.1–P5.5 have saved evidence at the scopes recorded in the
+completed-task register. M4 remains open through P5.
 The literature library covers 29 unique local articles and 293 visual evidence
 views. A literature report being available does not complete a P0 decision.
 
@@ -119,10 +122,11 @@ existing work and do not replace the research direction without discussion.
   simultaneous and cascading causes in the intended benchmark.
 - A frozen Reference Twin and a versioned Operational Twin, with synchronized
   permitted state/history, isolated hypothetical rollouts, and controlled
-  calibration/rollback. Neither subsystem is implemented yet.
+  calibration/rollback. Both Twins are implemented at development scope.
 - A time-indexed hierarchical structural causal model (Dynamic SCM) for diagnosis,
-  dependent cause beliefs, uncertainty, unknown causes, and abstention. Graphs,
-  mechanisms, inference choices, priors, and thresholds still need specification.
+  dependent cause beliefs, uncertainty, unknown causes, and abstention. The graph,
+  mechanisms and joint filter are implemented. Runtime calibration and decision
+  thresholds remain open.
 - Typed, conditional intervention plans with structural validation, independent
   deterministic safety/authority checks, Twin evaluation, bounded diagnostic
   probes, staged execution, outcome verification, and replanning.
@@ -176,15 +180,16 @@ missing-file notes are superseded by the current library inventory.
   Use explicit, separately recorded configurations for experiments.
 - Original Alameda data, the recovered custom scenario, and frozen sizing
   scenario are distinct. The frozen scenario is not a calibrated Digital Twin.
-- EV schedules and tariffs are synthetic. Calendar timezone and forecast
-  issue-time availability remain unverified; do not claim leakage-free causal
-  forecasting from the current setup.
+- EV schedules and tariffs are synthetic. Forecast issue-time eligibility is
+  checked for the development generator and public projection. Civil-clock
+  mapping and other forecast producers require separate validation.
 - The LSTM history requires warm-up: steps 0–13 precede dynamic control at 14.
   Positive combined HVAC actions request heating; negative actions cooling.
   Use loaded action/observation names and units, not assumed positional mappings.
-- A 48-transition winter smoke test is not seasonal reference reproduction or
-  physical-model validation. No fault benchmark, optimized controller, Twin
-  service, causal engine, or LLM-agent system is implemented yet.
+- The simulator foundation includes seasonal reference and bounded physical
+  checks. The later development benchmark, controllers, Twins and inference
+  are implemented at the scopes listed in the handoff. The full agent workflow
+  and final experiments remain pending.
 - Dashboard/export tools execute bounded fixed-action runs. Save configurations,
   seeds, provenance, outputs, and limitations; never relabel supplied historical
   results as newly executed tests.
@@ -255,12 +260,15 @@ are for local research; a local Git commit is not authorization to publish them.
 Simulator recreation also needs the original archive under `exports/`; consult
 `README.md`. A checkout alone does not include the recovered simulation data.
 
-On handoff, report completed work, checks/evidence, unresolved decisions, and the
-next task. **P0 design is complete. Next task: P1.4, reproduce and verify fixed
-annual equipment sizing.** Preserve source artifacts and document comparison
-against recovered reference ratings; loading the ratings alone is insufficient.
+When handing off, report completed work, validation, open decisions and the next
+task. Preserve the pinned source artifacts and original evidence.
 
-## Researcher update of 2026-11-20
+## Historical development log
+
+The entries below preserve decisions and task transitions as recorded on their
+dates. Use the handoff and remaining-task register for the current work order.
+
+### Researcher update of 2026-11-20
 
 The researcher approved D1 workflow routing, D2 diagnostic-tool selection and D5
 intervention selection for separate LLM-only/Jev Replace/calibrated Cascade studies,
@@ -349,3 +357,160 @@ Two nominal development fixtures passed across 288 transitions with exact
 replay. See `reports/setup/healthy_reference_validation.md`. Fixture commands
 exercise devices without assigning feasibility or control-success labels.
 Next is P2.2.
+
+## P2.2 completion — 2026-11-22
+
+Two confirmed preference update fixtures passed with exact matched plant traces.
+See `reports/setup/preference_drift_validation.md`. The earlier EV deadline is
+a scoring overlay on the unchanged plug schedule. Feasibility remains a later
+gate. Next is P2.3.
+
+## P2.3 completion — 2026-11-22
+
+PV, outdoor-temperature and fixed-load forecast fixtures passed issue-time and
+isolation checks. Forecasts use completed measurement rows only and never use
+the recovered forecast columns. Future controller access remains a separate
+audit. See `reports/setup/forecast_error_validation.md`. Next is P2.4.
+
+## P2 development update — 2026-11-22
+
+P2.4–P2.6 pass for development cases. All three simultaneous pairs pass.
+P2.7–P2.15 remain open. See `reports/setup/p2_development_status.md` for
+evidence and the remaining integration, review and benchmark freeze gates.
+
+P2.7, P2.8 and P2.11 passed development validation. The cascade is scoped to
+a 24-hour, one-charger pilot under a settled-load guard. P2 remains open for
+access isolation, source rights, human annotation review, feasibility cohorts,
+split freeze and the integrated package.
+
+P2.9 also passed paired fixture and trusted public-only worker validation.
+The open P2 items are P2.10 and P2.12–P2.15.
+
+P2.10 is complete for the reference-only benchmark scope. The artifact and
+rights audit is `docs/research/BENCHMARK_SOURCE_AUDIT_V1.md`. External sources
+remain outside the package. Next is P2.12, with human request review pending.
+
+On 2026-11-23 the researcher approved all six P2.12 interpretations. The
+ledger has no disagreements. P2.13 has two nominal winter recovery witnesses
+under provisional three-step verification. Prevention and cohort freeze remain
+open. See `reports/setup/recovery_witness_validation.md`.
+
+P2.13 completed on 2026-11-23 for the frozen development cohorts. See
+`reports/setup/cohort_witness_validation.md`. Exposed draft calibration and
+test windows were replaced and recorded. P2.14 final split review remains open.
+
+P2.14 completed on 2026-11-23. The researcher approved the four-window
+development split and reserved heating-derating/PV-overforecast recipe.
+See `reports/setup/benchmark_split_review.md`. Next is P2.15.
+
+P2.15 and M2 completed on 2026-11-23 for the local development benchmark.
+See `reports/setup/benchmark_package_validation.md` for the verified archive,
+scorer and replay evidence. Final held-out evaluation and public release are
+separate gates. Next is P3.1.
+
+P3.1 completed on 2026-11-23. The rule-based controller ran six development
+fixtures, with one exact replay. Five EV deadlines were met. Both comfort-based
+cohort endpoints failed. See `reports/setup/rule_based_validation.md` for the
+controller rules, verification and limits. Next is P3.2.
+
+P3.2 is complete for development. The researcher approved the hourly,
+cost-minimizing MILP structure on 2026-11-23. The EV-only pilot replayed
+exactly. The thermal fit and separate calibration audit did not produce
+reliable comfort predictions. Final comparative HVAC runs require a validated
+replacement. See `docs/research/MPC_MILP_FORMULATION.md`. Next is P3.3.
+
+P3.3 is complete for development. The scripted-provider CityLearn fixture,
+rejection checks and live GapGPT Responses smoke test passed. See
+`docs/research/DIRECT_LLM_SCHEDULING.md`. The live closed-loop comparison
+remains P8.7. Next is P3.4.
+
+P3.4 is complete for development. On 2026-11-24 the researcher approved
+the supplementary HVAC and stationary-battery comparison. Matched tests
+verified actor transfer after the confirmed temperature update. Neither
+pilot budget improved revised-band comfort. See
+`docs/research/LA_UPAHEM_ADAPTATION.md`. Next is P3.5.
+
+P3.5 is complete for development. The researcher approved a supplementary
+EV-only adaptation of El Makroum's orchestrator, price-window tool and
+specialist on 2026-11-24. The scripted-provider pilot reached 81.83% departure
+SOC against 80%. See `docs/research/EL_MAKROUM_ADAPTATION.md` for fidelity
+limits. Next is P3.6.
+
+P3.6 is complete for development. Sixteen matched EV runs met their 80%
+targets. In four matched thermal evaluation runs, neither the rule-based
+controller nor adapted SAC maintained the comfort band. LLM workflow
+pilots used scripted replies. See `reports/setup/healthy_baseline_evaluation.md`.
+Next is P3.7.
+
+P3.7 and M3 are complete for development as of 2026-11-24. The baseline
+register in `docs/research/BASELINE_FIDELITY.md` records shared comparisons,
+budgets, evidence limits and reproduction commands. Final model runs and
+frozen experiment budgets remain P8 gates. Next is P4.1.
+
+P4.1 completed on 2026-11-24. The frozen Reference Twin loads an isolated
+LSTM and pinned nominal equipment parameters. Eleven checks passed, including
+first-window parity and abstention with incomplete thermal measurements.
+See `reports/setup/reference_twin_validation.md`. Next is P4.2.
+
+P4.2 completed on 2026-11-24. The Operational Twin stores digest-addressed
+candidate versions and evaluates thermal response and battery conversion
+in isolation. Nominal parameters remain active. See
+`reports/setup/operational_twin_validation.md`. Next is P4.3.
+
+P4.3 completed on 2026-11-24. Both Twins consume the same bounded,
+timestamped controller evidence. Forecasts remain distinct from measured
+history. Missing thermal inputs still cause abstention. See
+`reports/setup/twin_synchronization_validation.md`. Next is P4.4.
+
+P4.4 completed on 2026-11-24. Versioned prediction records and signed
+residuals preserve issue, target and observation timing. Missing and
+unsupported inputs retain explicit statuses. See
+`reports/setup/twin_residual_validation.md`. Next is P4.5.
+
+P4.5 completed on 2026-11-24. Both Twins can evaluate bounded branches with
+the same starting snapshot, without changing plant or active version.
+Battery witnesses matched CityLearn. Complete thermal rollouts still
+require more eligible inputs. See `reports/setup/twin_rollout_validation.md`.
+Next is P4.6.
+
+P4.6 completed for development on 2026-11-24. A disposable registry
+verified thermal fitting, disjoint validation, authorized promotion and
+rollback. No project model was promoted. See
+`reports/setup/twin_calibration_validation.md`. Next is P4.7.
+
+P4.7 and P4 completed for development on 2026-11-24. Four matched runs
+separated battery equipment loss from Operational Twin efficiency mismatch.
+Private label changes left the public worker result unchanged. See
+`reports/setup/twin_separation_validation.md`. M4 remains open through P5.
+Next is P5.1.
+
+P5.1 completed on 2026-11-24. The time-indexed graph specifies separate
+plant, prediction, measurement and execution paths with private evaluator
+truth at a sink. See `docs/research/DYNAMIC_CAUSAL_GRAPH.md`.
+Next is P5.2.
+
+P5.2 completed on 2026-11-24. The mechanism specification records plant
+assignments, latent states, timestamped evidence and the intervention scope.
+See `docs/research/DYNAMIC_SCM_MECHANISMS.md`. Next is P5.3.
+
+P5.3 is complete for development. The researcher approved the exact
+joint-state filter on 2026-11-24. Eleven synthetic arithmetic checks
+passed. See `docs/research/DYNAMIC_SCM_INFERENCE.md`. Next is P5.4.
+
+P5.4 completed for development on 2026-11-24. Evidence likelihood blocks,
+joint priors and split-based calibration are documented in
+`docs/research/DYNAMIC_SCM_CALIBRATION.md`. The weather-only fit failed
+to transfer under a balanced prior and was not adopted. Next is P5.5.
+
+P5.5 completed for development on 2026-11-24. The dependent inference API
+binds context-specific transitions and one joint evidence block to each
+cutoff, prevents reuse of public evidence sources, and reports joint,
+marginal and unmodeled mass. Five validation check groups passed. The
+probability parameters in the validation are synthetic. See
+`docs/research/DYNAMIC_SCM_DEPENDENT_INFERENCE.md`. Next is P5.6.
+
+On 2026-11-24 the completed-task audit rechecked P0.1–P5.5 and fixed
+observation timing, split row validation, scheduling fallback, and
+joint-belief support and provenance defects. See
+`reports/setup/completed_task_audit.md` for local test results and open
+research validation. P5.6 remains next.

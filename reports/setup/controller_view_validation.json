@@ -1,0 +1,180 @@
+{
+  "status": "PASS",
+  "future_suffix_excluded": true,
+  "unreleased_value_ignored": true,
+  "delayed_arrival_without_current_row": true,
+  "view": {
+    "decision_step": 4382,
+    "history": [
+      {
+        "step": 4379,
+        "fields": {
+          "hour": {
+            "value": 12.0,
+            "source_step": 4379
+          },
+          "outdoor_dry_bulb_temperature": {
+            "value": 18.049999237060547,
+            "source_step": 4379
+          },
+          "indoor_dry_bulb_temperature": {
+            "value": 13.23694133758545,
+            "source_step": 4377
+          },
+          "net_electricity_consumption": {
+            "value": -4.879948616027832,
+            "source_step": 4379
+          },
+          "electric_vehicle_charger_audit_charger_connected_state": {
+            "value": 0.0,
+            "source_step": 4379
+          },
+          "connected_electric_vehicle_at_charger_audit_charger_soc": {
+            "value": -0.1,
+            "source_step": 4379
+          }
+        }
+      },
+      {
+        "step": 4380,
+        "fields": {
+          "hour": {
+            "value": 13.0,
+            "source_step": 4380
+          },
+          "outdoor_dry_bulb_temperature": {
+            "value": 18.899999618530273,
+            "source_step": 4380
+          },
+          "indoor_dry_bulb_temperature": {
+            "value": 14.181662559509277,
+            "source_step": 4378
+          },
+          "net_electricity_consumption": {
+            "value": -5.116868495941162,
+            "source_step": 4380
+          },
+          "electric_vehicle_charger_audit_charger_connected_state": {
+            "value": 0.0,
+            "source_step": 4380
+          },
+          "connected_electric_vehicle_at_charger_audit_charger_soc": {
+            "value": -0.1,
+            "source_step": 4380
+          }
+        }
+      },
+      {
+        "step": 4381,
+        "fields": {
+          "hour": {
+            "value": 14.0,
+            "source_step": 4381
+          },
+          "outdoor_dry_bulb_temperature": {
+            "value": 18.899999618530273,
+            "source_step": 4381
+          },
+          "indoor_dry_bulb_temperature": {
+            "value": 15.356490135192871,
+            "source_step": 4379
+          },
+          "net_electricity_consumption": {
+            "value": -4.2554826736450195,
+            "source_step": 4381
+          },
+          "electric_vehicle_charger_audit_charger_connected_state": {
+            "value": 0.0,
+            "source_step": 4381
+          },
+          "connected_electric_vehicle_at_charger_audit_charger_soc": {
+            "value": -0.1,
+            "source_step": 4381
+          }
+        }
+      },
+      {
+        "step": 4382,
+        "fields": {
+          "hour": {
+            "value": 15.0,
+            "source_step": 4382
+          },
+          "outdoor_dry_bulb_temperature": {
+            "value": 18.899999618530273,
+            "source_step": 4382
+          },
+          "indoor_dry_bulb_temperature": {
+            "value": 17.796396255493164,
+            "source_step": 4380
+          },
+          "net_electricity_consumption": {
+            "value": -5.145596504211426,
+            "source_step": 4382
+          },
+          "electric_vehicle_charger_audit_charger_connected_state": {
+            "value": 0.0,
+            "source_step": 4382
+          },
+          "connected_electric_vehicle_at_charger_audit_charger_soc": {
+            "value": -0.1,
+            "source_step": 4382
+          }
+        }
+      }
+    ],
+    "forecast": {
+      "issue_step": 4382,
+      "rows": [
+        {
+          "target_step": 4383,
+          "values": {
+            "outdoor_temperature_c": 18.899999618530273,
+            "pv_kwh": 6.003875255584717,
+            "fixed_load_kwh": 0.5293363928794861
+          }
+        },
+        {
+          "target_step": 4384,
+          "values": {
+            "outdoor_temperature_c": 18.299999237060547,
+            "pv_kwh": 4.439977645874023,
+            "fixed_load_kwh": 0.554711103439331
+          }
+        },
+        {
+          "target_step": 4385,
+          "values": {
+            "outdoor_temperature_c": 17.799999237060547,
+            "pv_kwh": 2.489075183868408,
+            "fixed_load_kwh": 0.871416449546814
+          }
+        },
+        {
+          "target_step": 4386,
+          "values": {
+            "outdoor_temperature_c": 16.700000762939453,
+            "pv_kwh": 0.7243562340736389,
+            "fixed_load_kwh": 0.9216105341911316
+          }
+        },
+        {
+          "target_step": 4387,
+          "values": {
+            "outdoor_temperature_c": 15.0,
+            "pv_kwh": 0.08046761900186539,
+            "fixed_load_kwh": 0.8853456377983093
+          }
+        },
+        {
+          "target_step": 4388,
+          "values": {
+            "outdoor_temperature_c": 14.399999618530273,
+            "pv_kwh": 0.0,
+            "fixed_load_kwh": 0.5624285936355591
+          }
+        }
+      ]
+    }
+  }
+}

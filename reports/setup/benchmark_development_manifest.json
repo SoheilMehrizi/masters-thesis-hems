@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "status": "development",
+  "citylearn_commit": "fd86484b8b438f03eb40c3ec06dc90caa349842d",
+  "access": "evaluator and development only",
+  "artifacts_sha256": {
+    "docs/research/BENCHMARK_DEVELOPMENT_DATA_CARD.md": "c0e13e7da98e2c4680a3102da2f586bcf7e8b1acb338ac42950211d3a0decc3f",
+    "docs/research/BENCHMARK_SOURCE_AUDIT_V1.md": "3014ed8d8ee455d37ec99c9acd378d9c36066ee849ab3e5d4fcb272c0aec8452",
+    "configs/simulation/healthy_reference_v1.json": "6b43c52dc65b60f14cc433288f4dbdec332e39d22ead33378af19b5ea47e611a",
+    "configs/simulation/preference_drift_v1.json": "30270d2ece925ab3f7ae40f5291301cc876add274ab4c1275baa818de23fcc76",
+    "configs/simulation/forecast_error_v1.json": "67f9a7c9052f8955dc1fd9f6b9d1f3ad3630617f6f16dc91a8699ed3acfacd17",
+    "configs/simulation/benchmark_split_candidate_v1.json": "842abe1d85ce3fa80be1c84d502ae8974175fa97ad8ce85bdd5c8cce82e2eb9d",
+    "configs/simulation/request_review_v1.json": "ca7b3ba758ae40e88ec7ce645dbdbebac3d12e5126452ef37eb94ead49c398ca",
+    "configs/simulation/cohort_fixture_v1.json": "1cac5428e66e60a10d21fa250a0954e51d1613009988f0f7005f61a88f9af6af",
+    "reports/setup/healthy_reference_validation.json": "5699a07c2b7ee7d5a36358ff7d89af62e3aa0e35cd9dcdf2b959113fdd331935",
+    "reports/setup/preference_drift_validation.json": "2f3af7aeb2e17cc318bccdc6bf18e12e6b642dbffe05b5ec9ee8a633d23da547",
+    "reports/setup/forecast_error_validation.json": "423e75b769d3febc9bd09f32fb8c74a880ce21d931621ad02d41982d16e88ec1",
+    "reports/setup/degradation_validation.json": "d3b9372d6093ed5af58eb6f9648c90ab77776541cd9bb01eb9925602f0156646",
+    "reports/setup/plan_delivery_validation.json": "2e89dd136599bc8cf9e86954957bb65cf24616f032b5ec9d3a646cfc1d451eb4",
+    "reports/setup/combined_degradation_validation.json": "63efa26a5bb0662bff1fa81298ec597da272d23e132f0946f29a5f6167932161",
+    "reports/setup/benchmark_record_validation.json": "bf8ae94b16ec9c693b50c8bfe6b0a74084045968a108770b2e77c87e50bdef75",
+    "reports/setup/benchmark_sampling_validation.json": "cd306d3212290e77bac2a752d9572be2bfda3c59d0443fed817a06636e201931",
+    "reports/setup/benchmark_split_validation.json": "bef1365f1af34968434ce8619d4d81dd91636064b6741ccd40e38a290a0301f3",
+    "reports/setup/ev_feasibility_validation.json": "09cf63e1805fa2c5f0c36bdf8ff338959c77826286815fad3c57386ae4791989",
+    "reports/setup/recovery_witness_validation.json": "8ebaf5e0cfc0addafb303faf2843877d29715b1a5bc5aff091495ac77449e6e6",
+    "reports/setup/cohort_witness_validation.json": "2c1a65364b09477d92e30c3ce46c8a22ba43c39dfef20f995a54e16afe6d2396",
+    "reports/setup/benchmark_scoring_validation.json": "92dce4cd25f7e83c0a1c7c2295a6158b77e6cdc12c64652616b399d05a697050",
+    "reports/setup/shared_service_probe.json": "a1b867b0a6e85494bc2502ad409cda0bb19710d21ec27a4be98e4ab7d1eb8975",
+    "reports/setup/cascade_validation.json": "34312eae065deebcd54b19746a10f0aa7b9820478680630ca2cca7b9357b5a44",
+    "reports/setup/controller_view_validation.json": "9b9982ae1078c22cd3bfb5f24e2592b5fd4a68af0a243d76076b9dcd44f4770d"
+  }
+}

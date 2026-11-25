@@ -1,0 +1,224 @@
+{
+  "method": "la-upahem-adapted-v1",
+  "status": "PASS",
+  "model": "scripted-fixture",
+  "role_calls": [
+    "generation",
+    "analysis",
+    "search",
+    "generation",
+    "analysis",
+    "search",
+    "search",
+    "generation",
+    "analysis",
+    "search",
+    "generation",
+    "analysis",
+    "search",
+    "search"
+  ],
+  "window_starts": {
+    "fit": 240,
+    "calibration": 2568
+  },
+  "seed": 2022,
+  "fit_episodes_per_candidate": 1,
+  "interval_count": 1224,
+  "preference_event": "occupied-temperature-update",
+  "update_applies_at_episode_reset": true,
+  "original": {
+    "band": [
+      22.5,
+      23.5
+    ],
+    "selected": "1.2",
+    "metrics": {
+      "import_cost": 10.313566046357153,
+      "comfort_violation_intervals": 64,
+      "comfort_degree_hours": 289.85104179382324,
+      "meets_calibration_band": false,
+      "initial_actor_sha256": "a29d5657572ac11b9ed32ee882f23ec2d4d9b6d268e674e99e6718283afd78cc",
+      "trained_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+      "fit_seconds": 0.5651096999645233
+    },
+    "rounds": [
+      {
+        "candidates": {
+          "1.1": {
+            "candidate": {
+              "cost_weight": 0.75,
+              "comfort_weight": 0.25,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 10.262569935321809,
+              "comfort_violation_intervals": 64,
+              "comfort_degree_hours": 290.12524032592773,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "a29d5657572ac11b9ed32ee882f23ec2d4d9b6d268e674e99e6718283afd78cc",
+              "trained_actor_sha256": "b70614c016749af272a022cca5d1ee6f9b2ddc98bb72638ce9bb4b1360455d76",
+              "fit_seconds": 0.7251150000374764
+            }
+          },
+          "1.2": {
+            "candidate": {
+              "cost_weight": 0.25,
+              "comfort_weight": 0.75,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.313566046357153,
+              "comfort_violation_intervals": 64,
+              "comfort_degree_hours": 289.85104179382324,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "a29d5657572ac11b9ed32ee882f23ec2d4d9b6d268e674e99e6718283afd78cc",
+              "trained_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+              "fit_seconds": 0.5651096999645233
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "1.2"
+      },
+      {
+        "candidates": {
+          "2.1": {
+            "candidate": {
+              "cost_weight": 0.3,
+              "comfort_weight": 0.7,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 10.432328513264652,
+              "comfort_violation_intervals": 66,
+              "comfort_degree_hours": 291.5781831741333,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+              "trained_actor_sha256": "b67fb620f4a72d36bb0152228eec186a38680c733e6bfdfbd08a16ca92423828",
+              "fit_seconds": 0.6044244999065995
+            }
+          },
+          "2.2": {
+            "candidate": {
+              "cost_weight": 0.05,
+              "comfort_weight": 0.95,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.448416281938556,
+              "comfort_violation_intervals": 65,
+              "comfort_degree_hours": 292.7806177139282,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+              "trained_actor_sha256": "f78092074b007d5cb28c0d7ddcdbc98f1cdda70f31893b4e57bfb90813adccf9",
+              "fit_seconds": 0.5678126000566408
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "2.1"
+      }
+    ]
+  },
+  "revised": {
+    "band": [
+      24.5,
+      25.5
+    ],
+    "selected": "1.1",
+    "metrics": {
+      "import_cost": 10.314758532047268,
+      "comfort_violation_intervals": 72,
+      "comfort_degree_hours": 423.7052640914917,
+      "meets_calibration_band": false,
+      "initial_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+      "trained_actor_sha256": "1f1764d8b4151c85ff2fa5de3038f5c13f8d9dc449c567aa4f4bea593330c80a",
+      "fit_seconds": 0.5884825999382883
+    },
+    "rounds": [
+      {
+        "candidates": {
+          "1.1": {
+            "candidate": {
+              "cost_weight": 0.75,
+              "comfort_weight": 0.25,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 10.314758532047268,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+              "trained_actor_sha256": "1f1764d8b4151c85ff2fa5de3038f5c13f8d9dc449c567aa4f4bea593330c80a",
+              "fit_seconds": 0.5884825999382883
+            }
+          },
+          "1.2": {
+            "candidate": {
+              "cost_weight": 0.25,
+              "comfort_weight": 0.75,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.398835498690607,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+              "trained_actor_sha256": "af0dddfbb9358174a9aaf455a7d6d331435f698b00e361ef2720212e2ccd03c5",
+              "fit_seconds": 0.7043515999102965
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "1.1"
+      },
+      {
+        "candidates": {
+          "2.1": {
+            "candidate": {
+              "cost_weight": 0.3,
+              "comfort_weight": 0.7,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 10.409335846304895,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "1f1764d8b4151c85ff2fa5de3038f5c13f8d9dc449c567aa4f4bea593330c80a",
+              "trained_actor_sha256": "c3762aa48d88cb38b6e1385006dfe7ecbed165aa464e0206c9c858ac740c6fed",
+              "fit_seconds": 0.8070031000534073
+            }
+          },
+          "2.2": {
+            "candidate": {
+              "cost_weight": 0.05,
+              "comfort_weight": 0.95,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.457358765006067,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "1f1764d8b4151c85ff2fa5de3038f5c13f8d9dc449c567aa4f4bea593330c80a",
+              "trained_actor_sha256": "eb8783e8f3cf019e55dad23443b71daea5a2cb47c55e5575843571e1ad44765e",
+              "fit_seconds": 0.6176408999599516
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "2.1"
+      }
+    ]
+  },
+  "frozen_policy_under_revised_band": {
+    "import_cost": 10.297383083105087,
+    "comfort_violation_intervals": 72,
+    "comfort_degree_hours": 423.7052640914917,
+    "meets_calibration_band": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "reference_case": "healthy-winter",
+  "initial_contract": {
+    "version": 1,
+    "temperature_target_c": 23.0,
+    "occupied_band_c": [22.5, 23.5],
+    "ev_departure_step": 31,
+    "ev_target_soc": 0.8
+  },
+  "cases": [
+    {
+      "id": "occupied-temperature-update",
+      "confirmation": {"step": 24, "version": 2, "supersedes": 1},
+      "changes": {"temperature_target_c": 25.0, "occupied_band_c": [24.5, 25.5]}
+    },
+    {
+      "id": "earlier-ev-deadline",
+      "confirmation": {"step": 16, "version": 2, "supersedes": 1},
+      "changes": {"ev_departure_step": 19}
+    }
+  ]
+}

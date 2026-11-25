@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "scope": "synthetic arithmetic; no causal calibration",
+  "graph_id": "alameda-causal-structure-v1.1:546bb6a7c956f5c66e5e416136fcfa880a44f862b7598ec381ca7320d8153e9a",
+  "checks": [
+    "explicit simultaneous state and dependent joint probability",
+    "known one-step posterior",
+    "unmodeled-cause mass",
+    "provenance IDs preserved",
+    "two-step posterior agrees with independent path enumeration",
+    "neutral evidence preserves ambiguity",
+    "zero-support evidence returns no posterior",
+    "log-space update recovers probability after extreme likelihood ratios",
+    "future and duplicate evidence rejection",
+    "stale or malformed kernel and prior rejection",
+    "mismatched state-space rejection",
+    "finite log likelihood support survives linear underflow and common score offsets"
+  ],
+  "states": [
+    "healthy",
+    "battery-only",
+    "model-only",
+    "joint",
+    "other"
+  ],
+  "prior": [
+    0.5,
+    0.2,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "predicted": [
+    0.39999999999999997,
+    0.19999999999999998,
+    0.10000000000000002,
+    0.20000000000000007,
+    0.10000000000000002
+  ],
+  "posterior": [
+    0.13333333333333333,
+    0.13333333333333328,
+    0.13333333333333333,
+    0.5333333333333334,
+    0.0666666666666667
+  ],
+  "two_step_posterior": [
+    0.15458937198067635,
+    0.04830917874396133,
+    0.24154589371980675,
+    0.5072463768115942,
+    0.04830917874396138
+  ],
+  "joint_probability": 0.5333333333333334,
+  "product_of_marginals": 0.44444444444444453,
+  "kernel_id": "fc02dd0bfc7531dda48fbab12cd6e86ba5c806edf810614f7dd53ad9a117fb6d",
+  "likelihood_id": "e274c7be1d98025d8a2d98949fbb689695c118bfdc7975be857352d155a7b6be"
+}

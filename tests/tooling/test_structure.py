@@ -53,10 +53,11 @@ class StructureTests(unittest.TestCase):
         page = (ROOT / 'docs/site/backlog.html').read_text(encoding='utf-8')
         phases = json.loads(re.search(r'const phases=(.*);', page).group(1))
         tasks = {t['id']: t for phase in phases for t in phase['tasks']}
-        self.assertEqual(len(tasks), 82)
-        self.assertTrue(all(tasks[f'P0.{i}']['done'] for i in range(1, 6)))
-        self.assertFalse(tasks['P1.4']['done'])
-        self.assertFalse(tasks['P8.11']['done'])
+        backlog = (ROOT / 'docs/planning/PROJECT_BACKLOG.md').read_text(encoding='utf-8')
+        expected = re.findall(r'^- \[([ x])\] (P\d+\.\d+) (.+)$', backlog, re.M)
+        self.assertEqual(len(tasks), len(expected))
+        self.assertEqual({key: entry['done'] for key, entry in tasks.items()},
+                         {key: checked == 'x' for checked, key, _ in expected})
         self.assertIn('hems-research-backlog-v1', page)
         for source, published in [
             ('research/literature/inventory.json', 'docs/site/literature/inventory.json'),
@@ -80,6 +81,15 @@ class StructureTests(unittest.TestCase):
                     self.assertEqual(response.url, base + expected)
             with urlopen(base + '/reports/setup_validation.md', timeout=10) as response:
                 self.assertIn(b'Setup validation', response.read())
+            with urlopen(base + '/site/index.html', timeout=10) as response:
+                landing = response.read().decode('utf-8')
+                workflow = landing.split('<section id="experiments">', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(workflow.count('<li>'), 12)
+                self.assertIn('Run a matched dashboard pair', workflow)
+                self.assertIn('دو اجرای همسان در داشبورد بسازید', workflow)
+                self.assertIn('../../agent/USER_MANUAL.md', workflow)
+            with urlopen(base + '/agent/USER_MANUAL.md', timeout=10) as response:
+                self.assertIn(b'HEMS project user manual', response.read())
             with self.assertRaises(HTTPError) as denied:
                 urlopen(base + '/reports/%2e%2e/agent/agent.md', timeout=10)
             self.assertEqual(denied.exception.code, 404)

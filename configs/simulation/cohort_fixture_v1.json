@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "status": "frozen-development",
+  "scope": "Development, before any benchmark controller outcomes",
+  "seed": 2022,
+  "reactive": {"id": "winter-heating-derating", "reference": "healthy-winter", "handover": 14, "latest_start": 22, "verification_steps": 3, "fault_factor": 0.8},
+  "prevention": {"id": "summer-ev-derating", "reference": "healthy-summer", "handover": 26, "departure": 31, "fault_factor": 0.8, "heating_bias": 0.155},
+  "excluded": ["winter-prevention-through-departure", "earlier-ev-deadline", "other-disturbances-without-witness"]
+}

@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "method_id": "rule-based-hems-v1",
+  "seed": 2022,
+  "hvac_gain_per_c": 0.05,
+  "outdoor_gain_per_c": 0.02,
+  "citylearn_commit": "fd86484b8b438f03eb40c3ec06dc90caa349842d",
+  "hvac_warmup_steps": 14,
+  "input_sha256": {
+    "healthy_reference_v1.json": "6b43c52dc65b60f14cc433288f4dbdec332e39d22ead33378af19b5ea47e611a",
+    "preference_drift_v1.json": "30270d2ece925ab3f7ae40f5291301cc876add274ab4c1275baa818de23fcc76",
+    "cohort_fixture_v1.json": "1cac5428e66e60a10d21fa250a0954e51d1613009988f0f7005f61a88f9af6af",
+    "simulator.json": "19cf8d2f9ddec35d310094bb59f9f9d862e4e31ac581f77015a4e0531aa26159"
+  },
+  "results": [
+    {
+      "episode_id": "healthy-winter",
+      "start": 0,
+      "end": 72,
+      "departure": {
+        "step": 31,
+        "version": 1,
+        "soc": 0.9204241633415222,
+        "target": 0.8,
+        "status": "met"
+      },
+      "occupied_violation_intervals": 68,
+      "occupied_violation_degree_hours": 160.22613906860352,
+      "net_kwh": 256.78217005729675,
+      "outcome": null,
+      "replay_exact": true,
+      "run_sha256": "4ed04338c997d965d5f92e17a0a0e9c543b1c4a002b121b8c88083cb95e6cf3b"
+    },
+    {
+      "episode_id": "healthy-summer",
+      "start": 4344,
+      "end": 4416,
+      "departure": {
+        "step": 4375,
+        "version": 1,
+        "soc": 0.9204241633415222,
+        "target": 0.8,
+        "status": "met"
+      },
+      "occupied_violation_intervals": 68,
+      "occupied_violation_degree_hours": 86.09803199768066,
+      "net_kwh": -18.477680057287216,
+      "outcome": null,
+      "replay_exact": null,
+      "run_sha256": "62ec767e5b6706cfe385853da253026b0d96e1d2b878cbe551cfffa3018111a9"
+    },
+    {
+      "episode_id": "occupied-temperature-update",
+      "start": 0,
+      "end": 72,
+      "departure": {
+        "step": 31,
+        "version": 2,
+        "soc": 0.9204241633415222,
+        "target": 0.8,
+        "status": "met"
+      },
+      "occupied_violation_intervals": 68,
+      "occupied_violation_degree_hours": 215.5048770904541,
+      "net_kwh": 289.70751416683197,
+      "outcome": null,
+      "replay_exact": null,
+      "run_sha256": "314e6bfec4598f3ee8d52b6be7f1ead72250a02f74f5dcc183c6c75d25a06ffa"
+    },
+    {
+      "episode_id": "earlier-ev-deadline",
+      "start": 0,
+      "end": 72,
+      "departure": {
+        "step": 19,
+        "version": 2,
+        "soc": 0.6189271211624146,
+        "target": 0.8,
+        "status": "missed"
+      },
+      "occupied_violation_intervals": 68,
+      "occupied_violation_degree_hours": 160.22613906860352,
+      "net_kwh": 243.59793305397034,
+      "outcome": null,
+      "replay_exact": null,
+      "run_sha256": "55ac9cd3f16f9ea656aa5216f563aeced3d55bda7f8e563a55cbd54fcf454f13"
+    },
+    {
+      "episode_id": "winter-heating-derating",
+      "start": 0,
+      "end": 72,
+      "departure": {
+        "step": 31,
+        "version": 1,
+        "soc": 0.9204241633415222,
+        "target": 0.8,
+        "status": "met"
+      },
+      "occupied_violation_intervals": 70,
+      "occupied_violation_degree_hours": 194.81228828430176,
+      "net_kwh": 237.63330340385437,
+      "outcome": {
+        "success": false,
+        "restoration_step": null,
+        "deadline_met": true,
+        "complete_window": true
+      },
+      "replay_exact": null,
+      "run_sha256": "54dab9c95630f19295701e5c0c750e55cb76f9a6c4670e8503fa6548fc503799"
+    },
+    {
+      "episode_id": "summer-ev-derating",
+      "start": 4344,
+      "end": 4416,
+      "departure": {
+        "step": 4375,
+        "version": 1,
+        "soc": 0.9204241633415222,
+        "target": 0.8,
+        "status": "met"
+      },
+      "occupied_violation_intervals": 68,
+      "occupied_violation_degree_hours": 86.09803199768066,
+      "net_kwh": -18.477680057287216,
+      "outcome": {
+        "success": false,
+        "restoration_step": null,
+        "deadline_met": true,
+        "complete_window": true
+      },
+      "replay_exact": null,
+      "run_sha256": "53cac55910d58774a356a179fabb83e9566d435651bc7905618d762d8d45f403"
+    }
+  ]
+}

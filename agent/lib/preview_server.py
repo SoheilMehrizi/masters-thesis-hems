@@ -1,7 +1,7 @@
 """Serve the local documentation and retain legacy preview URLs.
 
-Only docs and retained reports are served; repository configuration, environments
-and source datasets are outside the HTTP roots. Binds to loopback by default.
+Serves docs, retained reports and the user manual. Repository configuration,
+environments and source datasets are outside the HTTP roots. Binds to loopback.
 """
 import argparse
 from functools import partial
@@ -51,6 +51,8 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
     def translate_path(self, path):
         clean = unquote(urlsplit(path).path)
+        if clean == '/agent/USER_MANUAL.md':
+            return str(ROOT / 'agent' / 'USER_MANUAL.md')
         if clean.startswith('/reports/'):
             parts = clean[len('/reports/'):].split('/')
             if any(p in ('.', '..') or '\\' in p or ':' in p for p in parts):

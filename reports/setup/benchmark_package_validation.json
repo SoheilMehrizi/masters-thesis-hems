@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "archive": "outputs\\benchmark\\p2-development-v1\\evaluator-package.zip",
+  "controller_example": "outputs\\benchmark\\p2-development-v1\\controller-example.json",
+  "archive_sha256": "fc5d10c67cea6613ea1c7f2d41729ca9f622cbbfebb50a88cf0eb49b8233c4c8",
+  "controller_example_sha256": "e78004a5f3c121061200097cdb875999bb77c55d84c5aaabec08f619ba0a1503",
+  "checksummed_members": 71,
+  "reproducible_zip_same_inputs": true,
+  "replay_outcomes_sha256": "5c09b6084ea9a5599cc48406e4907d85dcc84e5517b3245b2d4d10746c8a3b00"
+}

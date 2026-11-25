@@ -1,0 +1,1140 @@
+{
+  "status": "PASS",
+  "checks": [
+    "stable forecast and input provenance",
+    "future suffix independence",
+    "separate Twin version IDs",
+    "Twin abstention and unsupported channels",
+    "pending and delayed observation",
+    "signed weather residual",
+    "forecast bias isolation on matched plant",
+    "indoor completed-interval alignment",
+    "cross-episode rejection"
+  ],
+  "prediction_records": [
+    {
+      "evidence_id": "eb2a94dcdc54bcb516c1365a542550d63a175c142f873e56833933c5f8bdb910",
+      "episode_id": "residual-witness",
+      "episode_start": 4344,
+      "producer": "issued_forecast",
+      "producer_version": "persistence-v1",
+      "inputs_sha256": "61a01ec056dad638b6f8127ee9fc8f772b6a525a365140a552331a5c67d02312",
+      "quantity": "outdoor_temperature_c",
+      "unit": "\u00b0C",
+      "issued_step": 4382,
+      "captured_step": 4382,
+      "target_step": 4383,
+      "status": "predicted",
+      "value": 18.899999618530273,
+      "missing_inputs": []
+    },
+    {
+      "evidence_id": "81f909e6baecf9cc157b7d391cbfcaf0619825a5ed0d428b13e36fbb3ee5bb86",
+      "episode_id": "residual-witness",
+      "episode_start": 4344,
+      "producer": "issued_forecast",
+      "producer_version": "warm-bias-v1",
+      "inputs_sha256": "d3b343acceb65b1505b02c13b88b3530b44b70e046552c0064a91899775b2291",
+      "quantity": "outdoor_temperature_c",
+      "unit": "\u00b0C",
+      "issued_step": 4382,
+      "captured_step": 4382,
+      "target_step": 4383,
+      "status": "predicted",
+      "value": 20.899999618530273,
+      "missing_inputs": []
+    },
+    {
+      "evidence_id": "bb8261465aafeb1f7e518226a8a813035b58b472d18e52cc05f252311eb662cc",
+      "episode_id": "residual-witness",
+      "episode_start": 4344,
+      "producer": "issued_forecast",
+      "producer_version": "persistence-v1",
+      "inputs_sha256": "61a01ec056dad638b6f8127ee9fc8f772b6a525a365140a552331a5c67d02312",
+      "quantity": "pv_kwh",
+      "unit": "kWh",
+      "issued_step": 4382,
+      "captured_step": 4382,
+      "target_step": 4383,
+      "status": "predicted",
+      "value": 6.003875255584717,
+      "missing_inputs": []
+    },
+    {
+      "evidence_id": "791f79cfacdb157c255d37754550ac6b5b722f98beaa53a16deeb25e4066bdd2",
+      "episode_id": "residual-witness",
+      "episode_start": 4344,
+      "producer": "reference_twin",
+      "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+      "inputs_sha256": "ccf00bc508494ef5a5c76a2e10e6bc0ee613baadcd066f3c2cddad51cf527708",
+      "quantity": "indoor_temperature_c",
+      "unit": "\u00b0C",
+      "issued_step": 4382,
+      "captured_step": 4382,
+      "target_step": 4382,
+      "status": "missing_evidence",
+      "value": null,
+      "missing_inputs": [
+        [
+          "month_sin",
+          4370
+        ],
+        [
+          "month_cos",
+          4370
+        ],
+        [
+          "day_type_sin",
+          4370
+        ],
+        [
+          "day_type_cos",
+          4370
+        ],
+        [
+          "cooling_demand",
+          4370
+        ],
+        [
+          "heating_demand",
+          4370
+        ],
+        [
+          "direct_solar_irradiance",
+          4370
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4370
+        ],
+        [
+          "occupant_count",
+          4370
+        ],
+        [
+          "month_sin",
+          4371
+        ],
+        [
+          "month_cos",
+          4371
+        ],
+        [
+          "day_type_sin",
+          4371
+        ],
+        [
+          "day_type_cos",
+          4371
+        ],
+        [
+          "cooling_demand",
+          4371
+        ],
+        [
+          "heating_demand",
+          4371
+        ],
+        [
+          "direct_solar_irradiance",
+          4371
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4371
+        ],
+        [
+          "occupant_count",
+          4371
+        ],
+        [
+          "month_sin",
+          4372
+        ],
+        [
+          "month_cos",
+          4372
+        ],
+        [
+          "day_type_sin",
+          4372
+        ],
+        [
+          "day_type_cos",
+          4372
+        ],
+        [
+          "cooling_demand",
+          4372
+        ],
+        [
+          "heating_demand",
+          4372
+        ],
+        [
+          "direct_solar_irradiance",
+          4372
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4372
+        ],
+        [
+          "occupant_count",
+          4372
+        ],
+        [
+          "month_sin",
+          4373
+        ],
+        [
+          "month_cos",
+          4373
+        ],
+        [
+          "day_type_sin",
+          4373
+        ],
+        [
+          "day_type_cos",
+          4373
+        ],
+        [
+          "cooling_demand",
+          4373
+        ],
+        [
+          "heating_demand",
+          4373
+        ],
+        [
+          "direct_solar_irradiance",
+          4373
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4373
+        ],
+        [
+          "occupant_count",
+          4373
+        ],
+        [
+          "month_sin",
+          4374
+        ],
+        [
+          "month_cos",
+          4374
+        ],
+        [
+          "day_type_sin",
+          4374
+        ],
+        [
+          "day_type_cos",
+          4374
+        ],
+        [
+          "cooling_demand",
+          4374
+        ],
+        [
+          "heating_demand",
+          4374
+        ],
+        [
+          "direct_solar_irradiance",
+          4374
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4374
+        ],
+        [
+          "occupant_count",
+          4374
+        ],
+        [
+          "month_sin",
+          4375
+        ],
+        [
+          "month_cos",
+          4375
+        ],
+        [
+          "day_type_sin",
+          4375
+        ],
+        [
+          "day_type_cos",
+          4375
+        ],
+        [
+          "cooling_demand",
+          4375
+        ],
+        [
+          "heating_demand",
+          4375
+        ],
+        [
+          "direct_solar_irradiance",
+          4375
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4375
+        ],
+        [
+          "occupant_count",
+          4375
+        ],
+        [
+          "month_sin",
+          4376
+        ],
+        [
+          "month_cos",
+          4376
+        ],
+        [
+          "day_type_sin",
+          4376
+        ],
+        [
+          "day_type_cos",
+          4376
+        ],
+        [
+          "cooling_demand",
+          4376
+        ],
+        [
+          "heating_demand",
+          4376
+        ],
+        [
+          "direct_solar_irradiance",
+          4376
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4376
+        ],
+        [
+          "occupant_count",
+          4376
+        ],
+        [
+          "month_sin",
+          4377
+        ],
+        [
+          "month_cos",
+          4377
+        ],
+        [
+          "day_type_sin",
+          4377
+        ],
+        [
+          "day_type_cos",
+          4377
+        ],
+        [
+          "cooling_demand",
+          4377
+        ],
+        [
+          "heating_demand",
+          4377
+        ],
+        [
+          "direct_solar_irradiance",
+          4377
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4377
+        ],
+        [
+          "occupant_count",
+          4377
+        ],
+        [
+          "month_sin",
+          4378
+        ],
+        [
+          "month_cos",
+          4378
+        ],
+        [
+          "day_type_sin",
+          4378
+        ],
+        [
+          "day_type_cos",
+          4378
+        ],
+        [
+          "cooling_demand",
+          4378
+        ],
+        [
+          "heating_demand",
+          4378
+        ],
+        [
+          "direct_solar_irradiance",
+          4378
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4378
+        ],
+        [
+          "occupant_count",
+          4378
+        ],
+        [
+          "month_sin",
+          4379
+        ],
+        [
+          "month_cos",
+          4379
+        ],
+        [
+          "day_type_sin",
+          4379
+        ],
+        [
+          "day_type_cos",
+          4379
+        ],
+        [
+          "cooling_demand",
+          4379
+        ],
+        [
+          "heating_demand",
+          4379
+        ],
+        [
+          "direct_solar_irradiance",
+          4379
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4379
+        ],
+        [
+          "occupant_count",
+          4379
+        ],
+        [
+          "month_sin",
+          4380
+        ],
+        [
+          "month_cos",
+          4380
+        ],
+        [
+          "day_type_sin",
+          4380
+        ],
+        [
+          "day_type_cos",
+          4380
+        ],
+        [
+          "cooling_demand",
+          4380
+        ],
+        [
+          "heating_demand",
+          4380
+        ],
+        [
+          "direct_solar_irradiance",
+          4380
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4380
+        ],
+        [
+          "occupant_count",
+          4380
+        ],
+        [
+          "month_sin",
+          4381
+        ],
+        [
+          "month_cos",
+          4381
+        ],
+        [
+          "day_type_sin",
+          4381
+        ],
+        [
+          "day_type_cos",
+          4381
+        ],
+        [
+          "cooling_demand",
+          4381
+        ],
+        [
+          "heating_demand",
+          4381
+        ],
+        [
+          "direct_solar_irradiance",
+          4381
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4381
+        ],
+        [
+          "occupant_count",
+          4381
+        ],
+        [
+          "month_sin",
+          4382
+        ],
+        [
+          "month_cos",
+          4382
+        ],
+        [
+          "day_type_sin",
+          4382
+        ],
+        [
+          "day_type_cos",
+          4382
+        ],
+        [
+          "cooling_demand",
+          4382
+        ],
+        [
+          "heating_demand",
+          4382
+        ],
+        [
+          "direct_solar_irradiance",
+          4382
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4382
+        ],
+        [
+          "occupant_count",
+          4382
+        ]
+      ]
+    },
+    {
+      "evidence_id": "34f02c76e194773c8350ba1cd7361e7af6e43bed6341b6b218614d5210260b9e",
+      "episode_id": "residual-witness",
+      "episode_start": 4344,
+      "producer": "operational_twin",
+      "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+      "inputs_sha256": "ca091d2378a933b5f31b84c7ceda47115b4e39a0b8af852479c05b72ffc76f82",
+      "quantity": "indoor_temperature_c",
+      "unit": "\u00b0C",
+      "issued_step": 4382,
+      "captured_step": 4382,
+      "target_step": 4382,
+      "status": "missing_evidence",
+      "value": null,
+      "missing_inputs": [
+        [
+          "month_sin",
+          4370
+        ],
+        [
+          "month_cos",
+          4370
+        ],
+        [
+          "day_type_sin",
+          4370
+        ],
+        [
+          "day_type_cos",
+          4370
+        ],
+        [
+          "cooling_demand",
+          4370
+        ],
+        [
+          "heating_demand",
+          4370
+        ],
+        [
+          "direct_solar_irradiance",
+          4370
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4370
+        ],
+        [
+          "occupant_count",
+          4370
+        ],
+        [
+          "month_sin",
+          4371
+        ],
+        [
+          "month_cos",
+          4371
+        ],
+        [
+          "day_type_sin",
+          4371
+        ],
+        [
+          "day_type_cos",
+          4371
+        ],
+        [
+          "cooling_demand",
+          4371
+        ],
+        [
+          "heating_demand",
+          4371
+        ],
+        [
+          "direct_solar_irradiance",
+          4371
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4371
+        ],
+        [
+          "occupant_count",
+          4371
+        ],
+        [
+          "month_sin",
+          4372
+        ],
+        [
+          "month_cos",
+          4372
+        ],
+        [
+          "day_type_sin",
+          4372
+        ],
+        [
+          "day_type_cos",
+          4372
+        ],
+        [
+          "cooling_demand",
+          4372
+        ],
+        [
+          "heating_demand",
+          4372
+        ],
+        [
+          "direct_solar_irradiance",
+          4372
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4372
+        ],
+        [
+          "occupant_count",
+          4372
+        ],
+        [
+          "month_sin",
+          4373
+        ],
+        [
+          "month_cos",
+          4373
+        ],
+        [
+          "day_type_sin",
+          4373
+        ],
+        [
+          "day_type_cos",
+          4373
+        ],
+        [
+          "cooling_demand",
+          4373
+        ],
+        [
+          "heating_demand",
+          4373
+        ],
+        [
+          "direct_solar_irradiance",
+          4373
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4373
+        ],
+        [
+          "occupant_count",
+          4373
+        ],
+        [
+          "month_sin",
+          4374
+        ],
+        [
+          "month_cos",
+          4374
+        ],
+        [
+          "day_type_sin",
+          4374
+        ],
+        [
+          "day_type_cos",
+          4374
+        ],
+        [
+          "cooling_demand",
+          4374
+        ],
+        [
+          "heating_demand",
+          4374
+        ],
+        [
+          "direct_solar_irradiance",
+          4374
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4374
+        ],
+        [
+          "occupant_count",
+          4374
+        ],
+        [
+          "month_sin",
+          4375
+        ],
+        [
+          "month_cos",
+          4375
+        ],
+        [
+          "day_type_sin",
+          4375
+        ],
+        [
+          "day_type_cos",
+          4375
+        ],
+        [
+          "cooling_demand",
+          4375
+        ],
+        [
+          "heating_demand",
+          4375
+        ],
+        [
+          "direct_solar_irradiance",
+          4375
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4375
+        ],
+        [
+          "occupant_count",
+          4375
+        ],
+        [
+          "month_sin",
+          4376
+        ],
+        [
+          "month_cos",
+          4376
+        ],
+        [
+          "day_type_sin",
+          4376
+        ],
+        [
+          "day_type_cos",
+          4376
+        ],
+        [
+          "cooling_demand",
+          4376
+        ],
+        [
+          "heating_demand",
+          4376
+        ],
+        [
+          "direct_solar_irradiance",
+          4376
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4376
+        ],
+        [
+          "occupant_count",
+          4376
+        ],
+        [
+          "month_sin",
+          4377
+        ],
+        [
+          "month_cos",
+          4377
+        ],
+        [
+          "day_type_sin",
+          4377
+        ],
+        [
+          "day_type_cos",
+          4377
+        ],
+        [
+          "cooling_demand",
+          4377
+        ],
+        [
+          "heating_demand",
+          4377
+        ],
+        [
+          "direct_solar_irradiance",
+          4377
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4377
+        ],
+        [
+          "occupant_count",
+          4377
+        ],
+        [
+          "month_sin",
+          4378
+        ],
+        [
+          "month_cos",
+          4378
+        ],
+        [
+          "day_type_sin",
+          4378
+        ],
+        [
+          "day_type_cos",
+          4378
+        ],
+        [
+          "cooling_demand",
+          4378
+        ],
+        [
+          "heating_demand",
+          4378
+        ],
+        [
+          "direct_solar_irradiance",
+          4378
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4378
+        ],
+        [
+          "occupant_count",
+          4378
+        ],
+        [
+          "month_sin",
+          4379
+        ],
+        [
+          "month_cos",
+          4379
+        ],
+        [
+          "day_type_sin",
+          4379
+        ],
+        [
+          "day_type_cos",
+          4379
+        ],
+        [
+          "cooling_demand",
+          4379
+        ],
+        [
+          "heating_demand",
+          4379
+        ],
+        [
+          "direct_solar_irradiance",
+          4379
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4379
+        ],
+        [
+          "occupant_count",
+          4379
+        ],
+        [
+          "month_sin",
+          4380
+        ],
+        [
+          "month_cos",
+          4380
+        ],
+        [
+          "day_type_sin",
+          4380
+        ],
+        [
+          "day_type_cos",
+          4380
+        ],
+        [
+          "cooling_demand",
+          4380
+        ],
+        [
+          "heating_demand",
+          4380
+        ],
+        [
+          "direct_solar_irradiance",
+          4380
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4380
+        ],
+        [
+          "occupant_count",
+          4380
+        ],
+        [
+          "month_sin",
+          4381
+        ],
+        [
+          "month_cos",
+          4381
+        ],
+        [
+          "day_type_sin",
+          4381
+        ],
+        [
+          "day_type_cos",
+          4381
+        ],
+        [
+          "cooling_demand",
+          4381
+        ],
+        [
+          "heating_demand",
+          4381
+        ],
+        [
+          "direct_solar_irradiance",
+          4381
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4381
+        ],
+        [
+          "occupant_count",
+          4381
+        ],
+        [
+          "month_sin",
+          4382
+        ],
+        [
+          "month_cos",
+          4382
+        ],
+        [
+          "day_type_sin",
+          4382
+        ],
+        [
+          "day_type_cos",
+          4382
+        ],
+        [
+          "cooling_demand",
+          4382
+        ],
+        [
+          "heating_demand",
+          4382
+        ],
+        [
+          "direct_solar_irradiance",
+          4382
+        ],
+        [
+          "diffuse_solar_irradiance",
+          4382
+        ],
+        [
+          "occupant_count",
+          4382
+        ]
+      ]
+    },
+    {
+      "evidence_id": "cfb51eed61cc6fa7d04d0cf8afbe3cccc529f75e4a1117ffc5e64f2d8d78c35b",
+      "episode_id": "residual-witness",
+      "episode_start": 4344,
+      "producer": "synthetic_timing_fixture",
+      "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+      "inputs_sha256": "ccf00bc508494ef5a5c76a2e10e6bc0ee613baadcd066f3c2cddad51cf527708",
+      "quantity": "indoor_temperature_c",
+      "unit": "\u00b0C",
+      "issued_step": 4382,
+      "captured_step": 4382,
+      "target_step": 4382,
+      "status": "predicted",
+      "value": 20.0,
+      "missing_inputs": []
+    }
+  ],
+  "residual_records": [
+    {
+      "evidence_id": "94109e63dde9d8c7b361e985976e5b02bc80559219fea6f31239caa8e4db0f41",
+      "prediction_id": "eb2a94dcdc54bcb516c1365a542550d63a175c142f873e56833933c5f8bdb910",
+      "episode_id": "residual-witness",
+      "quantity": "outdoor_temperature_c",
+      "unit": "\u00b0C",
+      "target_step": 4383,
+      "evaluated_step": 4383,
+      "status": "computed",
+      "observation": {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4383,
+        "available_at": 4383,
+        "value": 18.899999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      "observed_minus_predicted": 0.0
+    },
+    {
+      "evidence_id": "60660db9ad44ad1a401b378a706a6668a6707bd6471a134136c1e52db7a69cfb",
+      "prediction_id": "81f909e6baecf9cc157b7d391cbfcaf0619825a5ed0d428b13e36fbb3ee5bb86",
+      "episode_id": "residual-witness",
+      "quantity": "outdoor_temperature_c",
+      "unit": "\u00b0C",
+      "target_step": 4383,
+      "evaluated_step": 4383,
+      "status": "computed",
+      "observation": {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4383,
+        "available_at": 4383,
+        "value": 18.899999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      "observed_minus_predicted": -2.0
+    },
+    {
+      "evidence_id": "5e2cbeab0cf02066d9944d6d58fdb4d5220051d1b8e25c1974dd847336eefaf1",
+      "prediction_id": "eb2a94dcdc54bcb516c1365a542550d63a175c142f873e56833933c5f8bdb910",
+      "episode_id": "residual-witness",
+      "quantity": "outdoor_temperature_c",
+      "unit": "\u00b0C",
+      "target_step": 4383,
+      "evaluated_step": 4383,
+      "status": "missing_observation",
+      "observation": null,
+      "observed_minus_predicted": null
+    },
+    {
+      "evidence_id": "d070a1a52ae58f26df0424ede8159b22945db0aa5cf1500054256daaec5211f5",
+      "prediction_id": "eb2a94dcdc54bcb516c1365a542550d63a175c142f873e56833933c5f8bdb910",
+      "episode_id": "residual-witness",
+      "quantity": "outdoor_temperature_c",
+      "unit": "\u00b0C",
+      "target_step": 4383,
+      "evaluated_step": 4385,
+      "status": "computed",
+      "observation": {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4383,
+        "available_at": 4385,
+        "value": 18.899999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      "observed_minus_predicted": 0.0
+    },
+    {
+      "evidence_id": "e63d69d7e0e524d0315472ca1fdec2db77f3520b1c244c8fb75d9c3a3c1f450a",
+      "prediction_id": "cfb51eed61cc6fa7d04d0cf8afbe3cccc529f75e4a1117ffc5e64f2d8d78c35b",
+      "episode_id": "residual-witness",
+      "quantity": "indoor_temperature_c",
+      "unit": "\u00b0C",
+      "target_step": 4382,
+      "evaluated_step": 4383,
+      "status": "computed",
+      "observation": {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4383,
+        "available_at": 4383,
+        "value": 22.15677261352539,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      "observed_minus_predicted": 2.1567726135253906
+    }
+  ]
+}

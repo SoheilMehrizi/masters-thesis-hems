@@ -1,0 +1,2713 @@
+{
+  "status": "PASS",
+  "interval": {
+    "start": 4344,
+    "end": 4416
+  },
+  "cutoff": 4382,
+  "history_budget": 14,
+  "checks": [
+    "reset state",
+    "disconnected EV state",
+    "lagged LSTM temperature at warm-up boundary",
+    "nominal battery energy estimate",
+    "identical Twin inputs",
+    "delay and masking",
+    "future suffix independence",
+    "single-step and batched synchronization parity",
+    "boundary and channel rejection",
+    "immutable issued forecasts",
+    "atomic rejection",
+    "thermal abstention and version stability",
+    "nonzero episode start"
+  ],
+  "warmup": {
+    "pre": {
+      "channel": "indoor_dry_bulb_temperature",
+      "step": 4357,
+      "available_at": 4357,
+      "value": 25.0,
+      "source": "controller_view",
+      "kind": "measurement"
+    },
+    "post": {
+      "channel": "indoor_dry_bulb_temperature",
+      "step": 4357,
+      "available_at": 4358,
+      "value": 25.269794464111328,
+      "source": "controller_view",
+      "kind": "measurement"
+    }
+  },
+  "synchronized": {
+    "decision_step": 4382,
+    "history": [
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4369,
+        "available_at": 4369,
+        "value": 0.9999918341636658,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4370,
+        "available_at": 4370,
+        "value": 0.9999918341636658,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4371,
+        "available_at": 4371,
+        "value": 0.9999918341636658,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4372,
+        "available_at": 4372,
+        "value": 0.9999918341636658,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4373,
+        "available_at": 4373,
+        "value": 0.9999918341636658,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4374,
+        "available_at": 4374,
+        "value": 0.9999918341636658,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4375,
+        "available_at": 4375,
+        "value": -0.1,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4376,
+        "available_at": 4376,
+        "value": -0.1,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4377,
+        "available_at": 4377,
+        "value": -0.1,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4378,
+        "available_at": 4378,
+        "value": -0.1,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4379,
+        "available_at": 4379,
+        "value": -0.1,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4380,
+        "available_at": 4380,
+        "value": -0.1,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4381,
+        "available_at": 4381,
+        "value": -0.1,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4382,
+        "available_at": 4382,
+        "value": -0.1,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4369,
+        "available_at": 4369,
+        "value": 1.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4370,
+        "available_at": 4370,
+        "value": 1.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4371,
+        "available_at": 4371,
+        "value": 1.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4372,
+        "available_at": 4372,
+        "value": 1.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4373,
+        "available_at": 4373,
+        "value": 1.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4374,
+        "available_at": 4374,
+        "value": 1.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4375,
+        "available_at": 4375,
+        "value": 0.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4376,
+        "available_at": 4376,
+        "value": 0.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4377,
+        "available_at": 4377,
+        "value": 0.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4378,
+        "available_at": 4378,
+        "value": 0.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4379,
+        "available_at": 4379,
+        "value": 0.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4380,
+        "available_at": 4380,
+        "value": 0.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4381,
+        "available_at": 4381,
+        "value": 0.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4382,
+        "available_at": 4382,
+        "value": 0.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4369,
+        "available_at": 4369,
+        "value": 2.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4370,
+        "available_at": 4370,
+        "value": 3.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4371,
+        "available_at": 4371,
+        "value": 4.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4372,
+        "available_at": 4372,
+        "value": 5.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4373,
+        "available_at": 4373,
+        "value": 6.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4374,
+        "available_at": 4374,
+        "value": 7.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4375,
+        "available_at": 4375,
+        "value": 8.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4376,
+        "available_at": 4376,
+        "value": 9.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4377,
+        "available_at": 4377,
+        "value": 10.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4378,
+        "available_at": 4378,
+        "value": 11.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4379,
+        "available_at": 4379,
+        "value": 12.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4380,
+        "available_at": 4380,
+        "value": 13.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4381,
+        "available_at": 4381,
+        "value": 14.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4382,
+        "available_at": 4382,
+        "value": 15.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4367,
+        "available_at": 4369,
+        "value": 13.912755966186523,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4368,
+        "available_at": 4370,
+        "value": 13.621944427490234,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4369,
+        "available_at": 4371,
+        "value": 13.442667007446289,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4370,
+        "available_at": 4372,
+        "value": 13.335264205932617,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4371,
+        "available_at": 4373,
+        "value": 12.864654541015625,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4372,
+        "available_at": 4374,
+        "value": 12.75741958618164,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4373,
+        "available_at": 4375,
+        "value": 12.549116134643555,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4374,
+        "available_at": 4376,
+        "value": 12.484512329101562,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4375,
+        "available_at": 4377,
+        "value": 12.507529258728027,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4376,
+        "available_at": 4378,
+        "value": 12.906147956848145,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4377,
+        "available_at": 4379,
+        "value": 13.23694133758545,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4378,
+        "available_at": 4380,
+        "value": 14.181662559509277,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4379,
+        "available_at": 4381,
+        "value": 15.356490135192871,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4380,
+        "available_at": 4382,
+        "value": 17.796396255493164,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4369,
+        "available_at": 4369,
+        "value": 1.0170443058013916,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4370,
+        "available_at": 4370,
+        "value": 0.41348832845687866,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4371,
+        "available_at": 4371,
+        "value": 0.2198842167854309,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4372,
+        "available_at": 4372,
+        "value": 0.2161896824836731,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4373,
+        "available_at": 4373,
+        "value": 0.21249514818191528,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4374,
+        "available_at": 4374,
+        "value": 0.13631021976470947,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4375,
+        "available_at": 4375,
+        "value": -0.18679803609848022,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4376,
+        "available_at": 4376,
+        "value": -0.784824788570404,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4377,
+        "available_at": 4377,
+        "value": -2.1152265071868896,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4378,
+        "available_at": 4378,
+        "value": -0.8997457027435303,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4379,
+        "available_at": 4379,
+        "value": -4.879948616027832,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4380,
+        "available_at": 4380,
+        "value": -5.116868495941162,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4381,
+        "available_at": 4381,
+        "value": -4.2554826736450195,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4382,
+        "available_at": 4382,
+        "value": -5.145596504211426,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4369,
+        "available_at": 4369,
+        "value": 15.0,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4370,
+        "available_at": 4370,
+        "value": 14.399999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4371,
+        "available_at": 4371,
+        "value": 14.399999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4372,
+        "available_at": 4372,
+        "value": 14.399999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4373,
+        "available_at": 4373,
+        "value": 14.399999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4374,
+        "available_at": 4374,
+        "value": 14.399999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4375,
+        "available_at": 4375,
+        "value": 15.0,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4376,
+        "available_at": 4376,
+        "value": 15.600000381469727,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4377,
+        "available_at": 4377,
+        "value": 16.700000762939453,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4378,
+        "available_at": 4378,
+        "value": 17.200000762939453,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4379,
+        "available_at": 4379,
+        "value": 18.049999237060547,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4380,
+        "available_at": 4380,
+        "value": 18.899999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4381,
+        "available_at": 4381,
+        "value": 18.899999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4382,
+        "available_at": 4382,
+        "value": 18.899999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      }
+    ],
+    "latest": [
+      {
+        "channel": "connected_electric_vehicle_at_charger_audit_charger_soc",
+        "source_step": 4382,
+        "available_at": 4382,
+        "value": -0.1,
+        "unit": "fraction",
+        "source": "controller_view"
+      },
+      {
+        "channel": "electric_vehicle_charger_audit_charger_connected_state",
+        "source_step": 4382,
+        "available_at": 4382,
+        "value": 0.0,
+        "unit": "flag",
+        "source": "controller_view"
+      },
+      {
+        "channel": "hour",
+        "source_step": 4382,
+        "available_at": 4382,
+        "value": 15.0,
+        "unit": "dataset hour",
+        "source": "controller_view"
+      },
+      {
+        "channel": "indoor_dry_bulb_temperature",
+        "source_step": 4380,
+        "available_at": 4382,
+        "value": 17.796396255493164,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      },
+      {
+        "channel": "net_electricity_consumption",
+        "source_step": 4382,
+        "available_at": 4382,
+        "value": -5.145596504211426,
+        "unit": "kWh",
+        "source": "controller_view"
+      },
+      {
+        "channel": "outdoor_dry_bulb_temperature",
+        "source_step": 4382,
+        "available_at": 4382,
+        "value": 18.899999618530273,
+        "unit": "\u00b0C",
+        "source": "controller_view"
+      }
+    ],
+    "battery": null,
+    "ev": null,
+    "forecast": {
+      "issue_step": 4382,
+      "rows": [
+        [
+          4383,
+          [
+            [
+              "outdoor_temperature_c",
+              18.899999618530273
+            ],
+            [
+              "pv_kwh",
+              6.003875255584717
+            ],
+            [
+              "fixed_load_kwh",
+              0.5293363928794861
+            ]
+          ]
+        ],
+        [
+          4384,
+          [
+            [
+              "outdoor_temperature_c",
+              18.299999237060547
+            ],
+            [
+              "pv_kwh",
+              4.439977645874023
+            ],
+            [
+              "fixed_load_kwh",
+              0.554711103439331
+            ]
+          ]
+        ],
+        [
+          4385,
+          [
+            [
+              "outdoor_temperature_c",
+              17.799999237060547
+            ],
+            [
+              "pv_kwh",
+              2.489075183868408
+            ],
+            [
+              "fixed_load_kwh",
+              0.871416449546814
+            ]
+          ]
+        ],
+        [
+          4386,
+          [
+            [
+              "outdoor_temperature_c",
+              16.700000762939453
+            ],
+            [
+              "pv_kwh",
+              0.7243562340736389
+            ],
+            [
+              "fixed_load_kwh",
+              0.9216105341911316
+            ]
+          ]
+        ],
+        [
+          4387,
+          [
+            [
+              "outdoor_temperature_c",
+              15.0
+            ],
+            [
+              "pv_kwh",
+              0.08046761900186539
+            ],
+            [
+              "fixed_load_kwh",
+              0.8853456377983093
+            ]
+          ]
+        ],
+        [
+          4388,
+          [
+            [
+              "outdoor_temperature_c",
+              14.399999618530273
+            ],
+            [
+              "pv_kwh",
+              0.0
+            ],
+            [
+              "fixed_load_kwh",
+              0.5624285936355591
+            ]
+          ]
+        ]
+      ]
+    },
+    "reference": {
+      "decision_step": 4382,
+      "model_id": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+      "evidence": [
+        {
+          "channel": "hour_cos",
+          "step": 4369,
+          "available_at": 4369,
+          "value": 0.8660254037844387,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4370,
+          "available_at": 4370,
+          "value": 0.7071067811865476,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4371,
+          "available_at": 4371,
+          "value": 0.5000000000000001,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4372,
+          "available_at": 4372,
+          "value": 0.25881904510252074,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4373,
+          "available_at": 4373,
+          "value": 6.123233995736766e-17,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4374,
+          "available_at": 4374,
+          "value": -0.25881904510252063,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4375,
+          "available_at": 4375,
+          "value": -0.4999999999999998,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4376,
+          "available_at": 4376,
+          "value": -0.7071067811865475,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4377,
+          "available_at": 4377,
+          "value": -0.8660254037844387,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4378,
+          "available_at": 4378,
+          "value": -0.9659258262890682,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4379,
+          "available_at": 4379,
+          "value": -1.0,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4380,
+          "available_at": 4380,
+          "value": -0.9659258262890683,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4381,
+          "available_at": 4381,
+          "value": -0.8660254037844388,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_cos",
+          "step": 4382,
+          "available_at": 4382,
+          "value": -0.7071067811865479,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4369,
+          "available_at": 4369,
+          "value": 0.49999999999999994,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4370,
+          "available_at": 4370,
+          "value": 0.7071067811865476,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4371,
+          "available_at": 4371,
+          "value": 0.8660254037844386,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4372,
+          "available_at": 4372,
+          "value": 0.9659258262890683,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4373,
+          "available_at": 4373,
+          "value": 1.0,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4374,
+          "available_at": 4374,
+          "value": 0.9659258262890683,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4375,
+          "available_at": 4375,
+          "value": 0.8660254037844387,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4376,
+          "available_at": 4376,
+          "value": 0.7071067811865476,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4377,
+          "available_at": 4377,
+          "value": 0.49999999999999994,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4378,
+          "available_at": 4378,
+          "value": 0.258819045102521,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4379,
+          "available_at": 4379,
+          "value": 1.2246467991473532e-16,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4380,
+          "available_at": 4380,
+          "value": -0.2588190451025208,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4381,
+          "available_at": 4381,
+          "value": -0.4999999999999997,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "hour_sin",
+          "step": 4382,
+          "available_at": 4382,
+          "value": -0.7071067811865471,
+          "source": "controller_view:hour encoding",
+          "kind": "measurement"
+        },
+        {
+          "channel": "indoor_dry_bulb_temperature",
+          "step": 4369,
+          "available_at": 4372,
+          "value": 13.335264205932617,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "indoor_dry_bulb_temperature",
+          "step": 4370,
+          "available_at": 4373,
+          "value": 12.864654541015625,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "indoor_dry_bulb_temperature",
+          "step": 4371,
+          "available_at": 4374,
+          "value": 12.75741958618164,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "indoor_dry_bulb_temperature",
+          "step": 4372,
+          "available_at": 4375,
+          "value": 12.549116134643555,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "indoor_dry_bulb_temperature",
+          "step": 4373,
+          "available_at": 4376,
+          "value": 12.484512329101562,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "indoor_dry_bulb_temperature",
+          "step": 4374,
+          "available_at": 4377,
+          "value": 12.507529258728027,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "indoor_dry_bulb_temperature",
+          "step": 4375,
+          "available_at": 4378,
+          "value": 12.906147956848145,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "indoor_dry_bulb_temperature",
+          "step": 4376,
+          "available_at": 4379,
+          "value": 13.23694133758545,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "indoor_dry_bulb_temperature",
+          "step": 4377,
+          "available_at": 4380,
+          "value": 14.181662559509277,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "indoor_dry_bulb_temperature",
+          "step": 4378,
+          "available_at": 4381,
+          "value": 15.356490135192871,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "indoor_dry_bulb_temperature",
+          "step": 4379,
+          "available_at": 4382,
+          "value": 17.796396255493164,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4369,
+          "available_at": 4369,
+          "value": 15.0,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4370,
+          "available_at": 4370,
+          "value": 14.399999618530273,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4371,
+          "available_at": 4371,
+          "value": 14.399999618530273,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4372,
+          "available_at": 4372,
+          "value": 14.399999618530273,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4373,
+          "available_at": 4373,
+          "value": 14.399999618530273,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4374,
+          "available_at": 4374,
+          "value": 14.399999618530273,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4375,
+          "available_at": 4375,
+          "value": 15.0,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4376,
+          "available_at": 4376,
+          "value": 15.600000381469727,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4377,
+          "available_at": 4377,
+          "value": 16.700000762939453,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4378,
+          "available_at": 4378,
+          "value": 17.200000762939453,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4379,
+          "available_at": 4379,
+          "value": 18.049999237060547,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4380,
+          "available_at": 4380,
+          "value": 18.899999618530273,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4381,
+          "available_at": 4381,
+          "value": 18.899999618530273,
+          "source": "controller_view",
+          "kind": "measurement"
+        },
+        {
+          "channel": "outdoor_dry_bulb_temperature",
+          "step": 4382,
+          "available_at": 4382,
+          "value": 18.899999618530273,
+          "source": "controller_view",
+          "kind": "measurement"
+        }
+      ]
+    },
+    "operational": {
+      "version_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+      "thermal": {
+        "decision_step": 4382,
+        "model_id": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+        "evidence": [
+          {
+            "channel": "hour_cos",
+            "step": 4369,
+            "available_at": 4369,
+            "value": 0.8660254037844387,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4370,
+            "available_at": 4370,
+            "value": 0.7071067811865476,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4371,
+            "available_at": 4371,
+            "value": 0.5000000000000001,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4372,
+            "available_at": 4372,
+            "value": 0.25881904510252074,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4373,
+            "available_at": 4373,
+            "value": 6.123233995736766e-17,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4374,
+            "available_at": 4374,
+            "value": -0.25881904510252063,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4375,
+            "available_at": 4375,
+            "value": -0.4999999999999998,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4376,
+            "available_at": 4376,
+            "value": -0.7071067811865475,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4377,
+            "available_at": 4377,
+            "value": -0.8660254037844387,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4378,
+            "available_at": 4378,
+            "value": -0.9659258262890682,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4379,
+            "available_at": 4379,
+            "value": -1.0,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4380,
+            "available_at": 4380,
+            "value": -0.9659258262890683,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4381,
+            "available_at": 4381,
+            "value": -0.8660254037844388,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_cos",
+            "step": 4382,
+            "available_at": 4382,
+            "value": -0.7071067811865479,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4369,
+            "available_at": 4369,
+            "value": 0.49999999999999994,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4370,
+            "available_at": 4370,
+            "value": 0.7071067811865476,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4371,
+            "available_at": 4371,
+            "value": 0.8660254037844386,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4372,
+            "available_at": 4372,
+            "value": 0.9659258262890683,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4373,
+            "available_at": 4373,
+            "value": 1.0,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4374,
+            "available_at": 4374,
+            "value": 0.9659258262890683,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4375,
+            "available_at": 4375,
+            "value": 0.8660254037844387,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4376,
+            "available_at": 4376,
+            "value": 0.7071067811865476,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4377,
+            "available_at": 4377,
+            "value": 0.49999999999999994,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4378,
+            "available_at": 4378,
+            "value": 0.258819045102521,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4379,
+            "available_at": 4379,
+            "value": 1.2246467991473532e-16,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4380,
+            "available_at": 4380,
+            "value": -0.2588190451025208,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4381,
+            "available_at": 4381,
+            "value": -0.4999999999999997,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "hour_sin",
+            "step": 4382,
+            "available_at": 4382,
+            "value": -0.7071067811865471,
+            "source": "controller_view:hour encoding",
+            "kind": "measurement"
+          },
+          {
+            "channel": "indoor_dry_bulb_temperature",
+            "step": 4369,
+            "available_at": 4372,
+            "value": 13.335264205932617,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "indoor_dry_bulb_temperature",
+            "step": 4370,
+            "available_at": 4373,
+            "value": 12.864654541015625,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "indoor_dry_bulb_temperature",
+            "step": 4371,
+            "available_at": 4374,
+            "value": 12.75741958618164,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "indoor_dry_bulb_temperature",
+            "step": 4372,
+            "available_at": 4375,
+            "value": 12.549116134643555,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "indoor_dry_bulb_temperature",
+            "step": 4373,
+            "available_at": 4376,
+            "value": 12.484512329101562,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "indoor_dry_bulb_temperature",
+            "step": 4374,
+            "available_at": 4377,
+            "value": 12.507529258728027,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "indoor_dry_bulb_temperature",
+            "step": 4375,
+            "available_at": 4378,
+            "value": 12.906147956848145,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "indoor_dry_bulb_temperature",
+            "step": 4376,
+            "available_at": 4379,
+            "value": 13.23694133758545,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "indoor_dry_bulb_temperature",
+            "step": 4377,
+            "available_at": 4380,
+            "value": 14.181662559509277,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "indoor_dry_bulb_temperature",
+            "step": 4378,
+            "available_at": 4381,
+            "value": 15.356490135192871,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "indoor_dry_bulb_temperature",
+            "step": 4379,
+            "available_at": 4382,
+            "value": 17.796396255493164,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4369,
+            "available_at": 4369,
+            "value": 15.0,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4370,
+            "available_at": 4370,
+            "value": 14.399999618530273,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4371,
+            "available_at": 4371,
+            "value": 14.399999618530273,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4372,
+            "available_at": 4372,
+            "value": 14.399999618530273,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4373,
+            "available_at": 4373,
+            "value": 14.399999618530273,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4374,
+            "available_at": 4374,
+            "value": 14.399999618530273,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4375,
+            "available_at": 4375,
+            "value": 15.0,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4376,
+            "available_at": 4376,
+            "value": 15.600000381469727,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4377,
+            "available_at": 4377,
+            "value": 16.700000762939453,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4378,
+            "available_at": 4378,
+            "value": 17.200000762939453,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4379,
+            "available_at": 4379,
+            "value": 18.049999237060547,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4380,
+            "available_at": 4380,
+            "value": 18.899999618530273,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4381,
+            "available_at": 4381,
+            "value": 18.899999618530273,
+            "source": "controller_view",
+            "kind": "measurement"
+          },
+          {
+            "channel": "outdoor_dry_bulb_temperature",
+            "step": 4382,
+            "available_at": 4382,
+            "value": 18.899999618530273,
+            "source": "controller_view",
+            "kind": "measurement"
+          }
+        ]
+      }
+    },
+    "episode_id": null,
+    "episode_start": 4344,
+    "thermal_lookback": 13,
+    "episode_end": 4416
+  },
+  "reference_prediction": {
+    "status": "missing_evidence",
+    "controlled_step": 4382,
+    "model_id": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+    "temperature_c": null,
+    "missing": [
+      [
+        "month_sin",
+        4370
+      ],
+      [
+        "month_cos",
+        4370
+      ],
+      [
+        "day_type_sin",
+        4370
+      ],
+      [
+        "day_type_cos",
+        4370
+      ],
+      [
+        "cooling_demand",
+        4370
+      ],
+      [
+        "heating_demand",
+        4370
+      ],
+      [
+        "direct_solar_irradiance",
+        4370
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4370
+      ],
+      [
+        "occupant_count",
+        4370
+      ],
+      [
+        "month_sin",
+        4371
+      ],
+      [
+        "month_cos",
+        4371
+      ],
+      [
+        "day_type_sin",
+        4371
+      ],
+      [
+        "day_type_cos",
+        4371
+      ],
+      [
+        "cooling_demand",
+        4371
+      ],
+      [
+        "heating_demand",
+        4371
+      ],
+      [
+        "direct_solar_irradiance",
+        4371
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4371
+      ],
+      [
+        "occupant_count",
+        4371
+      ],
+      [
+        "month_sin",
+        4372
+      ],
+      [
+        "month_cos",
+        4372
+      ],
+      [
+        "day_type_sin",
+        4372
+      ],
+      [
+        "day_type_cos",
+        4372
+      ],
+      [
+        "cooling_demand",
+        4372
+      ],
+      [
+        "heating_demand",
+        4372
+      ],
+      [
+        "direct_solar_irradiance",
+        4372
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4372
+      ],
+      [
+        "occupant_count",
+        4372
+      ],
+      [
+        "month_sin",
+        4373
+      ],
+      [
+        "month_cos",
+        4373
+      ],
+      [
+        "day_type_sin",
+        4373
+      ],
+      [
+        "day_type_cos",
+        4373
+      ],
+      [
+        "cooling_demand",
+        4373
+      ],
+      [
+        "heating_demand",
+        4373
+      ],
+      [
+        "direct_solar_irradiance",
+        4373
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4373
+      ],
+      [
+        "occupant_count",
+        4373
+      ],
+      [
+        "month_sin",
+        4374
+      ],
+      [
+        "month_cos",
+        4374
+      ],
+      [
+        "day_type_sin",
+        4374
+      ],
+      [
+        "day_type_cos",
+        4374
+      ],
+      [
+        "cooling_demand",
+        4374
+      ],
+      [
+        "heating_demand",
+        4374
+      ],
+      [
+        "direct_solar_irradiance",
+        4374
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4374
+      ],
+      [
+        "occupant_count",
+        4374
+      ],
+      [
+        "month_sin",
+        4375
+      ],
+      [
+        "month_cos",
+        4375
+      ],
+      [
+        "day_type_sin",
+        4375
+      ],
+      [
+        "day_type_cos",
+        4375
+      ],
+      [
+        "cooling_demand",
+        4375
+      ],
+      [
+        "heating_demand",
+        4375
+      ],
+      [
+        "direct_solar_irradiance",
+        4375
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4375
+      ],
+      [
+        "occupant_count",
+        4375
+      ],
+      [
+        "month_sin",
+        4376
+      ],
+      [
+        "month_cos",
+        4376
+      ],
+      [
+        "day_type_sin",
+        4376
+      ],
+      [
+        "day_type_cos",
+        4376
+      ],
+      [
+        "cooling_demand",
+        4376
+      ],
+      [
+        "heating_demand",
+        4376
+      ],
+      [
+        "direct_solar_irradiance",
+        4376
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4376
+      ],
+      [
+        "occupant_count",
+        4376
+      ],
+      [
+        "month_sin",
+        4377
+      ],
+      [
+        "month_cos",
+        4377
+      ],
+      [
+        "day_type_sin",
+        4377
+      ],
+      [
+        "day_type_cos",
+        4377
+      ],
+      [
+        "cooling_demand",
+        4377
+      ],
+      [
+        "heating_demand",
+        4377
+      ],
+      [
+        "direct_solar_irradiance",
+        4377
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4377
+      ],
+      [
+        "occupant_count",
+        4377
+      ],
+      [
+        "month_sin",
+        4378
+      ],
+      [
+        "month_cos",
+        4378
+      ],
+      [
+        "day_type_sin",
+        4378
+      ],
+      [
+        "day_type_cos",
+        4378
+      ],
+      [
+        "cooling_demand",
+        4378
+      ],
+      [
+        "heating_demand",
+        4378
+      ],
+      [
+        "direct_solar_irradiance",
+        4378
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4378
+      ],
+      [
+        "occupant_count",
+        4378
+      ],
+      [
+        "month_sin",
+        4379
+      ],
+      [
+        "month_cos",
+        4379
+      ],
+      [
+        "day_type_sin",
+        4379
+      ],
+      [
+        "day_type_cos",
+        4379
+      ],
+      [
+        "cooling_demand",
+        4379
+      ],
+      [
+        "heating_demand",
+        4379
+      ],
+      [
+        "direct_solar_irradiance",
+        4379
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4379
+      ],
+      [
+        "occupant_count",
+        4379
+      ],
+      [
+        "month_sin",
+        4380
+      ],
+      [
+        "month_cos",
+        4380
+      ],
+      [
+        "day_type_sin",
+        4380
+      ],
+      [
+        "day_type_cos",
+        4380
+      ],
+      [
+        "cooling_demand",
+        4380
+      ],
+      [
+        "heating_demand",
+        4380
+      ],
+      [
+        "direct_solar_irradiance",
+        4380
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4380
+      ],
+      [
+        "occupant_count",
+        4380
+      ],
+      [
+        "month_sin",
+        4381
+      ],
+      [
+        "month_cos",
+        4381
+      ],
+      [
+        "day_type_sin",
+        4381
+      ],
+      [
+        "day_type_cos",
+        4381
+      ],
+      [
+        "cooling_demand",
+        4381
+      ],
+      [
+        "heating_demand",
+        4381
+      ],
+      [
+        "direct_solar_irradiance",
+        4381
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4381
+      ],
+      [
+        "occupant_count",
+        4381
+      ],
+      [
+        "indoor_dry_bulb_temperature",
+        4380
+      ],
+      [
+        "month_sin",
+        4382
+      ],
+      [
+        "month_cos",
+        4382
+      ],
+      [
+        "day_type_sin",
+        4382
+      ],
+      [
+        "day_type_cos",
+        4382
+      ],
+      [
+        "cooling_demand",
+        4382
+      ],
+      [
+        "heating_demand",
+        4382
+      ],
+      [
+        "direct_solar_irradiance",
+        4382
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4382
+      ],
+      [
+        "occupant_count",
+        4382
+      ],
+      [
+        "indoor_dry_bulb_temperature",
+        4381
+      ]
+    ]
+  },
+  "operational_prediction": {
+    "status": "missing_evidence",
+    "controlled_step": 4382,
+    "model_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+    "temperature_c": null,
+    "missing": [
+      [
+        "month_sin",
+        4370
+      ],
+      [
+        "month_cos",
+        4370
+      ],
+      [
+        "day_type_sin",
+        4370
+      ],
+      [
+        "day_type_cos",
+        4370
+      ],
+      [
+        "cooling_demand",
+        4370
+      ],
+      [
+        "heating_demand",
+        4370
+      ],
+      [
+        "direct_solar_irradiance",
+        4370
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4370
+      ],
+      [
+        "occupant_count",
+        4370
+      ],
+      [
+        "month_sin",
+        4371
+      ],
+      [
+        "month_cos",
+        4371
+      ],
+      [
+        "day_type_sin",
+        4371
+      ],
+      [
+        "day_type_cos",
+        4371
+      ],
+      [
+        "cooling_demand",
+        4371
+      ],
+      [
+        "heating_demand",
+        4371
+      ],
+      [
+        "direct_solar_irradiance",
+        4371
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4371
+      ],
+      [
+        "occupant_count",
+        4371
+      ],
+      [
+        "month_sin",
+        4372
+      ],
+      [
+        "month_cos",
+        4372
+      ],
+      [
+        "day_type_sin",
+        4372
+      ],
+      [
+        "day_type_cos",
+        4372
+      ],
+      [
+        "cooling_demand",
+        4372
+      ],
+      [
+        "heating_demand",
+        4372
+      ],
+      [
+        "direct_solar_irradiance",
+        4372
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4372
+      ],
+      [
+        "occupant_count",
+        4372
+      ],
+      [
+        "month_sin",
+        4373
+      ],
+      [
+        "month_cos",
+        4373
+      ],
+      [
+        "day_type_sin",
+        4373
+      ],
+      [
+        "day_type_cos",
+        4373
+      ],
+      [
+        "cooling_demand",
+        4373
+      ],
+      [
+        "heating_demand",
+        4373
+      ],
+      [
+        "direct_solar_irradiance",
+        4373
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4373
+      ],
+      [
+        "occupant_count",
+        4373
+      ],
+      [
+        "month_sin",
+        4374
+      ],
+      [
+        "month_cos",
+        4374
+      ],
+      [
+        "day_type_sin",
+        4374
+      ],
+      [
+        "day_type_cos",
+        4374
+      ],
+      [
+        "cooling_demand",
+        4374
+      ],
+      [
+        "heating_demand",
+        4374
+      ],
+      [
+        "direct_solar_irradiance",
+        4374
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4374
+      ],
+      [
+        "occupant_count",
+        4374
+      ],
+      [
+        "month_sin",
+        4375
+      ],
+      [
+        "month_cos",
+        4375
+      ],
+      [
+        "day_type_sin",
+        4375
+      ],
+      [
+        "day_type_cos",
+        4375
+      ],
+      [
+        "cooling_demand",
+        4375
+      ],
+      [
+        "heating_demand",
+        4375
+      ],
+      [
+        "direct_solar_irradiance",
+        4375
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4375
+      ],
+      [
+        "occupant_count",
+        4375
+      ],
+      [
+        "month_sin",
+        4376
+      ],
+      [
+        "month_cos",
+        4376
+      ],
+      [
+        "day_type_sin",
+        4376
+      ],
+      [
+        "day_type_cos",
+        4376
+      ],
+      [
+        "cooling_demand",
+        4376
+      ],
+      [
+        "heating_demand",
+        4376
+      ],
+      [
+        "direct_solar_irradiance",
+        4376
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4376
+      ],
+      [
+        "occupant_count",
+        4376
+      ],
+      [
+        "month_sin",
+        4377
+      ],
+      [
+        "month_cos",
+        4377
+      ],
+      [
+        "day_type_sin",
+        4377
+      ],
+      [
+        "day_type_cos",
+        4377
+      ],
+      [
+        "cooling_demand",
+        4377
+      ],
+      [
+        "heating_demand",
+        4377
+      ],
+      [
+        "direct_solar_irradiance",
+        4377
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4377
+      ],
+      [
+        "occupant_count",
+        4377
+      ],
+      [
+        "month_sin",
+        4378
+      ],
+      [
+        "month_cos",
+        4378
+      ],
+      [
+        "day_type_sin",
+        4378
+      ],
+      [
+        "day_type_cos",
+        4378
+      ],
+      [
+        "cooling_demand",
+        4378
+      ],
+      [
+        "heating_demand",
+        4378
+      ],
+      [
+        "direct_solar_irradiance",
+        4378
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4378
+      ],
+      [
+        "occupant_count",
+        4378
+      ],
+      [
+        "month_sin",
+        4379
+      ],
+      [
+        "month_cos",
+        4379
+      ],
+      [
+        "day_type_sin",
+        4379
+      ],
+      [
+        "day_type_cos",
+        4379
+      ],
+      [
+        "cooling_demand",
+        4379
+      ],
+      [
+        "heating_demand",
+        4379
+      ],
+      [
+        "direct_solar_irradiance",
+        4379
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4379
+      ],
+      [
+        "occupant_count",
+        4379
+      ],
+      [
+        "month_sin",
+        4380
+      ],
+      [
+        "month_cos",
+        4380
+      ],
+      [
+        "day_type_sin",
+        4380
+      ],
+      [
+        "day_type_cos",
+        4380
+      ],
+      [
+        "cooling_demand",
+        4380
+      ],
+      [
+        "heating_demand",
+        4380
+      ],
+      [
+        "direct_solar_irradiance",
+        4380
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4380
+      ],
+      [
+        "occupant_count",
+        4380
+      ],
+      [
+        "month_sin",
+        4381
+      ],
+      [
+        "month_cos",
+        4381
+      ],
+      [
+        "day_type_sin",
+        4381
+      ],
+      [
+        "day_type_cos",
+        4381
+      ],
+      [
+        "cooling_demand",
+        4381
+      ],
+      [
+        "heating_demand",
+        4381
+      ],
+      [
+        "direct_solar_irradiance",
+        4381
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4381
+      ],
+      [
+        "occupant_count",
+        4381
+      ],
+      [
+        "indoor_dry_bulb_temperature",
+        4380
+      ],
+      [
+        "month_sin",
+        4382
+      ],
+      [
+        "month_cos",
+        4382
+      ],
+      [
+        "day_type_sin",
+        4382
+      ],
+      [
+        "day_type_cos",
+        4382
+      ],
+      [
+        "cooling_demand",
+        4382
+      ],
+      [
+        "heating_demand",
+        4382
+      ],
+      [
+        "direct_solar_irradiance",
+        4382
+      ],
+      [
+        "diffuse_solar_irradiance",
+        4382
+      ],
+      [
+        "occupant_count",
+        4382
+      ],
+      [
+        "indoor_dry_bulb_temperature",
+        4381
+      ]
+    ]
+  }
+}

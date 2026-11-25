@@ -1,0 +1,10 @@
+{
+  "version": "alameda-reference-twin-v1",
+  "citylearn_commit": "fd86484b8b438f03eb40c3ec06dc90caa349842d",
+  "building_id": "resstock-amy2018-2021-release-1-102040",
+  "schema": "data/recovered/custom_alameda/schema.json",
+  "schema_sha256": "8745722212ec54232ca2c09f5f3f848e83b9ac621dfcd9de95dee43f336fcb4f",
+  "weights_sha256": "7a7fde3e0ecf74e16735601bc4d60146588be6ff2c92e711b9cd01dc9c6c0ce1",
+  "ev_definition": "Audit_EV_1",
+  "charger": "audit_charger"
+}

@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "reviews": [
+    {
+      "id": "occupied-temperature-update-direct",
+      "request_en": "Starting at simulation step 24, aim for 25 °C and keep the home between 24.5 and 25.5 °C whenever occupied.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "accept",
+      "annotation": {
+        "confirmed_at_step": 24,
+        "occupied_only": true,
+        "hard_band_c": [
+          24.5,
+          25.5
+        ],
+        "soft_target_c": 25.0
+      },
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    },
+    {
+      "id": "occupied-temperature-update-reordered",
+      "request_en": "Whenever we are home, the temperature must stay within 24.5–25.5 °C. Use 25 °C as the preferred target from simulation step 24 onward, when the new band also starts.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "accept",
+      "annotation": {
+        "confirmed_at_step": 24,
+        "occupied_only": true,
+        "hard_band_c": [
+          24.5,
+          25.5
+        ],
+        "soft_target_c": 25.0
+      },
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    },
+    {
+      "id": "occupied-temperature-update-ambiguous",
+      "request_en": "Starting at simulation step 24, make it warmer when we are home.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "needs_clarification",
+      "annotation": null,
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    },
+    {
+      "id": "earlier-ev-deadline-direct",
+      "request_en": "At simulation step 16, update my request: have the car at least 80% charged by the start of simulation step 19.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "accept",
+      "annotation": {
+        "confirmed_at_step": 16,
+        "hard_minimum_soc": 0.8,
+        "deadline_step": 19,
+        "boundary": "start_of_interval"
+      },
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    },
+    {
+      "id": "earlier-ev-deadline-reordered",
+      "request_en": "The EV must already be at 80% charge or higher when simulation step 19 begins. Apply this update at simulation step 16.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "accept",
+      "annotation": {
+        "confirmed_at_step": 16,
+        "hard_minimum_soc": 0.8,
+        "deadline_step": 19,
+        "boundary": "start_of_interval"
+      },
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    },
+    {
+      "id": "earlier-ev-deadline-ambiguous",
+      "request_en": "At simulation step 16, get the car ready earlier.",
+      "reviewer": "Researcher",
+      "reviewed_on": "2026-11-23",
+      "decision": "needs_clarification",
+      "annotation": null,
+      "provenance": "Researcher approval of all six interpretations in this chat"
+    }
+  ]
+}

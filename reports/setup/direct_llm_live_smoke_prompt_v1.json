@@ -1,0 +1,85 @@
+{
+  "method": "direct-llm-v1",
+  "mode": "live synthetic smoke",
+  "plan": {
+    "status": "abstained",
+    "request": {
+      "step": 10,
+      "preference_version": 1,
+      "forecast_version": "synthetic-fixture",
+      "forecast_issue_step": 10,
+      "model": {
+        "version": "development-linear-v1",
+        "retention": 0.92,
+        "heating_c_per_kwh": 1.0,
+        "cooling_c_per_kwh": 1.0,
+        "heating_kw": 7.029416561126709,
+        "cooling_kw": 3.1479172706604004,
+        "battery_kw": 1.61,
+        "battery_kwh": 9.9,
+        "battery_charge_efficiency": 0.94,
+        "battery_discharge_efficiency": 0.94,
+        "ev_kw": 7.2,
+        "ev_kwh": 40.0,
+        "ev_efficiency": 1.0
+      },
+      "temperature_c": 23,
+      "battery_energy_kwh": 0,
+      "ev_energy_kwh": 10,
+      "intervals": [
+        {
+          "step": 10,
+          "outdoor_c": 23,
+          "fixed_load_kw": 0,
+          "pv_kw": 0,
+          "import_price": 0.2,
+          "export_price": 0.0,
+          "hvac_allowed": false,
+          "battery_allowed": false,
+          "ev_connected": true
+        },
+        {
+          "step": 11,
+          "outdoor_c": 23,
+          "fixed_load_kw": 0,
+          "pv_kw": 0,
+          "import_price": 0.5,
+          "export_price": 0.0,
+          "hvac_allowed": false,
+          "battery_allowed": false,
+          "ev_connected": true
+        }
+      ],
+      "comfort": [
+        [
+          22.5,
+          23.5
+        ],
+        [
+          22.5,
+          23.5
+        ],
+        [
+          22.5,
+          23.5
+        ]
+      ],
+      "ev_deadline": 12,
+      "ev_target_kwh": 15
+    },
+    "rows": [],
+    "cost": null,
+    "detail": "Model did not propose a schedule",
+    "future_compliance_feasible": null
+  },
+  "commands": {
+    "cooling_or_heating_device": 0.0,
+    "electrical_storage": 0.0,
+    "electric_vehicle_storage_audit_charger": 0.0
+  },
+  "fallback_reason": "abstained: Model did not propose a schedule",
+  "latency_seconds": 2.530999999959022,
+  "model": "qwen3.6-35b-a3b",
+  "input_tokens": 736,
+  "output_tokens": 33
+}

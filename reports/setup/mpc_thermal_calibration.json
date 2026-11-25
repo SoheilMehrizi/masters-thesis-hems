@@ -1,0 +1,371 @@
+{
+  "status": "completed",
+  "approved_structure": "2026-11-23",
+  "citylearn_commit": "fd86484b8b438f03eb40c3ec06dc90caa349842d",
+  "split_sha256": "842abe1d85ce3fa80be1c84d502ae8974175fa97ad8ce85bdd5c8cce82e2eb9d",
+  "commands": [
+    0.0,
+    0.25,
+    -0.25,
+    0.5,
+    -0.5
+  ],
+  "seeds": [
+    2022,
+    2023
+  ],
+  "original": {
+    "version": "development-linear-v1",
+    "retention": 0.92,
+    "heating_c_per_kwh": 1.0,
+    "cooling_c_per_kwh": 1.0,
+    "heating_kw": 7.029416561126709,
+    "cooling_kw": 3.1479172706604004,
+    "battery_kw": 1.61,
+    "battery_kwh": 9.9,
+    "battery_charge_efficiency": 0.94,
+    "battery_discharge_efficiency": 0.94,
+    "ev_kw": 7.2,
+    "ev_kwh": 40.0,
+    "ev_efficiency": 0.85
+  },
+  "candidate": {
+    "version": "development-linear-fit-v1",
+    "retention": 0.9363053899698259,
+    "heating_c_per_kwh": 0.2319631917834001,
+    "cooling_c_per_kwh": 1.0000016025597453e-08,
+    "heating_kw": 7.029416561126709,
+    "cooling_kw": 3.1479172706604004,
+    "battery_kw": 1.61,
+    "battery_kwh": 9.9,
+    "battery_charge_efficiency": 0.94,
+    "battery_discharge_efficiency": 0.94,
+    "ev_kw": 7.2,
+    "ev_kwh": 40.0,
+    "ev_efficiency": 0.85
+  },
+  "matched_candidate": {
+    "version": "development-linear-matched-v1",
+    "retention": 0.9363053899698259,
+    "heating_c_per_kwh": 1.105399368437928,
+    "cooling_c_per_kwh": 4.540436297724914,
+    "heating_kw": 7.029416561126709,
+    "cooling_kw": 3.1479172706604004,
+    "battery_kw": 1.61,
+    "battery_kwh": 9.9,
+    "battery_charge_efficiency": 0.94,
+    "battery_discharge_efficiency": 0.94,
+    "ev_kw": 7.2,
+    "ev_kwh": 40.0,
+    "ev_efficiency": 0.85
+  },
+  "unidentified": [],
+  "groups": {
+    "fit": {
+      "group_id": "fit-winter",
+      "start": 240,
+      "runs": 10,
+      "matched_runs": 12,
+      "matched_responses": [
+        {
+          "step": 254,
+          "heating_c_per_kwh": 0.705981976591887,
+          "cooling_c_per_kwh": 5.718825192169118
+        },
+        {
+          "step": 266,
+          "heating_c_per_kwh": 1.2288613759578377,
+          "cooling_c_per_kwh": 2.977212238308451
+        },
+        {
+          "step": 278,
+          "heating_c_per_kwh": 1.1687952576428882,
+          "cooling_c_per_kwh": 6.701926649013702
+        },
+        {
+          "step": 290,
+          "heating_c_per_kwh": 1.317958863559099,
+          "cooling_c_per_kwh": 2.7637811114083846
+        }
+      ],
+      "heating_samples": 228,
+      "cooling_samples": 228,
+      "errors": {
+        "original": {
+          "realized_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 1.3959899731853556,
+              "rmse_c": 1.6448852589093497,
+              "signed_mean_c": -0.15952975539157302,
+              "max_abs_c": 3.7311818885803234
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 6.752313139620337,
+              "rmse_c": 7.887905708214196,
+              "signed_mean_c": -0.7710719104141353,
+              "max_abs_c": 15.613480840267336
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 36,
+            "one_hour_observed_misses": 34
+          },
+          "requested_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 1.3959899811326415,
+              "rmse_c": 1.6448852688005675,
+              "signed_mean_c": -0.1595297641754154,
+              "max_abs_c": 3.7311821269989025
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 6.752313186317483,
+              "rmse_c": 7.887905769332568,
+              "signed_mean_c": -0.7710719571112826,
+              "max_abs_c": 15.613480493255167
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 36,
+            "one_hour_observed_misses": 34
+          }
+        },
+        "fitted": {
+          "realized_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 0.4044206239056092,
+              "rmse_c": 0.6638138570448225,
+              "signed_mean_c": 0.08621931618809964,
+              "max_abs_c": 5.323458262919772
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 1.4852440221457226,
+              "rmse_c": 2.1245897511838265,
+              "signed_mean_c": 0.47416533059696503,
+              "max_abs_c": 8.9158623653743
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 16,
+            "one_hour_observed_misses": 8
+          },
+          "requested_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 0.4044206230323829,
+              "rmse_c": 0.6638138563027579,
+              "signed_mean_c": 0.08621931415057156,
+              "max_abs_c": 5.323458262919772
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 1.4852440268951568,
+              "rmse_c": 2.124589751772967,
+              "signed_mean_c": 0.47416531928621014,
+              "max_abs_c": 8.9158623653743
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 16,
+            "one_hour_observed_misses": 8
+          }
+        },
+        "matched": {
+          "realized_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 3.1739232874401395,
+              "rmse_c": 3.9671253114710545,
+              "signed_mean_c": 1.3091949860402055,
+              "max_abs_c": 7.960651270121772
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 16.410881196938654,
+              "rmse_c": 20.343597819614306,
+              "signed_mean_c": 6.738176375529954,
+              "max_abs_c": 38.740737816012214
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 34,
+            "one_hour_observed_misses": 32
+          },
+          "requested_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 3.1739232971497935,
+              "rmse_c": 3.9671253171406757,
+              "signed_mean_c": 1.3091949763305517,
+              "max_abs_c": 7.960651270121772
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 16.410881250839022,
+              "rmse_c": 20.34359785462416,
+              "signed_mean_c": 6.738176321629585,
+              "max_abs_c": 38.740737816012214
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 34,
+            "one_hour_observed_misses": 32
+          }
+        }
+      },
+      "sample_sha256": "0b2f08c9909aa89684c32704cd67c4f231a3f2f77c24eb69b240f750dbbbb515"
+    },
+    "calibration": {
+      "group_id": "calibration-spring",
+      "start": 2568,
+      "runs": 10,
+      "matched_runs": 12,
+      "matched_responses": [
+        {
+          "step": 2582,
+          "heating_c_per_kwh": 0.6836924549802019,
+          "cooling_c_per_kwh": 6.824290375900965
+        },
+        {
+          "step": 2594,
+          "heating_c_per_kwh": 1.0469671577999589,
+          "cooling_c_per_kwh": 2.8248202930234667
+        },
+        {
+          "step": 2606,
+          "heating_c_per_kwh": 0.4817617260179221,
+          "cooling_c_per_kwh": 3.87576409118261
+        },
+        {
+          "step": 2618,
+          "heating_c_per_kwh": 1.1636995278603757,
+          "cooling_c_per_kwh": 3.512028127768598
+        }
+      ],
+      "heating_samples": 228,
+      "cooling_samples": 228,
+      "errors": {
+        "original": {
+          "realized_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 1.4067167665080025,
+              "rmse_c": 1.686449619335951,
+              "signed_mean_c": -0.15280887538508414,
+              "max_abs_c": 4.8289303016662615
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 6.848115587581945,
+              "rmse_c": 8.01254381884239,
+              "signed_mean_c": -0.7258466519130226,
+              "max_abs_c": 16.53214237972378
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 54,
+            "one_hour_observed_misses": 40
+          },
+          "requested_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 1.4067167811477397,
+              "rmse_c": 1.6864496416204127,
+              "signed_mean_c": -0.15280888918826502,
+              "max_abs_c": 4.828930540084841
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 6.848115652410884,
+              "rmse_c": 8.012543908465387,
+              "signed_mean_c": -0.7258467167419628,
+              "max_abs_c": 16.53214303680526
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 54,
+            "one_hour_observed_misses": 40
+          }
+        },
+        "fitted": {
+          "realized_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 0.4673426102559341,
+              "rmse_c": 0.7786685735500245,
+              "signed_mean_c": 0.09746641285937183,
+              "max_abs_c": 5.882951074430476
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 1.788986829423865,
+              "rmse_c": 2.541407680714225,
+              "signed_mean_c": 0.533587066600038,
+              "max_abs_c": 9.581662941793116
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 68,
+            "one_hour_observed_misses": 22
+          },
+          "requested_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 0.4673426134577639,
+              "rmse_c": 0.7786685760845704,
+              "signed_mean_c": 0.09746640965754197,
+              "max_abs_c": 5.882951074430476
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 1.788986831757454,
+              "rmse_c": 2.5414076848783225,
+              "signed_mean_c": 0.5335870509741761,
+              "max_abs_c": 9.581662941793116
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 68,
+            "one_hour_observed_misses": 22
+          }
+        },
+        "matched": {
+          "realized_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 3.180826736555429,
+              "rmse_c": 3.966509432199799,
+              "signed_mean_c": 1.3204420870955498,
+              "max_abs_c": 7.907097517830589
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 16.504988530172714,
+              "rmse_c": 20.32189333030899,
+              "signed_mean_c": 6.7975981277811695,
+              "max_abs_c": 38.53145982135268
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 74,
+            "one_hour_observed_misses": 64
+          },
+          "requested_power": {
+            "one_hour": {
+              "count": 570,
+              "mae_c": 3.180826751813456,
+              "rmse_c": 3.9665094444116393,
+              "signed_mean_c": 1.3204420718375223,
+              "max_abs_c": 7.907097517830589
+            },
+            "six_hour": {
+              "count": 520,
+              "mae_c": 16.50498860463633,
+              "rmse_c": 20.321893380803033,
+              "signed_mean_c": 6.797598053317554,
+              "max_abs_c": 38.53145982135268
+            },
+            "nonzero_commands_without_draw": 0,
+            "one_hour_predicted_in_band": 74,
+            "one_hour_observed_misses": 64
+          }
+        }
+      },
+      "sample_sha256": "574314b8fe8d2458da9f9f32e980c29f74673bc721657c5948ee24cbafc9e3a7"
+    }
+  }
+}

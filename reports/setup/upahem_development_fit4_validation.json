@@ -1,0 +1,224 @@
+{
+  "method": "la-upahem-adapted-v1",
+  "status": "PASS",
+  "model": "scripted-fixture",
+  "role_calls": [
+    "generation",
+    "analysis",
+    "search",
+    "generation",
+    "analysis",
+    "search",
+    "search",
+    "generation",
+    "analysis",
+    "search",
+    "generation",
+    "analysis",
+    "search",
+    "search"
+  ],
+  "window_starts": {
+    "fit": 240,
+    "calibration": 2568
+  },
+  "seed": 2022,
+  "fit_episodes_per_candidate": 4,
+  "interval_count": 2952,
+  "preference_event": "occupied-temperature-update",
+  "update_applies_at_episode_reset": true,
+  "original": {
+    "band": [
+      22.5,
+      23.5
+    ],
+    "selected": "1.2",
+    "metrics": {
+      "import_cost": 10.436496293544765,
+      "comfort_violation_intervals": 70,
+      "comfort_degree_hours": 311.00179290771484,
+      "meets_calibration_band": false,
+      "initial_actor_sha256": "a29d5657572ac11b9ed32ee882f23ec2d4d9b6d268e674e99e6718283afd78cc",
+      "trained_actor_sha256": "807ce4b138bc0d137e0a77fb6a60599f36b53d44935ed6f9a7907001249015b0",
+      "fit_seconds": 2.400273000006564
+    },
+    "rounds": [
+      {
+        "candidates": {
+          "1.1": {
+            "candidate": {
+              "cost_weight": 0.75,
+              "comfort_weight": 0.25,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 10.23258817195892,
+              "comfort_violation_intervals": 70,
+              "comfort_degree_hours": 318.3098096847534,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "a29d5657572ac11b9ed32ee882f23ec2d4d9b6d268e674e99e6718283afd78cc",
+              "trained_actor_sha256": "0af2f4d7d9b6f8d44050588b287f2e51d4858fe1d52ecb07897324c7983b3006",
+              "fit_seconds": 2.4370933000463992
+            }
+          },
+          "1.2": {
+            "candidate": {
+              "cost_weight": 0.25,
+              "comfort_weight": 0.75,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.436496293544765,
+              "comfort_violation_intervals": 70,
+              "comfort_degree_hours": 311.00179290771484,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "a29d5657572ac11b9ed32ee882f23ec2d4d9b6d268e674e99e6718283afd78cc",
+              "trained_actor_sha256": "807ce4b138bc0d137e0a77fb6a60599f36b53d44935ed6f9a7907001249015b0",
+              "fit_seconds": 2.400273000006564
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "1.2"
+      },
+      {
+        "candidates": {
+          "2.1": {
+            "candidate": {
+              "cost_weight": 0.3,
+              "comfort_weight": 0.7,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 11.006034439206124,
+              "comfort_violation_intervals": 70,
+              "comfort_degree_hours": 327.1537914276123,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "807ce4b138bc0d137e0a77fb6a60599f36b53d44935ed6f9a7907001249015b0",
+              "trained_actor_sha256": "cde11a9d6c81b7d3f382b4c8e210562434a4c245b7f1068bd0bc7c9cce5af2fb",
+              "fit_seconds": 2.2204577999655157
+            }
+          },
+          "2.2": {
+            "candidate": {
+              "cost_weight": 0.05,
+              "comfort_weight": 0.95,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.629427119493483,
+              "comfort_violation_intervals": 70,
+              "comfort_degree_hours": 314.60988330841064,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "807ce4b138bc0d137e0a77fb6a60599f36b53d44935ed6f9a7907001249015b0",
+              "trained_actor_sha256": "e7a864add116805c5575ed968f00070cb7df8d3427bb4a8fbc83cf14cefc58f9",
+              "fit_seconds": 2.4097348999930546
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "2.2"
+      }
+    ]
+  },
+  "revised": {
+    "band": [
+      24.5,
+      25.5
+    ],
+    "selected": "2.2",
+    "metrics": {
+      "import_cost": 10.227365009188656,
+      "comfort_violation_intervals": 72,
+      "comfort_degree_hours": 423.7052640914917,
+      "meets_calibration_band": false,
+      "initial_actor_sha256": "f5db2afb2398869e2f6789039b6f9f38be66ffd8a0d2659f548f1efa0034c58d",
+      "trained_actor_sha256": "938a6b3b3373368d0f75d5f2361886bcf06a020996f0cae5b72df52a34c245dd",
+      "fit_seconds": 2.587099800002761
+    },
+    "rounds": [
+      {
+        "candidates": {
+          "1.1": {
+            "candidate": {
+              "cost_weight": 0.75,
+              "comfort_weight": 0.25,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 10.23258817195892,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "807ce4b138bc0d137e0a77fb6a60599f36b53d44935ed6f9a7907001249015b0",
+              "trained_actor_sha256": "f5db2afb2398869e2f6789039b6f9f38be66ffd8a0d2659f548f1efa0034c58d",
+              "fit_seconds": 2.5699250999605283
+            }
+          },
+          "1.2": {
+            "candidate": {
+              "cost_weight": 0.25,
+              "comfort_weight": 0.75,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.23258817195892,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "807ce4b138bc0d137e0a77fb6a60599f36b53d44935ed6f9a7907001249015b0",
+              "trained_actor_sha256": "b2296f66907f9ed8b4dc5bc9686206bc71c1cfeb02e25c7c9bc9b467980055cd",
+              "fit_seconds": 2.437120800022967
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "1.1"
+      },
+      {
+        "candidates": {
+          "2.1": {
+            "candidate": {
+              "cost_weight": 0.3,
+              "comfort_weight": 0.7,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 10.23258817195892,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "f5db2afb2398869e2f6789039b6f9f38be66ffd8a0d2659f548f1efa0034c58d",
+              "trained_actor_sha256": "41fc3d8cd6c24575ebc0c4a7e394ee6b4919c28e33488271000e7c815ed82a71",
+              "fit_seconds": 2.430391800007783
+            }
+          },
+          "2.2": {
+            "candidate": {
+              "cost_weight": 0.05,
+              "comfort_weight": 0.95,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.227365009188656,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "f5db2afb2398869e2f6789039b6f9f38be66ffd8a0d2659f548f1efa0034c58d",
+              "trained_actor_sha256": "938a6b3b3373368d0f75d5f2361886bcf06a020996f0cae5b72df52a34c245dd",
+              "fit_seconds": 2.587099800002761
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "2.2"
+      }
+    ]
+  },
+  "frozen_policy_under_revised_band": {
+    "import_cost": 10.23258817195892,
+    "comfort_violation_intervals": 72,
+    "comfort_degree_hours": 423.7052640914917,
+    "meets_calibration_band": false
+  }
+}

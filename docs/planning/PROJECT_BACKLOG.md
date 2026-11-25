@@ -1,6 +1,6 @@
 # Research implementation backlog
 
-Updated: 2026-11-22
+Updated: 2026-11-24
 
 Track completion by changing `- [ ]` to `- [x]`. Complete work task by task, following the researcher's instructions. This checklist records the full research scope; it does not authorize implementation or finalize unresolved methodological choices.
 
@@ -10,13 +10,13 @@ Checked items have saved verification evidence. Unchecked items are pending or n
 
 P1.1–P1.3 are complete according to [saved setup validation](../../reports/setup/setup_validation.md) and [implementation notes](../../reports/setup/implementation_notes.md). These checks were not rerun when this backlog was created. The P1 simulator milestone is complete for the validated scenarios and documented scope.
 
-**P0 design is complete**, confirmed by the researcher on 2026-11-16. **Next task: P2.2 — implement and validate preference-drift scenarios.** Numeric experiment manifests and implementation validation gates remain mandatory.
+**P0 design is complete**, confirmed by the researcher on 2026-11-16. **Next task: P5.6 — implement unknown-cause and abstention behavior with justified thresholds.** Numeric experiment manifests and implementation validation gates remain mandatory.
 
 P0.1 is complete following researcher confirmation of the [versioned research specification](../research/RESEARCH_SPECIFICATION.md). Confirmed: causal diagnosis/corrective intervention is central; Jev is optional; the first study uses one home with HVAC, EV charging, PV, stationary battery and fixed loads. LLMs interpret, diagnose using an explicit Dynamic SCM, and select interventions; a constrained optimizer computes schedules with independent validation. Use a frozen Reference Twin and versioned Operational Twin. Default to electricity-cost minimization unless explicitly confirmed resident priorities override it. Validated HVAC/EV rescheduling is automatic within unchanged requirements. The selected title, natural-language input, occupied-home 22.5–23.5°C example band, EV clarification and infeasibility negotiation are recorded. The companion P0.2–P0.5 designs are also complete; exact numerical settings and executable components remain subject to their recorded validation gates.
 
 The [interactive literature library](../site/literature/index.html) now contains analyses of all 29 unique local articles, including six Jev decision-model studies and their [roles in our research and baseline recommendations](../site/literature/research-map.html). This literature deliverable supports P0; it does not finalize specification choices or mark P0 tasks complete.
 
-**Next task: P2.2 — implement and validate preference-drift scenarios.**
+**Next task: P5.6 — implement unknown-cause and abstention behavior with justified thresholds.**
 
 P1.4 completed on 2026-11-21: original annual sizing reproduced with 22/22 exact comparisons and 9/9 seasonal/reset rating checks. See [sizing validation](../../reports/setup/annual_sizing_validation.md). P1.5 completed on 2026-11-21: 11/11 checks passed, covering all annual input rows and nine simulator policy/window runs. See [EV/tariff validation](../../reports/setup/ev_tariff_validation.md). Dataset-label boundaries are verified; civil-clock mapping and full-year closed-loop feasibility are not claimed.
 
@@ -80,61 +80,70 @@ Deliverable: reproducible, validated simulation foundation.
 
 ## P2 — Degradation-injection benchmark
 
+Development fixtures now cover all three simultaneous pairs and a bounded HVAC-to-EV cascade. The controller view and record schemas passed validation. [P2 development status](../../reports/setup/p2_development_status.md) documents the remaining access, audit, human review and freeze gates. P2 and M2 are complete for the local development benchmark. [Package verification](../../reports/setup/benchmark_package_validation.md) records deterministic replay and scoring checks. The researcher approved all six [P2.12 English requests](../../reports/setup/request_review.md). [P2.13 cohort evidence](../../reports/setup/cohort_witness_validation.md) verifies one disturbed reactive case and one prevention case. Development membership is frozen. The researcher approved the [P2.14 four-window split and test reservation](../../reports/setup/benchmark_split_review.md). The frozen development allocation passed the leakage checks.
+
 - [x] P2.1 Define and validate healthy reference scenarios.
-- [ ] P2.2 Implement and validate preference-drift scenarios.
-- [ ] P2.3 Implement and validate forecast-error scenarios without future-data leakage.
-- [ ] P2.4 Implement and validate Digital Twin model-mismatch scenarios.
-- [ ] P2.5 Implement and validate equipment-degradation scenarios.
-- [ ] P2.6 Implement and validate scheduling/coordination-failure scenarios.
-- [ ] P2.7 Implement simultaneous and cascading degradation scenarios.
-- [ ] P2.8 Define and enforce limited-observability conditions.
-- [ ] P2.9 Isolate hidden ground truth and establish paired counterfactual evaluation.
-- [ ] P2.10 Complete benchmark artifact/license and novelty-overlap audit, including HomeBench, preference-to-constraint data, PersonalHomeBench, SmartBench, Trail/Trek, LBNL FDD and energy-scheduling resources; retain a versioned coverage matrix.
-- [ ] P2.11 Implement executable episode/input, private evaluator and run-result schemas; use request_feasibility with feasible/infeasible/undetermined evidence and separate recovery_eligibility; keep selected interventions and plans as run outputs.
-- [ ] P2.12 Build seeded, stratified scenario sampling and English request generation from structured contracts; human-check semantics and ambiguity, retain annotation disagreement and rejected-generation reasons.
-- [ ] P2.13 Establish independent feasibility/recoverability witnesses and conditional certificates; replay witness plans, retain undetermined cases and freeze common reactive/prevention cohorts before controller outcomes.
-- [ ] P2.14 Enforce grouped fitting/calibration/development/test splits across physical windows, seeds and all paraphrases; audit future/history leakage and reserve selected combinations/severities for generalization.
-- [ ] P2.15 Package benchmark generator, data card, provenance/licenses, hashes, scorer and baseline evidence; require reproducible replay and multiple-valid-plan scoring before claiming a dataset contribution.
+- [x] P2.2 Implement and validate preference-drift scenarios.
+- [x] P2.3 Implement and validate forecast-error scenarios without future-data leakage.
+- [x] P2.4 Implement and validate Digital Twin model-mismatch scenarios.
+- [x] P2.5 Implement and validate equipment-degradation scenarios.
+- [x] P2.6 Implement and validate scheduling/coordination-failure scenarios.
+- [x] P2.7 Implement simultaneous and cascading degradation scenarios.
+- [x] P2.8 Define and enforce limited-observability conditions.
+- [x] P2.9 Isolate hidden ground truth and establish paired counterfactual evaluation.
+- [x] P2.10 Complete benchmark artifact/license and novelty-overlap audit, including HomeBench, preference-to-constraint data, PersonalHomeBench, SmartBench, Trail/Trek, LBNL FDD and energy-scheduling resources; retain a versioned coverage matrix.
+- [x] P2.11 Implement executable episode/input, private evaluator and run-result schemas; use request_feasibility with feasible/infeasible/undetermined evidence and separate recovery_eligibility; keep selected interventions and plans as run outputs.
+- [x] P2.12 Build seeded, stratified scenario sampling and English request generation from structured contracts; human-check semantics and ambiguity, retain annotation disagreement and rejected-generation reasons.
+- [x] P2.13 Establish independent feasibility/recoverability witnesses and conditional certificates; replay witness plans, retain undetermined cases and freeze common reactive/prevention cohorts before controller outcomes.
+- [x] P2.14 Enforce grouped fitting/calibration/development/test splits across physical windows, seeds and all paraphrases; audit future/history leakage and reserve selected combinations/severities for generalization.
+- [x] P2.15 Package benchmark generator, data card, provenance/licenses, hashes, scorer and baseline evidence; require reproducible replay and multiple-valid-plan scoring before claiming a dataset contribution.
 
 Deliverable: versioned benchmark with documented onset times, severities, mechanisms, and information boundaries.
 
 ## P3 — Controllers and baseline reproduction
 
-- [ ] P3.1 Implement a rule-based HEMS baseline.
-- [ ] P3.2 Agree and implement an MPC/MILP formulation.
-- [ ] P3.3 Implement constrained direct LLM scheduling.
-- [ ] P3.4 Resolve scope and implement the selected LA-UPAHEM comparison, documenting adaptations.
-- [ ] P3.5 Resolve scope and implement the selected El Makroum agentic scheduling comparison.
-- [ ] P3.6 Evaluate healthy-operation performance under matched conditions.
-- [ ] P3.7 Document baseline fidelity, budgets, shared tasks, and reproduction limitations.
+- [x] P3.1 Implement a rule-based HEMS baseline.
+- [x] P3.2 Agree and implement an MPC/MILP formulation.
+- [x] P3.3 Implement constrained direct LLM scheduling.
+- [x] P3.4 Resolve scope and implement the selected LA-UPAHEM comparison, documenting adaptations.
+- [x] P3.5 Resolve scope and implement the selected El Makroum agentic scheduling comparison.
+- [x] P3.6 Evaluate healthy-operation performance under matched conditions.
+- [x] P3.7 Document baseline fidelity, budgets, shared tasks, and reproduction limitations.
 
 Deliverable: comparable controller interfaces and reproducible reference results. DRL remains a possible comparison, not the proposed core controller.
 
+P3 and M3 are complete for development. The [baseline register](../research/BASELINE_FIDELITY.md)
+records fidelity, shared tasks, budgets, repeat commands and the gates for final comparisons.
+
 ## P4 — Digital Twin infrastructure
 
-- [ ] P4.1 Implement the Reference Twin with frozen reference parameters.
-- [ ] P4.2 Implement the versioned Operational Twin.
-- [ ] P4.3 Implement state/history synchronization using permitted evidence.
-- [ ] P4.4 Generate evidence and residuals with provenance.
-- [ ] P4.5 Implement isolated hypothetical rollouts from consistent snapshots.
-- [ ] P4.6 Implement calibration authorization, validation, and rollback.
-- [ ] P4.7 Test separation of equipment degradation, model mismatch, and evaluator state.
+- [x] P4.1 Implement the Reference Twin with frozen reference parameters.
+- [x] P4.2 Implement the versioned Operational Twin.
+- [x] P4.3 Implement state/history synchronization using permitted evidence.
+- [x] P4.4 Generate evidence and residuals with provenance.
+- [x] P4.5 Implement isolated hypothetical rollouts from consistent snapshots.
+- [x] P4.6 Implement calibration authorization, validation, and rollback.
+- [x] P4.7 Test separation of equipment degradation, model mismatch, and evaluator state.
 
 Deliverable: isolated, versioned dual-Twin subsystem.
 
+P4 is complete for the documented development scope. [Separation evidence](../../reports/setup/twin_separation_validation.md) covers the equipment/model factorial and private evaluator boundary. M4 remains open through P5.
+
 ## P5 — Dynamic SCM and diagnosis
 
-- [ ] P5.1 Specify the time-indexed hierarchical causal graph.
-- [ ] P5.2 Specify structural mechanisms, hidden states, and causal assumptions.
-- [ ] P5.3 Agree and implement the probabilistic inference representation.
-- [ ] P5.4 Define evidence likelihoods, priors, and calibration procedure.
-- [ ] P5.5 Implement dependent, simultaneous-cause belief inference.
+- [x] P5.1 Specify the time-indexed hierarchical causal graph.
+- [x] P5.2 Specify structural mechanisms, hidden states, and causal assumptions.
+- [x] P5.3 Agree and implement the probabilistic inference representation.
+- [x] P5.4 Define evidence likelihoods, priors, and calibration procedure.
+- [x] P5.5 Implement dependent, simultaneous-cause belief inference.
 - [ ] P5.6 Implement unknown-cause and abstention behavior with justified thresholds.
 - [ ] P5.7 Evaluate identifiability and confounded cause pairs.
 - [ ] P5.8 Implement the agreed diagnostic baselines.
 - [ ] P5.9 Evaluate selective safe tests using decision value, cost, and risk.
 - [ ] P5.10 Validate causal/interventional predictions and uncertainty calibration.
 - [ ] P5.11 Version a physics-informed causal graph with mechanisms, units, time lags, observed/latent variables and uncertainty; validate supported interventional edges and expose graph metadata to the dashboard.
+
+The [completed-task audit](../../reports/setup/completed_task_audit.md) verified the 48 checked P0–P5 tasks, fixed reproducible defects and recorded the remaining research validation.
 
 Deliverable: probabilistic causal diagnosis engine with a structured diagnosis-to-planner contract.
 
@@ -217,8 +226,8 @@ Deliverable: reviewable publication and reproducibility package. Submission/publ
 ## Milestone checklist
 
 - [x] M1 — Complete simulation foundation verified (P1).
-- [ ] M2 — Degradation benchmark validated (P2).
-- [ ] M3 — Control baselines established (P3).
+- [x] M2 — Degradation benchmark validated (P2).
+- [x] M3 — Control baselines established for development (P3).
 - [ ] M4 — Twins and causal diagnosis validated (P4–P5).
 - [ ] M5 — Safe intervention workflow operational (P6).
 - [ ] M6 — Agent architectures implemented and compared (P7 and P8.6).
@@ -232,6 +241,39 @@ Add a row whenever a task is completed, deferred, blocked, or materially re-scop
 | Task | Status | Evidence / decision | Recorded date |
 |---|---|---|---|
 | P0.5 / P2 / P7 / P8 / P9 | Design revision | 2026-11-20 researcher agreement: selected Jev points/modes, revised English research sections, formula protocol, benchmark construction and bilingual platform scope; implementation remains pending | 2026-11-20 |
+| P2.12 | Complete | [Six researcher-approved English interpretations](../../reports/setup/request_review.md), including two clarification cases. Seeded sample and disagreement retention checks passed | 2026-11-23 |
+| P2.13 | Complete | [Matched reactive and prevention witnesses](../../reports/setup/cohort_witness_validation.md), conditional infeasibility bound and frozen development cohorts | 2026-11-23 |
+| P2.14 | Complete | [Researcher-approved grouped split and reserved recipe](../../reports/setup/benchmark_split_review.md), with 16 assignments and 55 rejection checks in the re-audit | 2026-11-23 |
+| P2.15 | Complete | [Verified local package](../../reports/setup/benchmark_package_validation.md), deterministic replay, matched controls and multiple valid plans | 2026-11-23 |
+| P3.1 | Complete | [Rule-based HEMS validation](../../reports/setup/rule_based_validation.md): six development cases, exact repeat and scored control outcomes | 2026-11-23 |
+| P3.2 | Complete for development | [Approved MILP and implementation](../research/MPC_MILP_FORMULATION.md). [Calibration audit](../../reports/setup/mpc_thermal_calibration.json) found that both thermal candidates miss comfort predictions. Final comparative HVAC runs require a validated replacement. | 2026-11-23 |
+| P3.3 | Complete for development | [Direct scheduler and endpoint setup](../research/DIRECT_LLM_SCHEDULING.md). [Offline checks](../../reports/setup/direct_llm_development_validation.json) and [live GapGPT smoke test](../../reports/setup/direct_llm_live_smoke.json) passed. Live closed-loop comparison remains P8.7. | 2026-11-23 |
+| P3.4 | Complete for development | [Approved supplementary HVAC and battery scope](../research/LA_UPAHEM_ADAPTATION.md). Matched scripted-provider runs verified actor warm starts. Neither pilot budget improved revised-band comfort. | 2026-11-24 |
+| P3.5 | Complete for development | [Approved supplementary EV-only scope](../research/EL_MAKROUM_ADAPTATION.md) and [validated agentic scheduling pilot](../../reports/setup/makroum_development_validation.json). Live model comparisons remain later evaluation work. | 2026-11-24 |
+| P3.6 | Complete for development | [Matched healthy-operation evaluation](../../reports/setup/healthy_baseline_evaluation.md): 16 EV runs and four thermal evaluation runs. Model-based workflow pilots used scripted replies. | 2026-11-24 |
+| P3.7 | Complete | [Baseline fidelity, budgets and reproduction register](../research/BASELINE_FIDELITY.md). M3 is complete for development. | 2026-11-24 |
+| P4.1 | Complete | [Frozen Reference Twin](../../reports/setup/reference_twin_validation.md): artifact integrity, isolated first-window LSTM parity, evidence cutoff and sparse-input checks. | 2026-11-24 |
+| P4.2 | Complete | [Versioned Operational Twin](../../reports/setup/operational_twin_validation.md): persisted candidate lineage, version-pinned predictions, thermal and battery isolation. | 2026-11-24 |
+| P4.3 | Complete | [Twin synchronization](../../reports/setup/twin_synchronization_validation.md): shared timestamped measurements, separate forecast records, and 13 scope and timing checks. | 2026-11-24 |
+| P4.4 | Complete | [Prediction provenance and signed residuals](../../reports/setup/twin_residual_validation.md): nine checks covering forecast bias, delayed observations and Twin abstention. | 2026-11-24 |
+| P4.5 | Complete | [Isolated hypothetical rollouts](../../reports/setup/twin_rollout_validation.md): same-state branches, nominal battery parity, and conditional thermal trajectory. | 2026-11-24 |
+| P4.6 | Complete for development | [Calibration and authorization lifecycle](../../reports/setup/twin_calibration_validation.md): disjoint validation, scoped approval, transactional promotion, and rollback in a disposable registry. | 2026-11-24 |
+| P4.7 | Complete for development | [Plant, Twin and evaluator separation](../../reports/setup/twin_separation_validation.md): four matched runs and a separate public-only worker audit. | 2026-11-24 |
+| P5.1 | Complete | [Time-indexed hierarchical graph](../research/DYNAMIC_CAUSAL_GRAPH.md): structural topology, interval ordering, evaluator isolation and conditional cascade. | 2026-11-24 |
+| P5.2 | Complete | [Structural mechanisms and causal assumptions](../research/DYNAMIC_SCM_MECHANISMS.md): plant equations, state and observation timing, intervention boundaries and unresolved assumptions. | 2026-11-24 |
+| P5.3 | Complete for development | Researcher approved the [exact joint-state filter](../research/DYNAMIC_SCM_INFERENCE.md). [Twelve synthetic checks](../../reports/setup/joint_filter_validation.json) passed. Model parameters and decision thresholds remain later tasks. | 2026-11-24 |
+| P5.5 | Complete for development | [Dependent inference](../research/DYNAMIC_SCM_DEPENDENT_INFERENCE.md) with [five verified check groups](../../reports/setup/dependent_inference_validation.json) for synthetic joint beliefs and public evidence lineage. Runtime parameter calibration remains open. | 2026-11-24 |
+| P5.4 | Complete for development | [Likelihood and calibration specification](../research/DYNAMIC_SCM_CALIBRATION.md). The [disjoint weather pilot](../../reports/setup/scm_likelihood_pilot.json) exposed a cross-season transfer failure. No default likelihood was adopted. | 2026-11-24 |
+| P2.10 | Complete | [Source audit v1.1](../research/BENCHMARK_SOURCE_AUDIT_V1.md): eight audited sources retained for comparison, with artifact access and rights limits documented | 2026-11-22 |
+| P2.11 | Complete | [Executable development records](../../reports/setup/benchmark_record_validation.json) with field availability and cross-record checks | 2026-11-22 |
+| P2.9 | Complete | [Paired fixture and public-only worker validation](../../reports/setup/benchmark_record_validation.json); deployment tool access remains a later integration gate | 2026-11-22 |
+| P2.8 | Complete | [Controller view checks](../../reports/setup/controller_view_validation.json): bounded, masked, delayed and cutoff-safe views | 2026-11-22 |
+| P2.7 | Complete | [Simultaneous results](../../reports/setup/combined_degradation_validation.json) and [bounded cascade pilot](../../reports/setup/cascade_validation.json); parameter selection provisional | 2026-11-22 |
+| P2.6 | Complete | [Plan delivery audit](../../reports/setup/plan_delivery_validation.json): valid, delayed, missing and stale-version runs | 2026-11-22 |
+| P2.5 | Complete | [Abrupt equipment variants](../../reports/setup/degradation_validation.json): six mechanisms and seven cases | 2026-11-22 |
+| P2.4 | Complete | [Isolated predictive mismatch cases](../../reports/setup/degradation_validation.json): thermal-output and battery-efficiency variants | 2026-11-22 |
+| P2.3 | Complete | [Causal forecast fixtures](../../reports/setup/forecast_error_validation.md) for PV, outdoor temperature and fixed load with matched plant and future-suffix checks | 2026-11-22 |
+| P2.2 | Complete | [Confirmed preference update fixtures](../../reports/setup/preference_drift_validation.md): two matched cases, version boundary and isolated score changes | 2026-11-22 |
 | P2.1 | Complete | [Healthy reference fixtures](../../reports/setup/healthy_reference_validation.md): two nominal seasonal cases, exact replay and 288 validated transitions | 2026-11-22 |
 | P1.9 | Complete | [Replay, logs and KPI audit](../../reports/setup/run_kpi_validation.md): six cases, 18 runs, 864 transitions and terminal observation caveat | 2026-11-22 |
 | P1.8 | Complete | [Nominal device and AC-bus audit](../../reports/setup/energy_balance_validation.md): six cases, 432 transitions; bounded nominal scope and exclusions recorded | 2026-11-22 |

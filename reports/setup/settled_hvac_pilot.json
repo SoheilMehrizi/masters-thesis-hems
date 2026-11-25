@@ -1,0 +1,130 @@
+{
+  "scope": "offline simulator sensor-proxy pilot",
+  "split_sha256": "842abe1d85ce3fa80be1c84d502ae8974175fa97ad8ce85bdd5c8cce82e2eb9d",
+  "held_out_used": false,
+  "coefficients": {
+    "public_history": [
+      2.123248946073719,
+      0.44674497689863396,
+      -0.3665199823454741,
+      0.1532689128204485,
+      0.2813378707032083,
+      1.0318692377688574,
+      1.0656365843140485
+    ],
+    "settled_sensor_proxies": [
+      0.26893552303139234,
+      0.1212774765237705,
+      0.029197958441067155,
+      0.0798768770077334,
+      -0.09523387971730053,
+      1.591429400321325,
+      1.8264639206775566,
+      0.1343908628795735,
+      0.7419360302212483,
+      0.022260778876857394,
+      -1.2536427485869186,
+      -1.8487300521292958
+    ]
+  },
+  "scores": {
+    "fit": {
+      "public_history": {
+        "1": {
+          "count": 784,
+          "mae_c": 0.9717727769066457,
+          "predicted_in_band": 36,
+          "false_in_band": 34
+        },
+        "6": {
+          "count": 714,
+          "mae_c": 2.0756201346862815,
+          "predicted_in_band": 32,
+          "false_in_band": 30
+        }
+      },
+      "settled_sensor_proxies": {
+        "1": {
+          "count": 784,
+          "mae_c": 0.48164346995724144,
+          "predicted_in_band": 26,
+          "false_in_band": 16
+        },
+        "6": {
+          "count": 714,
+          "mae_c": 1.464980715877041,
+          "predicted_in_band": 38,
+          "false_in_band": 34
+        }
+      }
+    },
+    "calibration": {
+      "public_history": {
+        "1": {
+          "count": 560,
+          "mae_c": 1.0391733920184694,
+          "predicted_in_band": 46,
+          "false_in_band": 28
+        },
+        "6": {
+          "count": 510,
+          "mae_c": 2.7226835980416206,
+          "predicted_in_band": 22,
+          "false_in_band": 18
+        }
+      },
+      "settled_sensor_proxies": {
+        "1": {
+          "count": 560,
+          "mae_c": 0.4760751077112072,
+          "predicted_in_band": 62,
+          "false_in_band": 26
+        },
+        "6": {
+          "count": 510,
+          "mae_c": 2.065646569359429,
+          "predicted_in_band": 26,
+          "false_in_band": 16
+        }
+      }
+    },
+    "development": {
+      "public_history": {
+        "1": {
+          "count": 560,
+          "mae_c": 1.3543439579332137,
+          "predicted_in_band": 24,
+          "false_in_band": 18
+        },
+        "6": {
+          "count": 510,
+          "mae_c": 2.674383498351686,
+          "predicted_in_band": 36,
+          "false_in_band": 34
+        }
+      },
+      "settled_sensor_proxies": {
+        "1": {
+          "count": 560,
+          "mae_c": 0.6459754867220604,
+          "predicted_in_band": 24,
+          "false_in_band": 8
+        },
+        "6": {
+          "count": 510,
+          "mae_c": 2.6542275332507925,
+          "predicted_in_band": 22,
+          "false_in_band": 20
+        }
+      }
+    }
+  },
+  "signal_delay_steps": 1,
+  "sensor_proxy_fields": [
+    "direct_w_m2",
+    "diffuse_w_m2",
+    "occupants",
+    "heating_kwh",
+    "cooling_kwh"
+  ]
+}

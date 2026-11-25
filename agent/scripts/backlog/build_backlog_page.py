@@ -3,10 +3,10 @@ from pathlib import Path
 import sys
 _PROJECT_ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'pyproject.toml').is_file() and (p / 'AGENTS.md').is_file())
 sys.path.insert(0, str(_PROJECT_ROOT / 'agent/lib'))
-from project_paths import ROOT as PROJECT_ROOT, LITERATURE_INVENTORY, FIGURE_MANIFEST, publish_literature_metadata
+from project_paths import ROOT as PROJECT_ROOT
+from html import escape
 import json
 import re
-from pathlib import Path
 
 root = PROJECT_ROOT
 source = (root / 'docs/planning/PROJECT_BACKLOG.md').read_text(encoding='utf-8')
@@ -19,6 +19,20 @@ for line in source.splitlines():
         phases[-1]['tasks'].append({'id': match[2], 'text': match[3], 'done': match[1] == 'x'})
     if line.startswith('Deliverable:') and phases:
         phases[-1]['description'] = line
+tasks = [task for phase in phases for task in phase['tasks']]
+next_task = next((task for task in tasks if not task['done']), None)
+next_title = (f"Next task · {next_task['id']} — {next_task['text'].rstrip('.')}"
+              if next_task else 'All backlog tasks complete')
+p2 = [task for task in tasks if task['id'].startswith('P2.')]
+p2_summary = re.search(r'^## P2 —[^\n]+\n\n([^\n]+p2_development_status\.md[^\n]+)', source, re.MULTILINE)
+if p2_summary:
+    summary = escape(p2_summary[1])
+    summary = re.sub(r'\[([^]]+)\]\((\.\./\.\./reports/setup/[a-z0-9_]+\.md)\)',
+                     r'<a href="\2">\1</a>', summary)
+    status = (f'<p><strong>P2 verified progress: {sum(task["done"] for task in p2)} / {len(p2)}.</strong> '
+              f'{summary}</p>')
+else:
+    status = ''
 template = r'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HEMS · Research backlog</title>
@@ -27,11 +41,11 @@ template = r'''<!doctype html>
 </style>
 <header><small>ARTICLE / RESEARCH WORKSPACE</small><h1>One task closer.</h1><p>Causal diagnosis & safe adaptive intervention planning for preference-aware home energy management. Your implementation roadmap, from simulation to publication.</p></header>
 <main><section class="stats" aria-label="Project progress"><div class="stat"><strong id="complete">__COMPLETE__</strong><span>Tasks completed</span></div><div class="stat"><strong id="remaining">—</strong><span>Tasks remaining</span></div><div class="stat"><strong id="percentage">—</strong><span>Overall completion</span><div class="bar"><i id="progress"></i></div></div></section>
-<section class="next"><h2>Next task · P1.4 — Verify fixed annual equipment sizing</h2><p>P0 design is complete: scope, degradation scenarios, information access, component contracts and evaluation. Reproduce the annual sizing procedure, compare HVAC/PV/battery ratings with the recovered reference, and verify ratings remain fixed across resets and seasonal windows. <a href="../research/RESEARCH_SPECIFICATION.md">Read the agreed research specification</a> · <a href="../research/EVALUATION_SPECIFICATION.md">Evaluation plan</a>.</p></section>
+<section class="next"><h2>__NEXT_TITLE__</h2>__PHASE_STATUS__</section>
 <div class="toolbar"><input id="search" type="search" aria-label="Search tasks" placeholder="Search tasks or IDs…"><select id="filter" aria-label="Filter by completion"><option value="all">All tasks</option><option value="pending">Pending</option><option value="done">Completed</option></select><button id="expand">Expand all</button><button id="collapse">Collapse all</button></div>
 <div id="phases"></div><p id="results" aria-live="polite"></p>
 <div class="actions"><button id="export">Export progress</button><button id="import">Import progress</button><a class="button" href="../planning/PROJECT_BACKLOG.md">Markdown source</a><a class="button" href="../../reports/setup/setup_validation.md">Setup evidence</a><button id="reset">Reset to verified baseline</button><input id="file" type="file" accept="application/json,.json" hidden></div>
-<div id="notice" role="status"></div><div class="footer"><b>Completion means evidence.</b> Check a task when its scoped work and relevant validation are complete; record results in its notes. Verified defaults reflect agreed P0.1–P0.5 design and saved P1.1–P1.3 setup evidence, not new simulator runs. Design agreement does not complete implementation. Unchecked tasks may contain partial work.<br>Progress and notes are saved in this browser only. Saved browser choices can differ from the verified defaults. Export a backup to move between browsers or preserve your records. This page does not automatically update the Markdown file. Scope and unresolved scientific decisions remain subject to your instructions.</div></main>
+<div id="notice" role="status"></div><div class="footer">The next-task panel and verified progress come from the repository backlog. The checkboxes, overall counters and notes can reflect local browser edits. Export a backup to preserve those edits. To load the current repository checkboxes, use “Reset to verified baseline.”</div></main>
 <script>
 const phases=__DATA__;
 const tasks=phases.flatMap(p=>p.tasks), key='hems-research-backlog-v1';
@@ -53,5 +67,8 @@ $('reset').onclick=()=>{if(confirm('Reset every checkbox to the verified baselin
 render();
 </script></html>'''
 output = root / 'docs/site/backlog.html'
-output.write_text(template.replace('__DATA__', json.dumps(phases, ensure_ascii=False).replace('<', '\\u003c')).replace('__COMPLETE__', str(sum(t['done'] for p in phases for t in p['tasks']))), encoding='utf-8')
+output.write_text(template.replace('__DATA__', json.dumps(phases, ensure_ascii=False).replace('<', '\\u003c'))
+                  .replace('__COMPLETE__', f'{sum(task["done"] for task in tasks)} / {len(tasks)}')
+                  .replace('__NEXT_TITLE__', escape(next_title))
+                  .replace('__PHASE_STATUS__', status), encoding='utf-8')
 print(f'Built {output}: {len(phases)} phases, {sum(len(p["tasks"]) for p in phases)} tasks')

@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "active_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+  "reference_model_id": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+  "versions": [
+    {
+      "version_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+      "reference_model_id": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+      "parent_id": null,
+      "parameters": {
+        "thermal_offset_c": 0.0,
+        "battery_transfer_efficiency_scale": 1.0
+      },
+      "evidence_ids": [],
+      "decision_step": null
+    },
+    {
+      "version_id": "alameda-operational-v1-4daae4e47c184fa99011c354be4d437f422bcbacdd6eaffff55dad68ba28a8f0",
+      "reference_model_id": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+      "parent_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+      "parameters": {
+        "thermal_offset_c": 0.75,
+        "battery_transfer_efficiency_scale": 1.0
+      },
+      "evidence_ids": [
+        "synthetic-thermal-offset"
+      ],
+      "decision_step": 13
+    },
+    {
+      "version_id": "alameda-operational-v1-0da85f197f155e1156e5158dd2fbdf3e8040b6b77a7cdf20c67942ccea136fd9",
+      "reference_model_id": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+      "parent_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+      "parameters": {
+        "thermal_offset_c": 0.0,
+        "battery_transfer_efficiency_scale": 0.8
+      },
+      "evidence_ids": [
+        "synthetic-battery-scale"
+      ],
+      "decision_step": 0
+    },
+    {
+      "version_id": "alameda-operational-v1-55419275594bd72d8bfdd712407d2e39c1da4ca362396165e13c2c099841f48f",
+      "reference_model_id": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+      "parent_id": "alameda-operational-v1-4daae4e47c184fa99011c354be4d437f422bcbacdd6eaffff55dad68ba28a8f0",
+      "parameters": {
+        "thermal_offset_c": 0.75,
+        "battery_transfer_efficiency_scale": 0.8
+      },
+      "evidence_ids": [
+        "synthetic-combination"
+      ],
+      "decision_step": 13
+    }
+  ],
+  "thermal": {
+    "reference_c": 18.211057662963867,
+    "operational_c": 18.211057662963867,
+    "candidate_c": 18.961057662963867
+  },
+  "battery": [
+    {
+      "step": 0,
+      "opening_kwh": 0.0,
+      "transfer_kwh": 0.8050000071525574,
+      "measured_after_kwh": 0.7581775076687335,
+      "nominal": {
+        "status": "predicted",
+        "version_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+        "energy_after_kwh": 0.7581774787377008,
+        "transfer_efficiency": 0.941835368945552
+      },
+      "candidate": {
+        "status": "predicted",
+        "version_id": "alameda-operational-v1-0da85f197f155e1156e5158dd2fbdf3e8040b6b77a7cdf20c67942ccea136fd9",
+        "energy_after_kwh": 0.6065419829901607,
+        "transfer_efficiency": 0.7534682951564416
+      }
+    },
+    {
+      "step": 1,
+      "opening_kwh": 0.7569658398628234,
+      "transfer_kwh": 0.8050000071525574,
+      "measured_after_kwh": 1.515143273770809,
+      "nominal": {
+        "status": "predicted",
+        "version_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+        "energy_after_kwh": 1.5151433186005243,
+        "transfer_efficiency": 0.941835368945552
+      },
+      "candidate": {
+        "status": "predicted",
+        "version_id": "alameda-operational-v1-0da85f197f155e1156e5158dd2fbdf3e8040b6b77a7cdf20c67942ccea136fd9",
+        "energy_after_kwh": 1.3635078228529842,
+        "transfer_efficiency": 0.7534682951564416
+      }
+    },
+    {
+      "step": 2,
+      "opening_kwh": 1.5127218559384343,
+      "transfer_kwh": -0.8050000071525574,
+      "measured_after_kwh": 0.6580077566206455,
+      "nominal": {
+        "status": "predicted",
+        "version_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+        "energy_after_kwh": 0.6580077161904134,
+        "transfer_efficiency": 0.941835368945552
+      },
+      "candidate": {
+        "status": "predicted",
+        "version_id": "alameda-operational-v1-0da85f197f155e1156e5158dd2fbdf3e8040b6b77a7cdf20c67942ccea136fd9",
+        "energy_after_kwh": 0.44432918125340826,
+        "transfer_efficiency": 0.7534682951564416
+      }
+    },
+    {
+      "step": 3,
+      "opening_kwh": 0.656956149637699,
+      "transfer_kwh": -0.4025000035762787,
+      "measured_after_kwh": 0.21956632900983092,
+      "nominal": {
+        "status": "predicted",
+        "version_id": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
+        "energy_after_kwh": 0.21956633181854018,
+        "transfer_efficiency": 0.9202317639289319
+      },
+      "candidate": {
+        "status": "predicted",
+        "version_id": "alameda-operational-v1-0da85f197f155e1156e5158dd2fbdf3e8040b6b77a7cdf20c67942ccea136fd9",
+        "energy_after_kwh": 0.11021887736375058,
+        "transfer_efficiency": 0.7361854111431456
+      }
+    }
+  ],
+  "checked": [
+    "content-addressed version persistence",
+    "lineage and availability",
+    "idempotent creation",
+    "digest mismatch rejection",
+    "snapshot pinning",
+    "thermal offset isolation",
+    "missing evidence propagation",
+    "reference/active stability",
+    "nominal battery transfer parity",
+    "candidate charge/discharge efficiency",
+    "nominal limits"
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "method": "la-upahem-adapted-v1",
+  "status": "PASS",
+  "model": "scripted-fixture",
+  "role_calls": [
+    "generation",
+    "analysis",
+    "search",
+    "generation",
+    "analysis",
+    "search",
+    "search",
+    "generation",
+    "analysis",
+    "search",
+    "generation",
+    "analysis",
+    "search",
+    "search"
+  ],
+  "window_starts": {
+    "fit": 240,
+    "calibration": 2568,
+    "development": 4344
+  },
+  "seed": 2022,
+  "fit_episodes_per_candidate": 1,
+  "interval_count": 1224,
+  "preference_event": "occupied-temperature-update",
+  "update_applies_at_episode_reset": true,
+  "original": {
+    "band": [
+      22.5,
+      23.5
+    ],
+    "selected": "1.2",
+    "metrics": {
+      "import_cost": 10.313566046357153,
+      "comfort_violation_intervals": 64,
+      "comfort_degree_hours": 289.85104179382324,
+      "meets_calibration_band": false,
+      "initial_actor_sha256": "a29d5657572ac11b9ed32ee882f23ec2d4d9b6d268e674e99e6718283afd78cc",
+      "trained_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+      "fit_seconds": 0.716418500058353
+    },
+    "rounds": [
+      {
+        "candidates": {
+          "1.1": {
+            "candidate": {
+              "cost_weight": 0.75,
+              "comfort_weight": 0.25,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 10.262569935321809,
+              "comfort_violation_intervals": 64,
+              "comfort_degree_hours": 290.12524032592773,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "a29d5657572ac11b9ed32ee882f23ec2d4d9b6d268e674e99e6718283afd78cc",
+              "trained_actor_sha256": "b70614c016749af272a022cca5d1ee6f9b2ddc98bb72638ce9bb4b1360455d76",
+              "fit_seconds": 0.5694341000635177
+            }
+          },
+          "1.2": {
+            "candidate": {
+              "cost_weight": 0.25,
+              "comfort_weight": 0.75,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.313566046357153,
+              "comfort_violation_intervals": 64,
+              "comfort_degree_hours": 289.85104179382324,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "a29d5657572ac11b9ed32ee882f23ec2d4d9b6d268e674e99e6718283afd78cc",
+              "trained_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+              "fit_seconds": 0.716418500058353
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "1.2"
+      },
+      {
+        "candidates": {
+          "2.1": {
+            "candidate": {
+              "cost_weight": 0.3,
+              "comfort_weight": 0.7,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 10.432328513264652,
+              "comfort_violation_intervals": 66,
+              "comfort_degree_hours": 291.5781831741333,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+              "trained_actor_sha256": "b67fb620f4a72d36bb0152228eec186a38680c733e6bfdfbd08a16ca92423828",
+              "fit_seconds": 0.565600800095126
+            }
+          },
+          "2.2": {
+            "candidate": {
+              "cost_weight": 0.05,
+              "comfort_weight": 0.95,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.448416281938556,
+              "comfort_violation_intervals": 65,
+              "comfort_degree_hours": 292.7806177139282,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+              "trained_actor_sha256": "f78092074b007d5cb28c0d7ddcdbc98f1cdda70f31893b4e57bfb90813adccf9",
+              "fit_seconds": 0.6035908999620005
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "2.1"
+      }
+    ]
+  },
+  "revised": {
+    "band": [
+      24.5,
+      25.5
+    ],
+    "selected": "1.1",
+    "metrics": {
+      "import_cost": 10.314758532047268,
+      "comfort_violation_intervals": 72,
+      "comfort_degree_hours": 423.7052640914917,
+      "meets_calibration_band": false,
+      "initial_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+      "trained_actor_sha256": "1f1764d8b4151c85ff2fa5de3038f5c13f8d9dc449c567aa4f4bea593330c80a",
+      "fit_seconds": 0.5267981999786571
+    },
+    "rounds": [
+      {
+        "candidates": {
+          "1.1": {
+            "candidate": {
+              "cost_weight": 0.75,
+              "comfort_weight": 0.25,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 10.314758532047268,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+              "trained_actor_sha256": "1f1764d8b4151c85ff2fa5de3038f5c13f8d9dc449c567aa4f4bea593330c80a",
+              "fit_seconds": 0.5267981999786571
+            }
+          },
+          "1.2": {
+            "candidate": {
+              "cost_weight": 0.25,
+              "comfort_weight": 0.75,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.398835498690607,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "fd2bc460fd6af8554b747db86449b69021f848558cd77c4586783dd3973faffc",
+              "trained_actor_sha256": "af0dddfbb9358174a9aaf455a7d6d331435f698b00e361ef2720212e2ccd03c5",
+              "fit_seconds": 0.4865340000251308
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "1.1"
+      },
+      {
+        "candidates": {
+          "2.1": {
+            "candidate": {
+              "cost_weight": 0.3,
+              "comfort_weight": 0.7,
+              "feature": "outside_gap"
+            },
+            "metrics": {
+              "import_cost": 10.409335846304895,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "1f1764d8b4151c85ff2fa5de3038f5c13f8d9dc449c567aa4f4bea593330c80a",
+              "trained_actor_sha256": "c3762aa48d88cb38b6e1385006dfe7ecbed165aa464e0206c9c858ac740c6fed",
+              "fit_seconds": 0.5230960000772029
+            }
+          },
+          "2.2": {
+            "candidate": {
+              "cost_weight": 0.05,
+              "comfort_weight": 0.95,
+              "feature": "comfort_error"
+            },
+            "metrics": {
+              "import_cost": 10.457358765006067,
+              "comfort_violation_intervals": 72,
+              "comfort_degree_hours": 423.7052640914917,
+              "meets_calibration_band": false,
+              "initial_actor_sha256": "1f1764d8b4151c85ff2fa5de3038f5c13f8d9dc449c567aa4f4bea593330c80a",
+              "trained_actor_sha256": "eb8783e8f3cf019e55dad23443b71daea5a2cb47c55e5575843571e1ad44765e",
+              "fit_seconds": 0.5931316999485716
+            }
+          }
+        },
+        "feedback": "Increase the comfort weight and preserve the band.",
+        "selected": "2.1"
+      }
+    ]
+  },
+  "frozen_policy_under_revised_band": {
+    "import_cost": 10.297383083105087,
+    "comfort_violation_intervals": 72,
+    "comfort_degree_hours": 423.7052640914917,
+    "meets_calibration_band": false
+  },
+  "revised_band_diagnostics": {
+    "calibration": {
+      "incumbent": {
+        "import_cost": 10.297383083105087,
+        "comfort_violation_intervals": 72,
+        "comfort_degree_hours": 423.7052640914917,
+        "meets_calibration_band": false,
+        "hvac_diagnostics": {
+          "control_intervals": 58,
+          "below_band": 58,
+          "above_band": 0,
+          "requested_heat": 0,
+          "requested_cooling": 58,
+          "blocked_direction": 58,
+          "executed_heat": 0,
+          "executed_cooling": 0,
+          "thermostat_fallback": 0
+        }
+      },
+      "retrained": {
+        "import_cost": 10.314758532047268,
+        "comfort_violation_intervals": 72,
+        "comfort_degree_hours": 423.7052640914917,
+        "meets_calibration_band": false,
+        "hvac_diagnostics": {
+          "control_intervals": 58,
+          "below_band": 58,
+          "above_band": 0,
+          "requested_heat": 0,
+          "requested_cooling": 58,
+          "blocked_direction": 58,
+          "executed_heat": 0,
+          "executed_cooling": 0,
+          "thermostat_fallback": 0
+        }
+      },
+      "retrained_with_thermostat_fallback": {
+        "import_cost": 35.337906419038774,
+        "comfort_violation_intervals": 72,
+        "comfort_degree_hours": 240.63217544555664,
+        "meets_calibration_band": false,
+        "hvac_diagnostics": {
+          "control_intervals": 58,
+          "below_band": 58,
+          "above_band": 0,
+          "requested_heat": 0,
+          "requested_cooling": 58,
+          "blocked_direction": 58,
+          "executed_heat": 58,
+          "executed_cooling": 0,
+          "thermostat_fallback": 58
+        }
+      },
+      "thermostat": {
+        "import_cost": 35.28784790396689,
+        "comfort_violation_intervals": 72,
+        "comfort_degree_hours": 240.63218116760254,
+        "meets_calibration_band": false
+      }
+    },
+    "development": {
+      "incumbent": {
+        "import_cost": 7.746700819134712,
+        "comfort_violation_intervals": 50,
+        "comfort_degree_hours": 127.35514640808105,
+        "meets_calibration_band": false,
+        "hvac_diagnostics": {
+          "control_intervals": 58,
+          "below_band": 42,
+          "above_band": 7,
+          "requested_heat": 0,
+          "requested_cooling": 58,
+          "blocked_direction": 42,
+          "executed_heat": 0,
+          "executed_cooling": 16,
+          "thermostat_fallback": 0
+        }
+      },
+      "retrained": {
+        "import_cost": 7.841170884370806,
+        "comfort_violation_intervals": 47,
+        "comfort_degree_hours": 130.06834411621094,
+        "meets_calibration_band": false,
+        "hvac_diagnostics": {
+          "control_intervals": 58,
+          "below_band": 43,
+          "above_band": 3,
+          "requested_heat": 0,
+          "requested_cooling": 58,
+          "blocked_direction": 43,
+          "executed_heat": 0,
+          "executed_cooling": 15,
+          "thermostat_fallback": 0
+        }
+      },
+      "retrained_with_thermostat_fallback": {
+        "import_cost": 14.028889506459231,
+        "comfort_violation_intervals": 41,
+        "comfort_degree_hours": 45.74415588378906,
+        "meets_calibration_band": false,
+        "hvac_diagnostics": {
+          "control_intervals": 58,
+          "below_band": 18,
+          "above_band": 22,
+          "requested_heat": 0,
+          "requested_cooling": 58,
+          "blocked_direction": 18,
+          "executed_heat": 18,
+          "executed_cooling": 40,
+          "thermostat_fallback": 18
+        }
+      },
+      "thermostat": {
+        "import_cost": 13.027118896841998,
+        "comfort_violation_intervals": 42,
+        "comfort_degree_hours": 34.850807189941406,
+        "meets_calibration_band": false
+      }
+    }
+  },
+  "held_out_used": false,
+  "trial_retention": {
+    "selected_on_calibration": "incumbent",
+    "development": {
+      "import_cost": 7.746700819134712,
+      "comfort_violation_intervals": 50,
+      "comfort_degree_hours": 127.35514640808105,
+      "meets_calibration_band": false,
+      "hvac_diagnostics": {
+        "control_intervals": 58,
+        "below_band": 42,
+        "above_band": 7,
+        "requested_heat": 0,
+        "requested_cooling": 58,
+        "blocked_direction": 42,
+        "executed_heat": 0,
+        "executed_cooling": 16,
+        "thermostat_fallback": 0
+      }
+    }
+  }
+}

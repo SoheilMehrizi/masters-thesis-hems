@@ -9,7 +9,8 @@ import numpy as np
 from hems_sim.simulation.environment import ROOT, configuration, load_schema, make_environment
 
 
-def replay(config, fixture, case):
+def replay(config, fixture, case, *, include_evaluator_state=False, on_interval_start=None,
+           before_action=None, after_action=None):
     start = case['start']
     steps = fixture['transitions']
     cfg = dict(config, random_seed=fixture['seed'], simulation_start_time_step=start,
@@ -36,11 +37,18 @@ def replay(config, fixture, case):
         rows = []
         for t in range(steps):
             assert env.time_step == t and not building.power_outage
+            if on_interval_start is not None and t > 0:
+                previous = t - 1
+                on_interval_start(start+t, float(building.weather.outdoor_dry_bulb_temperature[previous]),
+                                  -float(building.solar_generation[previous]),
+                                  float(building.energy_simulation.non_shiftable_load[previous]))
             connected = charger.connected_electric_vehicle is ev
             commands = {'cooling_or_heating_device': case['hvac'],
                         'electrical_storage': policy['battery_fractions_by_day'][t//24],
                         'electric_vehicle_storage_audit_charger': policy['ev_charge_fraction'] if connected else 0.0}
             assert set(names) == set(commands)
+            if before_action is not None:
+                before_action(t, building, charger, commands)
             action = [commands[n] for n in names]
             assert space.contains(np.asarray(action, dtype=space.dtype))
             obs, reward, done, truncated, _ = env.step([action])
@@ -58,8 +66,14 @@ def replay(config, fixture, case):
             rows.append(dict(step=start+t, action=action, observation=np.asarray(obs, dtype=float).tolist(),
                              reward=np.asarray(reward, dtype=float).tolist(), net_kwh=net, ev_kwh=ev_kwh,
                              pv_kwh=pv_kwh, battery_kwh=float(battery.energy_balance[t]), residual_kwh=residual))
+            if include_evaluator_state:
+                rows[-1].update(occupied=bool(building.energy_simulation.occupant_count[t] > 0),
+                                connected=connected, ev_soc_after=float(ev.battery.soc[t]) if connected else None)
+            if after_action is not None:
+                after_action(t, building, charger, rows[-1])
         assert max(r['pv_kwh'] for r in rows) > 0 and max(r['ev_kwh'] for r in rows) > 0
-        assert min(r['battery_kwh'] for r in rows) < 0 < max(r['battery_kwh'] for r in rows)
+        if fixture.get('require_storage_cycle', True):
+            assert min(r['battery_kwh'] for r in rows) < 0 < max(r['battery_kwh'] for r in rows)
         return dict(initial_observation=initial, action_names=names, observation_names=env.observation_names[0], rows=rows)
     finally:
         env.close()

@@ -1,0 +1,496 @@
+{
+  "method": "el-makroum-adapted-ev-v1",
+  "status": "PASS",
+  "model": "scripted-fixture",
+  "checks": [
+    "cost-ranked window",
+    "typed tool sequence",
+    "usage aggregation",
+    "already satisfied",
+    "insufficient horizon",
+    "missing deadline",
+    "deadline already missed",
+    "deadline before cheap slot",
+    "insufficient contiguous time",
+    "lost live availability",
+    "stale commitment",
+    "premature commit",
+    "invalid selection",
+    "failed provider"
+  ],
+  "tool_events": [
+    "get_prices",
+    "get_contract",
+    "delegate",
+    "price_windows",
+    "ev_specialist",
+    "commit",
+    "finish"
+  ],
+  "committed_window": {
+    "start": 20,
+    "powers_kw": [
+      7.2,
+      7.2,
+      7.2,
+      1.9294112037209885
+    ],
+    "tariff_cost": 4.235294016669778,
+    "preference_version": 1,
+    "deadline": 31,
+    "target_kwh": 32.0
+  },
+  "simulator_intervals": 32,
+  "validated_intervals": 14,
+  "deadline_soc": 0.818307638168335,
+  "rows": [
+    {
+      "step": 17,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 0.0
+      },
+      "planned": {
+        "step": 17,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 0.0,
+        "import_kw": 0.0,
+        "export_kw": 0.05787467956542969,
+        "temperature_c": 19.430313110351562,
+        "battery_kwh": 0.0,
+        "ev_kwh": 12.000000476837158
+      },
+      "actual_ev_kwh": 12.000000476837158,
+      "actual_meter_kwh": 0.8370344638824463,
+      "actual_temperature_c": 19.59770393371582,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": "scripted-fixture",
+        "latency_seconds": 0.0,
+        "input_tokens": 120,
+        "output_tokens": 48
+      }
+    },
+    {
+      "step": 18,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 0.0
+      },
+      "planned": {
+        "step": 18,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 0.0,
+        "import_kw": 0.8370344638824463,
+        "export_kw": 0.0,
+        "temperature_c": 18.877887649536135,
+        "battery_kwh": 0.0,
+        "ev_kwh": 12.000000476837158
+      },
+      "actual_ev_kwh": 12.000000476837158,
+      "actual_meter_kwh": 1.38262140750885,
+      "actual_temperature_c": 18.808391571044922,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 19,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 0.0
+      },
+      "planned": {
+        "step": 19,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 0.0,
+        "import_kw": 0.9713033437728882,
+        "export_kw": 0.0,
+        "temperature_c": 18.15172027587891,
+        "battery_kwh": 0.0,
+        "ev_kwh": 12.000000476837158
+      },
+      "actual_ev_kwh": 12.000000476837158,
+      "actual_meter_kwh": 1.3010125160217285,
+      "actual_temperature_c": 18.05687713623047,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 20,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 1.0
+      },
+      "planned": {
+        "step": 20,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 7.2,
+        "import_kw": 8.089695644378661,
+        "export_kw": 0.0,
+        "temperature_c": 17.46032699584961,
+        "battery_kwh": 0.0,
+        "ev_kwh": 18.12000047683716
+      },
+      "actual_ev_kwh": 18.411816358566284,
+      "actual_meter_kwh": 7.876850128173828,
+      "actual_temperature_c": 17.349082946777344,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 21,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 1.0
+      },
+      "planned": {
+        "step": 21,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 7.2,
+        "import_kw": 8.02469344139099,
+        "export_kw": 0.0,
+        "temperature_c": 16.625156326293947,
+        "battery_kwh": 0.0,
+        "ev_kwh": 24.531816358566285
+      },
+      "actual_ev_kwh": 24.757084846496582,
+      "actual_meter_kwh": 7.4770989418029785,
+      "actual_temperature_c": 16.345680236816406,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 22,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 1.0
+      },
+      "planned": {
+        "step": 22,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 7.2,
+        "import_kw": 7.705833208560944,
+        "export_kw": 0.0,
+        "temperature_c": 15.574025802612304,
+        "battery_kwh": 0.0,
+        "ev_kwh": 30.877084846496583
+      },
+      "actual_ev_kwh": 31.03633165359497,
+      "actual_meter_kwh": 8.189249038696289,
+      "actual_temperature_c": 15.3223295211792,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 23,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 0.26797377829458174
+      },
+      "planned": {
+        "step": 23,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 1.9294112037209885,
+        "import_kw": 2.4048154364613907,
+        "export_kw": 0.0,
+        "temperature_c": 14.808543128967285,
+        "battery_kwh": 0.0,
+        "ev_kwh": 32.67633117675781
+      },
+      "actual_ev_kwh": 32.7323055267334,
+      "actual_meter_kwh": 2.3043792247772217,
+      "actual_temperature_c": 14.753904342651367,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 24,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 0.0
+      },
+      "planned": {
+        "step": 24,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 0.0,
+        "import_kw": 0.3749679625034332,
+        "export_kw": 0.0,
+        "temperature_c": 14.28559196472168,
+        "battery_kwh": 0.0,
+        "ev_kwh": 32.7323055267334
+      },
+      "actual_ev_kwh": 32.7323055267334,
+      "actual_meter_kwh": 1.2211863994598389,
+      "actual_temperature_c": 14.10658073425293,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 25,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 0.0
+      },
+      "planned": {
+        "step": 25,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 0.0,
+        "import_kw": 0.39777079224586487,
+        "export_kw": 0.0,
+        "temperature_c": 13.642054290771485,
+        "battery_kwh": 0.0,
+        "ev_kwh": 32.7323055267334
+      },
+      "actual_ev_kwh": 32.7323055267334,
+      "actual_meter_kwh": 0.36494600772857666,
+      "actual_temperature_c": 13.438863754272461,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 26,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 0.0
+      },
+      "planned": {
+        "step": 26,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 0.0,
+        "import_kw": 0.36494600772857666,
+        "export_kw": 0.0,
+        "temperature_c": 12.939754638671875,
+        "battery_kwh": 0.0,
+        "ev_kwh": 32.7323055267334
+      },
+      "actual_ev_kwh": 32.7323055267334,
+      "actual_meter_kwh": 0.36212459206581116,
+      "actual_temperature_c": 12.740640640258789,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 27,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 0.0
+      },
+      "planned": {
+        "step": 27,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 0.0,
+        "import_kw": 0.36212459206581116,
+        "export_kw": 0.0,
+        "temperature_c": 12.297389373779296,
+        "battery_kwh": 0.0,
+        "ev_kwh": 32.7323055267334
+      },
+      "actual_ev_kwh": 32.7323055267334,
+      "actual_meter_kwh": 0.35930317640304565,
+      "actual_temperature_c": 12.195030212402344,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 28,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 0.0
+      },
+      "planned": {
+        "step": 28,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 0.0,
+        "import_kw": 0.35930317640304565,
+        "export_kw": 0.0,
+        "temperature_c": 11.755427780151367,
+        "battery_kwh": 0.0,
+        "ev_kwh": 32.7323055267334
+      },
+      "actual_ev_kwh": 32.7323055267334,
+      "actual_meter_kwh": 0.35648176074028015,
+      "actual_temperature_c": 11.677026748657227,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 29,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 0.0
+      },
+      "planned": {
+        "step": 29,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 0.0,
+        "import_kw": 0.35648176074028015,
+        "export_kw": 0.0,
+        "temperature_c": 11.31886459350586,
+        "battery_kwh": 0.0,
+        "ev_kwh": 32.7323055267334
+      },
+      "actual_ev_kwh": 32.7323055267334,
+      "actual_meter_kwh": 2.9822983741760254,
+      "actual_temperature_c": 11.334338188171387,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "step": 30,
+      "command": {
+        "cooling_or_heating_device": 0.0,
+        "electrical_storage": 0.0,
+        "electric_vehicle_storage_audit_charger": 0.0
+      },
+      "planned": {
+        "step": 30,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 0.0,
+        "import_kw": 0.392442911863327,
+        "export_kw": 0.0,
+        "temperature_c": 11.091591148376464,
+        "battery_kwh": 0.0,
+        "ev_kwh": 32.7323055267334
+      },
+      "actual_ev_kwh": 32.7323055267334,
+      "actual_meter_kwh": 0.49572062492370605,
+      "actual_temperature_c": 11.087583541870117,
+      "scheduling": {
+        "status": "proposed",
+        "fallback_reason": "",
+        "model": null,
+        "latency_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    }
+  ]
+}

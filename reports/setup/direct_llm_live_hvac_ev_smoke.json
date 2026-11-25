@@ -1,0 +1,116 @@
+{
+  "method": "direct-llm-v1",
+  "mode": "live synthetic smoke",
+  "prompt_version": "direct-schedule-v3",
+  "fixture": "hvac-and-ev",
+  "requested_model": "gapgpt-qwen-3.6",
+  "protocol": "responses",
+  "plan": {
+    "status": "proposed",
+    "request": {
+      "step": 10,
+      "preference_version": 1,
+      "forecast_version": "synthetic-fixture",
+      "forecast_issue_step": 10,
+      "model": {
+        "version": "development-linear-v1",
+        "retention": 0.92,
+        "heating_c_per_kwh": 1.0,
+        "cooling_c_per_kwh": 1.0,
+        "heating_kw": 7.029416561126709,
+        "cooling_kw": 3.1479172706604004,
+        "battery_kw": 1.61,
+        "battery_kwh": 9.9,
+        "battery_charge_efficiency": 0.94,
+        "battery_discharge_efficiency": 0.94,
+        "ev_kw": 7.2,
+        "ev_kwh": 40.0,
+        "ev_efficiency": 1.0
+      },
+      "temperature_c": 23,
+      "battery_energy_kwh": 0,
+      "ev_energy_kwh": 10,
+      "intervals": [
+        {
+          "step": 10,
+          "outdoor_c": 13,
+          "fixed_load_kw": 0,
+          "pv_kw": 0,
+          "import_price": 0.2,
+          "export_price": 0.0,
+          "hvac_allowed": true,
+          "battery_allowed": false,
+          "ev_connected": true
+        },
+        {
+          "step": 11,
+          "outdoor_c": 23,
+          "fixed_load_kw": 0,
+          "pv_kw": 0,
+          "import_price": 0.5,
+          "export_price": 0.0,
+          "hvac_allowed": false,
+          "battery_allowed": false,
+          "ev_connected": true
+        }
+      ],
+      "comfort": [
+        [
+          22.5,
+          23.5
+        ],
+        [
+          22.5,
+          23.5
+        ],
+        [
+          22.5,
+          23.5
+        ]
+      ],
+      "ev_deadline": 12,
+      "ev_target_kwh": 15
+    },
+    "rows": [
+      {
+        "step": 10,
+        "heating_kw": 0.3,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 5.0,
+        "import_kw": 5.3,
+        "export_kw": 0.0,
+        "temperature_c": 22.5,
+        "battery_kwh": 0.0,
+        "ev_kwh": 15.0
+      },
+      {
+        "step": 11,
+        "heating_kw": 0.0,
+        "cooling_kw": 0.0,
+        "charge_kw": 0.0,
+        "discharge_kw": 0.0,
+        "ev_kw": 2.5,
+        "import_kw": 2.5,
+        "export_kw": 0.0,
+        "temperature_c": 22.54,
+        "battery_kwh": 0.0,
+        "ev_kwh": 17.5
+      }
+    ],
+    "cost": 2.31,
+    "detail": "",
+    "future_compliance_feasible": null
+  },
+  "commands": {
+    "cooling_or_heating_device": 0.042677795147185664,
+    "electrical_storage": 0.0,
+    "electric_vehicle_storage_audit_charger": 0.6944444444444444
+  },
+  "fallback_reason": "",
+  "latency_seconds": 3.155999999959022,
+  "model": "qwen3.6-35b-a3b",
+  "input_tokens": 1015,
+  "output_tokens": 185
+}

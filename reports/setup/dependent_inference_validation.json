@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "scope": "synthetic belief parameters and public P4.4 provenance fixture",
+  "graph_id": "alameda-causal-structure-v1.1:546bb6a7c956f5c66e5e416136fcfa880a44f862b7598ec381ca7320d8153e9a",
+  "parameter_id": "766f7124f271f310e1df441a89f1d8bce2739a7165f85b3acd0b90ef88e51552",
+  "checks": [
+    "source-context joint transition and immutable versioned parameters",
+    "prior-only, unsupported and inconsistent evidence leave prediction intact",
+    "ambiguous evidence preserves joint-to-healthy odds and unmodeled mass",
+    "replay rejection and successful assimilation of fresh evidence at the next cutoff",
+    "eligible P4.4 weather lineage is retained without enabling the weather pilot"
+  ],
+  "prior": [
+    0.5,
+    0.2,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "predicted": {
+    "states": {
+      "healthy": 0.3999999999999999,
+      "battery-only": 0.10000000000000002,
+      "model-only": 0.10000000000000002,
+      "both": 0.30000000000000004,
+      "other": 0.10000000000000002
+    },
+    "causes": {
+      "battery_efficiency_loss": 0.4000000000000001,
+      "operational_efficiency_mismatch": 0.4000000000000001
+    },
+    "unmodeled": 0.10000000000000002
+  },
+  "posterior": {
+    "states": {
+      "healthy": 0.5063291139240506,
+      "battery-only": 0.025316455696202545,
+      "model-only": 0.025316455696202545,
+      "both": 0.379746835443038,
+      "other": 0.06329113924050633
+    },
+    "causes": {
+      "battery_efficiency_loss": 0.40506329113924056,
+      "operational_efficiency_mismatch": 0.40506329113924056
+    },
+    "unmodeled": 0.06329113924050633
+  },
+  "joint_probability": 0.379746835443038,
+  "product_of_marginals": 0.16407626982855317,
+  "evaluated_block_id": "a096c2b51beb5a83e7dccc87426564ba65244d3a3a09aecd3633a78176685451",
+  "kernel_id": "5217e8ac1633a14e7681f49fcadab13b2f7db6d565de8a73c1509eb210085a70",
+  "likelihood_id": "f1b5fb1dc3917c91a73e7be5bef4f070a2da1a1b880393082cc863fad815db7a",
+  "weather_evidence_id": "73cc86f2f60565eb0104db70a9c099b2e915cb0d4c077f8192f0f9688a43f52d",
+  "weather_source_ids": [
+    "observation:outdoor_dry_bulb_temperature:4383"
+  ],
+  "weather_status": "evidence_unsupported"
+}

@@ -1,0 +1,104 @@
+{
+  "recorded_at_utc": "2026-11-24T08:08:16.170597+00:00",
+  "witnesses": [
+    {
+      "skip_initial_slots": 0,
+      "departure": {
+        "step": 31,
+        "version": 1,
+        "soc": 0.9999918341636658,
+        "target": 0.8,
+        "status": "met"
+      },
+      "arrival": {
+        "step": 17,
+        "soc": 0.30000001192092896,
+        "capacity_kwh": 40.0,
+        "max_kw": 7.2,
+        "hours": 1.0
+      },
+      "charges": [
+        7.052156448364258,
+        6.97126579284668,
+        6.891214847564697,
+        6.293022155761719,
+        3.2167775630950928,
+        0.35238102078437805,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "skip_initial_slots": 3,
+      "departure": {
+        "step": 31,
+        "version": 1,
+        "soc": 0.9999918341636658,
+        "target": 0.8,
+        "status": "met"
+      },
+      "arrival": {
+        "step": 17,
+        "soc": 0.30000001192092896,
+        "capacity_kwh": 40.0,
+        "max_kw": 7.2,
+        "hours": 1.0
+      },
+      "charges": [
+        0.0,
+        0.0,
+        0.0,
+        7.052156448364258,
+        6.97126579284668,
+        6.891214847564697,
+        6.293022155761719,
+        3.2167775630950928,
+        0.35238102078437805,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "early_deadline": {
+    "step": 19,
+    "available_intervals": 2,
+    "lossless_upper_soc": 0.6600000119209289,
+    "target": 0.8,
+    "status": "infeasible",
+    "assumptions": [
+      "Arrival SOC is reset by the fixture",
+      "Home AC charger only",
+      "No energy source other than this charger before the deadline"
+    ]
+  },
+  "full_request": {
+    "status": "infeasible",
+    "scope": "Hard comfort from the initial interval",
+    "assumption": "The occupied band is active on reset, before any action",
+    "evidence": {
+      "step": 0,
+      "version": 1,
+      "occupied": true,
+      "temperature_c": 18.350481033325195,
+      "violation_c": 4.149518966674805
+    }
+  },
+  "recovery_eligibility": "undetermined",
+  "cohort_draft": {
+    "reactive": [],
+    "prevention": [],
+    "frozen": false,
+    "exclusions": [
+      "No verified full-request recovery witness in this fixture"
+    ]
+  }
+}
