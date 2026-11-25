@@ -6,7 +6,7 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from .direct_llm import ModelReply, ProviderError, unique_fields
+from .model_protocol import ModelReply, ProviderError, unique_fields
 
 
 class _NoRedirect(HTTPRedirectHandler):

@@ -85,8 +85,10 @@ class StructureTests(unittest.TestCase):
                 landing = response.read().decode('utf-8')
                 workflow = landing.split('<section id="experiments">', 1)[1].split('</section>', 1)[0]
                 self.assertEqual(workflow.count('<li>'), 12)
-                self.assertIn('Run a matched dashboard pair', workflow)
-                self.assertIn('دو اجرای همسان در داشبورد بسازید', workflow)
+                self.assertIn('Run a dashboard experiment', workflow)
+                self.assertIn('آزمایش را در داشبورد اجرا کنید', workflow)
+                self.assertIn('http://127.0.0.1:8510/dashboard/', workflow)
+                self.assertIn(r'.\.venv\Scripts\python.exe scripts/simulation/validate_setup.py', workflow)
                 self.assertIn('../../agent/USER_MANUAL.md', workflow)
             with urlopen(base + '/agent/USER_MANUAL.md', timeout=10) as response:
                 self.assertIn(b'HEMS project user manual', response.read())

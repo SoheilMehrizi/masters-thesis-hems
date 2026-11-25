@@ -6,6 +6,8 @@ from dataclasses import asdict, dataclass
 from math import isfinite
 from time import monotonic
 
+from .model_protocol import ModelReply, ProviderError, unique_fields
+
 from .mpc import Dispatch, Plan, initial_conflict
 from .mpc_validation import first_command, predict_interval
 
@@ -42,20 +44,8 @@ Only return null for schedule if you cannot construct a feasible candidate from 
 Do not revise the confirmed requirements."""
 
 
-class ProviderError(Exception):
-    """Transport or protocol failure, with no raw endpoint response included."""
-
-
 class ProposalError(ValueError):
     """A fixed validation message suitable for the saved run receipt."""
-
-
-@dataclass(frozen=True)
-class ModelReply:
-    content: str
-    model: str
-    input_tokens: int | None = None
-    output_tokens: int | None = None
 
 
 @dataclass(frozen=True)
@@ -67,13 +57,6 @@ class Decision:
     model: str | None = None
     input_tokens: int | None = None
     output_tokens: int | None = None
-
-
-def unique_fields(pairs):
-    fields = dict(pairs)
-    if len(fields) != len(pairs):
-        raise ValueError('Duplicate JSON fields')
-    return fields
 
 
 def _proposal(request, request_id, content):

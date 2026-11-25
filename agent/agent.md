@@ -1,10 +1,10 @@
 # HEMS research project — contributor and agent context
 
-Last updated 2026-11-24. Read this file before changing the repository.
+Last updated 2026-11-25. Read this file before changing the repository.
 
 - [Project handoff](PROJECT_HANDOFF.md) describes the research, implementation, verified results and current blockers.
-- [Completed tasks](COMPLETED_TASKS.md) links all 48 completed backlog items to their evidence.
-- [Remaining tasks](REMAINING_TASKS.md) specifies deliverables and acceptance evidence for all 60 open items.
+- [Completed tasks](COMPLETED_TASKS.md) links all 82 completed backlog items to their evidence.
+- [Remaining tasks](REMAINING_TASKS.md) specifies deliverables and acceptance evidence for all 26 open items.
 - [User manual](USER_MANUAL.md) explains how to run the dashboard and reproduce the available experiments.
 
 All paths below are relative to the repository root. Project-specific workflow
@@ -20,8 +20,7 @@ Digital Twin tests can select effective interventions faster and with fewer
 constraint violations under changing preferences and operational degradation.
 These are research questions, not demonstrated results.
 
-**P0 design is complete**, confirmed on 2026-11-16. **Next task: P5.6,
-implement unknown-cause and abstention behavior with justified thresholds.**
+**P0 design is complete**, confirmed on 2026-11-16. **Next task: P7.9, collect and independently calibrate the D1/D2/D5 Jev gates.**
 The [research specification](../docs/research/RESEARCH_SPECIFICATION.md) records confirmed
 decisions separately from open questions. On 2026-11-16, the researcher confirmed
 causal diagnosis and corrective intervention as the central contribution, Jev as
@@ -103,8 +102,7 @@ and bounded recent history plus logged bounded retrieval; numeric budgets requir
 pilots and freezing before comparison. P0.3 and P0.4 designs are complete;
 the component contracts are recorded in docs/research/COMPONENT_CONTRACTS.md. Frozen
 Reference Twin parameters are distinct from its observation-based state updates.
-P1–P4 and P5.1–P5.5 have saved evidence at the scopes recorded in the
-completed-task register. M4 remains open through P5.
+P1–P6 have saved evidence at the scopes recorded in the completed-task register. M4 is complete for development.
 The literature library covers 29 unique local articles and 293 visual evidence
 views. A literature report being available does not complete a P0 decision.
 
@@ -514,3 +512,18 @@ observation timing, split row validation, scheduling fallback, and
 joint-belief support and provenance defects. See
 `reports/setup/completed_task_audit.md` for local test results and open
 research validation. P5.6 remains next.
+
+Phase 5 and 6 development work now includes diagnosis dispositions,
+test-value calculation, conditional plan and dispatch checks, and expected
+and robust ranking. The researcher approved comfort and deadline priority
+and bounded isolated simulation probes. See
+`reports/setup/p5_p6_development_progress.md` for the tested scope and
+remaining integration and calibration work.
+
+P5.6 and P5.10 are complete for the matched EV development scope. See
+`reports/setup/causal_decision_validation.json`. Both P5 and P6 task lists are
+complete at development scope. P7.1 is next.
+
+P7.1 and P7.21 are complete for development. The dashboard exposes scripted
+coordination replay. [Phase 7 status](../reports/setup/phase7_development_progress.md)
+records the remaining service and platform acceptance work.

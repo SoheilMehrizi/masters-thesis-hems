@@ -1,7 +1,10 @@
 # Research platform and bilingual dashboard specification
 
-Design revision: 2026-11-20. Implementation is planned, not started by this
-document. Dependencies and acceptance tasks are in P7 of the project backlog.
+Design revision 2026-11-20. The local Streamlit simulator and scripted
+coordination replay are available. The bilingual React lab, FastAPI job
+API, PostgreSQL queue and LangGraph worker have a verified Docker Compose
+deployment for the bounded EV fixture. The design below describes the
+broader target. [Development status](../../reports/setup/phase7_development_progress.md)
 
 ## Architecture and responsibility
 

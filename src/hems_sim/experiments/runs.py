@@ -9,7 +9,7 @@ import numpy as np
 from hems_sim.simulation.environment import ROOT, configuration, rollout
 
 RUNS = ROOT / 'outputs' / 'experiments'
-_RUN_LOCK = Lock()
+SIMULATION_RUN_LOCK = Lock()
 
 
 def _json_default(value):
@@ -38,7 +38,7 @@ def run_experiment(start=0, steps=48, hvac=0.2, seed=2022, thermal=False, root=R
     try:
         # CityLearn/PyTorch use process-wide RNG and thread settings. Serialize
         # browser sessions so simultaneous experiments cannot disturb those.
-        with _RUN_LOCK:
+        with SIMULATION_RUN_LOCK:
             result = rollout(config, hvac, thermal, render_directory=directory, render_session_name='citylearn')
         payload = {**metadata, **result}
         temporary = directory / 'result.tmp'

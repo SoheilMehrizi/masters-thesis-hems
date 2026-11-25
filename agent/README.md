@@ -9,8 +9,8 @@ in the application package when implemented.
 | --- | --- |
 | [User manual](USER_MANUAL.md) | Start the dashboard, run and compare simulations, reproduce research checks and read the results |
 | [Project handoff](PROJECT_HANDOFF.md) | Research design, code map, verified results, environment and current blockers |
-| [Completed tasks](COMPLETED_TASKS.md) | All 48 completed tasks with scoped status and evidence links |
-| [Remaining tasks](REMAINING_TASKS.md) | All 60 open tasks with deliverables and required validation. Start at P5.6. |
+| [Completed tasks](COMPLETED_TASKS.md) | All 82 completed tasks with scoped status and evidence links |
+| [Remaining tasks](REMAINING_TASKS.md) | All 26 open tasks with deliverables and required validation. Start at P7.9. |
 
 ## Categorized tooling
 

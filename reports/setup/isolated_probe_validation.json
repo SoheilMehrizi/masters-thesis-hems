@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "scope": "independent fixed-prefix EV-only simulator fixture",
+  "passive": {
+    "status": "observed",
+    "opening": {
+      "hour": 18.0,
+      "outdoor_dry_bulb_temperature": 11.699999809265137,
+      "indoor_dry_bulb_temperature": 20.102514266967773,
+      "electrical_storage_soc": 0.0,
+      "net_electricity_consumption": 0.3534424304962158,
+      "electric_vehicle_charger_audit_charger_connected_state": 1.0,
+      "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
+    },
+    "command": 0.0,
+    "transitions": 1,
+    "charger_energy_kwh": 0.0,
+    "settled_meter_kwh": 0.8370344638824463,
+    "import_cost": 0.15066620349884033
+  },
+  "probe": {
+    "status": "observed",
+    "opening": {
+      "hour": 18.0,
+      "outdoor_dry_bulb_temperature": 11.699999809265137,
+      "indoor_dry_bulb_temperature": 20.102514266967773,
+      "electrical_storage_soc": 0.0,
+      "net_electricity_consumption": 0.3534424304962158,
+      "electric_vehicle_charger_audit_charger_connected_state": 1.0,
+      "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
+    },
+    "command": 0.08169934640522876,
+    "transitions": 1,
+    "charger_energy_kwh": 0.5882353186607361,
+    "settled_meter_kwh": 1.4252698421478271,
+    "import_cost": 0.2565485715866089
+  },
+  "denied": {
+    "status": "rejected",
+    "reason": "actuator_authority_denied",
+    "opening": {
+      "hour": 18.0,
+      "outdoor_dry_bulb_temperature": 11.699999809265137,
+      "indoor_dry_bulb_temperature": 20.102514266967773,
+      "electrical_storage_soc": 0.0,
+      "net_electricity_consumption": 0.3534424304962158,
+      "electric_vehicle_charger_audit_charger_connected_state": 1.0,
+      "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
+    },
+    "transitions": 0
+  },
+  "cancelled": {
+    "status": "cancelled",
+    "opening": {
+      "hour": 18.0,
+      "outdoor_dry_bulb_temperature": 11.699999809265137,
+      "indoor_dry_bulb_temperature": 20.102514266967773,
+      "electrical_storage_soc": 0.0,
+      "net_electricity_consumption": 0.3534424304962158,
+      "electric_vehicle_charger_audit_charger_connected_state": 1.0,
+      "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
+    },
+    "transitions": 0
+  },
+  "passive_only": {
+    "status": "probe_disabled_for_variant",
+    "opening": {
+      "hour": 18.0,
+      "outdoor_dry_bulb_temperature": 11.699999809265137,
+      "indoor_dry_bulb_temperature": 20.102514266967773,
+      "electrical_storage_soc": 0.0,
+      "net_electricity_consumption": 0.3534424304962158,
+      "electric_vehicle_charger_audit_charger_connected_state": 1.0,
+      "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
+    },
+    "transitions": 0
+  },
+  "held_out_used": false,
+  "degraded_passive": {
+    "status": "observed",
+    "opening": {
+      "hour": 18.0,
+      "outdoor_dry_bulb_temperature": 11.699999809265137,
+      "indoor_dry_bulb_temperature": 20.102514266967773,
+      "electrical_storage_soc": 0.0,
+      "net_electricity_consumption": 0.3534424304962158,
+      "electric_vehicle_charger_audit_charger_connected_state": 1.0,
+      "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
+    },
+    "command": 0.0,
+    "transitions": 1,
+    "charger_energy_kwh": 0.0,
+    "settled_meter_kwh": 0.8370344638824463,
+    "import_cost": 0.15066620349884033
+  },
+  "degraded_probe": {
+    "status": "observed",
+    "opening": {
+      "hour": 18.0,
+      "outdoor_dry_bulb_temperature": 11.699999809265137,
+      "indoor_dry_bulb_temperature": 20.102514266967773,
+      "electrical_storage_soc": 0.0,
+      "net_electricity_consumption": 0.3534424304962158,
+      "electric_vehicle_charger_audit_charger_connected_state": 1.0,
+      "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
+    },
+    "command": 0.08169934640522876,
+    "transitions": 1,
+    "charger_energy_kwh": 0.29411765933036804,
+    "settled_meter_kwh": 1.1311521530151367,
+    "import_cost": 0.2036073875427246
+  },
+  "matched_meter_delta_kwh": {
+    "nominal": 0.5882353782653809,
+    "derated": 0.29411768913269043
+  },
+  "matched_fixture_value": {
+    "passive": {
+      "status": "prefer_passive",
+      "passive_loss": 0.5,
+      "expected_loss": 0.5,
+      "net_value": 0.0
+    },
+    "active": {
+      "status": "positive_value",
+      "passive_loss": 0.5,
+      "expected_loss": 0.0,
+      "net_value": 0.30000000000000004
+    }
+  }
+}

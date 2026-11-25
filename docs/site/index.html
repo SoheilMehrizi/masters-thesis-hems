@@ -188,7 +188,7 @@ ol.experiment-steps{padding-inline-start:1.7rem}ol.experiment-steps li{padding-i
 <div class="row3">
 <div class="card"><h3>Simulator and benchmark</h3><p>P1 and P2 are verified for development. The benchmark includes matched healthy and degraded runs, timestamped controller views and an evaluator package with reproducible scoring.</p></div>
 <div class="card"><h3>Controllers and Twins</h3><p>Rule-based control, MILP, direct scheduling and scoped comparison controllers are available. The Reference and Operational Twins support versioned predictions, residuals and isolated rollouts.</p></div>
-<div class="card"><h3>Causal diagnosis</h3><p>P5.1–P5.5 cover the causal graph, mechanisms, calibration design and joint beliefs. P5.6, unknown-cause and abstention decisions, is next.</p></div>
+<div class="card"><h3>Diagnosis and intervention</h3><p>Phases 5 and 6 are complete for their development scope. The matched EV fixture validated unknown-cause decisions, abstention and one-step intervention effects.</p><p><a href="../../reports/setup/causal_decision_validation.json">Validation receipt</a></p></div>
 </div>
 <p><a href="../../reports/setup/setup_validation.md">Simulator checks</a> · <a href="../../reports/setup/completed_task_audit.md">Completed-task audit</a> · <a href="backlog.html">Full backlog</a></p>
 </div>
@@ -197,7 +197,7 @@ ol.experiment-steps{padding-inline-start:1.7rem}ol.experiment-steps li{padding-i
 <div class="row3">
 <div class="card"><h3>شبیه‌ساز و بنچمارک</h3><p>مراحل P1 و P2 برای توسعه اعتبارسنجی شده‌اند. بنچمارک اجراهای سالم و دچار افت عملکرد، مشاهدات زمان‌دار و بستهٔ ارزیابی با امتیازدهی تکرارپذیر دارد.</p></div>
 <div class="card"><h3>کنترل‌کننده‌ها و دوقلوها</h3><p>کنترل قاعده‌ای، MILP، زمان‌بندی مستقیم و روش‌های مقایسه‌ای محدود آماده‌اند. دوقلوی مرجع و عملیاتی پیش‌بینی نسخه‌دار، باقیمانده و اجرای فرضی ایزوله دارند.</p></div>
-<div class="card"><h3>تشخیص علّی</h3><p>تا P5.5 گراف علّی، سازوکارها، طراحی کالیبراسیون و باور مشترک تکمیل شده‌اند. گام بعد P5.6، تصمیم دربارهٔ علت ناشناخته و خودداری از تشخیص است.</p></div>
+<div class="card"><h3>تشخیص و مداخله</h3><p>مراحل ۵ و ۶ در محدودهٔ توسعه تکمیل شدند. آزمایش همسان خودرو، تصمیم دربارهٔ علت ناشناخته، خودداری از تشخیص و اثر مداخلهٔ یک‌گامی را اعتبارسنجی کرد.</p><p><a href="../../reports/setup/causal_decision_validation.json">رسید اعتبارسنجی</a></p></div>
 </div>
 <p><a href="../../reports/setup/setup_validation.md">آزمون‌های شبیه‌ساز</a> · <a href="../../reports/setup/completed_task_audit.md">بازبینی کارهای انجام‌شده</a> · <a href="backlog.html">فهرست کامل کارها</a></p>
 </div>
@@ -210,21 +210,22 @@ ol.experiment-steps{padding-inline-start:1.7rem}ol.experiment-steps li{padding-i
 <div class="cta">
 <a class="btn" href="../../agent/USER_MANUAL.md">Read the user manual</a>
 <a class="btn o" href="http://127.0.0.1:8501">Open local simulator</a>
+<a class="btn o" href="http://127.0.0.1:8510/dashboard/">Open experiment lab</a>
 </div>
 <p class="method-note">Start the simulator using the launcher in the manual before opening it. Keep the launcher open in a separate PowerShell window while running other commands.</p>
 <ol class="experiment-steps">
 <li><h3>Validate the setup</h3><p>Use the pinned Python environment and recovered Alameda data. Run the setup validator and resolve failed checks before collecting results.</p></li>
-<li><h3>Run a matched dashboard pair</h3><p>Use Custom Alameda, start hour 0, 48 transitions and seed 2022. Compare HVAC actions 0.20 and 0.00. Inspect the indoor-temperature signal after the 14-step warm-up and export both JSON files.</p></li>
+<li><h3>Run a dashboard experiment</h3><p>For the HVAC pair, use Custom Alameda, start hour 0, 48 transitions and seed 2022. Compare actions 0.20 and 0.00. Inspect the indoor temperature after the 14-step warm-up and export both JSON files.</p><p>For the EV workflow, start the Compose lab using the manual. Select the scripted provider, interpret and confirm a gain, queue the run, and approve it if paused. Check the observed energy at step 18 and save the run ID and JSON.</p></li>
 <li><h3>Choose a research question and split</h3><p>State the outcome and matched methods. Use winter fit, spring calibration and summer development windows. Keep the autumn test window reserved. Record the split, seeds, constraints and model versions.</p></li>
 <li><h3>Replay the study</h3><p>Use the manual’s scripts for the benchmark, healthy-controller comparisons, Twin checks or joint diagnostic inference. Match available evidence, initial states and validation policy. Keep fault labels and future realizations with the evaluator.</p></li>
 <li><h3>Verify and archive the result</h3><p>Keep the configuration, observed trajectory, validation status and failures. Check the full comfort verification window and the EV deadline on realized runs. Keep synthetic model proposals and observed recovery in their respective reports.</p></li>
 <li><h3>Freeze and run the final comparison</h3><p>Validate HVAC predictions and the complete intervention workflow. Freeze the analysis, budgets, model versions and eligible runs before opening the reserved test window. Report paired effects, uncertainty, overhead and failed runs.</p></li>
 </ol>
 <details class="card"><summary>PowerShell commands for the current workflow</summary>
-<pre dir="ltr"><code>..venvScriptspython.exe scripts/simulation/validate_setup.py
+<pre dir="ltr"><code>.\.venv\Scripts\python.exe scripts/simulation/validate_setup.py
 powershell -ExecutionPolicy Bypass -File scripts/ui/start_dashboard.ps1
-..venvScriptspython.exe scripts/simulation/replay_benchmark_development.py
-..venvScriptspython.exe scripts/simulation/evaluate_healthy_baselines.py</code></pre>
+.\.venv\Scripts\python.exe scripts/simulation/replay_benchmark_development.py
+.\.venv\Scripts\python.exe scripts/simulation/evaluate_healthy_baselines.py</code></pre>
 </details>
 <h3>Development evidence</h3>
 <div class="row3">
@@ -238,21 +239,22 @@ powershell -ExecutionPolicy Bypass -File scripts/ui/start_dashboard.ps1
 <div class="cta">
 <a class="btn" href="../../agent/USER_MANUAL.md">راهنمای کاربر (انگلیسی)</a>
 <a class="btn o" href="http://127.0.0.1:8501">باز کردن شبیه‌ساز محلی</a>
+<a class="btn o" href="http://127.0.0.1:8510/dashboard/">باز کردن آزمایشگاه</a>
 </div>
 <p class="method-note">پیش از باز کردن داشبورد، راه‌انداز معرفی‌شده در راهنما را اجرا کنید. برای اجرای فرمان‌های دیگر، پنجرهٔ PowerShell راه‌انداز را باز نگه دارید و از پنجره‌ای جدا استفاده کنید.</p>
 <ol class="experiment-steps">
 <li><h3>راه‌اندازی را اعتبارسنجی کنید</h3><p>از محیط ثابت پایتون و دادهٔ بازیابی‌شدهٔ آلامدا استفاده کنید. اعتبارسنج راه‌اندازی را اجرا کنید و پیش از ثبت نتیجه خطاها را برطرف کنید.</p></li>
-<li><h3>دو اجرای همسان در داشبورد بسازید</h3><p>سناریوی Custom Alameda، شروع از ساعت صفر، ۴۸ گام و بذر ۲۰۲۲ را انتخاب کنید. فرمان‌های ۰٫۲۰ و ۰٫۰۰ را مقایسه کنید. دمای درون خانه را پس از ۱۴ گام گرم‌سازی مدل ببینید و هر دو JSON را ذخیره کنید.</p></li>
+<li><h3>آزمایش را در داشبورد اجرا کنید</h3><p>برای مقایسهٔ گرمایش، سناریوی Custom Alameda، شروع از ساعت صفر، ۴۸ گام و بذر ۲۰۲۲ را انتخاب کنید. فرمان‌های ۰٫۲۰ و ۰٫۰۰ را مقایسه کنید. دمای درون خانه را پس از ۱۴ گام گرم‌سازی ببینید و هر دو JSON را ذخیره کنید.</p><p>برای گردش کار خودرو، آزمایشگاه Compose را طبق راهنما راه‌اندازی کنید. ارائه‌دهندهٔ اسکریپتی را انتخاب کنید، افزایش شارژ را تفسیر و تأیید کنید و اجرا را به صف بفرستید. اگر اجرا متوقف شد، آن را تأیید کنید. انرژی مشاهده‌شده در گام ۱۸، شناسهٔ اجرا و فایل JSON را ثبت کنید.</p></li>
 <li><h3>سؤال پژوهش و بخش داده را تعیین کنید</h3><p>پیامد و روش‌های همسان را مشخص کنید. برازش در زمستان، کالیبراسیون در بهار و توسعه در تابستان انجام می‌شود. پاییز برای آزمون نهایی محفوظ است. بخش داده، بذرها، قیود و نسخه‌ها را ثبت کنید.</p></li>
 <li><h3>مطالعه را بازاجرا کنید</h3><p>برای بنچمارک، مقایسهٔ کنترل‌کننده‌ها، آزمون دوقلو یا استنباط مشترک از اسکریپت‌های راهنما استفاده کنید. شواهد مجاز، وضعیت اولیه و قواعد اعتبارسنجی را همسان کنید. واقعیت خطا و رخدادهای آینده نزد ارزیاب بمانند.</p></li>
 <li><h3>نتیجه را اعتبارسنجی و ذخیره کنید</h3><p>پیکربندی، مسیر مشاهده‌شده، وضعیت اعتبارسنجی و شکست‌ها را ثبت کنید. پنجرهٔ کامل آسایش و مهلت شارژ را در اجرای واقعی شبیه‌ساز بررسی کنید. پیشنهاد مصنوعی مدل و بازیابی مشاهده‌شده را جداگانه گزارش دهید.</p></li>
 <li><h3>پروتکل را تثبیت و مقایسهٔ نهایی را اجرا کنید</h3><p>پیش‌بینی دما و گردش کامل مداخله را اعتبارسنجی کنید. روش تحلیل، بودجه، نسخهٔ مدل‌ها و اجراهای مجاز را پیش از گشودن بخش آزمون تثبیت کنید. اثرهای زوجی، عدم‌قطعیت، هزینه و شکست‌ها را گزارش دهید.</p></li>
 </ol>
 <details class="card"><summary>فرمان‌های PowerShell برای گردش کار فعلی</summary>
-<pre dir="ltr"><code>..venvScriptspython.exe scripts/simulation/validate_setup.py
+<pre dir="ltr"><code>.\.venv\Scripts\python.exe scripts/simulation/validate_setup.py
 powershell -ExecutionPolicy Bypass -File scripts/ui/start_dashboard.ps1
-..venvScriptspython.exe scripts/simulation/replay_benchmark_development.py
-..venvScriptspython.exe scripts/simulation/evaluate_healthy_baselines.py</code></pre>
+.\.venv\Scripts\python.exe scripts/simulation/replay_benchmark_development.py
+.\.venv\Scripts\python.exe scripts/simulation/evaluate_healthy_baselines.py</code></pre>
 </details>
 <h3>شواهد توسعه</h3>
 <div class="row3">
@@ -285,14 +287,14 @@ powershell -ExecutionPolicy Bypass -File scripts/ui/start_dashboard.ps1
 
 <section id="latest-changes">
 <h2 data-fa="آخرین تغییرات">Latest changes</h2>
-<div class="i18n-en"><div class="card"><p>24 November 2026. Added the local dashboard manual and reproducible experiment workflow. Current evidence covers the development benchmark, matched controller pilots, Twin validation and joint inference through P5.5.</p><a href="#experiments">Go to the experiment workflow</a></div></div>
-<div class="i18n-fa" dir="rtl" lang="fa"><div class="card"><p>۲۴ نوامبر ۲۰۲۶. راهنمای داشبورد محلی و مراحل بازاجرای آزمایش‌ها اضافه شد. شواهد فعلی بنچمارک توسعه، اجراهای همسان، آزمون دوقلو و استنباط مشترک تا P5.5 را پوشش می‌دهد.</p><a href="#experiments">رفتن به مراحل آزمایش</a></div></div>
+<div class="i18n-en"><div class="card"><p>25 November 2026. The bilingual lab now runs in Docker Compose. English and Persian EV requests reached verified CityLearn outcomes. A paused run survived a worker restart.</p><a href="#experiments">Go to the experiment workflow</a></div></div>
+<div class="i18n-fa" dir="rtl" lang="fa"><div class="card"><p>۲۵ نوامبر ۲۰۲۶. آزمایشگاه دوزبانه در Docker Compose اجرا می‌شود. درخواست‌های انگلیسی و فارسی خودرو در CityLearn تأیید شدند. اجرای متوقف‌شده پس از راه‌اندازی مجدد کارگر ادامه یافت.</p><a href="#experiments">رفتن به مراحل آزمایش</a></div></div>
 </section>
 
 <section id="next">
 <h2 data-fa="گام‌های بعدی پژوهش">Next research steps</h2>
-<div class="i18n-en"><p><strong>P5.6</strong> is next. Implement and justify when the system reports an unknown cause or abstains. Close the remaining causal validation and intervention gates before the final matched evaluation.</p><p><a href="backlog.html">View the project backlog</a></p></div>
-<div class="i18n-fa" dir="rtl" lang="fa"><p>گام بعد <strong>P5.6</strong> است. معیار گزارش علت ناشناخته یا خودداری از تشخیص تعریف و توجیه می‌شود. اعتبارسنجی علّی و مداخله پیش از مقایسهٔ نهایی تکمیل می‌شوند.</p><p><a href="backlog.html">مشاهدهٔ فهرست کارها</a></p></div>
+<div class="i18n-en"><p><strong>P7.9</strong> is next. Collect Jev decision traces and calibrate the three gates on separate fit and calibration splits. The bilingual React lab verifies the EV development workflow with durable approval and replay.</p><p><a href="backlog.html">View the project backlog</a></p></div>
+<div class="i18n-fa" dir="rtl" lang="fa"><p>گام بعد <strong>P7.9</strong> است. ثبت ردپای تصمیم‌های Jev و کالیبراسیون سه آستانه در مجموعه‌های جداگانه لازم است. آزمایشگاه دوزبانه اجرای خودروی برقی را با تأیید پایدار و بازخوانی نتیجه بررسی می‌کند.</p><p><a href="backlog.html">مشاهدهٔ فهرست کارها</a></p></div>
 </section>
 <section id="references"><h2>References</h2><p class="sub">Entries marked “to verify” had truncated titles in the source material.</p><ol class="refs" id="rl"></ol></section>
 <footer><h2>Thank you</h2><p style="margin:12px auto">Questions and feedback</p><p style="margin:12px auto"><b>Soheil Mehrizi · Sanaz Mohammadi</b> · <a href="mailto:soheil.mehrizi@university.edu" style="color:#0A5C66">Research proposal · November 2026</a></p><p style="margin:12px auto">Smarter energy for a sustainable tomorrow.</p></footer>

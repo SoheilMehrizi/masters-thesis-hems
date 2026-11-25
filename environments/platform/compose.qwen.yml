@@ -1,0 +1,9 @@
+services:
+  api:
+    secrets: [qwen_key]
+  worker:
+    secrets: [qwen_key]
+
+secrets:
+  qwen_key:
+    file: ${HEMS_PLATFORM_SECRET_DIR:?Set the directory containing platform secret files}/qwen_key

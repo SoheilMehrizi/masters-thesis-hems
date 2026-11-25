@@ -1,6 +1,6 @@
 # Completed thesis tasks and supporting evidence
 
-Snapshot dated 2026-11-24. All 48 checked task IDs from the [canonical backlog](../docs/planning/PROJECT_BACKLOG.md) appear below. The phase and status describe the verified scope. See the [project handoff](PROJECT_HANDOFF.md) for the current results and open validation.
+Snapshot dated 2026-11-25. All 82 checked task IDs from the [canonical backlog](../docs/planning/PROJECT_BACKLOG.md) appear below. The phase and status describe the verified scope. See the [project handoff](PROJECT_HANDOFF.md) for the current results and open validation.
 
 ## P0 Research design
 
@@ -79,5 +79,49 @@ Snapshot dated 2026-11-24. All 48 checked task IDs from the [canonical backlog](
 | P5.3 | Agree and implement the probabilistic inference representation | Development | [exact joint-state filter](../docs/research/DYNAMIC_SCM_INFERENCE.md) · [Twelve synthetic checks](../reports/setup/joint_filter_validation.json) |
 | P5.4 | Define evidence likelihoods, priors, and calibration procedure | Development | [Likelihood and calibration specification](../docs/research/DYNAMIC_SCM_CALIBRATION.md) · [disjoint weather pilot](../reports/setup/scm_likelihood_pilot.json) |
 | P5.5 | Implement dependent, simultaneous-cause belief inference | Development | [Dependent inference](../docs/research/DYNAMIC_SCM_DEPENDENT_INFERENCE.md) · [five verified check groups](../reports/setup/dependent_inference_validation.json) |
+| P5.6 | Calibrated unknown-cause and abstention policy for the matched EV fixture | Development | [Validation](../reports/setup/causal_decision_validation.json) |
+| P5.7 | Confounded cause and evidence-regime audit | Development | [Identifiability audit](../reports/setup/p5_p6_development_progress.md#identifiability-audit) |
+| P5.8 | Matched rule and categorical Bayesian diagnosis baselines | Development | [Scope and validation](../reports/setup/p5_p6_development_progress.md#accepted-development-scope) |
+| P5.9 | Matched passive and active diagnostic test evaluation | Development | [Scope and validation](../reports/setup/p5_p6_development_progress.md#accepted-development-scope) |
+| P5.10 | Validated bounded intervention effects and uncertainty on separate development windows | Development | [Validation](../reports/setup/causal_decision_validation.json) |
+| P5.11 | Versioned causal graph metadata and dashboard contract | Development | [Scope and validation](../reports/setup/p5_p6_development_progress.md#accepted-development-scope) |
 
-The [completed-task audit](../reports/setup/completed_task_audit.md) groups follow-up corrections, reruns and remaining research limits. M1 and M2 are verified for their recorded scopes. M3 is complete for development. M4–M8 remain open.
+## P6 Intervention planning
+
+| Task | Completed scope | Status | Evidence |
+| --- | --- | --- | --- |
+| P6.1 | Typed operation catalogue | Development | [Scope and validation](../reports/setup/p5_p6_development_progress.md#accepted-development-scope) |
+| P6.2 | Conditional multi-step plan and termination contract | Development | [Scope and validation](../reports/setup/p5_p6_development_progress.md#accepted-development-scope) |
+| P6.3 | Structural plan validation | Development | [Scope and validation](../reports/setup/p5_p6_development_progress.md#accepted-development-scope) |
+| P6.4 | Independent dispatch safety and authority | Development | [Scope and validation](../reports/setup/p5_p6_development_progress.md#accepted-development-scope) |
+| P6.5 | Matched Twin candidate evaluation | Development | [Scope and validation](../reports/setup/p5_p6_development_progress.md#accepted-development-scope) |
+| P6.6 | Expected and robust loss objectives | Development | [Approved policy and evidence](../reports/setup/p5_p6_development_progress.md) |
+| P6.7 | Bounded isolated diagnostic probe | Development | [Scope and validation](../reports/setup/p5_p6_development_progress.md#accepted-development-scope) |
+| P6.8 | Durable staged dispatch, observation verification and replan signal | Development | [Scope and validation](../reports/setup/p5_p6_development_progress.md#accepted-development-scope) |
+| P6.9 | Matched intervention variant and ablation strategies | Development | [Scope and validation](../reports/setup/p5_p6_development_progress.md#accepted-development-scope) |
+
+## P7 Architecture foundations
+
+| Task | Completed scope | Status | Evidence |
+| --- | --- | --- | --- |
+| P7.1 | Shared agent prompts, public snapshot, role permissions and structured model decisions | Development | [Development evidence](../reports/setup/phase7_development_progress.md) |
+| P7.2 | Centralized simulator coordination | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) |
+| P7.3 | Hierarchical simulator coordination | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) |
+| P7.4 | Bounded peer coordination and disagreement fallback | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) |
+| P7.5 | Shared SCM and Twin boundaries with matched public evidence | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#phase-7-follow-up-verification) |
+| P7.6 | Failure and authority containment | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) |
+| P7.7 | Matched trace and budget instrumentation | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) |
+| P7.8 | Typed point-specific Replace and Cascade adapters | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) |
+| P7.10 | FastAPI and PostgreSQL runtime queue | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) |
+| P7.11 | Durable LangGraph approval, checkpoint and worker recovery | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#phase-7-follow-up-verification) |
+| P7.12 | Pinned Compose startup, migration and isolated worker restart | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#phase-7-follow-up-verification) |
+| P7.13 | Bilingual React shell | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) |
+| P7.14 | Timestamped CityLearn charts, estimates and Twin prediction statuses | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#phase-7-follow-up-verification) |
+| P7.15 | Workflow and causal explorers with single-action ablation | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#phase-7-follow-up-verification) |
+| P7.16 | Bilingual confirmed preferences and validated dispatch trace | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#phase-7-follow-up-verification) |
+| P7.17 | Validated CityLearn execution view | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) |
+| P7.18 | Durable queued lab and cancellation | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) |
+| P7.21 | Optional infrastructure assessment and recorded deferral criteria | Development | [Development evidence](../reports/setup/phase7_development_progress.md) |
+| P7.22 | Bilingual preference-to-verification, saved replay and runtime isolation | Development | [Scope and validation](../reports/setup/phase7_development_progress.md#phase-7-follow-up-verification) |
+
+The [completed-task audit](../reports/setup/completed_task_audit.md) groups follow-up corrections, reruns and remaining research limits. M1 and M2 are verified for their recorded scopes. M3 is complete for development. M4 is complete for development. M5–M8 remain open.

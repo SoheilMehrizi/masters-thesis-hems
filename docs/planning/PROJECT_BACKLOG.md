@@ -1,6 +1,6 @@
 # Research implementation backlog
 
-Updated: 2026-11-24
+Updated: 2026-11-25
 
 Track completion by changing `- [ ]` to `- [x]`. Complete work task by task, following the researcher's instructions. This checklist records the full research scope; it does not authorize implementation or finalize unresolved methodological choices.
 
@@ -10,13 +10,13 @@ Checked items have saved verification evidence. Unchecked items are pending or n
 
 P1.1–P1.3 are complete according to [saved setup validation](../../reports/setup/setup_validation.md) and [implementation notes](../../reports/setup/implementation_notes.md). These checks were not rerun when this backlog was created. The P1 simulator milestone is complete for the validated scenarios and documented scope.
 
-**P0 design is complete**, confirmed by the researcher on 2026-11-16. **Next task: P5.6 — implement unknown-cause and abstention behavior with justified thresholds.** Numeric experiment manifests and implementation validation gates remain mandatory.
+**P0 design is complete**, confirmed by the researcher on 2026-11-16. **Next task: P7.9 — collect and independently calibrate the D1/D2/D5 Jev gates.** Numeric experiment manifests and implementation validation gates remain mandatory.
 
 P0.1 is complete following researcher confirmation of the [versioned research specification](../research/RESEARCH_SPECIFICATION.md). Confirmed: causal diagnosis/corrective intervention is central; Jev is optional; the first study uses one home with HVAC, EV charging, PV, stationary battery and fixed loads. LLMs interpret, diagnose using an explicit Dynamic SCM, and select interventions; a constrained optimizer computes schedules with independent validation. Use a frozen Reference Twin and versioned Operational Twin. Default to electricity-cost minimization unless explicitly confirmed resident priorities override it. Validated HVAC/EV rescheduling is automatic within unchanged requirements. The selected title, natural-language input, occupied-home 22.5–23.5°C example band, EV clarification and infeasibility negotiation are recorded. The companion P0.2–P0.5 designs are also complete; exact numerical settings and executable components remain subject to their recorded validation gates.
 
 The [interactive literature library](../site/literature/index.html) now contains analyses of all 29 unique local articles, including six Jev decision-model studies and their [roles in our research and baseline recommendations](../site/literature/research-map.html). This literature deliverable supports P0; it does not finalize specification choices or mark P0 tasks complete.
 
-**Next task: P5.6 — implement unknown-cause and abstention behavior with justified thresholds.**
+**Next task: P7.9 — collect and independently calibrate the D1/D2/D5 Jev gates.**
 
 P1.4 completed on 2026-11-21: original annual sizing reproduced with 22/22 exact comparisons and 9/9 seasonal/reset rating checks. See [sizing validation](../../reports/setup/annual_sizing_validation.md). P1.5 completed on 2026-11-21: 11/11 checks passed, covering all annual input rows and nine simulator policy/window runs. See [EV/tariff validation](../../reports/setup/ev_tariff_validation.md). Dataset-label boundaries are verified; civil-clock mapping and full-year closed-loop feasibility are not claimed.
 
@@ -127,7 +127,7 @@ records fidelity, shared tasks, budgets, repeat commands and the gates for final
 
 Deliverable: isolated, versioned dual-Twin subsystem.
 
-P4 is complete for the documented development scope. [Separation evidence](../../reports/setup/twin_separation_validation.md) covers the equipment/model factorial and private evaluator boundary. M4 remains open through P5.
+P4 is complete for the documented development scope. [Separation evidence](../../reports/setup/twin_separation_validation.md) covers the equipment/model factorial and private evaluator boundary. M4 is complete for the documented development scope.
 
 ## P5 — Dynamic SCM and diagnosis
 
@@ -136,12 +136,12 @@ P4 is complete for the documented development scope. [Separation evidence](../..
 - [x] P5.3 Agree and implement the probabilistic inference representation.
 - [x] P5.4 Define evidence likelihoods, priors, and calibration procedure.
 - [x] P5.5 Implement dependent, simultaneous-cause belief inference.
-- [ ] P5.6 Implement unknown-cause and abstention behavior with justified thresholds.
-- [ ] P5.7 Evaluate identifiability and confounded cause pairs.
-- [ ] P5.8 Implement the agreed diagnostic baselines.
-- [ ] P5.9 Evaluate selective safe tests using decision value, cost, and risk.
-- [ ] P5.10 Validate causal/interventional predictions and uncertainty calibration.
-- [ ] P5.11 Version a physics-informed causal graph with mechanisms, units, time lags, observed/latent variables and uncertainty; validate supported interventional edges and expose graph metadata to the dashboard.
+- [x] P5.6 Implement unknown-cause and abstention behavior with justified thresholds.
+- [x] P5.7 Evaluate identifiability and confounded cause pairs.
+- [x] P5.8 Implement the agreed diagnostic baselines.
+- [x] P5.9 Evaluate selective safe tests using decision value, cost, and risk.
+- [x] P5.10 Validate causal/interventional predictions and uncertainty calibration.
+- [x] P5.11 Version a physics-informed causal graph with mechanisms, units, time lags, observed/latent variables and uncertainty; validate supported interventional edges and expose graph metadata to the dashboard.
 
 The [completed-task audit](../../reports/setup/completed_task_audit.md) verified the 48 checked P0–P5 tasks, fixed reproducible defects and recorded the remaining research validation.
 
@@ -149,42 +149,42 @@ Deliverable: probabilistic causal diagnosis engine with a structured diagnosis-t
 
 ## P6 — Intervention planning and execution
 
-- [ ] P6.1 Define the typed operation library, preconditions, permissions, and side effects.
-- [ ] P6.2 Define conditional multi-step plan schemas and termination rules.
-- [ ] P6.3 Implement structural plan validation.
-- [ ] P6.4 Implement deterministic safety and authority checks, including fallback constraints.
-- [ ] P6.5 Evaluate candidate plans using Twin rollouts and causal hypotheses.
-- [ ] P6.6 Agree and implement expected-loss and robust-loss planning objectives.
-- [ ] P6.7 Implement bounded active diagnostic probes and independent safety checks.
-- [ ] P6.8 Implement staged execution, delivery uncertainty, idempotency, outcome verification, and replanning.
-- [ ] P6.9 Implement agreed intervention baselines and component ablations.
+- [x] P6.1 Define the typed operation library, preconditions, permissions, and side effects.
+- [x] P6.2 Define conditional multi-step plan schemas and termination rules.
+- [x] P6.3 Implement structural plan validation.
+- [x] P6.4 Implement deterministic safety and authority checks, including fallback constraints.
+- [x] P6.5 Evaluate candidate plans using Twin rollouts and causal hypotheses.
+- [x] P6.6 Agree and implement expected-loss and robust-loss planning objectives.
+- [x] P6.7 Implement bounded active diagnostic probes and independent safety checks.
+- [x] P6.8 Implement staged execution, delivery uncertainty, idempotency, outcome verification, and replanning.
+- [x] P6.9 Implement agreed intervention baselines and component ablations.
 
 Deliverable: safe intervention workflow covering structural, safety, sandbox, and runtime validation gates.
 
 ## P7 — Agentic architectures and research platform
 
-- [ ] P7.1 Define shared prompts, tool permissions, model configuration, and contracts.
-- [ ] P7.2 Implement the centralized architecture.
-- [ ] P7.3 Implement the hierarchical architecture.
-- [ ] P7.4 Implement the decentralized architecture with disagreement and timeout handling.
-- [ ] P7.5 Integrate common SCM and Twin interfaces across architectures.
-- [ ] P7.6 Test failure handling, fallback, and authority boundaries.
-- [ ] P7.7 Instrument matched computational budgets, tokens, latency, and cost.
-- [ ] P7.8 Implement typed D1/D2/D5 strategy adapters for LLM-only, Jev Replace and Cascade; record candidate sets, invalid outputs, abstention and fallback without bypassing validation.
+- [x] P7.1 Define shared prompts, tool permissions, model configuration, and contracts.
+- [x] P7.2 Implement the centralized architecture.
+- [x] P7.3 Implement the hierarchical architecture.
+- [x] P7.4 Implement the decentralized architecture with disagreement and timeout handling.
+- [x] P7.5 Integrate common SCM and Twin interfaces across architectures.
+- [x] P7.6 Test failure handling, fallback, and authority boundaries.
+- [x] P7.7 Instrument matched computational budgets, tokens, latency, and cost.
+- [x] P7.8 Implement typed D1/D2/D5 strategy adapters for LLM-only, Jev Replace and Cascade; record candidate sets, invalid outputs, abstention and fallback without bypassing validation.
 - [ ] P7.9 Collect development decision traces including error-recovery states; calibrate gates separately by point, freeze thresholds and audit training/test isolation before Jev evaluation.
-- [ ] P7.10 Establish FastAPI domain services, repository interfaces and PostgreSQL migrations; test runtime/evaluator access separation and immutable manifests.
-- [ ] P7.11 Implement LangGraph workflow state, checkpoints, bounded loops and approval pauses with LangChain model/tool adapters; verify retry/idempotency and worker restart behavior.
-- [ ] P7.12 Dockerize React, API, experiment worker and PostgreSQL with health checks, persistent volumes, dependency pins and backend secret injection; validate clean startup and documented reproduction.
-- [ ] P7.13 Build the React English/Persian shell with RTL, accessible controls, unit/time formatting and responsive layouts; verify both language journeys.
-- [ ] P7.14 Build graphical house/Twin state and weather/device/power charts; distinguish observations, estimates and predictions with timestamps and missing-data states.
-- [ ] P7.15 Build the interactive architecture and causal-graph views; expose D1/D2/D5 choices, supported ablations and edge mechanisms; reject incompatible variants in backend.
-- [ ] P7.16 Build the preference/confirmation interface and clickable workflow trace with step inputs, outputs, evidence, errors and verification; automatically execute only validated plans.
-- [ ] P7.17 Connect dashboard execution to CityLearn through backend adapters; show aligned Twin predictions versus plant outcomes and detailed success/failure reasons; test state isolation and clock/sign/unit mappings.
-- [ ] P7.18 Build the experiment laboratory for method/scenario selection and all manifest parameters, queued jobs, stop/resume and configuration export; persist immutable run configurations.
+- [x] P7.10 Establish FastAPI domain services, repository interfaces and PostgreSQL migrations; test runtime/evaluator access separation and immutable manifests.
+- [x] P7.11 Implement LangGraph workflow state, checkpoints, bounded loops and approval pauses with LangChain model/tool adapters; verify retry/idempotency and worker restart behavior.
+- [x] P7.12 Dockerize React, API, experiment worker and PostgreSQL with health checks, persistent volumes, dependency pins and backend secret injection; validate clean startup and documented reproduction.
+- [x] P7.13 Build the React English/Persian shell with RTL, accessible controls, unit/time formatting and responsive layouts; verify both language journeys.
+- [x] P7.14 Build graphical house/Twin state and weather/device/power charts; distinguish observations, estimates and predictions with timestamps and missing-data states.
+- [x] P7.15 Build the interactive architecture and causal-graph views; expose D1/D2/D5 choices, supported ablations and edge mechanisms; reject incompatible variants in backend.
+- [x] P7.16 Build the preference/confirmation interface and clickable workflow trace with step inputs, outputs, evidence, errors and verification; automatically execute only validated plans.
+- [x] P7.17 Connect dashboard execution to CityLearn through backend adapters; show aligned Twin predictions versus plant outcomes and detailed success/failure reasons; test state isolation and clock/sign/unit mappings.
+- [x] P7.18 Build the experiment laboratory for method/scenario selection and all manifest parameters, queued jobs, stop/resume and configuration export; persist immutable run configurations.
 - [ ] P7.19 Build comparison filters and charts for all supported baselines/ablations using backend metrics, paired intervals, cohort denominators and failed-run visibility.
 - [ ] P7.20 Build backend LLM/Jev connection settings and schema checks with secret redaction, model/threshold versioning and timeout/fallback controls.
-- [ ] P7.21 Evaluate whether Redis queues/cache or pgvector retrieval are needed; document the decision, version cache keys and use Chroma only with a justified alternative design.
-- [ ] P7.22 Verify the complete bilingual request-to-plan-to-simulator-to-metrics journey, replay traces, worker recovery, invalid configuration handling and hidden-truth isolation.
+- [x] P7.21 Evaluate whether Redis queues/cache or pgvector retrieval are needed; document the decision, version cache keys and use Chroma only with a justified alternative design.
+- [x] P7.22 Verify the complete bilingual request-to-plan-to-simulator-to-metrics journey, replay traces, worker recovery, invalid configuration handling and hidden-truth isolation.
 
 Deliverable: hierarchical core first, supplementary comparable topologies, and a bilingual containerized research platform. See [platform acceptance criteria](../research/PLATFORM_SPECIFICATION.md). P7.10–P7.13 establish platform foundations; P7.14–P7.20 depend on relevant P1–P6 service contracts and validated capabilities. P7.8–P7.9 precede Jev experiments after the core works. No frontend scientific computation. Mock displays must be labeled until connected to real backend runs.
 
@@ -228,7 +228,7 @@ Deliverable: reviewable publication and reproducibility package. Submission/publ
 - [x] M1 — Complete simulation foundation verified (P1).
 - [x] M2 — Degradation benchmark validated (P2).
 - [x] M3 — Control baselines established for development (P3).
-- [ ] M4 — Twins and causal diagnosis validated (P4–P5).
+- [x] M4 — Twins and causal diagnosis validated for development (P4–P5).
 - [ ] M5 — Safe intervention workflow operational (P6).
 - [ ] M6 — Agent architectures implemented and compared (P7 and P8.6).
 - [ ] M7 — Experimental results finalized (P8).
@@ -240,6 +240,33 @@ Add a row whenever a task is completed, deferred, blocked, or materially re-scop
 
 | Task | Status | Evidence / decision | Recorded date |
 |---|---|---|---|
+| P7.2 | Complete for development | Centralized simulator coordination. [Verified development scope](../../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) | 2026-11-25 |
+| P7.3 | Complete for development | Hierarchical simulator coordination. [Verified development scope](../../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) | 2026-11-25 |
+| P7.4 | Complete for development | Bounded peer coordination and disagreement fallback. [Verified development scope](../../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) | 2026-11-25 |
+| P7.6 | Complete for development | Failure and authority containment. [Verified development scope](../../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) | 2026-11-25 |
+| P7.7 | Complete for development | Matched trace and budget instrumentation. [Verified development scope](../../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) | 2026-11-25 |
+| P7.8 | Complete for development | Typed point-specific Replace and Cascade adapters. [Verified development scope](../../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) | 2026-11-25 |
+| P7.10 | Complete for development | FastAPI and PostgreSQL runtime queue. [Verified development scope](../../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) | 2026-11-25 |
+| P7.13 | Complete for development | Bilingual React shell. [Verified development scope](../../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) | 2026-11-25 |
+| P7.17 | Complete for development | Validated CityLearn execution view. [Verified development scope](../../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) | 2026-11-25 |
+| P7.18 | Complete for development | Durable queued lab and cancellation. [Verified development scope](../../reports/setup/phase7_development_progress.md#verified-runtime-and-platform) | 2026-11-25 |
+| P7.1 | Complete for development | Shared agent prompts, public snapshot, role permissions and structured model decisions. [Development evidence](../../reports/setup/phase7_development_progress.md) | 2026-11-25 |
+| P7.21 | Complete for development | Optional infrastructure assessment and recorded deferral criteria. [Development evidence](../../reports/setup/phase7_development_progress.md) | 2026-11-25 |
+| P5.6 | Complete for development | Calibrated unknown-cause and abstention policy for the matched EV fixture. [Validation](../../reports/setup/causal_decision_validation.json) | 2026-11-25 |
+| P5.10 | Complete for development | Validated bounded intervention effects and uncertainty on separate development windows. [Validation](../../reports/setup/causal_decision_validation.json) | 2026-11-25 |
+| P5.8 | Complete for development | Matched rule and categorical Bayesian diagnosis baselines. [Validation scope](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| P5.11 | Complete for development | Versioned causal graph metadata and dashboard contract. [Validation scope](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| P6.9 | Complete for development | Matched intervention variant and ablation strategies. [Validation scope](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| P5.9 | Complete for development | Matched passive and active diagnostic test evaluation. [Scope and validation](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| P6.1 | Complete for development | Typed operation catalogue. [Scope and validation](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| P6.2 | Complete for development | Conditional multi-step plan and termination contract. [Scope and validation](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| P6.3 | Complete for development | Structural plan validation. [Scope and validation](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| P6.4 | Complete for development | Independent dispatch safety and authority. [Scope and validation](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| P6.5 | Complete for development | Matched Twin candidate evaluation. [Scope and validation](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| P6.7 | Complete for development | Bounded isolated diagnostic probe. [Scope and validation](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| P6.8 | Complete for development | Durable staged dispatch, observation verification and replan signal. [Scope and validation](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| P5.7 | Complete for development | [Identifiability audit](../../reports/setup/p5_p6_development_progress.md#identifiability-audit) distinguishes supported, confounded and unsupported evidence regimes. | 2026-11-25 |
+| P6.6 | Complete for development | [Approved ranking priority](../../reports/setup/p5_p6_development_progress.md) and [expected/robust analytic tests](../../tests/simulation/test_diagnosis_intervention.py). | 2026-11-25 |
 | P0.5 / P2 / P7 / P8 / P9 | Design revision | 2026-11-20 researcher agreement: selected Jev points/modes, revised English research sections, formula protocol, benchmark construction and bilingual platform scope; implementation remains pending | 2026-11-20 |
 | P2.12 | Complete | [Six researcher-approved English interpretations](../../reports/setup/request_review.md), including two clarification cases. Seeded sample and disagreement retention checks passed | 2026-11-23 |
 | P2.13 | Complete | [Matched reactive and prevention witnesses](../../reports/setup/cohort_witness_validation.md), conditional infeasibility bound and frozen development cohorts | 2026-11-23 |

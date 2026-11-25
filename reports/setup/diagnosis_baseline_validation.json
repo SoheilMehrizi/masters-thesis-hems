@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "scope": "declared deterministic forecast generator, one paired calibration group",
+  "fit_group": "fit-winter",
+  "calibration_group": "calibration-spring",
+  "held_out_used": false,
+  "smoothing_pseudocount": 1,
+  "conditional_tables": [
+    {
+      "consistent": 0.9,
+      "inconsistent": 0.1
+    },
+    {
+      "consistent": 0.1,
+      "inconsistent": 0.9
+    }
+  ],
+  "brier": 0.01000000000000001,
+  "prior_only_brier": 0.25,
+  "known_cause_risk_coverage": [
+    {
+      "threshold": 0.5,
+      "admitted": 16,
+      "errors": 0,
+      "coverage": 1.0,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.75,
+      "admitted": 16,
+      "errors": 0,
+      "coverage": 1.0,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "admitted": 16,
+      "errors": 0,
+      "coverage": 1.0,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "admitted": 0,
+      "errors": 0,
+      "coverage": 0.0,
+      "risk": null
+    }
+  ],
+  "results": [
+    {
+      "issue": 2602,
+      "label": 0,
+      "rule_class": 0,
+      "probability_bias": 0.10000000000000002
+    },
+    {
+      "issue": 2603,
+      "label": 0,
+      "rule_class": 0,
+      "probability_bias": 0.10000000000000002
+    },
+    {
+      "issue": 2604,
+      "label": 0,
+      "rule_class": 0,
+      "probability_bias": 0.10000000000000002
+    },
+    {
+      "issue": 2605,
+      "label": 0,
+      "rule_class": 0,
+      "probability_bias": 0.10000000000000002
+    },
+    {
+      "issue": 2606,
+      "label": 0,
+      "rule_class": 0,
+      "probability_bias": 0.10000000000000002
+    },
+    {
+      "issue": 2607,
+      "label": 0,
+      "rule_class": 0,
+      "probability_bias": 0.10000000000000002
+    },
+    {
+      "issue": 2608,
+      "label": 0,
+      "rule_class": 0,
+      "probability_bias": 0.10000000000000002
+    },
+    {
+      "issue": 2609,
+      "label": 0,
+      "rule_class": 0,
+      "probability_bias": 0.10000000000000002
+    },
+    {
+      "issue": 2602,
+      "label": 1,
+      "rule_class": 1,
+      "probability_bias": 0.8999999999999999
+    },
+    {
+      "issue": 2603,
+      "label": 1,
+      "rule_class": 1,
+      "probability_bias": 0.8999999999999999
+    },
+    {
+      "issue": 2604,
+      "label": 1,
+      "rule_class": 1,
+      "probability_bias": 0.8999999999999999
+    },
+    {
+      "issue": 2605,
+      "label": 1,
+      "rule_class": 1,
+      "probability_bias": 0.8999999999999999
+    },
+    {
+      "issue": 2606,
+      "label": 1,
+      "rule_class": 1,
+      "probability_bias": 0.8999999999999999
+    },
+    {
+      "issue": 2607,
+      "label": 1,
+      "rule_class": 1,
+      "probability_bias": 0.8999999999999999
+    },
+    {
+      "issue": 2608,
+      "label": 1,
+      "rule_class": 1,
+      "probability_bias": 0.8999999999999999
+    },
+    {
+      "issue": 2609,
+      "label": 1,
+      "rule_class": 1,
+      "probability_bias": 0.8999999999999999
+    }
+  ]
+}

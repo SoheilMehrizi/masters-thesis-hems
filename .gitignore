@@ -237,3 +237,5 @@ reports/literature/build_stderr.txt
 !agent/lib/*.py
 !agent/lib/literature/
 !agent/lib/literature/*.py
+platform/web/node_modules/
+platform/web/dist/

@@ -64,6 +64,24 @@ def scenario(store):
         before = plant_state()
         charge_plan = plan((0.4, 0.0, -0.4))
         charge = rollout(frame, charge_plan, reference, operational)
+        from hems_sim.controllers.intervention import Outcome
+        from hems_sim.controllers.twin_evaluation import TwinCandidate, evaluate_candidates, rank_supported
+
+        alternatives = evaluate_candidates(
+            frame, (TwinCandidate('storage', charge_plan, requires_battery=True),
+                    TwinCandidate('thermal', charge_plan, requires_thermal=True)),
+            (('nominal', operational.active_version.version_id), ('variant', candidate.version_id)),
+            reference, operational, preference_version=1)
+        assert alternatives[0].supported and not alternatives[1].supported
+        assert alternatives[0].results[1][1] == charge
+        # This fixture certifies support and the nominal reserve only. A
+        # tariff-bearing comparison supplies a separate validated scorer.
+        def reserve_score(branch):
+            energy = branch.operational[-1].battery.energy_after_kwh
+            return Outcome(0, 0, 0) if energy is not None and energy >= 1 else None
+
+        ranking = rank_supported(alternatives, {'nominal': .5, 'variant': .5}, reserve_score, objective='robust')
+        assert ranking == ('storage',)
         discharge = rollout(frame, plan((-0.4, 0.0, 0.4)), reference, operational)
         assert charge != discharge and charge.snapshot_sha256 == discharge.snapshot_sha256 == original_snapshot
         assert rollout(frame, charge_plan, reference, operational) == charge

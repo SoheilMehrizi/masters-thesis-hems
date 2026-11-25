@@ -1,6 +1,6 @@
 # HEMS thesis project handoff
 
-Updated 2026-11-24. **Causal Diagnosis and Digital-Twin-Guided Adaptation for Preference-Aware Home Energy Management with LLM Agents** studies whether a home controller can diagnose changes from eligible evidence and recover safely by testing candidate interventions in Digital Twins. The current repository has verified simulator, benchmark, controller, Twin and causal-inference foundations. **P5.6, unknown-cause and abstention behavior, is next.** Start with the [contributor instructions](agent.md), [completed evidence](COMPLETED_TASKS.md) and [remaining task requirements](REMAINING_TASKS.md).
+Updated 2026-11-25. **Causal Diagnosis and Digital-Twin-Guided Adaptation for Preference-Aware Home Energy Management with LLM Agents** studies whether a home controller can diagnose changes from eligible evidence and recover safely by testing candidate interventions in Digital Twins. The current repository has verified simulator, benchmark, controller, Twin and causal-inference foundations. **P7.9, Jev trace calibration, is next.** Start with the [contributor instructions](agent.md), [completed evidence](COMPLETED_TASKS.md) and [remaining task requirements](REMAINING_TASKS.md).
 
 ## Research scope and agreed behavior
 
@@ -55,7 +55,7 @@ The allocation uses 72 transitions, seeds 2022/2023 and two paraphrase slots, yi
 | P4.1–P4.7 | Frozen Reference Twin, versioned Operational Twin, synchronized evidence/residuals, isolated rollouts, authorized calibration/promotion and rollback in a disposable registry, and a matched plant/model separation study. |
 | P5.1–P5.5 | 57 structural nodes, 128 explicit relations and 10 persistence relations. Implemented exact log-domain joint filtering and the dependent inference interface with evidence deduplication. Pilot priors/transitions/weights are synthetic or non-transferable where noted. |
 
-See the [completed-task evidence register](COMPLETED_TASKS.md) for all 48 task IDs and links. The [re-audit](../reports/setup/completed_task_audit.md) fixed delayed observation projection, split index/budget validation, nonfinite dispatch and truncated transport handling, log-likelihood underflow and immutable inference provenance.
+See the [completed-task evidence register](COMPLETED_TASKS.md) for all 82 task IDs and links. The [re-audit](../reports/setup/completed_task_audit.md) fixed delayed observation projection, split index/budget validation, nonfinite dispatch and truncated transport handling, log-likelihood underflow and immutable inference provenance.
 
 ## Current technical results and unresolved prerequisites
 
@@ -80,7 +80,7 @@ See the [completed-task evidence register](COMPLETED_TASKS.md) for all 48 task I
 | [Experiments](../src/hems_sim/experiments) · [Simulation scripts](../scripts/simulation) | Run/export code, adapted baseline experiments, replay, validation and analytical pilots |
 | [Validation receipts](../reports/setup) · [Tests](../tests) | Stored evidence and scoped tests. Never treat a recorded number as a newly run test. |
 | [Proposal and literature site](../docs/site/index.html) · [Research records](../research/literature) | Bilingual presentation and 29 reviewed local articles with 293 figure views |
-| [Platform specification](../docs/research/PLATFORM_SPECIFICATION.md) | Planned React English/Persian RTL UI, FastAPI, PostgreSQL, LangGraph and LangChain behind adapters, Docker Compose, backend scientific computation and separate runtime/evaluator access. The current Streamlit dashboard supports bounded simulator runs and exports. |
+| [Platform specification](../docs/research/PLATFORM_SPECIFICATION.md) | The bilingual React lab, FastAPI, PostgreSQL, LangGraph and a worker run together in Compose for the bounded EV fixture. The progress report records which research comparison and Jev features are pending. |
 
 Run offline validation from the repo root, with the recovered data and pinned runtime available.
 
@@ -94,11 +94,13 @@ Run offline validation from the repo root, with the recovered data and pinned ru
 
 The preview integration test needs loopback access. For a specifically authorized synthetic Qwen run, add `--live --gapgpt --mixed-hvac-ev` to the direct runner. Keep API keys in `.env`, outputs and environments out of Git, and locked baseline artifacts intact. One-off synthetic validation does not authorize a full live campaign or publication. Budget approval, run roster and exact model versions belong in the final manifest.
 
+The [Phase 5 and 6 progress report](../reports/setup/p5_p6_development_progress.md) records the completed P5.7 identifiability audit, the P6.6 expected and robust loss policy, and the verified isolated EV probe and dispatch reconciliation fixtures.
+
 ## Work order and open approvals
 
-1. **P5.6 first.** Implement independently testable unknown-cause and abstention decisions using P5.5 beliefs. Keep healthy, known joint causes, unmodeled cause and abstention distinct. Record the evidence and justified threshold/coverage policy and test planner-facing outcomes.
-2. **Close P5 and M4.** Characterize confounded causes, implement diagnostic baselines, assess supported probes and causal predictions, calibrate uncertainty, and version the graph for consumers. Final thermal support and runtime observation mapping remain explicit technical prerequisites.
-3. **Build P6 and P7.** Implement typed intervention and verification first, build the hierarchical core and shared services, then compare alternative topologies. Keep active probes behind the approved bounded policy. Platform foundations may be tracked separately from scientific services but all normal workflows preserve the validator.
+1. **P7.9 next.** Collect versioned Jev scores and independent labels for routine, ambiguous and recovery decisions. The local lab verifies the shared SCM and Twin services for the EV fixture.
+2. **Build the hierarchical core and shared services.** Integrate the validated diagnosis and intervention adapters, using development-specific support checks. Additional thermal prediction and runtime observation validation remain prerequisites for final experiments.
+3. **Compare alternative topologies.** Keep approved active probes isolated and bounded. All normal workflows preserve the independent validator.
 4. **Freeze, evaluate and report.** P8 requires scoped cohorts, validated diagnosis and thermal forecasts where needed, a validated formula scorer, comparable models and budgets, explicit reporting of blocked or unsupported runs, and an approved statistical plan before held-out runs. P9 turns measured results into a reproducible manuscript, with venue, corpus rights and publication handled explicitly.
 
 Detailed prerequisites and expected closure evidence for each task are in [Remaining tasks](REMAINING_TASKS.md). Change the canonical [project backlog](../docs/planning/PROJECT_BACKLOG.md) only when the scoped deliverable and validation evidence exist, then regenerate the site tracker and reconcile the agent task registers.

@@ -42,6 +42,14 @@ class DashboardTests(unittest.TestCase):
         from streamlit.testing.v1 import AppTest
         app = AppTest.from_file(str(ROOT / 'src/hems_sim/ui/dashboard.py')).run(timeout=60)
         self.assertFalse(app.exception)
+        app.button(key='replay_coordination').click().run(timeout=60)
+        self.assertFalse(app.exception)
+        self.assertEqual(app.session_state['coordination_result']['validation'], 'validated_proposal')
+        app.button(key='run_ev_workflow').click().run(timeout=60)
+        self.assertFalse(app.exception)
+        runtime = app.session_state['ev_runtime']
+        self.assertEqual(runtime['status'], 'verified')
+        self.assertEqual(runtime['aligned_outcomes']['settled_step'], 18)
         if app.metric:
             app.selectbox(key='signal').select('electrical_storage_soc').run(timeout=60)
             self.assertFalse(app.exception)
@@ -53,7 +61,7 @@ class DashboardTests(unittest.TestCase):
                 self.assertFalse(app.exception)
             app.number_input[0].set_value(8758)
             app.number_input[1].set_value(48)
-            app.button[0].click().run(timeout=60)
+            next(button for button in app.sidebar.button if button.label == 'Run experiment').click().run(timeout=60)
             self.assertFalse(app.exception)
             self.assertTrue(app.error)
 
