@@ -1,0 +1,27 @@
+{
+  "scope": "one-step nominal development parity, explicit exact simulator sensors",
+  "held_out_used": false,
+  "rows": [
+    {
+      "split": "fit",
+      "start": 240,
+      "replay_max_abs_c": 2.041172223243848e-06,
+      "issue_time_max_abs_c": 2.041172223243848e-06,
+      "ac_bus_max_abs_kwh": 3.427267074584961e-07
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "replay_max_abs_c": 2.6637211973934427e-06,
+      "issue_time_max_abs_c": 2.6637211973934427e-06,
+      "ac_bus_max_abs_kwh": 2.2351741790771484e-07
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "replay_max_abs_c": 2.737055247337139e-06,
+      "issue_time_max_abs_c": 2.737055247337139e-06,
+      "ac_bus_max_abs_kwh": 4.023313522338867e-07
+    }
+  ]
+}

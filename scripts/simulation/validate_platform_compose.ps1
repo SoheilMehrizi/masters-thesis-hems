@@ -16,12 +16,22 @@ try {
     docker compose @common up --build -d --wait --wait-timeout 120
     if ($LASTEXITCODE -ne 0) { throw 'Compose deployment failed' }
     $url = "http://127.0.0.1:$Port"
-    if ((Invoke-WebRequest "$url/dashboard/").Content -notmatch '/dashboard/assets/') {
+    if ((Invoke-WebRequest -UseBasicParsing "$url/dashboard/").Content -notmatch '/dashboard/assets/') {
         throw 'React build is unavailable at the configured path'
     }
     $headers = @{ Authorization = "Bearer $token"; 'Idempotency-Key' = [Guid]::NewGuid().ToString('N') }
     $run = Invoke-RestMethod "$url/runs" -Method Post -Body '{"require_approval":true}' -ContentType 'application/json' -Headers $headers
     $runUrl = "$url/runs/$($run.id)"
+    if ((Invoke-WebRequest -UseBasicParsing "$url/dashboard/house.jpg").StatusCode -ne 200) {
+        throw 'House illustration is unavailable'
+    }
+    $listing = Invoke-RestMethod "$url/runs" -Headers $headers
+    if ($run.id -notin $listing.runs.id) { throw 'Queued run missing from run list' }
+    $validated = Invoke-RestMethod "$url/runs/validate" -Method Post -Body '{}' -ContentType 'application/json' -Headers $headers
+    if (-not $validated.valid) { throw 'Manifest validation failed' }
+    $manifest = Invoke-RestMethod "$runUrl/manifest" -Headers $headers
+    if ($manifest.fixture -ne 'isolated_ev_v1') { throw 'Manifest export mismatch' }
+
     function Wait-RunState($expected) {
         for ($attempt = 0; $attempt -lt 45; $attempt++) {
             $current = Invoke-RestMethod $runUrl -Headers $headers
@@ -37,6 +47,10 @@ try {
     Invoke-RestMethod "$runUrl/approve" -Method Post -Headers $headers | Out-Null
     $finished = Wait-RunState 'completed'
     if (-not $finished.result.verified_ev_fixture) { throw 'CityLearn verification failed' }
+    $events = (Invoke-WebRequest -UseBasicParsing "$runUrl/events" -Headers $headers).Content
+    if ($events -notmatch 'event: run' -or $events -notmatch 'completed') {
+        throw 'Completed run event stream failed'
+    }
     Write-Output 'PASS pinned Compose startup, dashboard assets, durable approval, worker restart and verified EV execution'
 } finally {
     docker compose @common down --volumes --rmi local
@@ -46,3 +60,4 @@ try {
     }
     Remove-Item -LiteralPath $secretPath
 }
+

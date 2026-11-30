@@ -36,6 +36,7 @@
     "packaging": "26.3",
     "pandas": "3.0.6",
     "pillow": "13.0.0",
+    "pip": "24.0",
     "platformdirs": "4.14.5",
     "plotly": "7.1.0",
     "protobuf": "7.36.2",
@@ -83,6 +84,6 @@
   },
   "schema_sha256": "8745722212ec54232ca2c09f5f3f848e83b9ac621dfcd9de95dee43f336fcb4f",
   "requirements_sha256": "55cb43358e371d707b3a3eec441047604e6d00968eb571eebe309cc4d0fa98da",
-  "recorded_at_utc": "2026-11-25T17:33:51.537738+00:00",
+  "recorded_at_utc": "2026-11-30T05:38:01.414680+00:00",
   "source_acquisition": "Official GitHub clone of v3.2.0; upstream tag checked with git ls-remote."
 }

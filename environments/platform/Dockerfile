@@ -4,6 +4,7 @@ COPY platform/web/package*.json ./
 RUN npm ci --no-audit --no-fund
 COPY platform/web/index.html platform/web/vite.config.js ./
 COPY platform/web/src ./src
+COPY platform/web/public ./public
 RUN npm run build
 
 FROM python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c AS dependencies

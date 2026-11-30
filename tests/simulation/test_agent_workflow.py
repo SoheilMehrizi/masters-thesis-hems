@@ -6,10 +6,28 @@ import unittest
 from hems_sim.controllers.agent_workflow import CandidateSet, Snapshot, Topology, coordinate
 from hems_sim.controllers.decision_strategy import Gate, Mode, RankedChoice, choose, evaluate_choice
 from hems_sim.controllers.direct_llm import ModelReply
+from hems_sim.controllers.model_protocol import ProviderError
 from hems_sim.experiments.coordination_replay import replay
 
 
 class AgentWorkflowTests(unittest.TestCase):
+    def test_provider_failure_is_contained(self):
+        def unavailable():
+            raise ProviderError('Unavailable')
+
+        for point in ('D1', 'D2', 'D5'):
+            options = dict(point=point, eligible=('hold',), llm=lambda: 'hold', replacement=unavailable,
+                           gate=Gate(point, 'fixture', 'v1', .8))
+            result = evaluate_choice(Mode.CASCADE, **options)
+            self.assertEqual((result.choice, result.deferred, result.replacement_status),
+                             ('hold', True, 'unavailable'))
+            self.assertIsNone(evaluate_choice(Mode.REPLACE, **options).choice)
+            self.assertIsNone(evaluate_choice(Mode.CASCADE, **(options | {'llm': unavailable})).choice)
+            self.assertIsNone(evaluate_choice(Mode.LLM_ONLY, **(options | {'llm': unavailable})).choice)
+        for confidence in (True, float('nan'), float('inf'), '0.8'):
+            with self.assertRaises(ValueError):
+                Gate('D1', 'fixture', 'v1', confidence)
+
     def test_matched_topologies_and_containment(self):
         for topology, calls in zip(Topology, (3, 3, 5), strict=True):
             result = replay(topology)

@@ -30,11 +30,19 @@ class ExecutionLog:
     def __init__(self, path):
         self.path = path
         with closing(sqlite3.connect(path)) as db, db:
+            db.execute('BEGIN IMMEDIATE')
             db.execute('CREATE TABLE IF NOT EXISTS dispatch ('
                        'episode TEXT, plan TEXT, step TEXT, payload_id TEXT NOT NULL, '
                        'acknowledgement TEXT, verification TEXT, PRIMARY KEY (episode, plan, step))')
             db.execute('CREATE TABLE IF NOT EXISTS execution_plan ('
                        'episode TEXT, plan TEXT, digest TEXT NOT NULL, PRIMARY KEY (episode, plan))')
+            if 'cutoff' not in {row[1] for row in db.execute('PRAGMA table_info(dispatch)')}:
+                db.execute('ALTER TABLE dispatch ADD COLUMN cutoff INTEGER')
+            index = db.execute("SELECT sql FROM sqlite_master WHERE type='index' AND name='dispatch_episode_cutoff'").fetchone()
+            if index is not None and 'acknowledgement' not in index[0]:
+                db.execute('DROP INDEX dispatch_episode_cutoff')
+            db.execute('CREATE UNIQUE INDEX IF NOT EXISTS dispatch_episode_cutoff '
+                       "ON dispatch(episode, cutoff) WHERE cutoff IS NOT NULL AND (acknowledgement IS NULL OR acknowledgement != 'rejected')")
 
     def bind_plan(self, plan):
         fingerprint = digest(plan)
@@ -58,13 +66,39 @@ class ExecutionLog:
             payload_id, _, _ = self._read(db, dispatch_id.values())
         return payload_id.startswith(digest(request) + ':')
 
-    def claim(self, dispatch_id, payload_id):
+    def payload_id(self, dispatch_id):
+        """Return the exact immutable claim identity for trace exports."""
+        with closing(sqlite3.connect(self.path)) as db:
+            return self._read(db, dispatch_id.values())[0]
+
+    def cutoff(self, dispatch_id):
+        with closing(sqlite3.connect(self.path)) as db:
+            row = db.execute('SELECT cutoff FROM dispatch WHERE episode=? AND plan=? AND step=?',
+                             dispatch_id.values()).fetchone()
+        return None if row is None else row[0]
+
+    def claim(self, dispatch_id, payload_id, *, cutoff=None):
         if not isinstance(payload_id, str) or not payload_id:
             raise ValueError('Expected the validated payload identity')
+        if cutoff is not None and (type(cutoff) is not int or cutoff < 0):
+            raise ValueError('Expected a nonnegative dispatch cutoff')
         key = dispatch_id.values()
         with closing(sqlite3.connect(self.path)) as db, db:
-            inserted = db.execute('INSERT OR IGNORE INTO dispatch VALUES (?, ?, ?, ?, NULL, NULL)',
-                                  (*key, payload_id)).rowcount
+            db.execute('BEGIN IMMEDIATE')
+            if cutoff is not None:
+                prior = db.execute('SELECT plan,step FROM dispatch WHERE episode=? AND cutoff=? '
+                                   "AND (acknowledgement IS NULL OR acknowledgement != 'rejected')",
+                                   (dispatch_id.episode_id, cutoff)).fetchone()
+                if prior is not None and prior != (dispatch_id.plan_id, dispatch_id.step_id):
+                    raise ValueError('Episode cutoff already claimed by another plan or step')
+                existing_key = db.execute('SELECT 1 FROM dispatch WHERE episode=? AND plan=? AND step=?', key).fetchone()
+                latest = db.execute('SELECT max(cutoff) FROM dispatch WHERE episode=? '
+                                    "AND (acknowledgement IS NULL OR acknowledgement != 'rejected')", (dispatch_id.episode_id,)).fetchone()[0]
+                if existing_key is None and latest is not None and cutoff < latest:
+                    raise ValueError('Stale dispatch cutoff predates another command')
+            inserted = db.execute('INSERT OR IGNORE INTO dispatch '
+                                  '(episode, plan, step, payload_id, cutoff) VALUES (?, ?, ?, ?, ?)',
+                                  (*key, payload_id, cutoff)).rowcount
             if inserted:
                 return 'claimed'
             existing, acknowledgement, verification = self._read(db, key)
@@ -127,6 +161,12 @@ def _execute(log, plan, request, schedule, *, episode_id, evidence_id, allowed_a
                 return status
             if isinstance(branch, Stop):
                 return branch.value
+            if status in ('verified', 'failed_verification'):
+                previous_cutoff = log.cutoff(DispatchId(episode_id, plan.plan_id, step.step_id))
+                if previous_cutoff is None:
+                    return 'reconciliation_required'
+                if request.step < previous_cutoff + 1:
+                    return 'observation_boundary_mismatch'
             step = steps[branch]
     if step.operation is not Operation.RESCHEDULE:
         return 'unsupported_dispatch_step'
@@ -136,7 +176,7 @@ def _execute(log, plan, request, schedule, *, episode_id, evidence_id, allowed_a
     payload = DispatchPayload(request.step, 'normalized-citylearn-commands-v1', evidence_id,
                               tuple(sorted(commands.items())))
     key = DispatchId(episode_id, plan.plan_id, step.step_id)
-    status = log.claim(key, digest(request) + ':' + digest(payload))
+    status = log.claim(key, digest(request) + ':' + digest(payload), cutoff=request.step)
     if status != 'claimed':
         return status
     try:

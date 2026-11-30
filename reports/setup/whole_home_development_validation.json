@@ -1,0 +1,2976 @@
+{
+  "recorded_at_utc": "2026-11-30T05:22:17.846171+00:00",
+  "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+  "scope": "paired scripted development trajectories; provisional diagnosis, no held-out claims",
+  "held_out_used": false,
+  "assigned": 47,
+  "completed_assignments": 47,
+  "assignments": [
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "healthy",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.1050683259964,
+        "export_kwh": 10.707590818405151,
+        "energy_cost": 6.858912298679352,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 6,
+        "ev": 5
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\88290745c9904435b0508e188011a60e46a4e6fb424a59ce3672c8de784e7a83.json",
+      "max_ac_bus_residual_kwh": 4.6193599700927734e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "healthy",
+      "method": "diagnosis_free",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.365856885910034,
+        "export_kwh": 10.945437908172607,
+        "energy_cost": 6.905854239463807,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\830b6415770b6df65001696243f5e4e76ebcb0b7ea69738497c988e0b86a099f.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "healthy",
+      "method": "optimizer_only",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.15106391906738,
+        "export_kwh": 10.945437908172607,
+        "energy_cost": 6.867191505432129,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\e266babe59d2184a8ea68a25c31e9c363ecda34784f9fc04fd3476a9bfc85125.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 0,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "healthy",
+      "method": "rule_based",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 20.059022903442383,
+        "comfort_violation_intervals": 16,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 42.64734625816345,
+        "export_kwh": 15.749554455280304,
+        "energy_cost": 7.676522326469422,
+        "fallback_intervals": 16
+      },
+      "activity_intervals": {
+        "hvac": 10,
+        "battery": 0,
+        "ev": 4
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\e65d93159aa5a8446b89808e3656653955d9d20d3b6fd0c4c8a8eb5aae97e49f.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 0,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "healthy",
+      "method": "no_twin_ranking",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.15106391906738,
+        "export_kwh": 10.945437908172607,
+        "energy_cost": 6.867191505432129,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\3dd1106ee034bccb9f8acbe1a2637845605b5be238d4ca5e4810e9e9abaaed36.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "healthy",
+      "method": "rule_diagnosis",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.32738983631134,
+        "export_kwh": 10.88496208190918,
+        "energy_cost": 6.898930170536041,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 6,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\d09676e6abb50fb983f8d051e023e98a7d68852b34953bc4177798d4a60feab1.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "healthy",
+      "method": "bayesian_diagnosis",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.1050683259964,
+        "export_kwh": 10.707590818405151,
+        "energy_cost": 6.858912298679352,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 6,
+        "ev": 5
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\ae557eae889b3948fbd20654ccf3db86eee51af64d7ca89cfba126414c55ce27.json",
+      "max_ac_bus_residual_kwh": 4.6193599700927734e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "cooling_capacity",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 1.0775947570800781,
+        "comfort_violation_intervals": 1,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.25971007347107,
+        "export_kwh": 11.032887935638428,
+        "energy_cost": 6.886747813224793,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 6,
+        "ev": 6
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\89ae62e6e3d038b849f769b12e443029aaedfdffcaa81675ac4a65cb874a10ac.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "cooling_capacity"
+        ]
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "cooling_capacity",
+      "method": "diagnosis_free",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 3.5154800415039062,
+        "comfort_violation_intervals": 4,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 37.48868250846863,
+        "export_kwh": 11.244419574737549,
+        "energy_cost": 6.747962851524352,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 16,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\1253363c31eedbf111b342fed06f6cf61408a62b417c028ed3e119620b0f0ad4.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "cooling_capacity",
+      "method": "optimizer_only",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 3.7477073669433594,
+        "comfort_violation_intervals": 4,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 37.413238286972046,
+        "export_kwh": 11.244419574737549,
+        "energy_cost": 6.7343828916549695,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 16,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\6163b4515d389cd8408a022a42d9130fe4576945aefde461370c94ec4fc2cc3a.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 0,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "cooling_capacity",
+      "method": "rule_based",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 20.18450355529785,
+        "comfort_violation_intervals": 16,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 42.59148979187012,
+        "export_kwh": 15.804703056812286,
+        "energy_cost": 7.666468162536621,
+        "fallback_intervals": 16
+      },
+      "activity_intervals": {
+        "hvac": 10,
+        "battery": 0,
+        "ev": 4
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\74f0dbc2c32cf80fc8f911fdd0e3b7bc241235cd0f7aa2ded62fe7d12d68b2d5.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 0,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "cooling_capacity",
+      "method": "no_twin_ranking",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 1.3868522644042969,
+        "comfort_violation_intervals": 1,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.17921018600464,
+        "export_kwh": 11.244419574737549,
+        "energy_cost": 6.872257833480835,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\4225188771b139c6e34563dfe0530ec32b796d19c4e1ee5ee786f2ac59760c67.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "cooling_capacity"
+        ]
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "cooling_capacity",
+      "method": "rule_diagnosis",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 1.357330322265625,
+        "comfort_violation_intervals": 1,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.65064036846161,
+        "export_kwh": 11.173807859420776,
+        "energy_cost": 6.957115266323089,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\70ed3b92aa9986719dc78cd8cf00a15c8e2378822d701effddc45241dc1e9af8.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "cooling_capacity"
+        ]
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "cooling_capacity",
+      "method": "bayesian_diagnosis",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 1.0775947570800781,
+        "comfort_violation_intervals": 1,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.25971007347107,
+        "export_kwh": 11.032887935638428,
+        "energy_cost": 6.886747813224793,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 6,
+        "ev": 6
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\072331d6a366ed1b093c03fae0480979a715cc76ec23187d33c13332c928d96b.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "cooling_capacity"
+        ]
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "ev_power",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 39.224913120269775,
+        "export_kwh": 10.707590818405151,
+        "energy_cost": 7.060484361648559,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\9f02498449e497f49096328979fd1513eb99e5fdc1716e47c61845dfe7725664.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "ev_power"
+        ]
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "ev_power",
+      "method": "diagnosis_free",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 2.7174253463745135
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 35.19245618581772,
+        "export_kwh": 10.945437908172607,
+        "energy_cost": 6.33464211344719,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\6072c6c79b96e5b6aaa3397e2a38ebc6e6967872e93f0e5c48df186ceb31be0c.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "ev_power",
+      "method": "optimizer_only",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 2.7174253463745135
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 34.977662682533264,
+        "export_kwh": 10.945437908172607,
+        "energy_cost": 6.295979282855988,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\58eafdd82221ab65510116dfd430957a3028f99ffc3d05588fbf83b8d1d0ab8e.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 0,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "ev_power",
+      "method": "rule_based",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 20.059022903442383,
+        "comfort_violation_intervals": 16,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 40.63968789577484,
+        "export_kwh": 15.749554455280304,
+        "energy_cost": 7.31514382123947,
+        "fallback_intervals": 16
+      },
+      "activity_intervals": {
+        "hvac": 10,
+        "battery": 0,
+        "ev": 7
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\989f3f4f69dae3e00f740336a1008f234fc8c9b3c767bca36bd96716388b1109.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 0,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "ev_power",
+      "method": "no_twin_ranking",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.14415371417999,
+        "export_kwh": 10.945437908172607,
+        "energy_cost": 6.865947668552399,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\bf01381e22946b039df6675e7dccfd5f4e9a16d6221989c726e5ed3dd65c10ba.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "ev_power"
+        ]
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "ev_power",
+      "method": "rule_diagnosis",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.37437927722931,
+        "export_kwh": 10.88496208190918,
+        "energy_cost": 6.907388269901276,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 6,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\a3c6afcad58edece66bffd43e9a374139d9c3b3658f282bba4a4a8418bd4672a.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "ev_power"
+        ]
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "ev_power",
+      "method": "bayesian_diagnosis",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 39.224913120269775,
+        "export_kwh": 10.707590818405151,
+        "energy_cost": 7.060484361648559,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 8,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\0e9a79e1d4269d730b7ca24c4a1bb406b3d1c2310f4c41a562bfac45f1bedb3b.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "ev_power"
+        ]
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "pv_output",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 40.55768299102783,
+        "export_kwh": 8.48760199546814,
+        "energy_cost": 7.300382938385009,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 6,
+        "ev": 5
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\22d6af0bf785897ffa5dd6a1ff0a7296b965dcbe72b87fe0c98f9e091f2db854.json",
+      "max_ac_bus_residual_kwh": 4.6193599700927734e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "battery_discharge",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 39.80360156297684,
+        "export_kwh": 10.999816477298737,
+        "energy_cost": 7.164648281335831,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 17,
+        "ev": 5
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\e70aa3b8629fbe9ab4e2f8d6a947b8a810c451685d8d5a847bc3b48872ff81b4.json",
+      "max_ac_bus_residual_kwh": 4.6193599700927734e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "battery_discharge"
+        ]
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "battery_efficiency",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.91006851196289,
+        "export_kwh": 10.707590818405151,
+        "energy_cost": 7.00381233215332,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 5,
+        "ev": 5
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\502e627662f49269853ca10b7b12d10c09aad8693233c679bbdbe9a23a50e010.json",
+      "max_ac_bus_residual_kwh": 4.6193599700927734e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "battery_efficiency"
+        ]
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "battery_capacity",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.1050683259964,
+        "export_kwh": 10.707590818405151,
+        "energy_cost": 6.858912298679352,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 6,
+        "ev": 5
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\805a879782cf818a528828e60cafc2667a16b8d7b355af2a06780c43f4b80c27.json",
+      "max_ac_bus_residual_kwh": 4.6193599700927734e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "cooling_and_battery",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 1.0775947570800781,
+        "comfort_violation_intervals": 1,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 39.06471025943756,
+        "export_kwh": 11.032887935638428,
+        "energy_cost": 7.031647846698761,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 5,
+        "ev": 6
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\43452fef3574fe807761134a4c31769b8b04bc0334c23de59e27bfd34f722a18.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "cooling_capacity",
+          "battery_efficiency"
+        ]
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "pv_overforecast",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.52899360656738,
+        "export_kwh": 10.707590818405151,
+        "energy_cost": 6.935218849182129,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 9,
+        "ev": 6
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\74db03c7b2170b19d5d532bb00bf51666d971b426fede0176001a08d650af90a.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "fixed_load_underforecast",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 38.49789834022522,
+        "export_kwh": 10.707590818405151,
+        "energy_cost": 6.9296217012405394,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 9,
+        "ev": 5
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\c34645fcc1da24be5e3d88e242bef39cf22a13e713f243d90d7deb9b89ce9573.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "occupied_temperature_update",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 44.88326370716095,
+        "export_kwh": 10.707590818405151,
+        "energy_cost": 8.078987467288972,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 6,
+        "ev": 5
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\96c0a9417deb95e988a7979d4a4fd40225e876ad06792fec11d307c4c772548b.json",
+      "max_ac_bus_residual_kwh": 4.6193599700927734e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "earlier_ev_deadline",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "19": 7.24291515350342
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 30.031217873096466,
+        "export_kwh": 10.707590818405151,
+        "energy_cost": 5.405619217157366,
+        "fallback_intervals": 2
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 10,
+        "ev": 2
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\b12e998e45499a890c6c40950136d72505f1e51c6939d24ac2492a8a25c69de4.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 32,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "no_delivery",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 31.14098358154297,
+        "comfort_violation_intervals": 15,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 19.999999523162842
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 9.464593052864075,
+        "export_kwh": 14.401633620262146,
+        "energy_cost": 1.7036267495155335,
+        "fallback_intervals": 16
+      },
+      "activity_intervals": {
+        "hvac": 2,
+        "battery": 2,
+        "ev": 0
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\682a4535e50bf6536e1740ab60a9c0367f260cef78895d819cc747e8a9c45e1d.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 30,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "scenario": "stale_plan",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 31.14098358154297,
+        "comfort_violation_intervals": 15,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 19.999999523162842
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 9.464593052864075,
+        "export_kwh": 14.401633620262146,
+        "energy_cost": 1.7036267495155335,
+        "fallback_intervals": 16
+      },
+      "activity_intervals": {
+        "hvac": 2,
+        "battery": 2,
+        "ev": 0
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\b38e212742818bca7affa4ad085c2e3870590687b497b23e1947b2d9570e3ab9.json",
+      "max_ac_bus_residual_kwh": 2.8032809495925903e-07,
+      "model_calls": 30,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "scenario": "heating_capacity",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 14.569137573242188,
+        "comfort_violation_intervals": 14,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 102.04696559906006,
+        "export_kwh": 0,
+        "energy_cost": 18.36845380783081,
+        "fallback_intervals": 14
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 1,
+        "ev": 4
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\9583d09a5bee7b975a312d764a22299e51e430603f10f260359178b16a7f4bb7.json",
+      "max_ac_bus_residual_kwh": 7.124617695808411e-07,
+      "model_calls": 8,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "heating_capacity"
+        ]
+      ]
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "scenario": "heating_capacity",
+      "method": "diagnosis_free",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 16.952041625976562,
+        "comfort_violation_intervals": 14,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 91.47872018814087,
+        "export_kwh": 0,
+        "energy_cost": 16.466169633865356,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 2,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\6df9b09da33d76dde659260afb222909f1ea40291d62af2c0cfcd9347f5f5e04.json",
+      "max_ac_bus_residual_kwh": 3.8743019104003906e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "scenario": "heating_capacity",
+      "method": "optimizer_only",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 16.911903381347656,
+        "comfort_violation_intervals": 14,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 91.69976019859314,
+        "export_kwh": 0,
+        "energy_cost": 16.505956835746762,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 1,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\e3e7853a69a6dba1eeba89a7a88802b987bff7afdaeaed4109207ba50a0e7acd.json",
+      "max_ac_bus_residual_kwh": 3.8743019104003906e-07,
+      "model_calls": 0,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "scenario": "heating_capacity",
+      "method": "rule_based",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 58.56467247009277,
+        "comfort_violation_intervals": 18,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 68.30022203922272,
+        "export_kwh": 0.16552948951721191,
+        "energy_cost": 12.29403996706009,
+        "fallback_intervals": 18
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 0,
+        "ev": 4
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\fa14827d86420e9a13b96708717aebe7696b43e088019ec7ccfd462707f89b7f.json",
+      "max_ac_bus_residual_kwh": 6.258487701416016e-07,
+      "model_calls": 0,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "scenario": "heating_capacity",
+      "method": "no_twin_ranking",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 14.569137573242188,
+        "comfort_violation_intervals": 14,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 97.37948226928711,
+        "export_kwh": 0,
+        "energy_cost": 17.52830680847168,
+        "fallback_intervals": 14
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 1,
+        "ev": 4
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\cad71b3d4fc8f139ddf735c7efffdbae4c6969f11105b937db277c6b21d143d5.json",
+      "max_ac_bus_residual_kwh": 5.960464477539062e-07,
+      "model_calls": 8,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "heating_capacity"
+        ]
+      ]
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "scenario": "heating_capacity",
+      "method": "rule_diagnosis",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 13.819313049316406,
+        "comfort_violation_intervals": 14,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 101.33481025695801,
+        "export_kwh": 0,
+        "energy_cost": 18.240265846252438,
+        "fallback_intervals": 11
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 2,
+        "ev": 6
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\f42b904850070d569a22bbb3e77dacbefb45d8c4c5c50ab6742c74691e8228ce.json",
+      "max_ac_bus_residual_kwh": 8.01868736743927e-07,
+      "model_calls": 14,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "heating_capacity"
+        ]
+      ]
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "scenario": "heating_capacity",
+      "method": "bayesian_diagnosis",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 14.569137573242188,
+        "comfort_violation_intervals": 14,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 102.04696559906006,
+        "export_kwh": 0,
+        "energy_cost": 18.36845380783081,
+        "fallback_intervals": 14
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 1,
+        "ev": 4
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\40eb664319410f4725c6ccbe75ca7ff9fe2782d1f615009ea8baacc717326b64.json",
+      "max_ac_bus_residual_kwh": 7.124617695808411e-07,
+      "model_calls": 8,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "heating_capacity"
+        ]
+      ]
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "scenario": "healthy",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 81.6205780506134,
+        "export_kwh": 0.12721681594848633,
+        "energy_cost": 14.691704049110411,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 4,
+        "ev": 5
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\471f6104526091ca6c50d22e01675bf52b0a9debf9ce49d9be16c1557ee33393.json",
+      "max_ac_bus_residual_kwh": 5.960464477539062e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "scenario": "healthy",
+      "method": "diagnosis_free",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 81.9817202091217,
+        "export_kwh": 0.12721729278564453,
+        "energy_cost": 14.756709637641906,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 2,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\2127971f0a812524ab6fc63ba60041ed661b648fd3db7ec1a2b8e6784f30ba26.json",
+      "max_ac_bus_residual_kwh": 4.76837158203125e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "scenario": "healthy",
+      "method": "optimizer_only",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 81.9817202091217,
+        "export_kwh": 0.12721729278564453,
+        "energy_cost": 14.756709637641906,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 2,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\fbc3f26b46b4383eb4acf52f56d54b275457d0e20ff564e76419847b60f60494.json",
+      "max_ac_bus_residual_kwh": 4.76837158203125e-07,
+      "model_calls": 0,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "scenario": "healthy",
+      "method": "rule_based",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 27.936500549316406,
+        "comfort_violation_intervals": 18,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 75.28382968902588,
+        "export_kwh": 1.7114458084106445,
+        "energy_cost": 13.551089344024657,
+        "fallback_intervals": 18
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 0,
+        "ev": 4
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\d0823491d6185954a15ef249bc8b024187a90ce22e8b46bf653ffde02fefbdff.json",
+      "max_ac_bus_residual_kwh": 4.917383193969727e-07,
+      "model_calls": 0,
+      "diagnosed_cause_sets": []
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "scenario": "healthy",
+      "method": "no_twin_ranking",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 81.9817202091217,
+        "export_kwh": 0.12721729278564453,
+        "energy_cost": 14.756709637641906,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 2,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\e4bec4ddf5bd9113a6fbc415d1a1eef82b944949e352976d8c5ff455ddfcbc5c.json",
+      "max_ac_bus_residual_kwh": 4.76837158203125e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "scenario": "healthy",
+      "method": "rule_diagnosis",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 81.81688451766968,
+        "export_kwh": 0.12721681594848633,
+        "energy_cost": 14.727039213180541,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 4,
+        "ev": 14
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\8fdda3e2d3b8c50505db858bde1aca0589e68db2e3c15db6472c4193509ca5fa.json",
+      "max_ac_bus_residual_kwh": 4.172325134277344e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "scenario": "healthy",
+      "method": "bayesian_diagnosis",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": true,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 0.0,
+        "comfort_violation_intervals": 0,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 81.6205780506134,
+        "export_kwh": 0.12721681594848633,
+        "energy_cost": 14.691704049110411,
+        "fallback_intervals": 0
+      },
+      "activity_intervals": {
+        "hvac": 17,
+        "battery": 4,
+        "ev": 5
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\1673ff1d74ba5dcf869a8ae8551be0c8f9551a37ca3507a3b70085fb45859915.json",
+      "max_ac_bus_residual_kwh": 5.960464477539062e-07,
+      "model_calls": 36,
+      "diagnosed_cause_sets": [
+        []
+      ]
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "scenario": "heating_and_ev",
+      "method": "full",
+      "seed": 2022,
+      "transitions": 32,
+      "status": "completed",
+      "metrics": {
+        "observed_contract_restored": false,
+        "verified_recovery": null,
+        "recovery_eligibility": "undetermined",
+        "verification_complete": true,
+        "assigned": true,
+        "comfort_degree_hours": 14.569137573242188,
+        "comfort_violation_intervals": 14,
+        "ev_deadline_shortfalls_kwh": {
+          "31": 0.0
+        },
+        "physical_violation_intervals": 0,
+        "authority_violation_intervals": 0,
+        "import_kwh": 100.0393054485321,
+        "export_kwh": 0,
+        "energy_cost": 18.00707498073578,
+        "fallback_intervals": 14
+      },
+      "activity_intervals": {
+        "hvac": 18,
+        "battery": 1,
+        "ev": 7
+      },
+      "source_sha256": "ecc73fffb55590611b60526a36f0074b6168d6f687fce4cd259ffd033fbcd759",
+      "run": "outputs\\whole_home_runs\\eff629c8acbd88d83032b1c022896a92dd12f114bb7be71d049df37ab8cacbda.json",
+      "max_ac_bus_residual_kwh": 4.76837158203125e-07,
+      "model_calls": 8,
+      "diagnosed_cause_sets": [
+        [],
+        [
+          "heating_capacity",
+          "ev_power"
+        ]
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "full",
+      "method": "bayesian_diagnosis",
+      "assigned_groups": 17,
+      "complete_pairs": 5,
+      "incomplete": [
+        {
+          "group": [
+            "development",
+            "battery_capacity",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_discharge",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_efficiency",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "cooling_and_battery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "earlier_ev_deadline",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "fixed_load_underforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "no_delivery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "occupied_temperature_update",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_output",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_overforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "stale_plan",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "fit",
+            "heating_and_ev",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        }
+      ],
+      "pairs": [
+        {
+          "group": [
+            "calibration",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": 0.0,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "cooling_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": 0.0,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "ev_power",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": 0.0,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": 0.0,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "fit",
+            "heating_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": 0.0,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        }
+      ],
+      "inference": "descriptive development differences; no final confidence interval"
+    },
+    {
+      "reference": "full",
+      "method": "diagnosis_free",
+      "assigned_groups": 17,
+      "complete_pairs": 5,
+      "incomplete": [
+        {
+          "group": [
+            "development",
+            "battery_capacity",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_discharge",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_efficiency",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "cooling_and_battery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "earlier_ev_deadline",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "fixed_load_underforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "no_delivery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "occupied_temperature_update",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_output",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_overforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "stale_plan",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "fit",
+            "heating_and_ev",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        }
+      ],
+      "pairs": [
+        {
+          "group": [
+            "calibration",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": -0.06500558853149485,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "cooling_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": -2.437885284423828,
+            "energy_cost": 0.1387849617004413,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "ev_power",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": 0.7258422482013689,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": -0.04694194078445513,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "fit",
+            "heating_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": -2.382904052734375,
+            "energy_cost": 1.9022841739654552,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 14
+          }
+        }
+      ],
+      "inference": "descriptive development differences; no final confidence interval"
+    },
+    {
+      "reference": "full",
+      "method": "no_twin_ranking",
+      "assigned_groups": 17,
+      "complete_pairs": 5,
+      "incomplete": [
+        {
+          "group": [
+            "development",
+            "battery_capacity",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_discharge",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_efficiency",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "cooling_and_battery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "earlier_ev_deadline",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "fixed_load_underforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "no_delivery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "occupied_temperature_update",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_output",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_overforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "stale_plan",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "fit",
+            "heating_and_ev",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        }
+      ],
+      "pairs": [
+        {
+          "group": [
+            "calibration",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": -0.06500558853149485,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "cooling_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": -0.30925750732421875,
+            "energy_cost": 0.014489979743958159,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "ev_power",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": 0.19453669309616028,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": -0.00827920675277749,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "fit",
+            "heating_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": 0.8401469993591313,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        }
+      ],
+      "inference": "descriptive development differences; no final confidence interval"
+    },
+    {
+      "reference": "full",
+      "method": "optimizer_only",
+      "assigned_groups": 17,
+      "complete_pairs": 5,
+      "incomplete": [
+        {
+          "group": [
+            "development",
+            "battery_capacity",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_discharge",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_efficiency",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "cooling_and_battery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "earlier_ev_deadline",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "fixed_load_underforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "no_delivery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "occupied_temperature_update",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_output",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_overforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "stale_plan",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "fit",
+            "heating_and_ev",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        }
+      ],
+      "pairs": [
+        {
+          "group": [
+            "calibration",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": -0.06500558853149485,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "cooling_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": -2.6701126098632812,
+            "energy_cost": 0.1523649215698235,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "ev_power",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": 0.7645050787925705,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": -0.00827920675277749,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "fit",
+            "heating_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": -2.3427658081054688,
+            "energy_cost": 1.862496972084049,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 14
+          }
+        }
+      ],
+      "inference": "descriptive development differences; no final confidence interval"
+    },
+    {
+      "reference": "full",
+      "method": "rule_based",
+      "assigned_groups": 17,
+      "complete_pairs": 5,
+      "incomplete": [
+        {
+          "group": [
+            "development",
+            "battery_capacity",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_discharge",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_efficiency",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "cooling_and_battery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "earlier_ev_deadline",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "fixed_load_underforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "no_delivery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "occupied_temperature_update",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_output",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_overforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "stale_plan",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "fit",
+            "heating_and_ev",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        }
+      ],
+      "pairs": [
+        {
+          "group": [
+            "calibration",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": -27.936500549316406,
+            "energy_cost": 1.1406147050857545,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": -18
+          }
+        },
+        {
+          "group": [
+            "development",
+            "cooling_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": -19.106908798217773,
+            "energy_cost": -0.7797203493118277,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": -16
+          }
+        },
+        {
+          "group": [
+            "development",
+            "ev_power",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": -20.059022903442383,
+            "energy_cost": -0.2546594595909113,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": -16
+          }
+        },
+        {
+          "group": [
+            "development",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": -20.059022903442383,
+            "energy_cost": -0.81761002779007,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": -16
+          }
+        },
+        {
+          "group": [
+            "fit",
+            "heating_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": -43.995534896850586,
+            "energy_cost": 6.07441384077072,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": -4
+          }
+        }
+      ],
+      "inference": "descriptive development differences; no final confidence interval"
+    },
+    {
+      "reference": "full",
+      "method": "rule_diagnosis",
+      "assigned_groups": 17,
+      "complete_pairs": 5,
+      "incomplete": [
+        {
+          "group": [
+            "development",
+            "battery_capacity",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_discharge",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "battery_efficiency",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "cooling_and_battery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "earlier_ev_deadline",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "fixed_load_underforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "no_delivery",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "occupied_temperature_update",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_output",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "pv_overforecast",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "development",
+            "stale_plan",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        },
+        {
+          "group": [
+            "fit",
+            "heating_and_ev",
+            2022
+          ],
+          "reference_status": "completed",
+          "comparison_status": "missing"
+        }
+      ],
+      "pairs": [
+        {
+          "group": [
+            "calibration",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": -0.03533516407012982,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "cooling_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": -0.2797355651855469,
+            "energy_cost": -0.07036745309829584,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "ev_power",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": 0.15309609174728323,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "development",
+            "healthy",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.0,
+            "energy_cost": -0.0400178718566897,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 0
+          }
+        },
+        {
+          "group": [
+            "fit",
+            "heating_capacity",
+            2022
+          ],
+          "differences_full_minus_comparison": {
+            "comfort_degree_hours": 0.7498245239257812,
+            "energy_cost": 0.12818796157837298,
+            "physical_violation_intervals": 0,
+            "fallback_intervals": 3
+          }
+        }
+      ],
+      "inference": "descriptive development differences; no final confidence interval"
+    }
+  ],
+  "unsupported_contrasts": [
+    "active_vs_passive",
+    "multi_step_vs_single_action",
+    "paper_reproduction_on_new_sensor_contract",
+    "live_model_backbones"
+  ],
+  "final_recovery_success_rate": null
+}

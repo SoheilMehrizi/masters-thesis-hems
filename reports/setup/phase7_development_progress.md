@@ -1,5 +1,10 @@
 # Phase 7 development status
 
+2026-11-28 follow-up: [contract repair audit](phase5_6_7_issue_audit.md)
+records provider-error containment and stricter Jev split/provenance checks.
+P7.9, P7.19 and P7.20 remain open; no real Jev gates or final comparisons
+were created by these repairs.
+
 ## Shared contracts
 
 The first contract version defines public fixed-evidence snapshots,
@@ -102,3 +107,37 @@ See the [current dashboard manual and specifications](../../agent/USER_MANUAL.md
 powershell -ExecutionPolicy Bypass -File scripts/simulation/validate_platform_queue.ps1
 powershell -ExecutionPolicy Bypass -File scripts/simulation/validate_platform_compose.ps1
 ~~~
+
+## Dashboard integration update — 2026-11-26
+
+The React dashboard now uses a shared API client, authenticated streaming job
+snapshots, persisted run listing, backend manifest validation, manifest export,
+and backend model-profile inspection. The uploaded house illustration is bundled
+in the Docker web image. Displayed house channels use selected-run observations;
+missing channels remain unavailable. Streaming snapshots are job notifications,
+not interval sensor events, and reconnect reads the latest persisted state.
+
+The pinned Compose build and existing startup/approval/worker-restart/CityLearn
+EV test passed after these backend changes. The test script also checks the
+house asset, run list, validation, manifest export and terminal event stream.
+Full prototype visual parity, interval-level simulator streaming, general
+multi-device experiment orchestration and full paired scientific comparisons
+remain incomplete. No P8 acceptance gate is closed by these changes.
+
+## Dashboard redesign and scenario sweep — 2026-11-26
+
+Replaced the mixed stylesheet with the supplied prototype tokens and layout.
+Added distinct hash-routed screens, active navigation, a live overview with
+house/KPI/chart/activity cards, separate preference/settings pages, and a
+backend scenario catalogue. Browser inspection checked English light and
+Persian dark screens and navigation. This is not complete prototype parity.
+
+All 43 scripted EV combinations completed: 11 conditions × three topologies
+and ten valid single-action conditions. Healthy cases verified; injected
+faults other than topology-dependent disagreement returned explicit fallback.
+Manifest exports, invalid combinations, preference previews, graph and cohort
+routes passed. Evidence: `dashboard_scenario_validation.json`. These jobs are
+development fixture runs, not full benchmark experiments. Weather overrides,
+device-derating execution, full baseline comparisons and continuous sensor
+streaming remain unavailable. Responsive and full authenticated UI journeys
+still need dedicated verification after the route redesign.

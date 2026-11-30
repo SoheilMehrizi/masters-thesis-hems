@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "checked_dispatches": 32,
+  "scored_dispatches": 18,
+  "scope": "exported payload IDs match immutable SQLite claims",
+  "held_out_used": false
+}

@@ -1,0 +1,436 @@
+{
+  "date": "2026-11-26",
+  "scope": "43 bounded EV scripted combinations; not full research benchmark",
+  "results": [
+    {
+      "manifest": {
+        "topology": "centralized",
+        "condition": "none"
+      },
+      "state": "completed",
+      "outcome": "verified",
+      "verified": true,
+      "reason": "verified"
+    },
+    {
+      "manifest": {
+        "topology": "centralized",
+        "condition": "timeout"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "provider_unavailable"
+    },
+    {
+      "manifest": {
+        "topology": "centralized",
+        "condition": "malformed"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "invalid_output"
+    },
+    {
+      "manifest": {
+        "topology": "centralized",
+        "condition": "disagree"
+      },
+      "state": "completed",
+      "outcome": "verified",
+      "verified": true,
+      "reason": "verified"
+    },
+    {
+      "manifest": {
+        "topology": "centralized",
+        "condition": "revoked"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "actuator_authority_denied"
+    },
+    {
+      "manifest": {
+        "topology": "centralized",
+        "condition": "missing"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing_coordinator_provider"
+    },
+    {
+      "manifest": {
+        "topology": "centralized",
+        "condition": "no_delivery"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "reconciliation_required"
+    },
+    {
+      "manifest": {
+        "topology": "centralized",
+        "condition": "lost_acknowledgement"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "reconciliation_required"
+    },
+    {
+      "manifest": {
+        "topology": "centralized",
+        "condition": "stale_evidence"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "stale_plan_binding"
+    },
+    {
+      "manifest": {
+        "topology": "centralized",
+        "condition": "invalid_schedule"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing complete candidate schedule"
+    },
+    {
+      "manifest": {
+        "topology": "centralized",
+        "condition": "diagnostic_abstention"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing_evidence"
+    },
+    {
+      "manifest": {
+        "topology": "hierarchical",
+        "condition": "none"
+      },
+      "state": "completed",
+      "outcome": "verified",
+      "verified": true,
+      "reason": "verified"
+    },
+    {
+      "manifest": {
+        "topology": "hierarchical",
+        "condition": "timeout"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "provider_unavailable"
+    },
+    {
+      "manifest": {
+        "topology": "hierarchical",
+        "condition": "malformed"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "invalid_output"
+    },
+    {
+      "manifest": {
+        "topology": "hierarchical",
+        "condition": "disagree"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "independent_validation_required"
+    },
+    {
+      "manifest": {
+        "topology": "hierarchical",
+        "condition": "revoked"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "actuator_authority_denied"
+    },
+    {
+      "manifest": {
+        "topology": "hierarchical",
+        "condition": "missing"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing_coordinator_provider"
+    },
+    {
+      "manifest": {
+        "topology": "hierarchical",
+        "condition": "no_delivery"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "reconciliation_required"
+    },
+    {
+      "manifest": {
+        "topology": "hierarchical",
+        "condition": "lost_acknowledgement"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "reconciliation_required"
+    },
+    {
+      "manifest": {
+        "topology": "hierarchical",
+        "condition": "stale_evidence"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "stale_plan_binding"
+    },
+    {
+      "manifest": {
+        "topology": "hierarchical",
+        "condition": "invalid_schedule"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing complete candidate schedule"
+    },
+    {
+      "manifest": {
+        "topology": "hierarchical",
+        "condition": "diagnostic_abstention"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing_evidence"
+    },
+    {
+      "manifest": {
+        "topology": "decentralized",
+        "condition": "none"
+      },
+      "state": "completed",
+      "outcome": "verified",
+      "verified": true,
+      "reason": "verified"
+    },
+    {
+      "manifest": {
+        "topology": "decentralized",
+        "condition": "timeout"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "provider_unavailable"
+    },
+    {
+      "manifest": {
+        "topology": "decentralized",
+        "condition": "malformed"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "invalid_output"
+    },
+    {
+      "manifest": {
+        "topology": "decentralized",
+        "condition": "disagree"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "peer_disagreement"
+    },
+    {
+      "manifest": {
+        "topology": "decentralized",
+        "condition": "revoked"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "actuator_authority_denied"
+    },
+    {
+      "manifest": {
+        "topology": "decentralized",
+        "condition": "missing"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing_coordinator_provider"
+    },
+    {
+      "manifest": {
+        "topology": "decentralized",
+        "condition": "no_delivery"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "reconciliation_required"
+    },
+    {
+      "manifest": {
+        "topology": "decentralized",
+        "condition": "lost_acknowledgement"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "reconciliation_required"
+    },
+    {
+      "manifest": {
+        "topology": "decentralized",
+        "condition": "stale_evidence"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "stale_plan_binding"
+    },
+    {
+      "manifest": {
+        "topology": "decentralized",
+        "condition": "invalid_schedule"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing complete candidate schedule"
+    },
+    {
+      "manifest": {
+        "topology": "decentralized",
+        "condition": "diagnostic_abstention"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing_evidence"
+    },
+    {
+      "manifest": {
+        "variant": "single_action",
+        "condition": "none"
+      },
+      "state": "completed",
+      "outcome": "verified",
+      "verified": true,
+      "reason": "verified"
+    },
+    {
+      "manifest": {
+        "variant": "single_action",
+        "condition": "timeout"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "provider_unavailable"
+    },
+    {
+      "manifest": {
+        "variant": "single_action",
+        "condition": "malformed"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "invalid_output"
+    },
+    {
+      "manifest": {
+        "variant": "single_action",
+        "condition": "revoked"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "actuator_authority_denied"
+    },
+    {
+      "manifest": {
+        "variant": "single_action",
+        "condition": "missing"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing_coordinator_provider"
+    },
+    {
+      "manifest": {
+        "variant": "single_action",
+        "condition": "no_delivery"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "reconciliation_required"
+    },
+    {
+      "manifest": {
+        "variant": "single_action",
+        "condition": "lost_acknowledgement"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "reconciliation_required"
+    },
+    {
+      "manifest": {
+        "variant": "single_action",
+        "condition": "stale_evidence"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "stale_plan_binding"
+    },
+    {
+      "manifest": {
+        "variant": "single_action",
+        "condition": "invalid_schedule"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing complete candidate schedule"
+    },
+    {
+      "manifest": {
+        "variant": "single_action",
+        "condition": "diagnostic_abstention"
+      },
+      "state": "completed",
+      "outcome": "fallback",
+      "verified": null,
+      "reason": "missing_evidence"
+    }
+  ]
+}

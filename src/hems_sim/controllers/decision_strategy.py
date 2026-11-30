@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from enum import Enum
 from math import isfinite
 
+from .model_protocol import ProviderError
+
 
 class Mode(str, Enum):
     LLM_ONLY = 'llm_only'
@@ -26,8 +28,10 @@ class Gate:
     minimum_confidence: float
 
     def __post_init__(self):
-        if (self.point not in ('D1', 'D2', 'D5') or not self.model_id or not self.version
-                or not 0 <= self.minimum_confidence <= 1):
+        if (self.point not in ('D1', 'D2', 'D5')
+                or not all(isinstance(value, str) and value.strip() for value in (self.model_id, self.version))
+                or type(self.minimum_confidence) not in (int, float)
+                or not isfinite(self.minimum_confidence) or not 0 <= self.minimum_confidence <= 1):
             raise ValueError('Invalid point-specific gate')
 
 
@@ -55,18 +59,25 @@ def evaluate_choice(mode, *, point, eligible, llm, replacement=None, gate=None):
         return StrategyDecision(point, mode, eligible, choice if choice in eligible else None, source, deferred,
                                 status, gate.version if mode is Mode.CASCADE else None)
 
+    def call_llm():
+        try:
+            return llm()
+        except (ProviderError, TimeoutError, OSError):
+            return None
+
     if mode is Mode.LLM_ONLY:
-        return completed(llm(), 'llm')
+        return completed(call_llm(), 'llm')
     if mode is Mode.CASCADE and (gate is None or gate.point != point):
         raise ValueError('A matching calibrated point gate is required')
     try:
         result = replacement() if replacement is not None else None
-    except (TimeoutError, OSError):
+    except (ProviderError, TimeoutError, OSError):
         result = None
         unavailable = True
     else:
         unavailable = replacement is None
-    valid = (isinstance(result, RankedChoice) and result.choice in eligible and result.model_id
+    valid = (isinstance(result, RankedChoice) and result.choice in eligible
+             and isinstance(result.model_id, str) and result.model_id.strip()
              and type(result.confidence) in (int, float) and isfinite(result.confidence)
              and 0 <= result.confidence <= 1)
     if mode is Mode.REPLACE:
@@ -78,7 +89,7 @@ def evaluate_choice(mode, *, point, eligible, llm, replacement=None, gate=None):
         status = 'version_mismatch' if result.model_id != gate.model_id else 'below_threshold'
     else:
         status = 'unavailable' if unavailable else 'abstained' if result is None else 'invalid'
-    return completed(llm(), 'llm', deferred=True, status=status)
+    return completed(call_llm(), 'llm', deferred=True, status=status)
 
 
 def choose(mode, **options):

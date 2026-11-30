@@ -1,0 +1,86 @@
+[
+  {
+    "scenario": "healthy_winter",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "healthy_summer",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "pv_overforecast",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "temperature_warm_bias",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "fixed_load_underforecast",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "occupied_temperature_update",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "earlier_ev_deadline",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "heating_capacity",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "cooling_capacity",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "ev_power",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "pv_output",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "battery_discharge",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "battery_capacity",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  },
+  {
+    "scenario": "battery_efficiency",
+    "status": "completed",
+    "observations": 73,
+    "method": "rule-based-hems-v1"
+  }
+]

@@ -1,6 +1,6 @@
 # HEMS thesis project handoff
 
-Updated 2026-11-25. **Causal Diagnosis and Digital-Twin-Guided Adaptation for Preference-Aware Home Energy Management with LLM Agents** studies whether a home controller can diagnose changes from eligible evidence and recover safely by testing candidate interventions in Digital Twins. The current repository has verified simulator, benchmark, controller, Twin and causal-inference foundations. **P7.9, Jev trace calibration, is next.** Start with the [contributor instructions](agent.md), [completed evidence](COMPLETED_TASKS.md) and [remaining task requirements](REMAINING_TASKS.md).
+Updated 2026-11-30. **Causal Diagnosis and Digital-Twin-Guided Adaptation for Preference-Aware Home Energy Management with LLM Agents** studies whether a home controller can diagnose changes from eligible evidence and recover safely by testing candidate interventions in Digital Twins. The current repository has verified simulator, benchmark, controller, Twin and causal-inference foundations. **Current work is the broader P5/P6 acceptance extension before P8**, following the [sequential register](../docs/planning/PHASE_5_6_COMPLETION_SEQUENCE.md). P7.9 remains open. Start with the [contributor instructions](agent.md), [completed evidence](COMPLETED_TASKS.md) and [remaining task requirements](REMAINING_TASKS.md).
 
 ## Research scope and agreed behavior
 
@@ -98,7 +98,7 @@ The [Phase 5 and 6 progress report](../reports/setup/p5_p6_development_progress.
 
 ## Work order and open approvals
 
-1. **P7.9 next.** Collect versioned Jev scores and independent labels for routine, ambiguous and recovery decisions. The local lab verifies the shared SCM and Twin services for the EV fixture.
+1. **Finish the broader P5/P6 gates first.** The shared home executor and bounded simulator witnesses now pass. Online calibrated diagnosis, automatic probe selection and meaningful whole-home passive/single-action contrasts remain open. P7.9 still needs versioned Jev scores and independent labels, but does not supersede the researcher's requested work order.
 2. **Build the hierarchical core and shared services.** Integrate the validated diagnosis and intervention adapters, using development-specific support checks. Additional thermal prediction and runtime observation validation remain prerequisites for final experiments.
 3. **Compare alternative topologies.** Keep approved active probes isolated and bounded. All normal workflows preserve the independent validator.
 4. **Freeze, evaluate and report.** P8 requires scoped cohorts, validated diagnosis and thermal forecasts where needed, a validated formula scorer, comparable models and budgets, explicit reporting of blocked or unsupported runs, and an approved statistical plan before held-out runs. P9 turns measured results into a reproducible manuscript, with venue, corpus rights and publication handled explicitly.

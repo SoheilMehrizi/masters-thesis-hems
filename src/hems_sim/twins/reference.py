@@ -108,6 +108,26 @@ class ReferenceTwin:
         """Return an independent copy of the versioned nominal equipment parameters."""
         return json.loads(self.__nominal)
 
+    def recurrent_window(self, rows, hidden=None):
+        """Evaluate an explicit physical-unit window using caller-owned recurrent state.
+
+        This primitive has no plant handle. The observation adapter must bind the
+        window to eligible measurements; hidden state is reconstructed locally,
+        never imported from CityLearn. The returned tensors do not alias inputs.
+        """
+        if len(rows) != self.lookback or any(len(row) != len(self.__names) for row in rows):
+            raise ValueError('Expected one complete recurrent input window')
+        if not all(isfinite(value) for row in rows for value in row):
+            raise ValueError('Nonfinite recurrent input')
+        values = [[(value - low) / (high - low)
+                   for value, low, high in zip(row, self.__lower, self.__upper, strict=True)] for row in rows]
+        state = self.__network.init_hidden(1) if hidden is None else tuple(item.detach().clone() for item in hidden)
+        with torch.no_grad():
+            prediction, following = self.__network(torch.tensor([values], dtype=torch.float32), state)
+        index = self.__names.index(INDOOR)
+        temperature = prediction.item() * (self.__upper[index] - self.__lower[index]) + self.__lower[index]
+        return temperature, tuple(item.detach().clone() for item in following)
+
     def snapshot(self, decision_step, evidence):
         """Select the latest eligible revision of each required history sample."""
         if type(decision_step) is not int or decision_step < 0:

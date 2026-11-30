@@ -1,6 +1,6 @@
 # HEMS research project — contributor and agent context
 
-Last updated 2026-11-25. Read this file before changing the repository.
+Last updated 2026-11-30. Read this file before changing the repository.
 
 - [Project handoff](PROJECT_HANDOFF.md) describes the research, implementation, verified results and current blockers.
 - [Completed tasks](COMPLETED_TASKS.md) links all 82 completed backlog items to their evidence.
@@ -20,7 +20,7 @@ Digital Twin tests can select effective interventions faster and with fewer
 constraint violations under changing preferences and operational degradation.
 These are research questions, not demonstrated results.
 
-**P0 design is complete**, confirmed on 2026-11-16. **Next task: P7.9, collect and independently calibrate the D1/D2/D5 Jev gates.**
+**P0 design is complete**, confirmed on 2026-11-16. **Current work: finish the broader P5/P6 gates before starting P8**, as requested on 2026-11-29. Follow [the sequential acceptance register](../docs/planning/PHASE_5_6_COMPLETION_SEQUENCE.md). Online calibrated diagnosis/probe integration and meaningful whole-home ablations remain open; P7.9 is still independently unfinished.
 The [research specification](../docs/research/RESEARCH_SPECIFICATION.md) records confirmed
 decisions separately from open questions. On 2026-11-16, the researcher confirmed
 causal diagnosis and corrective intervention as the central contribution, Jev as

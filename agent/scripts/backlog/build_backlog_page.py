@@ -23,6 +23,9 @@ tasks = [task for phase in phases for task in phase['tasks']]
 next_task = next((task for task in tasks if not task['done']), None)
 next_title = (f"Next task · {next_task['id']} — {next_task['text'].rstrip('.')}"
               if next_task else 'All backlog tasks complete')
+current_work = re.search(r'^Current work: (.+)$', source, re.MULTILINE)
+if current_work:
+    next_title = 'Current work · ' + current_work[1].rstrip('.')
 p2 = [task for task in tasks if task['id'].startswith('P2.')]
 p2_summary = re.search(r'^## P2 —[^\n]+\n\n([^\n]+p2_development_status\.md[^\n]+)', source, re.MULTILINE)
 if p2_summary:

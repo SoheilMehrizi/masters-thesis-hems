@@ -1,6 +1,8 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
+import {CausalGraph} from './CausalGraph.jsx';
+import {apiRequest, watchRun} from './api/client.js';
 
 const strings = {
   en: {
@@ -72,6 +74,26 @@ const persian = {
 
 function App() {
   const [lang, setLang] = useState('en');
+  const tabs = ['live', 'scenario', 'pref', 'experiments', 'compare', 'graph', 'trace', 'settings'];
+  const normalizeTab = () => ({comparison: 'compare', options: 'scenario', job: 'experiments'}[location.hash.slice(1)] || (tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'live'));
+  const [tab, setTab] = useState(normalizeTab);
+  const tabNames = lang === 'fa' ? ['دوقلوی زنده','سناریو','ترجیحات','آزمایش‌ها','مقایسه','گراف علّی','ردگیری عامل‌ها','تنظیمات'] : ['Live twin','Scenario','Preferences','Experiments','Compare','Causal graph','Agent trace','Settings'];
+  useEffect(() => {const change = () => setTab(normalizeTab()); window.addEventListener('hashchange', change); return () => window.removeEventListener('hashchange', change);}, []);
+
+  const [theme, setTheme] = useState('light');
+  const [profiles, setProfiles] = useState(null);
+  const [catalogue, setCatalogue] = useState(null);
+  const [execution, setExecution] = useState('isolated_ev_v1');
+  const [developmentScenario, setDevelopmentScenario] = useState('healthy_winter');
+  const [referenceConfirmed, setReferenceConfirmed] = useState(false);
+  const [available, setAvailable] = useState(false);
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => {
+    const controller = new AbortController();
+    const check = () => apiRequest('/health', '', {signal: controller.signal}).then(() => setAvailable(true)).catch(() => setAvailable(false));
+    check(); const timer = setInterval(check, 15000);
+    return () => {clearInterval(timer); controller.abort();};
+  }, []);
   const [token, setToken] = useState('');
   const [topology, setTopology] = useState('hierarchical');
   const [condition, setCondition] = useState('none');
@@ -86,9 +108,11 @@ function App() {
   const pendingSubmission = useRef(null);
   const [graph, setGraph] = useState(null);
   const [comparison, setComparison] = useState(null);
+  const [developmentResults, setDevelopmentResults] = useState(null);
   const [signal, setSignal] = useState('outdoor_dry_bulb_temperature');
   const [node, setNode] = useState('');
   const [savedId, setSavedId] = useState('');
+  const [savedRuns, setSavedRuns] = useState([]);
   const [preferenceText, setPreferenceText] = useState('');
   const [draft, setDraft] = useState(null);
   const [confirmed, setConfirmed] = useState(false);
@@ -105,32 +129,35 @@ function App() {
     document.title = t.title;
   }, [lang, t.title]);
 
+  useEffect(() => {
+    setCatalogue(null);
+    if (!token) return;
+    const controller = new AbortController();
+    apiRequest('/scenarios', token, {signal: controller.signal}).then(setCatalogue).catch(error => {if (error.name !== 'AbortError') setError(error.message);});
+    return () => controller.abort();
+  }, [token]);
+
   async function request(path, options = {}) {
-    const response = await fetch(path, {...options, headers: {
-      'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...options.headers,
-    }});
-    if (!response.ok) throw new Error(String(response.status));
-    return await response.json();
+    return apiRequest(path, token, options);
   }
 
   useEffect(() => {
-    if (!run || !['queued', 'running'].includes(run.state) || !token) return;
+    if (!run || !['queued', 'running', 'awaiting_approval'].includes(run.state) || !token) return;
     const controller = new AbortController();
     let timer;
-    async function poll() {
+    async function connect() {
       try {
-        setRun(await request('/runs/' + run.id, {signal: controller.signal}));
-        setError(null);
+        await watchRun(run.id, token, updated => {setRun(updated); setError(null);}, controller.signal);
       } catch (error) {
         if (error.name !== 'AbortError') {
           setError(error.message);
-          timer = setTimeout(poll, 3000);
+          timer = setTimeout(connect, 3000);
         }
       }
     }
-    timer = setTimeout(poll, 1500);
+    connect();
     return () => {clearTimeout(timer); controller.abort();};
-  }, [run, token]);
+  }, [run?.id, run?.state, token]);
 
   async function submit(event) {
     event.preventDefault();
@@ -138,12 +165,16 @@ function App() {
     setError(null);
     const preference = draft?.status === 'draft' ?
       {ev_gain_kwh: draft.ev_gain_kwh, confirmed, relaxation_confirmed: relaxed} : null;
-    const body = JSON.stringify({topology, condition, variant, provider, call_budget: budget, preference,
-      require_approval: requireApproval});
+    const body = JSON.stringify(execution === 'rule_based_development_v1' ? {
+      fixture: execution, development: {scenario: developmentScenario, reference_contract_confirmed: referenceConfirmed},
+      require_approval: requireApproval,
+    } : {topology, condition, variant, provider, call_budget: budget, preference, require_approval: requireApproval});
     if (pendingSubmission.current?.body !== body) pendingSubmission.current = {body, key: crypto.randomUUID()};
     try {
+      await request('/runs/validate', {method: 'POST', body});
       setRun(await request('/runs', {method: 'POST', headers: {'Idempotency-Key': pendingSubmission.current.key}, body}));
       pendingSubmission.current = null;
+      location.hash = 'experiments';
     } catch (error) {
       setError(error.message);
     } finally {
@@ -184,20 +215,32 @@ function App() {
       [8 + index * 304 / Math.max(1, timeline.length - 1), 8 + (high === low ? .5 : (high - value) / (high - low)) * 76] :
       null;
   });
-  return <main>
-    <header><div><p className="eyebrow">{t.fixture}</p><h1>{t.title}</h1></div>
-      <button onClick={() => setLang(lang === 'en' ? 'fa' : 'en')} lang={lang === 'en' ? 'fa' : 'en'}>
-        {lang === 'en' ? 'فارسی' : 'English'}
-      </button>
-    </header>
-    <p className="muted">{t.hint}</p>
-    <div className="panels">
-      <section aria-labelledby="options">
-        <h2 id="options">{t.options}</h2>
+  return <><header className="top"><b>{lang === 'fa' ? 'آزمایشگاه دوقلوی دیجیتال' : 'Digital Twin Lab'}</b><span role="status" className={`badge ${available ? 'connected' : ''}`}>{available ? (lang === 'fa' ? 'بک‌اند متصل' : 'Backend connected') : (lang === 'fa' ? 'ناموجود' : 'Backend unavailable')}</span><button className="ib" onClick={() => setLang(lang === 'en' ? 'fa' : 'en')}>{lang === 'en' ? 'فارسی' : 'English'}</button><button className="ib" aria-label={lang === 'fa' ? 'تغییر پوسته' : 'Switch theme'} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>◐</button></header>
+    <div className="shell"><nav className="side" aria-label={t.title}>{tabs.map((id,i) => <a key={id} className={tab === id ? 'on' : ''} href={'#'+id} aria-current={tab === id ? 'page' : undefined}>{tabNames[i]}</a>)}</nav><main>
+    <div className="page-heading"><div><p className="mut">{t.fixture}</p><h1>{tabNames[tabs.indexOf(tab)]}</h1></div>{tab === 'live' && <a className="btn" href="#scenario">{lang === 'fa' ? 'پیکربندی اجرا' : 'Configure run'} →</a>}</div>
+    {!token && <p className="note">{lang === 'fa' ? 'برای دسترسی به اجراها، توکن را در تنظیمات وارد کنید.' : 'Connect in Settings to configure experiments and load saved runs.'} <a href="#settings">{tabNames[7]} →</a></p>}
+    {error && <p className="al" role="alert">{t.errors}: {error}</p>}
+    <div hidden={tab !== 'live'}>
+    <section id="live" className="scene" aria-label={t.house}><img src="/dashboard/house.jpg" alt={lang === 'fa' ? 'خانه با پنل خورشیدی' : 'Home with rooftop solar panels'} />
+      {[['PV', 'solar_generation', 'kWh', '55%', '30%'], ['HVAC', 'indoor_dry_bulb_temperature', '°C', '25%', '62%'], ['Battery', 'electrical_storage_soc', '', '80%', '56%'], ['EV', 'connected_electric_vehicle_at_charger_audit_charger_soc', '', '66%', '93%'], ['Grid', 'net_electricity_consumption', 'kWh', '10%', '93%']].map(([name, key, unit, left, top]) => <div className="chip" key={key} style={{left, top}}>{name}<b>{reading(result?.settled?.[key])} {Number.isFinite(result?.settled?.[key]) ? unit : ''}</b></div>)}
+    </section><p className="muted">{lang === 'fa' ? 'آخرین مشاهدهٔ اجرای انتخاب‌شده؛ مقادیر زندهٔ پیوسته نیستند.' : 'Latest observation from the selected run; these are not continuous live readings.'}</p>
+    <div className="kpis">{visibleSignals.slice(0,3).map(([id,en,fa]) => <div key={id}><span>{lang === 'fa' ? fa : en}</span><b>{reading(result?.settled?.[id])}</b></div>)}<div><span>{t.hour}</span><b>{reading(aligned?.settled_step ?? timeline.at(-1)?.step)}</b></div></div>
+    <div className="grid g2"><section className="card"><h3>{t.timeline}</h3><label className="f">{t.measure}<select value={signal} onChange={event => setSignal(event.target.value)}>{visibleSignals.map(([id,en,fa]) => <option key={id} value={id}>{lang === 'fa' ? fa : en}</option>)}</select></label>
+      {samples.length ? <><svg className="ch" viewBox="0 0 320 110" role="img" aria-label={t.timeline}>{points.map((point,index) => point && <React.Fragment key={index}>{points[index-1] && <line x1={points[index-1][0]} y1={points[index-1][1]} x2={point[0]} y2={point[1]} stroke="var(--teal)" strokeWidth="2"/>}<circle cx={point[0]} cy={point[1]} r="3" fill="var(--teal)"/><text x={point[0]} y="105" textAnchor="middle">{reading(timeline[index].step)}</text></React.Fragment>)}</svg><details><summary>{t.observations}</summary><table className="im"><tbody>{timeline.map(row => <tr key={row.step}><th>{reading(row.step)}</th><td>{reading(row.readings[signal])}</td></tr>)}</tbody></table></details></> : <div className="empty">{t.noResult}<a href="#experiments">{tabNames[3]} →</a></div>}
+      <p className="mut">{t.citylearn}</p></section><div className="grid"><section className="card"><h3>{t.output}</h3><p>{run ? label(run.state) : t.unavailable}</p><p>{result ? label(result.status) : t.noResult}</p></section><section className="card"><h3>{t.trace}</h3><ul className="tl">{result?.coordination?.events.map((event,index) => <li key={index}><i/><span>{event.point} · {label(event.status)}<small>{event.role}</small></span></li>)}</ul><a href="#trace">{tabNames[6]} →</a></section></div></div>
+    </div>
+    <nav className="tabs" aria-label={lang === 'fa' ? 'مراحل آزمایش' : 'Lab steps'}>{tabs.slice(1).map((id,i) => <a key={id} className={tab === id ? 'on' : ''} href={'#'+id}>{tabNames[i+1]}</a>)}</nav>
+    <div className="panels" hidden={!['scenario','pref','experiments','trace'].includes(tab)}>
+
+      <section className="card" aria-labelledby="options" hidden={tab === 'trace'}>
+        <h2 id="options">{tabNames[tabs.indexOf(tab)]}</h2>{tab !== 'pref' && <p className="note">{lang === 'fa' ? 'هماهنگی عامل‌های خودرو یا خط پایهٔ چنددستگاهی را انتخاب کنید. این اجراها برای توسعه هستند؛ مقایسهٔ نهایی پژوهش هنوز امتیازدهی نشده است.' : 'Choose agent coordination or a multi-device development baseline. These are development runs; final research comparisons are not yet scored.'}</p>}
         <form onSubmit={submit}>
-          <label htmlFor="runtime-token">{t.token}<input id="runtime-token" dir="ltr" type="password" value={token} onChange={e => setToken(e.target.value)} required /></label>
+          <fieldset hidden={tab === 'pref'}>
+          <label>{lang === 'fa' ? 'نوع اجرا' : 'Execution type'}<select value={execution} onChange={e => setExecution(e.target.value)}><option value="isolated_ev_v1">{lang === 'fa' ? 'هماهنگی عامل‌های خودرو' : 'EV agent coordination'}</option><option value="rule_based_development_v1">{lang === 'fa' ? 'خط پایهٔ قاعده‌محور چنددستگاهی' : 'Multi-device rule baseline'}</option></select></label>
+          {execution === 'rule_based_development_v1' && <><label>{lang === 'fa' ? 'سناریوی توسعه' : 'Development scenario'}<select value={developmentScenario} onChange={e => setDevelopmentScenario(e.target.value)}>{catalogue?.development_scenarios.map(id => <option key={id} value={id}>{label(id)}</option>)}</select></label><label className="check"><input type="checkbox" checked={referenceConfirmed} onChange={e => setReferenceConfirmed(e.target.checked)}/>{lang === 'fa' ? 'تأیید قرارداد مرجع: دمای ۲۳، بازهٔ ۲۲٫۵–۲۳٫۵، شارژ ۸۰٪ در گام محلی ۳۱' : 'Use reference contract: 23°C target, 22.5–23.5°C band, EV 80% at local step 31'}</label></>}
+          <div className="grid" hidden={execution !== 'isolated_ev_v1'}>
           <label htmlFor="runtime-topology">{t.topology}<select id="runtime-topology" aria-label={t.topology} value={topology} onChange={e => setTopology(e.target.value)}>
-            {topologies.map(id => <option key={id} value={id}>{label(id)}</option>)}
+            {(catalogue?.topologies ?? topologies).map(id => <option key={id} value={id}>{label(id)}</option>)}
           </select></label>
           <label>{t.provider}<select aria-label={t.provider} value={provider} onChange={event => {
             setProvider(event.target.value); if (event.target.value === 'gapgpt') setCondition('none');
@@ -215,13 +258,13 @@ function App() {
           {provider === 'gapgpt' && connectionState && <p role="status">{t.connectionState} · {label(connectionState)}</p>}
           <label htmlFor="runtime-condition">{t.condition}<select id="runtime-condition" aria-label={t.condition}
             value={condition} disabled={provider === 'gapgpt'} onChange={e => setCondition(e.target.value)}>
-            {conditions.map(id => <option key={id} value={id}>{label(id)}</option>)}
+            {(catalogue?.conditions ?? []).map(id => <option key={id} value={id}>{label(id)}</option>)}
           </select></label>
           <label>{t.variant}<select aria-label={t.variant} value={variant} onChange={event => setVariant(event.target.value)}>
-            {['core', 'single_action'].map(id => <option key={id} value={id}>{label(id)}</option>)}
+            {(catalogue?.variants ?? ['core', 'single_action']).map(id => <option key={id} value={id}>{label(id)}</option>)}
           </select></label>
           <label>{t.budget}<input type="number" min="0" max="5" value={budget} onChange={e => setBudget(Number(e.target.value))} required /></label>
-          <label>{t.preference}<input value={preferenceText} maxLength="500" onChange={event => {
+          </div></fieldset><fieldset hidden={tab !== 'pref'}><label>{t.preference}<input value={preferenceText} maxLength="500" onChange={event => {
             previewSequence.current += 1;
             setPreferenceText(event.target.value); setDraft(null); setConfirmed(false); setRelaxed(false);
           }} /></label>
@@ -242,14 +285,23 @@ function App() {
             {draft.ev_gain_kwh < .5 && <label className="check"><input type="checkbox" checked={relaxed}
               onChange={event => setRelaxed(event.target.checked)} />{t.relax}</label>}
           </>}
-          <label className="check"><input type="checkbox" checked={requireApproval}
+          </fieldset><fieldset hidden={tab === 'pref'}><label className="check"><input type="checkbox" checked={requireApproval}
             onChange={event => setRequireApproval(event.target.checked)} />{t.pause}</label>
-          <button className="primary" disabled={busy || !token || (Boolean(preferenceText.trim()) &&
+          <button className="btn" disabled={busy || !catalogue || !token || (execution === 'rule_based_development_v1' && !referenceConfirmed) || (execution === 'isolated_ev_v1' && Boolean(preferenceText.trim()) &&
             (draft?.status !== 'draft' || !confirmed || (draft.ev_gain_kwh < .5 && !relaxed)))}>{t.submit}</button>
+          </fieldset>
         </form>
       </section>
-      <section aria-labelledby="job">
-        <h2 id="job">{t.job}</h2>
+      <section className="card" aria-labelledby="job" hidden={! ['experiments','trace'].includes(tab)}>
+        <h2 id="job">{t.job}</h2>{run && <details><summary>{lang === 'fa' ? 'مانیفست ثبت‌شده' : 'Saved manifest'}</summary><pre dir="ltr">{JSON.stringify(run.manifest, null, 2)}</pre></details>}
+        <button disabled={!token} type="button" onClick={async () => {
+          try {setSavedRuns((await request('/runs')).runs); setError(null);}
+          catch (error) {setError(error.message);}
+        }}>{lang === 'fa' ? 'بارگذاری فهرست اجراها' : 'Load saved runs'}</button>
+        {savedRuns.length > 0 && <ul>{savedRuns.map(item => <li key={item.id}><button type="button" onClick={async () => {
+          try {setRun(await request('/runs/' + encodeURIComponent(item.id))); setError(null);}
+          catch (error) {setError(error.message);}
+        }}><bdi>{item.id}</bdi> · {label(item.state)}</button></li>)}</ul>}
         <form onSubmit={async event => {
           event.preventDefault();
           try {setRun(await request('/runs/' + encodeURIComponent(savedId.trim()))); setError(null);}
@@ -258,7 +310,7 @@ function App() {
           <label>{t.runId}<input dir="ltr" value={savedId} onChange={e => setSavedId(e.target.value)} /></label>
           <button disabled={!token || !savedId.trim()}>{t.loadRun}</button>
         </form>
-        {error && <p role="alert">{t.errors} ({error}).</p>}
+        
         <p aria-live="polite">{run ? label(run.state) : t.noResult}</p>
         {run && <div className="buttons">
           <code><bdi>{run.id}</bdi></code>
@@ -281,7 +333,7 @@ function App() {
           {result.opening && <details><summary>{t.house}</summary><table>
             <caption>{t.citylearn}</caption>
             <thead><tr><th>{t.measure}</th><th>{t.opening} · {reading(result.opening_step)}</th>
-              <th>{t.settled} · {reading(aligned?.settled_step)}</th></tr></thead>
+              <th>{t.settled} · {reading(aligned?.settled_step ?? timeline.at(-1)?.step)}</th></tr></thead>
             <tbody>{visibleSignals.map(([id, en, fa]) => <tr key={id}><th scope="row">{lang === 'fa' ? fa : en}</th>
               <td>{reading(result.opening[id])}</td><td>{reading(result.settled?.[id])}</td></tr>)}</tbody>
           </table>
@@ -309,6 +361,7 @@ function App() {
               <pre dir="ltr">{JSON.stringify(result.energy_estimates, null, 2)}</pre>
             </details>}
           </details>}
+          {result.forecasts && <details><summary>{lang === 'fa' ? 'پیش‌بینی‌های زمان‌دار' : 'Timestamped forecasts'}</summary><p className="mut">{lang === 'fa' ? 'خط پایهٔ قاعده‌محور از این پیش‌بینی‌ها استفاده نمی‌کند.' : 'The rule baseline does not consume these forecasts.'}</p><pre dir="ltr">{JSON.stringify(result.forecasts, null, 2)}</pre></details>}
           <h3>{t.trace}</h3>
           {result.coordination && <nav aria-label={t.flow}>
             <p>{t.topology} · {label(run.manifest.topology)}</p>
@@ -340,8 +393,8 @@ function App() {
         </>}
       </section>
     </div>
-    <section className="graph" aria-labelledby="graph">
-      <h2 id="graph">{t.graph}</h2>
+    <section className="card" hidden={tab !== 'graph'} aria-labelledby="graph">
+      <h2 id="graph">{t.graph}</h2><p className="mut">{lang === 'fa' ? 'پیکان‌ها فرض‌های مدل هستند؛ اثبات علیت نیستند.' : 'Arrows describe model assumptions, not proof of causality.'}</p>
       <button disabled={!token} type="button" onClick={async () => {
         try {
           const updated = await request('/causal-graph');
@@ -350,7 +403,7 @@ function App() {
           setError(null);
         } catch (error) {setError(error.message);}
       }}>{t.loadGraph}</button>
-      {graph && <><p><bdi>{graph.metadata_version}</bdi></p>
+      {graph && <><p><bdi>{graph.metadata_version}</bdi></p><CausalGraph graph={graph} selected={node} onSelect={setNode} label={t.graph}/>
         <label htmlFor="graph-variable">{t.node}<select id="graph-variable" aria-label={t.node} value={node} onChange={e => setNode(e.target.value)}>
           {graph.nodes.map(item => <option key={item.id} value={item.id}>{item.id}</option>)}
         </select></label>
@@ -362,8 +415,13 @@ function App() {
           </details>)}
       </>}
     </section>
-    <section className="graph" aria-labelledby="comparison">
+    <section className="card" hidden={tab !== 'compare'} aria-labelledby="comparison">
       <h2 id="comparison">{t.comparison}</h2>
+      <details><summary>{lang === 'fa' ? 'نتایج توسعهٔ چنددستگاهی' : 'Multi-device development results'}</summary>
+        <p className="note">{lang === 'fa' ? 'مقادیر هر اجرا جدا هستند؛ این جدول نرخ بازیابی یا اثر روش‌ها نیست.' : 'Each run is shown separately. These are execution metrics, not recovery rates or method effects.'}</p>
+        <button disabled={!token} onClick={async () => {try {setDevelopmentResults(await request('/development/results'));setError(null);} catch(error){setError(error.message);}}}>{lang === 'fa' ? 'بارگذاری نتایج توسعه' : 'Load development results'}</button>
+        {developmentResults && <div className="causal-canvas"><table><thead><tr>{(lang === 'fa' ? ['سناریو','وضعیت','ورود شبکه kWh','خروج شبکه kWh','شارژ خودرو kWh'] : ['Scenario','Status','Grid import kWh','Grid export kWh','EV charge kWh']).map(text => <th key={text}>{text}</th>)}</tr></thead><tbody>{developmentResults.rows.map(row => <tr key={row.id}><th>{label(row.scenario)}</th><td>{label(row.state)}</td><td>{reading(row.metrics?.import_kwh)}</td><td>{reading(row.metrics?.export_kwh)}</td><td>{reading(row.metrics?.ev_charge_kwh)}</td></tr>)}</tbody></table></div>}
+      </details>
       <p>{t.cohort}</p>
       <button disabled={!token} type="button" onClick={async () => {
         try {setComparison(await request('/comparisons?condition=' + encodeURIComponent(condition))); setError(null);}
@@ -379,7 +437,15 @@ function App() {
         </details>)}
       </>}
     </section>
-  </main>;
+    <section className="card" hidden={tab !== 'settings'} id="settings"><label htmlFor="runtime-token">{t.token}<input id="runtime-token" dir="ltr" type="password" value={token} onChange={e => setToken(e.target.value)} required /></label>
+      <h2>{lang === 'fa' ? 'تنظیمات مدل و نسخه‌ها' : 'Model settings and versions'}</h2>
+      <button type="button" disabled={!token} onClick={async () => {
+        try {setProfiles(await request('/model-profiles')); setError(null);}
+        catch (error) {setError(error.message);}
+      }}>{lang === 'fa' ? 'بارگذاری پیکربندی بک‌اند' : 'Load backend configuration'}</button>
+      {profiles && <pre dir="ltr">{JSON.stringify(profiles, null, 2)}</pre>}
+    </section>
+  </main></div></>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);

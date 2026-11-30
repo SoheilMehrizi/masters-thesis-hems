@@ -1,0 +1,2016 @@
+{
+  "status": "PASS",
+  "held_out_used": false,
+  "scope": "nominal multi-device staged execution with observed replanning",
+  "runs": [
+    {
+      "status": "PASS",
+      "start": 4344,
+      "seed": 2022,
+      "lost_ack": false,
+      "verified_intervals": 15,
+      "replans": 8,
+      "dispatches": 15,
+      "rows": [
+        {
+          "local_step": 17,
+          "action": {
+            "hvac": -0.14519525216534232,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.3810162842273712,
+          "source_step": 4361,
+          "available_at": 4362
+        },
+        {
+          "local_step": 18,
+          "action": {
+            "hvac": -0.0827708117741695,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.4620325565338135,
+          "source_step": 4362,
+          "available_at": 4363
+        },
+        {
+          "local_step": 19,
+          "action": {
+            "hvac": -0.020779176220058333,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000003814697266,
+          "thermal_error_c": 2.5301381256781497e-07,
+          "ev_end_soc": 0.5430487990379333,
+          "source_step": 4363,
+          "available_at": 4364
+        },
+        {
+          "local_step": 20,
+          "action": {
+            "hvac": 0.013699502729383941,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.6240650415420532,
+          "source_step": 4364,
+          "available_at": 4365
+        },
+        {
+          "local_step": 21,
+          "action": {
+            "hvac": 0.05825421200212669,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000003814697266,
+          "thermal_error_c": -2.8564475229586606e-06,
+          "ev_end_soc": 0.7050812840461731,
+          "source_step": 4365,
+          "available_at": 4366
+        },
+        {
+          "local_step": 22,
+          "action": {
+            "hvac": 0.09728832964519092,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.786097526550293,
+          "source_step": 4366,
+          "available_at": 4367
+        },
+        {
+          "local_step": 23,
+          "action": {
+            "hvac": 0.1298176956069348,
+            "battery": -0.05,
+            "ev": 0.09086583954056883
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4367,
+          "available_at": 4368
+        },
+        {
+          "local_step": 24,
+          "action": {
+            "hvac": 0.1521239090829251,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4368,
+          "available_at": 4369
+        },
+        {
+          "local_step": 25,
+          "action": {
+            "hvac": 0.16476334077921137,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4369,
+          "available_at": 4370
+        },
+        {
+          "local_step": 26,
+          "action": {
+            "hvac": 0.18434738519367122,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4370,
+          "available_at": 4371
+        },
+        {
+          "local_step": 27,
+          "action": {
+            "hvac": 0.1907053170821027,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4371,
+          "available_at": 4372
+        },
+        {
+          "local_step": 28,
+          "action": {
+            "hvac": 0.1934765960889319,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4372,
+          "available_at": 4373
+        },
+        {
+          "local_step": 29,
+          "action": {
+            "hvac": 0.18557356161421248,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -2.503829563238469e-06,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4373,
+          "available_at": 4374
+        },
+        {
+          "local_step": 30,
+          "action": {
+            "hvac": 0.1742212576022856,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4374,
+          "available_at": 4375
+        },
+        {
+          "local_step": 31,
+          "action": {
+            "hvac": 0.12071199110821319,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": null,
+          "source_step": 4375,
+          "available_at": 4376
+        }
+      ],
+      "prediction_scope": "one interval at a time; fresh observed state before every stage"
+    },
+    {
+      "status": "PASS",
+      "start": 4344,
+      "seed": 2023,
+      "lost_ack": false,
+      "verified_intervals": 15,
+      "replans": 8,
+      "dispatches": 15,
+      "rows": [
+        {
+          "local_step": 17,
+          "action": {
+            "hvac": -0.14519525216534232,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.3810162842273712,
+          "source_step": 4361,
+          "available_at": 4362
+        },
+        {
+          "local_step": 18,
+          "action": {
+            "hvac": -0.0827708117741695,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.4620325565338135,
+          "source_step": 4362,
+          "available_at": 4363
+        },
+        {
+          "local_step": 19,
+          "action": {
+            "hvac": -0.020779176220058333,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000003814697266,
+          "thermal_error_c": 2.5301381256781497e-07,
+          "ev_end_soc": 0.5430487990379333,
+          "source_step": 4363,
+          "available_at": 4364
+        },
+        {
+          "local_step": 20,
+          "action": {
+            "hvac": 0.013699502729383941,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.6240650415420532,
+          "source_step": 4364,
+          "available_at": 4365
+        },
+        {
+          "local_step": 21,
+          "action": {
+            "hvac": 0.05825421200212669,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000003814697266,
+          "thermal_error_c": -2.8564475229586606e-06,
+          "ev_end_soc": 0.7050812840461731,
+          "source_step": 4365,
+          "available_at": 4366
+        },
+        {
+          "local_step": 22,
+          "action": {
+            "hvac": 0.09728832964519092,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.786097526550293,
+          "source_step": 4366,
+          "available_at": 4367
+        },
+        {
+          "local_step": 23,
+          "action": {
+            "hvac": 0.1298176956069348,
+            "battery": -0.05,
+            "ev": 0.09086583954056883
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4367,
+          "available_at": 4368
+        },
+        {
+          "local_step": 24,
+          "action": {
+            "hvac": 0.1521239090829251,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4368,
+          "available_at": 4369
+        },
+        {
+          "local_step": 25,
+          "action": {
+            "hvac": 0.16476334077921137,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4369,
+          "available_at": 4370
+        },
+        {
+          "local_step": 26,
+          "action": {
+            "hvac": 0.18434738519367122,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4370,
+          "available_at": 4371
+        },
+        {
+          "local_step": 27,
+          "action": {
+            "hvac": 0.1907053170821027,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4371,
+          "available_at": 4372
+        },
+        {
+          "local_step": 28,
+          "action": {
+            "hvac": 0.1934765960889319,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4372,
+          "available_at": 4373
+        },
+        {
+          "local_step": 29,
+          "action": {
+            "hvac": 0.18557356161421248,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -2.503829563238469e-06,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4373,
+          "available_at": 4374
+        },
+        {
+          "local_step": 30,
+          "action": {
+            "hvac": 0.1742212576022856,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4374,
+          "available_at": 4375
+        },
+        {
+          "local_step": 31,
+          "action": {
+            "hvac": 0.12071199110821319,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": null,
+          "source_step": 4375,
+          "available_at": 4376
+        }
+      ],
+      "prediction_scope": "one interval at a time; fresh observed state before every stage"
+    },
+    {
+      "status": "PASS",
+      "start": 4512,
+      "seed": 2022,
+      "lost_ack": false,
+      "verified_intervals": 15,
+      "replans": 8,
+      "dispatches": 15,
+      "rows": [
+        {
+          "local_step": 17,
+          "action": {
+            "hvac": -0.20886113611503387,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 22.999996185302734,
+          "thermal_error_c": 1.6634856692121502e-06,
+          "ev_end_soc": 0.3810162842273712,
+          "source_step": 4529,
+          "available_at": 4530
+        },
+        {
+          "local_step": 18,
+          "action": {
+            "hvac": -0.12869928442731648,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.4620325565338135,
+          "source_step": 4530,
+          "available_at": 4531
+        },
+        {
+          "local_step": 19,
+          "action": {
+            "hvac": -0.04489591737422298,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": 6.056317758407204e-07,
+          "ev_end_soc": 0.5430487990379333,
+          "source_step": 4531,
+          "available_at": 4532
+        },
+        {
+          "local_step": 20,
+          "action": {
+            "hvac": -0.009419499130487527,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.6240650415420532,
+          "source_step": 4532,
+          "available_at": 4533
+        },
+        {
+          "local_step": 21,
+          "action": {
+            "hvac": 0.027883524581215256,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 22.999996185302734,
+          "thermal_error_c": 1.6634856692121502e-06,
+          "ev_end_soc": 0.7050812840461731,
+          "source_step": 4533,
+          "available_at": 4534
+        },
+        {
+          "local_step": 22,
+          "action": {
+            "hvac": 0.07954315189845386,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -2.1512115964128498e-06,
+          "ev_end_soc": 0.786097526550293,
+          "source_step": 4534,
+          "available_at": 4535
+        },
+        {
+          "local_step": 23,
+          "action": {
+            "hvac": 0.11342073222339437,
+            "battery": -0.05,
+            "ev": 0.09086583954056883
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -2.1512115964128498e-06,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4535,
+          "available_at": 4536
+        },
+        {
+          "local_step": 24,
+          "action": {
+            "hvac": 0.1628680589376351,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4536,
+          "available_at": 4537
+        },
+        {
+          "local_step": 25,
+          "action": {
+            "hvac": 0.18998855314305949,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4537,
+          "available_at": 4538
+        },
+        {
+          "local_step": 26,
+          "action": {
+            "hvac": 0.207123984803699,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4538,
+          "available_at": 4539
+        },
+        {
+          "local_step": 27,
+          "action": {
+            "hvac": 0.21969463516956247,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4539,
+          "available_at": 4540
+        },
+        {
+          "local_step": 28,
+          "action": {
+            "hvac": 0.260493229812014,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4540,
+          "available_at": 4541
+        },
+        {
+          "local_step": 29,
+          "action": {
+            "hvac": 0.21158106268829205,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4541,
+          "available_at": 4542
+        },
+        {
+          "local_step": 30,
+          "action": {
+            "hvac": 0.1151055399843604,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4542,
+          "available_at": 4543
+        },
+        {
+          "local_step": 31,
+          "action": {
+            "hvac": 0.03921209639583743,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": null,
+          "source_step": 4543,
+          "available_at": 4544
+        }
+      ],
+      "prediction_scope": "one interval at a time; fresh observed state before every stage"
+    },
+    {
+      "status": "PASS",
+      "start": 4512,
+      "seed": 2023,
+      "lost_ack": false,
+      "verified_intervals": 15,
+      "replans": 8,
+      "dispatches": 15,
+      "rows": [
+        {
+          "local_step": 17,
+          "action": {
+            "hvac": -0.20886113611503387,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 22.999996185302734,
+          "thermal_error_c": 1.6634856692121502e-06,
+          "ev_end_soc": 0.3810162842273712,
+          "source_step": 4529,
+          "available_at": 4530
+        },
+        {
+          "local_step": 18,
+          "action": {
+            "hvac": -0.12869928442731648,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.4620325565338135,
+          "source_step": 4530,
+          "available_at": 4531
+        },
+        {
+          "local_step": 19,
+          "action": {
+            "hvac": -0.04489591737422298,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": 6.056317758407204e-07,
+          "ev_end_soc": 0.5430487990379333,
+          "source_step": 4531,
+          "available_at": 4532
+        },
+        {
+          "local_step": 20,
+          "action": {
+            "hvac": -0.009419499130487527,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.6240650415420532,
+          "source_step": 4532,
+          "available_at": 4533
+        },
+        {
+          "local_step": 21,
+          "action": {
+            "hvac": 0.027883524581215256,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 22.999996185302734,
+          "thermal_error_c": 1.6634856692121502e-06,
+          "ev_end_soc": 0.7050812840461731,
+          "source_step": 4533,
+          "available_at": 4534
+        },
+        {
+          "local_step": 22,
+          "action": {
+            "hvac": 0.07954315189845386,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -2.1512115964128498e-06,
+          "ev_end_soc": 0.786097526550293,
+          "source_step": 4534,
+          "available_at": 4535
+        },
+        {
+          "local_step": 23,
+          "action": {
+            "hvac": 0.11342073222339437,
+            "battery": -0.05,
+            "ev": 0.09086583954056883
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -2.1512115964128498e-06,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4535,
+          "available_at": 4536
+        },
+        {
+          "local_step": 24,
+          "action": {
+            "hvac": 0.1628680589376351,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4536,
+          "available_at": 4537
+        },
+        {
+          "local_step": 25,
+          "action": {
+            "hvac": 0.18998855314305949,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4537,
+          "available_at": 4538
+        },
+        {
+          "local_step": 26,
+          "action": {
+            "hvac": 0.207123984803699,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4538,
+          "available_at": 4539
+        },
+        {
+          "local_step": 27,
+          "action": {
+            "hvac": 0.21969463516956247,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4539,
+          "available_at": 4540
+        },
+        {
+          "local_step": 28,
+          "action": {
+            "hvac": 0.260493229812014,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4540,
+          "available_at": 4541
+        },
+        {
+          "local_step": 29,
+          "action": {
+            "hvac": 0.21158106268829205,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4541,
+          "available_at": 4542
+        },
+        {
+          "local_step": 30,
+          "action": {
+            "hvac": 0.1151055399843604,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4542,
+          "available_at": 4543
+        },
+        {
+          "local_step": 31,
+          "action": {
+            "hvac": 0.03921209639583743,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": null,
+          "source_step": 4543,
+          "available_at": 4544
+        }
+      ],
+      "prediction_scope": "one interval at a time; fresh observed state before every stage"
+    },
+    {
+      "status": "PASS",
+      "start": 4680,
+      "seed": 2022,
+      "lost_ack": false,
+      "verified_intervals": 15,
+      "replans": 8,
+      "dispatches": 15,
+      "rows": [
+        {
+          "local_step": 17,
+          "action": {
+            "hvac": -0.10201086309898147,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000003814697266,
+          "thermal_error_c": -1.3017168569717796e-06,
+          "ev_end_soc": 0.3810162842273712,
+          "source_step": 4697,
+          "available_at": 4698
+        },
+        {
+          "local_step": 18,
+          "action": {
+            "hvac": -0.04499789832817422,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.4620325565338135,
+          "source_step": 4698,
+          "available_at": 4699
+        },
+        {
+          "local_step": 19,
+          "action": {
+            "hvac": -0.0028113973920285973,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.5430487990379333,
+          "source_step": 4699,
+          "available_at": 4700
+        },
+        {
+          "local_step": 20,
+          "action": {
+            "hvac": 0.03802993826371678,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.6240650415420532,
+          "source_step": 4700,
+          "available_at": 4701
+        },
+        {
+          "local_step": 21,
+          "action": {
+            "hvac": 0.09109181946301446,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.7050812840461731,
+          "source_step": 4701,
+          "available_at": 4702
+        },
+        {
+          "local_step": 22,
+          "action": {
+            "hvac": 0.12781762654374892,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.786097526550293,
+          "source_step": 4702,
+          "available_at": 4703
+        },
+        {
+          "local_step": 23,
+          "action": {
+            "hvac": 0.16085743967483346,
+            "battery": -0.05,
+            "ev": 0.09086583954056883
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4703,
+          "available_at": 4704
+        },
+        {
+          "local_step": 24,
+          "action": {
+            "hvac": 0.18240519772339525,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4704,
+          "available_at": 4705
+        },
+        {
+          "local_step": 25,
+          "action": {
+            "hvac": 0.20184376744316074,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4705,
+          "available_at": 4706
+        },
+        {
+          "local_step": 26,
+          "action": {
+            "hvac": 0.22201169277034274,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4706,
+          "available_at": 4707
+        },
+        {
+          "local_step": 27,
+          "action": {
+            "hvac": 0.2189097211584799,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 22.999996185302734,
+          "thermal_error_c": 1.6634856692121502e-06,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4707,
+          "available_at": 4708
+        },
+        {
+          "local_step": 28,
+          "action": {
+            "hvac": 0.21973783678882441,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4708,
+          "available_at": 4709
+        },
+        {
+          "local_step": 29,
+          "action": {
+            "hvac": 0.20926005103616208,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4709,
+          "available_at": 4710
+        },
+        {
+          "local_step": 30,
+          "action": {
+            "hvac": 0.18013979610146028,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4710,
+          "available_at": 4711
+        },
+        {
+          "local_step": 31,
+          "action": {
+            "hvac": 0.14400912500838084,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -2.1512115964128498e-06,
+          "ev_end_soc": null,
+          "source_step": 4711,
+          "available_at": 4712
+        }
+      ],
+      "prediction_scope": "one interval at a time; fresh observed state before every stage"
+    },
+    {
+      "status": "PASS",
+      "start": 4680,
+      "seed": 2023,
+      "lost_ack": false,
+      "verified_intervals": 15,
+      "replans": 8,
+      "dispatches": 15,
+      "rows": [
+        {
+          "local_step": 17,
+          "action": {
+            "hvac": -0.10201086309898147,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000003814697266,
+          "thermal_error_c": -1.3017168569717796e-06,
+          "ev_end_soc": 0.3810162842273712,
+          "source_step": 4697,
+          "available_at": 4698
+        },
+        {
+          "local_step": 18,
+          "action": {
+            "hvac": -0.04499789832817422,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.4620325565338135,
+          "source_step": 4698,
+          "available_at": 4699
+        },
+        {
+          "local_step": 19,
+          "action": {
+            "hvac": -0.0028113973920285973,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.5430487990379333,
+          "source_step": 4699,
+          "available_at": 4700
+        },
+        {
+          "local_step": 20,
+          "action": {
+            "hvac": 0.03802993826371678,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.6240650415420532,
+          "source_step": 4700,
+          "available_at": 4701
+        },
+        {
+          "local_step": 21,
+          "action": {
+            "hvac": 0.09109181946301446,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.7050812840461731,
+          "source_step": 4701,
+          "available_at": 4702
+        },
+        {
+          "local_step": 22,
+          "action": {
+            "hvac": 0.12781762654374892,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.786097526550293,
+          "source_step": 4702,
+          "available_at": 4703
+        },
+        {
+          "local_step": 23,
+          "action": {
+            "hvac": 0.16085743967483346,
+            "battery": -0.05,
+            "ev": 0.09086583954056883
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4703,
+          "available_at": 4704
+        },
+        {
+          "local_step": 24,
+          "action": {
+            "hvac": 0.18240519772339525,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4704,
+          "available_at": 4705
+        },
+        {
+          "local_step": 25,
+          "action": {
+            "hvac": 0.20184376744316074,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4705,
+          "available_at": 4706
+        },
+        {
+          "local_step": 26,
+          "action": {
+            "hvac": 0.22201169277034274,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4706,
+          "available_at": 4707
+        },
+        {
+          "local_step": 27,
+          "action": {
+            "hvac": 0.2189097211584799,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 22.999996185302734,
+          "thermal_error_c": 1.6634856692121502e-06,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4707,
+          "available_at": 4708
+        },
+        {
+          "local_step": 28,
+          "action": {
+            "hvac": 0.21973783678882441,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4708,
+          "available_at": 4709
+        },
+        {
+          "local_step": 29,
+          "action": {
+            "hvac": 0.20926005103616208,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4709,
+          "available_at": 4710
+        },
+        {
+          "local_step": 30,
+          "action": {
+            "hvac": 0.18013979610146028,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4710,
+          "available_at": 4711
+        },
+        {
+          "local_step": 31,
+          "action": {
+            "hvac": 0.14400912500838084,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -2.1512115964128498e-06,
+          "ev_end_soc": null,
+          "source_step": 4711,
+          "available_at": 4712
+        }
+      ],
+      "prediction_scope": "one interval at a time; fresh observed state before every stage"
+    },
+    {
+      "status": "PASS",
+      "start": 4848,
+      "seed": 2022,
+      "lost_ack": false,
+      "verified_intervals": 15,
+      "replans": 8,
+      "dispatches": 15,
+      "rows": [
+        {
+          "local_step": 17,
+          "action": {
+            "hvac": -0.15258402929135714,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -2.1512115964128498e-06,
+          "ev_end_soc": 0.3810162842273712,
+          "source_step": 4865,
+          "available_at": 4866
+        },
+        {
+          "local_step": 18,
+          "action": {
+            "hvac": -0.08167190789496508,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.4620325565338135,
+          "source_step": 4866,
+          "available_at": 4867
+        },
+        {
+          "local_step": 19,
+          "action": {
+            "hvac": -0.029286240890112968,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000003814697266,
+          "thermal_error_c": -1.3017168569717796e-06,
+          "ev_end_soc": 0.5430487990379333,
+          "source_step": 4867,
+          "available_at": 4868
+        },
+        {
+          "local_step": 20,
+          "action": {
+            "hvac": -0.00447451204377645,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.6240650415420532,
+          "source_step": 4868,
+          "available_at": 4869
+        },
+        {
+          "local_step": 21,
+          "action": {
+            "hvac": 0.0258440768492606,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.7050812840461731,
+          "source_step": 4869,
+          "available_at": 4870
+        },
+        {
+          "local_step": 22,
+          "action": {
+            "hvac": 0.06976930058724932,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -2.1512115964128498e-06,
+          "ev_end_soc": 0.786097526550293,
+          "source_step": 4870,
+          "available_at": 4871
+        },
+        {
+          "local_step": 23,
+          "action": {
+            "hvac": 0.09896623099338506,
+            "battery": -0.05,
+            "ev": 0.09086583954056883
+          },
+          "verified": "verified",
+          "observed_temperature_c": 22.999996185302734,
+          "thermal_error_c": 1.0875499967255564e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4871,
+          "available_at": 4872
+        },
+        {
+          "local_step": 24,
+          "action": {
+            "hvac": 0.13411893611136608,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": 6.056317758407204e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4872,
+          "available_at": 4873
+        },
+        {
+          "local_step": 25,
+          "action": {
+            "hvac": 0.1545502311170436,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4873,
+          "available_at": 4874
+        },
+        {
+          "local_step": 26,
+          "action": {
+            "hvac": 0.16593322135255842,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4874,
+          "available_at": 4875
+        },
+        {
+          "local_step": 27,
+          "action": {
+            "hvac": 0.18315793585825763,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4875,
+          "available_at": 4876
+        },
+        {
+          "local_step": 28,
+          "action": {
+            "hvac": 0.18755306350946635,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4876,
+          "available_at": 4877
+        },
+        {
+          "local_step": 29,
+          "action": {
+            "hvac": 0.1703521686128452,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4877,
+          "available_at": 4878
+        },
+        {
+          "local_step": 30,
+          "action": {
+            "hvac": 0.14711513345440783,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4878,
+          "available_at": 4879
+        },
+        {
+          "local_step": 31,
+          "action": {
+            "hvac": 0.09655676419642094,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": null,
+          "source_step": 4879,
+          "available_at": 4880
+        }
+      ],
+      "prediction_scope": "one interval at a time; fresh observed state before every stage"
+    },
+    {
+      "status": "PASS",
+      "start": 4848,
+      "seed": 2023,
+      "lost_ack": false,
+      "verified_intervals": 15,
+      "replans": 8,
+      "dispatches": 15,
+      "rows": [
+        {
+          "local_step": 17,
+          "action": {
+            "hvac": -0.15258402929135714,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -2.1512115964128498e-06,
+          "ev_end_soc": 0.3810162842273712,
+          "source_step": 4865,
+          "available_at": 4866
+        },
+        {
+          "local_step": 18,
+          "action": {
+            "hvac": -0.08167190789496508,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.4620325565338135,
+          "source_step": 4866,
+          "available_at": 4867
+        },
+        {
+          "local_step": 19,
+          "action": {
+            "hvac": -0.029286240890112968,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000003814697266,
+          "thermal_error_c": -1.3017168569717796e-06,
+          "ev_end_soc": 0.5430487990379333,
+          "source_step": 4867,
+          "available_at": 4868
+        },
+        {
+          "local_step": 20,
+          "action": {
+            "hvac": -0.00447451204377645,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.6240650415420532,
+          "source_step": 4868,
+          "available_at": 4869
+        },
+        {
+          "local_step": 21,
+          "action": {
+            "hvac": 0.0258440768492606,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.7050812840461731,
+          "source_step": 4869,
+          "available_at": 4870
+        },
+        {
+          "local_step": 22,
+          "action": {
+            "hvac": 0.06976930058724932,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -2.1512115964128498e-06,
+          "ev_end_soc": 0.786097526550293,
+          "source_step": 4870,
+          "available_at": 4871
+        },
+        {
+          "local_step": 23,
+          "action": {
+            "hvac": 0.09896623099338506,
+            "battery": -0.05,
+            "ev": 0.09086583954056883
+          },
+          "verified": "verified",
+          "observed_temperature_c": 22.999996185302734,
+          "thermal_error_c": 1.0875499967255564e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4871,
+          "available_at": 4872
+        },
+        {
+          "local_step": 24,
+          "action": {
+            "hvac": 0.13411893611136608,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": 6.056317758407204e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4872,
+          "available_at": 4873
+        },
+        {
+          "local_step": 25,
+          "action": {
+            "hvac": 0.1545502311170436,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4873,
+          "available_at": 4874
+        },
+        {
+          "local_step": 26,
+          "action": {
+            "hvac": 0.16593322135255842,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4874,
+          "available_at": 4875
+        },
+        {
+          "local_step": 27,
+          "action": {
+            "hvac": 0.18315793585825763,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4875,
+          "available_at": 4876
+        },
+        {
+          "local_step": 28,
+          "action": {
+            "hvac": 0.18755306350946635,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4876,
+          "available_at": 4877
+        },
+        {
+          "local_step": 29,
+          "action": {
+            "hvac": 0.1703521686128452,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4877,
+          "available_at": 4878
+        },
+        {
+          "local_step": 30,
+          "action": {
+            "hvac": 0.14711513345440783,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4878,
+          "available_at": 4879
+        },
+        {
+          "local_step": 31,
+          "action": {
+            "hvac": 0.09655676419642094,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": null,
+          "source_step": 4879,
+          "available_at": 4880
+        }
+      ],
+      "prediction_scope": "one interval at a time; fresh observed state before every stage"
+    },
+    {
+      "status": "PASS",
+      "start": 4344,
+      "seed": 2022,
+      "lost_ack": true,
+      "verified_intervals": 15,
+      "replans": 8,
+      "dispatches": 15,
+      "rows": [
+        {
+          "local_step": 17,
+          "action": {
+            "hvac": -0.14519525216534232,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.3810162842273712,
+          "source_step": 4361,
+          "available_at": 4362
+        },
+        {
+          "local_step": 18,
+          "action": {
+            "hvac": -0.0827708117741695,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.4620325565338135,
+          "source_step": 4362,
+          "available_at": 4363
+        },
+        {
+          "local_step": 19,
+          "action": {
+            "hvac": -0.020779176220058333,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000003814697266,
+          "thermal_error_c": 2.5301381256781497e-07,
+          "ev_end_soc": 0.5430487990379333,
+          "source_step": 4363,
+          "available_at": 4364
+        },
+        {
+          "local_step": 20,
+          "action": {
+            "hvac": 0.013699502729383941,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.6240650415420532,
+          "source_step": 4364,
+          "available_at": 4365
+        },
+        {
+          "local_step": 21,
+          "action": {
+            "hvac": 0.05825421200212669,
+            "battery": -0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000003814697266,
+          "thermal_error_c": -2.8564475229586606e-06,
+          "ev_end_soc": 0.7050812840461731,
+          "source_step": 4365,
+          "available_at": 4366
+        },
+        {
+          "local_step": 22,
+          "action": {
+            "hvac": 0.09728832964519092,
+            "battery": 0.05,
+            "ev": 0.5
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.786097526550293,
+          "source_step": 4366,
+          "available_at": 4367
+        },
+        {
+          "local_step": 23,
+          "action": {
+            "hvac": 0.1298176956069348,
+            "battery": -0.05,
+            "ev": 0.09086583954056883
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4367,
+          "available_at": 4368
+        },
+        {
+          "local_step": 24,
+          "action": {
+            "hvac": 0.1521239090829251,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4368,
+          "available_at": 4369
+        },
+        {
+          "local_step": 25,
+          "action": {
+            "hvac": 0.16476334077921137,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4369,
+          "available_at": 4370
+        },
+        {
+          "local_step": 26,
+          "action": {
+            "hvac": 0.18434738519367122,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4370,
+          "available_at": 4371
+        },
+        {
+          "local_step": 27,
+          "action": {
+            "hvac": 0.1907053170821027,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4371,
+          "available_at": 4372
+        },
+        {
+          "local_step": 28,
+          "action": {
+            "hvac": 0.1934765960889319,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": -5.964809304259688e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4372,
+          "available_at": 4373
+        },
+        {
+          "local_step": 29,
+          "action": {
+            "hvac": 0.18557356161421248,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -2.503829563238469e-06,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4373,
+          "available_at": 4374
+        },
+        {
+          "local_step": 30,
+          "action": {
+            "hvac": 0.1742212576022856,
+            "battery": 0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.0,
+          "thermal_error_c": 9.582497426663394e-07,
+          "ev_end_soc": 0.8002045750617981,
+          "source_step": 4374,
+          "available_at": 4375
+        },
+        {
+          "local_step": 31,
+          "action": {
+            "hvac": 0.12071199110821319,
+            "battery": -0.05,
+            "ev": 0.0
+          },
+          "verified": "verified",
+          "observed_temperature_c": 23.000001907348633,
+          "thermal_error_c": -9.490988901461606e-07,
+          "ev_end_soc": null,
+          "source_step": 4375,
+          "available_at": 4376
+        }
+      ],
+      "prediction_scope": "one interval at a time; fresh observed state before every stage"
+    },
+    {
+      "status": "contained_revocation",
+      "start": 4344,
+      "seed": 2022,
+      "dispatches": 0
+    }
+  ],
+  "limitations": [
+    "No open-loop thermal guarantee",
+    "No calibrated online diagnosis claim",
+    "Restart reopens dispatch records; simulator state remains in the trusted test actor"
+  ]
+}

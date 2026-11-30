@@ -1,5 +1,10 @@
 # Phase 5 and 6 development progress
 
+2026-11-28 follow-up: [contract repair audit](phase5_6_7_issue_audit.md)
+records calibration-label validation and a persisted inter-step timing fence.
+The [remaining-task register](../../agent/REMAINING_TASKS.md) lists outstanding
+general calibration and integration gates separately from fixture completion.
+
 The diagnostic disposition adapter preserves the underlying joint belief.
 It aggregates regimes with the same cause set and treats unmodeled mass
 as a separate assignment. Missing, unsupported and inconsistent evidence

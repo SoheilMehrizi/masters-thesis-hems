@@ -10,13 +10,15 @@ Checked items have saved verification evidence. Unchecked items are pending or n
 
 P1.1–P1.3 are complete according to [saved setup validation](../../reports/setup/setup_validation.md) and [implementation notes](../../reports/setup/implementation_notes.md). These checks were not rerun when this backlog was created. The P1 simulator milestone is complete for the validated scenarios and documented scope.
 
-**P0 design is complete**, confirmed by the researcher on 2026-11-16. **Next task: P7.9 — collect and independently calibrate the D1/D2/D5 Jev gates.** Numeric experiment manifests and implementation validation gates remain mandatory.
+**P0 design is complete**, confirmed by the researcher on 2026-11-16. **Current priority: finish the broader P5/P6 acceptance gates before P8.** See the [sequential register](PHASE_5_6_COMPLETION_SEQUENCE.md). Numeric experiment manifests and implementation validation gates remain mandatory.
 
 P0.1 is complete following researcher confirmation of the [versioned research specification](../research/RESEARCH_SPECIFICATION.md). Confirmed: causal diagnosis/corrective intervention is central; Jev is optional; the first study uses one home with HVAC, EV charging, PV, stationary battery and fixed loads. LLMs interpret, diagnose using an explicit Dynamic SCM, and select interventions; a constrained optimizer computes schedules with independent validation. Use a frozen Reference Twin and versioned Operational Twin. Default to electricity-cost minimization unless explicitly confirmed resident priorities override it. Validated HVAC/EV rescheduling is automatic within unchanged requirements. The selected title, natural-language input, occupied-home 22.5–23.5°C example band, EV clarification and infeasibility negotiation are recorded. The companion P0.2–P0.5 designs are also complete; exact numerical settings and executable components remain subject to their recorded validation gates.
 
 The [interactive literature library](../site/literature/index.html) now contains analyses of all 29 unique local articles, including six Jev decision-model studies and their [roles in our research and baseline recommendations](../site/literature/research-map.html). This literature deliverable supports P0; it does not finalize specification choices or mark P0 tasks complete.
 
-**Next task: P7.9 — collect and independently calibrate the D1/D2/D5 Jev gates.**
+Current work: P5/P6 online diagnostic and probe integration, then meaningful whole-home ablations, before P8.
+
+P7.9 remains the first unchecked original backlog item. Earlier P5/P6 checkmarks retain their development scope and do not close the broader integration gates in the sequential register.
 
 P1.4 completed on 2026-11-21: original annual sizing reproduced with 22/22 exact comparisons and 9/9 seasonal/reset rating checks. See [sizing validation](../../reports/setup/annual_sizing_validation.md). P1.5 completed on 2026-11-21: 11/11 checks passed, covering all annual input rows and nine simulator policy/window runs. See [EV/tariff validation](../../reports/setup/ev_tariff_validation.md). Dataset-label boundaries are verified; civil-clock mapping and full-year closed-loop feasibility are not claimed.
 

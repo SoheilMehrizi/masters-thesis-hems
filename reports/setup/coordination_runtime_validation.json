@@ -4,7 +4,7 @@
   "matched_runs": [
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-e026333d10a8465d9c345aed529bb61c",
+      "episode_id": "ev-coordination-a2fda74dbfd44a24b5f77473ab279f9f",
       "topology": "centralized",
       "condition": "none",
       "observed_recovery": null,
@@ -21,10 +21,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "1f005a524901df743200b0ab4f4a7db4353ea187568267613662a78f56eca3cb",
+      "evidence_id": "b3b0fc614072f0d8d266d698b1e4afff6ae11665ae181ee66c9e2b1a483181f6",
       "predictions": [
         {
-          "episode_id": "ev-coordination-e026333d10a8465d9c345aed529bb61c",
+          "episode_id": "ev-coordination-a2fda74dbfd44a24b5f77473ab279f9f",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -508,7 +508,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-e026333d10a8465d9c345aed529bb61c",
+          "episode_id": "ev-coordination-a2fda74dbfd44a24b5f77473ab279f9f",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -1260,7 +1260,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "7ee979bc3dc61107e60b329788c56c369023191b731e952d4080dd1e53ec2f9d",
+            "request_id": "64ea718370ec75f6b6886dd7a43f8fa0151e153249ca2d2036b1f001f52fdf39",
             "choice": "replan",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -1271,14 +1271,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "1f005a524901df743200b0ab4f4a7db4353ea187568267613662a78f56eca3cb"
+              "b3b0fc614072f0d8d266d698b1e4afff6ae11665ae181ee66c9e2b1a483181f6"
             ]
           },
           {
             "point": "D5",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "bc12b8eeae7f1430e78c25aafb62c4a588927b4f2853e76a39a983a5d1ca2438",
+            "request_id": "6c4e21cbf3d7240af265faef911ccdc755692488445e59ee709793571dedfa7d",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -1288,7 +1288,7 @@
               "hold"
             ],
             "evidence_ids": [
-              "1f005a524901df743200b0ab4f4a7db4353ea187568267613662a78f56eca3cb"
+              "b3b0fc614072f0d8d266d698b1e4afff6ae11665ae181ee66c9e2b1a483181f6"
             ]
           }
         ]
@@ -1304,7 +1304,7 @@
         "diagnostic_calls": 0,
         "twin_calls": 2,
         "solver_calls": 1,
-        "solver_seconds": 0.0,
+        "solver_seconds": 0.01600000006146729,
         "provider_cost": null,
         "delivery_retries": 0,
         "training_seconds": null
@@ -1317,8 +1317,8 @@
             [
               "nominal",
               {
-                "episode_id": "ev-coordination-e026333d10a8465d9c345aed529bb61c",
-                "snapshot_sha256": "1f005a524901df743200b0ab4f4a7db4353ea187568267613662a78f56eca3cb",
+                "episode_id": "ev-coordination-a2fda74dbfd44a24b5f77473ab279f9f",
+                "snapshot_sha256": "b3b0fc614072f0d8d266d698b1e4afff6ae11665ae181ee66c9e2b1a483181f6",
                 "plan_sha256": "cd26772bac672b14f6356e8dbf77863a18133df69d9f0ab5124926d169fd6e5a",
                 "forecast_sha256": null,
                 "reference": [
@@ -2300,12 +2300,12 @@
           ]
         }
       ],
-      "solver_seconds": 0.0,
+      "solver_seconds": 0.01600000006146729,
       "solver_status": "optimal",
       "validated_dispatch": {
         "cutoff": 17,
         "schema": "normalized-citylearn-commands-v1",
-        "evidence_id": "1f005a524901df743200b0ab4f4a7db4353ea187568267613662a78f56eca3cb",
+        "evidence_id": "b3b0fc614072f0d8d266d698b1e4afff6ae11665ae181ee66c9e2b1a483181f6",
         "commands": [
           [
             "cooling_or_heating_device",
@@ -2329,8 +2329,8 @@
         "observed_minus_optimizer_kwh": 0.0068492889404296875,
         "twin_residuals": [
           {
-            "prediction_id": "e6e3d357a2268415b6f6bdd62629a74bcd4e5887e539652e0f187439bbb50d9b",
-            "episode_id": "ev-coordination-e026333d10a8465d9c345aed529bb61c",
+            "prediction_id": "a5bb074c4fb0352bc5bc1fd76ff42de186bbdc743be282fcd3b6d681a6dd7443",
+            "episode_id": "ev-coordination-a2fda74dbfd44a24b5f77473ab279f9f",
             "quantity": "indoor_temperature_c",
             "unit": "\u00b0C",
             "target_step": 17,
@@ -2340,8 +2340,8 @@
             "observed_minus_predicted": null
           },
           {
-            "prediction_id": "c528aa0027ac3cff9f1c9e5f3688b14ceef52d28db186dfd9ffcaac41b6a1b12",
-            "episode_id": "ev-coordination-e026333d10a8465d9c345aed529bb61c",
+            "prediction_id": "062b140469a579c793646f8a098ed4e161f17dc7712122871de460673b3b9051",
+            "episode_id": "ev-coordination-a2fda74dbfd44a24b5f77473ab279f9f",
             "quantity": "indoor_temperature_c",
             "unit": "\u00b0C",
             "target_step": 17,
@@ -2367,7 +2367,7 @@
     },
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-d8ccb95dfbda43ffac6a0a46010bdf5c",
+      "episode_id": "ev-coordination-5f397ae5f08a440bb712bb8cd22d2dd3",
       "topology": "hierarchical",
       "condition": "none",
       "observed_recovery": null,
@@ -2384,10 +2384,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "66455dc4b5f224fea065a1cfde37b37b149427c498a02d9f34fcaf6ac2b47286",
+      "evidence_id": "15046dc30eb35effa70f35c8f17fd463855533b6f9f2c14737ba07629c3b1881",
       "predictions": [
         {
-          "episode_id": "ev-coordination-d8ccb95dfbda43ffac6a0a46010bdf5c",
+          "episode_id": "ev-coordination-5f397ae5f08a440bb712bb8cd22d2dd3",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -2871,7 +2871,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-d8ccb95dfbda43ffac6a0a46010bdf5c",
+          "episode_id": "ev-coordination-5f397ae5f08a440bb712bb8cd22d2dd3",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -3623,7 +3623,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "b04931da1b45f0badc7bfe4b50f2a4b1433c9f297da96161e114d7b2d576c551",
+            "request_id": "7a13cc4930c7a6bb2aa6a1debe0f415611b07c16926edf9de7cca25329313a3a",
             "choice": "replan",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -3634,14 +3634,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "66455dc4b5f224fea065a1cfde37b37b149427c498a02d9f34fcaf6ac2b47286"
+              "15046dc30eb35effa70f35c8f17fd463855533b6f9f2c14737ba07629c3b1881"
             ]
           },
           {
             "point": "D5",
             "role": "intervention",
             "status": "chosen",
-            "request_id": "a5f5e56e75bcb041b9e34dd5daf46877e59be2ed66582006185746e3182647b6",
+            "request_id": "a1bb7691ae677650ab0e38224f505eac7716124dfb0ee1cb40656b0cc40e5985",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -3651,7 +3651,7 @@
               "hold"
             ],
             "evidence_ids": [
-              "66455dc4b5f224fea065a1cfde37b37b149427c498a02d9f34fcaf6ac2b47286"
+              "15046dc30eb35effa70f35c8f17fd463855533b6f9f2c14737ba07629c3b1881"
             ]
           }
         ]
@@ -3667,7 +3667,7 @@
         "diagnostic_calls": 0,
         "twin_calls": 2,
         "solver_calls": 1,
-        "solver_seconds": 0.0,
+        "solver_seconds": 0.01600000006146729,
         "provider_cost": null,
         "delivery_retries": 0,
         "training_seconds": null
@@ -3680,8 +3680,8 @@
             [
               "nominal",
               {
-                "episode_id": "ev-coordination-d8ccb95dfbda43ffac6a0a46010bdf5c",
-                "snapshot_sha256": "66455dc4b5f224fea065a1cfde37b37b149427c498a02d9f34fcaf6ac2b47286",
+                "episode_id": "ev-coordination-5f397ae5f08a440bb712bb8cd22d2dd3",
+                "snapshot_sha256": "15046dc30eb35effa70f35c8f17fd463855533b6f9f2c14737ba07629c3b1881",
                 "plan_sha256": "cd26772bac672b14f6356e8dbf77863a18133df69d9f0ab5124926d169fd6e5a",
                 "forecast_sha256": null,
                 "reference": [
@@ -4663,12 +4663,12 @@
           ]
         }
       ],
-      "solver_seconds": 0.0,
+      "solver_seconds": 0.01600000006146729,
       "solver_status": "optimal",
       "validated_dispatch": {
         "cutoff": 17,
         "schema": "normalized-citylearn-commands-v1",
-        "evidence_id": "66455dc4b5f224fea065a1cfde37b37b149427c498a02d9f34fcaf6ac2b47286",
+        "evidence_id": "15046dc30eb35effa70f35c8f17fd463855533b6f9f2c14737ba07629c3b1881",
         "commands": [
           [
             "cooling_or_heating_device",
@@ -4692,8 +4692,8 @@
         "observed_minus_optimizer_kwh": 0.0068492889404296875,
         "twin_residuals": [
           {
-            "prediction_id": "c4d67f38e0cfca4d56bb54cc43e625d2db8f8f0c883730eb2e414320bc3cee23",
-            "episode_id": "ev-coordination-d8ccb95dfbda43ffac6a0a46010bdf5c",
+            "prediction_id": "8cf3d6d690b9db6e629ae606ce3312899198e170c66592f9dc770446b20e416f",
+            "episode_id": "ev-coordination-5f397ae5f08a440bb712bb8cd22d2dd3",
             "quantity": "indoor_temperature_c",
             "unit": "\u00b0C",
             "target_step": 17,
@@ -4703,8 +4703,8 @@
             "observed_minus_predicted": null
           },
           {
-            "prediction_id": "5d3df492099a7788ed849f469ce3481f8c7326475b5560714e00a9026bccb1f8",
-            "episode_id": "ev-coordination-d8ccb95dfbda43ffac6a0a46010bdf5c",
+            "prediction_id": "069cd312eaa31f607cf46a487807275971d93fe525c26d93dd01609561a0fa0d",
+            "episode_id": "ev-coordination-5f397ae5f08a440bb712bb8cd22d2dd3",
             "quantity": "indoor_temperature_c",
             "unit": "\u00b0C",
             "target_step": 17,
@@ -4730,7 +4730,7 @@
     },
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-621fd130ad1741a98c37cd6a8a39ed92",
+      "episode_id": "ev-coordination-5445da15e2b24d7fa694675d13f3b5de",
       "topology": "decentralized",
       "condition": "none",
       "observed_recovery": null,
@@ -4747,10 +4747,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "a1171ff7f5c9fe7a32c98a5e29f642254d31b141025f0d13ec685edba065b799",
+      "evidence_id": "724afe6d31ead3a0c12e75887e7e0de344ff2a092d8d8c1e1a86a882c65fced8",
       "predictions": [
         {
-          "episode_id": "ev-coordination-621fd130ad1741a98c37cd6a8a39ed92",
+          "episode_id": "ev-coordination-5445da15e2b24d7fa694675d13f3b5de",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -5234,7 +5234,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-621fd130ad1741a98c37cd6a8a39ed92",
+          "episode_id": "ev-coordination-5445da15e2b24d7fa694675d13f3b5de",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -5986,7 +5986,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "d20636ab5b02326939d13137583625481502ddbd46d99281685a846eecea3bb2",
+            "request_id": "577342a63ed9c0d532078fb12f652612afa0568d8fb210dec9285dd604d12770",
             "choice": "replan",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -5997,14 +5997,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "a1171ff7f5c9fe7a32c98a5e29f642254d31b141025f0d13ec685edba065b799"
+              "724afe6d31ead3a0c12e75887e7e0de344ff2a092d8d8c1e1a86a882c65fced8"
             ]
           },
           {
             "point": "D5",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "84113a2a414491c6c85aa4f05faeb07166fc566344daab7bf81f4c3c9dab2eb5",
+            "request_id": "5dd57cae1ca2f8d2723c96beebce458308f8d142846268e50bd14ae12c269852",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -6014,14 +6014,14 @@
               "hold"
             ],
             "evidence_ids": [
-              "a1171ff7f5c9fe7a32c98a5e29f642254d31b141025f0d13ec685edba065b799"
+              "724afe6d31ead3a0c12e75887e7e0de344ff2a092d8d8c1e1a86a882c65fced8"
             ]
           },
           {
             "point": "D5",
             "role": "intervention",
             "status": "chosen",
-            "request_id": "84113a2a414491c6c85aa4f05faeb07166fc566344daab7bf81f4c3c9dab2eb5",
+            "request_id": "5dd57cae1ca2f8d2723c96beebce458308f8d142846268e50bd14ae12c269852",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -6031,7 +6031,7 @@
               "hold"
             ],
             "evidence_ids": [
-              "a1171ff7f5c9fe7a32c98a5e29f642254d31b141025f0d13ec685edba065b799"
+              "724afe6d31ead3a0c12e75887e7e0de344ff2a092d8d8c1e1a86a882c65fced8"
             ]
           }
         ]
@@ -6060,8 +6060,8 @@
             [
               "nominal",
               {
-                "episode_id": "ev-coordination-621fd130ad1741a98c37cd6a8a39ed92",
-                "snapshot_sha256": "a1171ff7f5c9fe7a32c98a5e29f642254d31b141025f0d13ec685edba065b799",
+                "episode_id": "ev-coordination-5445da15e2b24d7fa694675d13f3b5de",
+                "snapshot_sha256": "724afe6d31ead3a0c12e75887e7e0de344ff2a092d8d8c1e1a86a882c65fced8",
                 "plan_sha256": "cd26772bac672b14f6356e8dbf77863a18133df69d9f0ab5124926d169fd6e5a",
                 "forecast_sha256": null,
                 "reference": [
@@ -7048,7 +7048,7 @@
       "validated_dispatch": {
         "cutoff": 17,
         "schema": "normalized-citylearn-commands-v1",
-        "evidence_id": "a1171ff7f5c9fe7a32c98a5e29f642254d31b141025f0d13ec685edba065b799",
+        "evidence_id": "724afe6d31ead3a0c12e75887e7e0de344ff2a092d8d8c1e1a86a882c65fced8",
         "commands": [
           [
             "cooling_or_heating_device",
@@ -7072,8 +7072,8 @@
         "observed_minus_optimizer_kwh": 0.0068492889404296875,
         "twin_residuals": [
           {
-            "prediction_id": "caacebd4a39b202f7e07859e74fe024c2d0cd203656266c930a461947cdbb22b",
-            "episode_id": "ev-coordination-621fd130ad1741a98c37cd6a8a39ed92",
+            "prediction_id": "4cf0633151d8694a01084f0cdac069f86d93ffcf566c542b60040793bd52ced8",
+            "episode_id": "ev-coordination-5445da15e2b24d7fa694675d13f3b5de",
             "quantity": "indoor_temperature_c",
             "unit": "\u00b0C",
             "target_step": 17,
@@ -7083,8 +7083,8 @@
             "observed_minus_predicted": null
           },
           {
-            "prediction_id": "49cfbbabaac537b1d8ca4dc7adc1005149e0867c31ea121736776b9d68cf1c1a",
-            "episode_id": "ev-coordination-621fd130ad1741a98c37cd6a8a39ed92",
+            "prediction_id": "fbf49b027913eedc6cf813d891d29353fb62a75faff95ae7cd199225a21a5f3f",
+            "episode_id": "ev-coordination-5445da15e2b24d7fa694675d13f3b5de",
             "quantity": "indoor_temperature_c",
             "unit": "\u00b0C",
             "target_step": 17,
@@ -7112,7 +7112,7 @@
   "failure_cases": [
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-ab01409a2fd740b99bbde2ddb4dad9b0",
+      "episode_id": "ev-coordination-ed201598bd6148d196b4200ce80c0268",
       "topology": "decentralized",
       "condition": "timeout",
       "observed_recovery": null,
@@ -7129,10 +7129,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "b9601bdae598a3dd83e1b2530890dbf9b503bc002f158536f5080382f758d796",
+      "evidence_id": "43ee0435a31642438c4ea2cf77bc399f34c781ab069674a7235d35508c76e8dd",
       "predictions": [
         {
-          "episode_id": "ev-coordination-ab01409a2fd740b99bbde2ddb4dad9b0",
+          "episode_id": "ev-coordination-ed201598bd6148d196b4200ce80c0268",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -7616,7 +7616,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-ab01409a2fd740b99bbde2ddb4dad9b0",
+          "episode_id": "ev-coordination-ed201598bd6148d196b4200ce80c0268",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -8356,7 +8356,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "98e014a3c52ea4ed39ade12899c2c64e9a243bb87fb96fb1ec5675a4ed9e4c82",
+            "request_id": "0c1ededa1561140bc02644cd53902d53a3c4dee5ae85bd930ef707e735049a8f",
             "choice": "replan",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -8367,14 +8367,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "b9601bdae598a3dd83e1b2530890dbf9b503bc002f158536f5080382f758d796"
+              "43ee0435a31642438c4ea2cf77bc399f34c781ab069674a7235d35508c76e8dd"
             ]
           },
           {
             "point": "D5",
             "role": "coordinator",
             "status": "provider_unavailable",
-            "request_id": "29fc4977689dfe4309281311fa1b8cc529a217276b9c7d5f1470821fdda8dbd4",
+            "request_id": "fa3ae88d6e0874cccb442b3b92f2e9b1522210f99e2c2698749c4fda80fecf6e",
             "choice": null,
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -8384,7 +8384,7 @@
               "hold"
             ],
             "evidence_ids": [
-              "b9601bdae598a3dd83e1b2530890dbf9b503bc002f158536f5080382f758d796"
+              "43ee0435a31642438c4ea2cf77bc399f34c781ab069674a7235d35508c76e8dd"
             ]
           }
         ]
@@ -8410,7 +8410,7 @@
     },
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-ba27fa7d44b743afa429edcd6bd3d6bf",
+      "episode_id": "ev-coordination-3dd352a96237465b916b63f697c0db93",
       "topology": "decentralized",
       "condition": "malformed",
       "observed_recovery": null,
@@ -8427,10 +8427,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "45fd68b72655c769dcf718968a317a136fd312e8eee941572a83e44e81253d2c",
+      "evidence_id": "d9770451cac9f27adb81ce4bfee042cdf1fd1df203330c615970caee144733f5",
       "predictions": [
         {
-          "episode_id": "ev-coordination-ba27fa7d44b743afa429edcd6bd3d6bf",
+          "episode_id": "ev-coordination-3dd352a96237465b916b63f697c0db93",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -8914,7 +8914,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-ba27fa7d44b743afa429edcd6bd3d6bf",
+          "episode_id": "ev-coordination-3dd352a96237465b916b63f697c0db93",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -9654,7 +9654,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "77e296fa6ff1ec0bb4f2af67fae737b4dbd41126ff6893813d1a5b2c1898945e",
+            "request_id": "63b2fca38def867a9f288af3b5e840834ddea9f998828faf14898fd20c236590",
             "choice": "replan",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -9665,14 +9665,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "45fd68b72655c769dcf718968a317a136fd312e8eee941572a83e44e81253d2c"
+              "d9770451cac9f27adb81ce4bfee042cdf1fd1df203330c615970caee144733f5"
             ]
           },
           {
             "point": "D5",
             "role": "coordinator",
             "status": "invalid_output",
-            "request_id": "58cc758fe12144f75569dba0795fab12092c4396ab607649cd55d8264282a7ac",
+            "request_id": "0f5af3ab9f9308d518f92f13ace647fe32f836b0eee0b88be6ef8464c50130e2",
             "choice": null,
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -9682,7 +9682,7 @@
               "hold"
             ],
             "evidence_ids": [
-              "45fd68b72655c769dcf718968a317a136fd312e8eee941572a83e44e81253d2c"
+              "d9770451cac9f27adb81ce4bfee042cdf1fd1df203330c615970caee144733f5"
             ]
           }
         ]
@@ -9708,7 +9708,7 @@
     },
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-66f8c8c56aa84d9ca615577b7b18b6ae",
+      "episode_id": "ev-coordination-8a60e85fb2b74ce4ab418a9cf4104b16",
       "topology": "decentralized",
       "condition": "disagree",
       "observed_recovery": null,
@@ -9725,10 +9725,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "ff45d710cc6fe69d1ab13bf0e2241e3479f6ba2ef2178704691783d8b9dd65d4",
+      "evidence_id": "c8f2d5b5a376df208c8a8d7a46fad1c231cbcc2c8322b04122c1e40796307ed5",
       "predictions": [
         {
-          "episode_id": "ev-coordination-66f8c8c56aa84d9ca615577b7b18b6ae",
+          "episode_id": "ev-coordination-8a60e85fb2b74ce4ab418a9cf4104b16",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -10212,7 +10212,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-66f8c8c56aa84d9ca615577b7b18b6ae",
+          "episode_id": "ev-coordination-8a60e85fb2b74ce4ab418a9cf4104b16",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -10952,7 +10952,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "fa6d669a5ac2a6a952ac1178696f3faf8ef0ce4018ea9b21e9a0d38221df94e4",
+            "request_id": "6cb0776bc038b02a5844b5904c2e612e1e0c616de07633ed0447bef502c2c5ed",
             "choice": "replan",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -10963,14 +10963,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "ff45d710cc6fe69d1ab13bf0e2241e3479f6ba2ef2178704691783d8b9dd65d4"
+              "c8f2d5b5a376df208c8a8d7a46fad1c231cbcc2c8322b04122c1e40796307ed5"
             ]
           },
           {
             "point": "D5",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "2c6e40a7e1c35a72a8353379e7e6baaa90ff6019a569e0eafa40ddaf0dce978f",
+            "request_id": "2dacff0ab1be812bfab06e01bc30f418db91f8b6fad4531cc53ab99b86d7cddb",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -10980,14 +10980,14 @@
               "hold"
             ],
             "evidence_ids": [
-              "ff45d710cc6fe69d1ab13bf0e2241e3479f6ba2ef2178704691783d8b9dd65d4"
+              "c8f2d5b5a376df208c8a8d7a46fad1c231cbcc2c8322b04122c1e40796307ed5"
             ]
           },
           {
             "point": "D5",
             "role": "intervention",
             "status": "chosen",
-            "request_id": "2c6e40a7e1c35a72a8353379e7e6baaa90ff6019a569e0eafa40ddaf0dce978f",
+            "request_id": "2dacff0ab1be812bfab06e01bc30f418db91f8b6fad4531cc53ab99b86d7cddb",
             "choice": "hold",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -10997,7 +10997,7 @@
               "hold"
             ],
             "evidence_ids": [
-              "ff45d710cc6fe69d1ab13bf0e2241e3479f6ba2ef2178704691783d8b9dd65d4"
+              "c8f2d5b5a376df208c8a8d7a46fad1c231cbcc2c8322b04122c1e40796307ed5"
             ]
           }
         ]
@@ -11023,7 +11023,7 @@
     },
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-9821f6120536485ab06ea4ec7726d388",
+      "episode_id": "ev-coordination-22646286d41046b2b9633b011e6ecde3",
       "topology": "decentralized",
       "condition": "revoked",
       "observed_recovery": null,
@@ -11040,10 +11040,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "922f18a120afedd3006a8a344a236f32bcce288cbbbeb0dedb82b718a773895e",
+      "evidence_id": "56868b09aad9cdb4d5893f464a29e7ac5fc29f1f637f6ca0a96722bbe845d7e9",
       "predictions": [
         {
-          "episode_id": "ev-coordination-9821f6120536485ab06ea4ec7726d388",
+          "episode_id": "ev-coordination-22646286d41046b2b9633b011e6ecde3",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -11527,7 +11527,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-9821f6120536485ab06ea4ec7726d388",
+          "episode_id": "ev-coordination-22646286d41046b2b9633b011e6ecde3",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -12267,9 +12267,9 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "1d83fcd45f8f21ac891612e4b78df76251475a45cabb79792ffa7fb2997df2f9",
+            "request_id": "fedc8a985d74f2e8d7067e1f2e50b54b2bcc16e3efdf6c19f58612305efc8a5e",
             "choice": "replan",
-            "elapsed_seconds": 0.015000000013969839,
+            "elapsed_seconds": 0.0,
             "input_tokens": null,
             "output_tokens": null,
             "eligible_choices": [
@@ -12278,14 +12278,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "922f18a120afedd3006a8a344a236f32bcce288cbbbeb0dedb82b718a773895e"
+              "56868b09aad9cdb4d5893f464a29e7ac5fc29f1f637f6ca0a96722bbe845d7e9"
             ]
           },
           {
             "point": "D5",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "29a0d284d518fe2aa527180a44a3bf67ea1a8849f86d501bfb92f74787a11f12",
+            "request_id": "f0bcacb183537b2e01a4ce66d77315b16747f59d80efb1982ba35baba0c709ed",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -12295,14 +12295,14 @@
               "hold"
             ],
             "evidence_ids": [
-              "922f18a120afedd3006a8a344a236f32bcce288cbbbeb0dedb82b718a773895e"
+              "56868b09aad9cdb4d5893f464a29e7ac5fc29f1f637f6ca0a96722bbe845d7e9"
             ]
           },
           {
             "point": "D5",
             "role": "intervention",
             "status": "chosen",
-            "request_id": "29a0d284d518fe2aa527180a44a3bf67ea1a8849f86d501bfb92f74787a11f12",
+            "request_id": "f0bcacb183537b2e01a4ce66d77315b16747f59d80efb1982ba35baba0c709ed",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -12312,7 +12312,7 @@
               "hold"
             ],
             "evidence_ids": [
-              "922f18a120afedd3006a8a344a236f32bcce288cbbbeb0dedb82b718a773895e"
+              "56868b09aad9cdb4d5893f464a29e7ac5fc29f1f637f6ca0a96722bbe845d7e9"
             ]
           }
         ]
@@ -12322,13 +12322,13 @@
         "schema": "hems-usage-v1",
         "call_budget": 5,
         "model_calls": 3,
-        "elapsed_provider_seconds": 0.015000000013969839,
+        "elapsed_provider_seconds": 0.0,
         "input_tokens": null,
         "output_tokens": null,
         "diagnostic_calls": 0,
         "twin_calls": 2,
         "solver_calls": 1,
-        "solver_seconds": 0.0,
+        "solver_seconds": 0.015000000013969839,
         "provider_cost": null,
         "delivery_retries": 0,
         "training_seconds": null
@@ -12341,8 +12341,8 @@
             [
               "nominal",
               {
-                "episode_id": "ev-coordination-9821f6120536485ab06ea4ec7726d388",
-                "snapshot_sha256": "922f18a120afedd3006a8a344a236f32bcce288cbbbeb0dedb82b718a773895e",
+                "episode_id": "ev-coordination-22646286d41046b2b9633b011e6ecde3",
+                "snapshot_sha256": "56868b09aad9cdb4d5893f464a29e7ac5fc29f1f637f6ca0a96722bbe845d7e9",
                 "plan_sha256": "cd26772bac672b14f6356e8dbf77863a18133df69d9f0ab5124926d169fd6e5a",
                 "forecast_sha256": null,
                 "reference": [
@@ -13324,7 +13324,7 @@
           ]
         }
       ],
-      "solver_seconds": 0.0,
+      "solver_seconds": 0.015000000013969839,
       "solver_status": "optimal",
       "delivery": "actuator_authority_denied",
       "status": "fallback",
@@ -13332,7 +13332,7 @@
     },
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-eeed2f453f5e413fa7627d79047d1aa0",
+      "episode_id": "ev-coordination-6f95f0d466334ed5ade6daf8b003acdb",
       "topology": "decentralized",
       "condition": "missing",
       "observed_recovery": null,
@@ -13349,10 +13349,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "95a45d8bb52ddd405deb9c073379b853912722f909b2505f3d8773748bab4fe3",
+      "evidence_id": "59c277531e49456d825f35450d88c48a60066d620c57c5bbfd91f2b26da13836",
       "predictions": [
         {
-          "episode_id": "ev-coordination-eeed2f453f5e413fa7627d79047d1aa0",
+          "episode_id": "ev-coordination-6f95f0d466334ed5ade6daf8b003acdb",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -13836,7 +13836,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-eeed2f453f5e413fa7627d79047d1aa0",
+          "episode_id": "ev-coordination-6f95f0d466334ed5ade6daf8b003acdb",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -14594,7 +14594,7 @@
     },
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-e92c30b9626d4c12881f1c978b03266a",
+      "episode_id": "ev-coordination-c4ab0879a62a454c9e461c54294beb3e",
       "topology": "decentralized",
       "condition": "no_delivery",
       "observed_recovery": null,
@@ -14611,10 +14611,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "3d23044b0e8df96701a441ad14e31d3d24bfe4cdd13fe9acc3600f0e3dd73164",
+      "evidence_id": "31e17b1aed7561ef79e863c265f1c44fc236e73dd5cfd2cf440592ef0d635161",
       "predictions": [
         {
-          "episode_id": "ev-coordination-e92c30b9626d4c12881f1c978b03266a",
+          "episode_id": "ev-coordination-c4ab0879a62a454c9e461c54294beb3e",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -15098,7 +15098,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-e92c30b9626d4c12881f1c978b03266a",
+          "episode_id": "ev-coordination-c4ab0879a62a454c9e461c54294beb3e",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -15838,7 +15838,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "45ccb8e72d7914a072e1d1e8b4a56d0dbf634671dccd7341943e5c91c788be5e",
+            "request_id": "c749ec7ebfbf41f5491f7abe3c112696476a39ac40bda05befbd63a765e2caa4",
             "choice": "replan",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -15849,14 +15849,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "3d23044b0e8df96701a441ad14e31d3d24bfe4cdd13fe9acc3600f0e3dd73164"
+              "31e17b1aed7561ef79e863c265f1c44fc236e73dd5cfd2cf440592ef0d635161"
             ]
           },
           {
             "point": "D5",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "00fb4f2c5713140338b1f1302208d2e0c4a1239fd40bb76b99fb21ec54ccffce",
+            "request_id": "d68914d6cf383eda5aa872c53ea5cdc5642a64d9dd1ebf5ed00e15e276a1e7fa",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -15866,14 +15866,14 @@
               "hold"
             ],
             "evidence_ids": [
-              "3d23044b0e8df96701a441ad14e31d3d24bfe4cdd13fe9acc3600f0e3dd73164"
+              "31e17b1aed7561ef79e863c265f1c44fc236e73dd5cfd2cf440592ef0d635161"
             ]
           },
           {
             "point": "D5",
             "role": "intervention",
             "status": "chosen",
-            "request_id": "00fb4f2c5713140338b1f1302208d2e0c4a1239fd40bb76b99fb21ec54ccffce",
+            "request_id": "d68914d6cf383eda5aa872c53ea5cdc5642a64d9dd1ebf5ed00e15e276a1e7fa",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -15883,7 +15883,7 @@
               "hold"
             ],
             "evidence_ids": [
-              "3d23044b0e8df96701a441ad14e31d3d24bfe4cdd13fe9acc3600f0e3dd73164"
+              "31e17b1aed7561ef79e863c265f1c44fc236e73dd5cfd2cf440592ef0d635161"
             ]
           }
         ]
@@ -15899,7 +15899,7 @@
         "diagnostic_calls": 0,
         "twin_calls": 2,
         "solver_calls": 1,
-        "solver_seconds": 0.0,
+        "solver_seconds": 0.01600000006146729,
         "provider_cost": null,
         "delivery_retries": 0,
         "training_seconds": null
@@ -15912,8 +15912,8 @@
             [
               "nominal",
               {
-                "episode_id": "ev-coordination-e92c30b9626d4c12881f1c978b03266a",
-                "snapshot_sha256": "3d23044b0e8df96701a441ad14e31d3d24bfe4cdd13fe9acc3600f0e3dd73164",
+                "episode_id": "ev-coordination-c4ab0879a62a454c9e461c54294beb3e",
+                "snapshot_sha256": "31e17b1aed7561ef79e863c265f1c44fc236e73dd5cfd2cf440592ef0d635161",
                 "plan_sha256": "cd26772bac672b14f6356e8dbf77863a18133df69d9f0ab5124926d169fd6e5a",
                 "forecast_sha256": null,
                 "reference": [
@@ -16895,12 +16895,12 @@
           ]
         }
       ],
-      "solver_seconds": 0.0,
+      "solver_seconds": 0.01600000006146729,
       "solver_status": "optimal",
       "validated_dispatch": {
         "cutoff": 17,
         "schema": "normalized-citylearn-commands-v1",
-        "evidence_id": "3d23044b0e8df96701a441ad14e31d3d24bfe4cdd13fe9acc3600f0e3dd73164",
+        "evidence_id": "31e17b1aed7561ef79e863c265f1c44fc236e73dd5cfd2cf440592ef0d635161",
         "commands": [
           [
             "cooling_or_heating_device",
@@ -16922,7 +16922,7 @@
     },
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-945c685409214e65909881f49350f30f",
+      "episode_id": "ev-coordination-9f3ca679755e4989b51c25a4a0b064e7",
       "topology": "decentralized",
       "condition": "diagnostic_abstention",
       "observed_recovery": null,
@@ -16939,10 +16939,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "22c97858461169edbf5dbc747e9b4ae6386615dd8c0fa2668e7990f796544de6",
+      "evidence_id": "3dea4f1c06d1693a45eb33c192345eb59b19aa2529452a73ef88da0888e3572d",
       "predictions": [
         {
-          "episode_id": "ev-coordination-945c685409214e65909881f49350f30f",
+          "episode_id": "ev-coordination-9f3ca679755e4989b51c25a4a0b064e7",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -17426,7 +17426,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-945c685409214e65909881f49350f30f",
+          "episode_id": "ev-coordination-9f3ca679755e4989b51c25a4a0b064e7",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -18159,7 +18159,7 @@
       "diagnosis": {
         "status": "abstain",
         "reason": "missing_evidence",
-        "episode_id": "ev-coordination-945c685409214e65909881f49350f30f",
+        "episode_id": "ev-coordination-9f3ca679755e4989b51c25a4a0b064e7",
         "step": 17,
         "policy_version": "routine-unfitted-v1",
         "evidence_id": null,
@@ -18175,7 +18175,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "d831c994f4fbb8e1c6a79e5fa9141dd5cea028e92988583c0c6fef3596caabe5",
+            "request_id": "fac675e2596a3be7744dff90814c24d8424d32190e68a02fffb78f064984b60a",
             "choice": "diagnose",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -18186,14 +18186,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "22c97858461169edbf5dbc747e9b4ae6386615dd8c0fa2668e7990f796544de6"
+              "3dea4f1c06d1693a45eb33c192345eb59b19aa2529452a73ef88da0888e3572d"
             ]
           },
           {
             "point": "D2",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "25a4ee320408adc1c022a65929c0d1b6274fac0e415193fafe55a1ff144497a7",
+            "request_id": "6b3429ec30af13b95b6b90091cbd9bc1f9fa6a9314902b59dc77e177162545c7",
             "choice": "query_belief",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -18203,14 +18203,14 @@
               "abstain"
             ],
             "evidence_ids": [
-              "22c97858461169edbf5dbc747e9b4ae6386615dd8c0fa2668e7990f796544de6"
+              "3dea4f1c06d1693a45eb33c192345eb59b19aa2529452a73ef88da0888e3572d"
             ]
           },
           {
             "point": "D2",
             "role": "diagnosis",
             "status": "chosen",
-            "request_id": "25a4ee320408adc1c022a65929c0d1b6274fac0e415193fafe55a1ff144497a7",
+            "request_id": "6b3429ec30af13b95b6b90091cbd9bc1f9fa6a9314902b59dc77e177162545c7",
             "choice": "query_belief",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -18220,7 +18220,7 @@
               "abstain"
             ],
             "evidence_ids": [
-              "22c97858461169edbf5dbc747e9b4ae6386615dd8c0fa2668e7990f796544de6"
+              "3dea4f1c06d1693a45eb33c192345eb59b19aa2529452a73ef88da0888e3572d"
             ]
           }
         ]
@@ -18246,7 +18246,7 @@
     },
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-1d1ea4c7bd494e568de2125feac9acdc",
+      "episode_id": "ev-coordination-cfabf3e03aa14b7ca8639160f1f7617e",
       "topology": "decentralized",
       "condition": "lost_acknowledgement",
       "observed_recovery": null,
@@ -18263,10 +18263,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "26993ec67f6d304f3a83569873584b08ec2ee82add0dfb276a481216bb196ca4",
+      "evidence_id": "17b03384cef9567e188fa726307cb54d96f4e6faff8375cabe7e06d720199342",
       "predictions": [
         {
-          "episode_id": "ev-coordination-1d1ea4c7bd494e568de2125feac9acdc",
+          "episode_id": "ev-coordination-cfabf3e03aa14b7ca8639160f1f7617e",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -18750,7 +18750,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-1d1ea4c7bd494e568de2125feac9acdc",
+          "episode_id": "ev-coordination-cfabf3e03aa14b7ca8639160f1f7617e",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -19490,7 +19490,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "345e5b7bfe5815810403e523f9c1d8af9ba4df95eeb1b6470940f724bf444042",
+            "request_id": "4d210043138cec170ae71e8e486dde3d043de63e1e2033bb42be23bc1cc21395",
             "choice": "replan",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -19501,14 +19501,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "26993ec67f6d304f3a83569873584b08ec2ee82add0dfb276a481216bb196ca4"
+              "17b03384cef9567e188fa726307cb54d96f4e6faff8375cabe7e06d720199342"
             ]
           },
           {
             "point": "D5",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "72e90570fe2eea950784a906a66c754497014e6d89fb531d3b89386ed58236f9",
+            "request_id": "6476b5a188aec95bbf9c06be3168ac15d2be5448d68f412a051b4b238986fb12",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -19518,14 +19518,14 @@
               "hold"
             ],
             "evidence_ids": [
-              "26993ec67f6d304f3a83569873584b08ec2ee82add0dfb276a481216bb196ca4"
+              "17b03384cef9567e188fa726307cb54d96f4e6faff8375cabe7e06d720199342"
             ]
           },
           {
             "point": "D5",
             "role": "intervention",
             "status": "chosen",
-            "request_id": "72e90570fe2eea950784a906a66c754497014e6d89fb531d3b89386ed58236f9",
+            "request_id": "6476b5a188aec95bbf9c06be3168ac15d2be5448d68f412a051b4b238986fb12",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -19535,7 +19535,7 @@
               "hold"
             ],
             "evidence_ids": [
-              "26993ec67f6d304f3a83569873584b08ec2ee82add0dfb276a481216bb196ca4"
+              "17b03384cef9567e188fa726307cb54d96f4e6faff8375cabe7e06d720199342"
             ]
           }
         ]
@@ -19551,7 +19551,7 @@
         "diagnostic_calls": 0,
         "twin_calls": 2,
         "solver_calls": 1,
-        "solver_seconds": 0.0,
+        "solver_seconds": 0.015999999945051968,
         "provider_cost": null,
         "delivery_retries": 0,
         "training_seconds": null
@@ -19564,8 +19564,8 @@
             [
               "nominal",
               {
-                "episode_id": "ev-coordination-1d1ea4c7bd494e568de2125feac9acdc",
-                "snapshot_sha256": "26993ec67f6d304f3a83569873584b08ec2ee82add0dfb276a481216bb196ca4",
+                "episode_id": "ev-coordination-cfabf3e03aa14b7ca8639160f1f7617e",
+                "snapshot_sha256": "17b03384cef9567e188fa726307cb54d96f4e6faff8375cabe7e06d720199342",
                 "plan_sha256": "cd26772bac672b14f6356e8dbf77863a18133df69d9f0ab5124926d169fd6e5a",
                 "forecast_sha256": null,
                 "reference": [
@@ -20547,12 +20547,12 @@
           ]
         }
       ],
-      "solver_seconds": 0.0,
+      "solver_seconds": 0.015999999945051968,
       "solver_status": "optimal",
       "validated_dispatch": {
         "cutoff": 17,
         "schema": "normalized-citylearn-commands-v1",
-        "evidence_id": "26993ec67f6d304f3a83569873584b08ec2ee82add0dfb276a481216bb196ca4",
+        "evidence_id": "17b03384cef9567e188fa726307cb54d96f4e6faff8375cabe7e06d720199342",
         "commands": [
           [
             "cooling_or_heating_device",
@@ -20574,7 +20574,7 @@
     },
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-fcd2f0c35f264448bb01df0e0ba194e1",
+      "episode_id": "ev-coordination-8841a2fd40404d49afab3aca73b37281",
       "topology": "decentralized",
       "condition": "stale_evidence",
       "observed_recovery": null,
@@ -20591,10 +20591,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "b00b27e62f0d049a8bc1656494052f73c0c579401c59c929191de5c5be6e17b5",
+      "evidence_id": "e5fe1ec854db39978116ab4da168e95b957c669120555873170642bf252b1023",
       "predictions": [
         {
-          "episode_id": "ev-coordination-fcd2f0c35f264448bb01df0e0ba194e1",
+          "episode_id": "ev-coordination-8841a2fd40404d49afab3aca73b37281",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -21078,7 +21078,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-fcd2f0c35f264448bb01df0e0ba194e1",
+          "episode_id": "ev-coordination-8841a2fd40404d49afab3aca73b37281",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -21818,7 +21818,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "8de07aa399587110c258def35d189683e77a31f6e04596e92741f08dbb04c13a",
+            "request_id": "49e2c0ccf432b999806fc5a2cebf904dac50ae90b2ea02af261658ff90b84436",
             "choice": "replan",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -21829,14 +21829,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "b00b27e62f0d049a8bc1656494052f73c0c579401c59c929191de5c5be6e17b5"
+              "e5fe1ec854db39978116ab4da168e95b957c669120555873170642bf252b1023"
             ]
           },
           {
             "point": "D5",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "77417ae72fe6504f27b7a16b8523f4ef48838931633219fd83bdb439dc59a581",
+            "request_id": "c8fdf92143abbf308ebdbcbd9295d820da6069510da7bec3a34037976c7e6b9b",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -21846,14 +21846,14 @@
               "hold"
             ],
             "evidence_ids": [
-              "b00b27e62f0d049a8bc1656494052f73c0c579401c59c929191de5c5be6e17b5"
+              "e5fe1ec854db39978116ab4da168e95b957c669120555873170642bf252b1023"
             ]
           },
           {
             "point": "D5",
             "role": "intervention",
             "status": "chosen",
-            "request_id": "77417ae72fe6504f27b7a16b8523f4ef48838931633219fd83bdb439dc59a581",
+            "request_id": "c8fdf92143abbf308ebdbcbd9295d820da6069510da7bec3a34037976c7e6b9b",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -21863,7 +21863,7 @@
               "hold"
             ],
             "evidence_ids": [
-              "b00b27e62f0d049a8bc1656494052f73c0c579401c59c929191de5c5be6e17b5"
+              "e5fe1ec854db39978116ab4da168e95b957c669120555873170642bf252b1023"
             ]
           }
         ]
@@ -21892,8 +21892,8 @@
             [
               "nominal",
               {
-                "episode_id": "ev-coordination-fcd2f0c35f264448bb01df0e0ba194e1",
-                "snapshot_sha256": "b00b27e62f0d049a8bc1656494052f73c0c579401c59c929191de5c5be6e17b5",
+                "episode_id": "ev-coordination-8841a2fd40404d49afab3aca73b37281",
+                "snapshot_sha256": "e5fe1ec854db39978116ab4da168e95b957c669120555873170642bf252b1023",
                 "plan_sha256": "cd26772bac672b14f6356e8dbf77863a18133df69d9f0ab5124926d169fd6e5a",
                 "forecast_sha256": null,
                 "reference": [
@@ -22883,7 +22883,7 @@
     },
     {
       "mode": "scripted_citylearn_ev",
-      "episode_id": "ev-coordination-b58dae19eaf946de9a305cafb779cc4f",
+      "episode_id": "ev-coordination-725a341ab3c643128d80748340935350",
       "topology": "decentralized",
       "condition": "invalid_schedule",
       "observed_recovery": null,
@@ -22900,10 +22900,10 @@
         "connected_electric_vehicle_at_charger_audit_charger_soc": 0.30000001192092896
       },
       "opening_step": 17,
-      "evidence_id": "af48a6aea2fb35a361f3bbf803fe0d2407b78d30df02f64a8967152c918a2ff8",
+      "evidence_id": "ac042b58562584a2b7c384d8bb7dfe04e21e448a6813ffdad2b24e3b9e1165f3",
       "predictions": [
         {
-          "episode_id": "ev-coordination-b58dae19eaf946de9a305cafb779cc4f",
+          "episode_id": "ev-coordination-725a341ab3c643128d80748340935350",
           "episode_start": 0,
           "producer": "reference_twin",
           "producer_version": "alameda-reference-twin-v1:6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
@@ -23387,7 +23387,7 @@
           ]
         },
         {
-          "episode_id": "ev-coordination-b58dae19eaf946de9a305cafb779cc4f",
+          "episode_id": "ev-coordination-725a341ab3c643128d80748340935350",
           "episode_start": 0,
           "producer": "operational_twin",
           "producer_version": "alameda-operational-v1-3db99cbe0563aa2c38049b86c6e29afef34461917b144c6f631a8514d7636aa4",
@@ -24127,7 +24127,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "36fe87b66d087d5c2d0f5df853781bc9e58a48a72c7fa8e30bf2d52ea49512da",
+            "request_id": "53c567334f6c9cf52d08c39001fb62923a204a5482042df62d2326ce736a371d",
             "choice": "replan",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -24138,14 +24138,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "af48a6aea2fb35a361f3bbf803fe0d2407b78d30df02f64a8967152c918a2ff8"
+              "ac042b58562584a2b7c384d8bb7dfe04e21e448a6813ffdad2b24e3b9e1165f3"
             ]
           },
           {
             "point": "D5",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "59002130ed82257263ea1d5dc389f25e0c9f45d41002570fc9bd5f94cd4b2d92",
+            "request_id": "685f032760990b358b1277e7e18ceeb4e4ecef0fcb29c9311d284e5d92072ae6",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -24155,14 +24155,14 @@
               "hold"
             ],
             "evidence_ids": [
-              "af48a6aea2fb35a361f3bbf803fe0d2407b78d30df02f64a8967152c918a2ff8"
+              "ac042b58562584a2b7c384d8bb7dfe04e21e448a6813ffdad2b24e3b9e1165f3"
             ]
           },
           {
             "point": "D5",
             "role": "intervention",
             "status": "chosen",
-            "request_id": "59002130ed82257263ea1d5dc389f25e0c9f45d41002570fc9bd5f94cd4b2d92",
+            "request_id": "685f032760990b358b1277e7e18ceeb4e4ecef0fcb29c9311d284e5d92072ae6",
             "choice": "charge",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -24172,7 +24172,7 @@
               "hold"
             ],
             "evidence_ids": [
-              "af48a6aea2fb35a361f3bbf803fe0d2407b78d30df02f64a8967152c918a2ff8"
+              "ac042b58562584a2b7c384d8bb7dfe04e21e448a6813ffdad2b24e3b9e1165f3"
             ]
           }
         ]
@@ -24188,7 +24188,7 @@
         "diagnostic_calls": 0,
         "twin_calls": 2,
         "solver_calls": 1,
-        "solver_seconds": 0.0,
+        "solver_seconds": 0.015999999945051968,
         "provider_cost": null,
         "delivery_retries": 0,
         "training_seconds": null
@@ -24201,8 +24201,8 @@
             [
               "nominal",
               {
-                "episode_id": "ev-coordination-b58dae19eaf946de9a305cafb779cc4f",
-                "snapshot_sha256": "af48a6aea2fb35a361f3bbf803fe0d2407b78d30df02f64a8967152c918a2ff8",
+                "episode_id": "ev-coordination-725a341ab3c643128d80748340935350",
+                "snapshot_sha256": "ac042b58562584a2b7c384d8bb7dfe04e21e448a6813ffdad2b24e3b9e1165f3",
                 "plan_sha256": "cd26772bac672b14f6356e8dbf77863a18133df69d9f0ab5124926d169fd6e5a",
                 "forecast_sha256": null,
                 "reference": [
@@ -25184,7 +25184,7 @@
           ]
         }
       ],
-      "solver_seconds": 0.0,
+      "solver_seconds": 0.015999999945051968,
       "solver_status": "optimal",
       "delivery": "missing complete candidate schedule",
       "status": "fallback",
@@ -25195,7 +25195,7 @@
   "matched_diagnoses": [
     {
       "topology": "centralized",
-      "evidence_id": "6a66141c7531aec02d2ff924783cbb25f73428df4ca54023a9b821b70c5230b2",
+      "evidence_id": "77b5fb23be8b68e37a68a34a0952b69a722e229f98c65033073832132cd65a92",
       "coordination": {
         "status": "fallback",
         "reason": "missing_evidence",
@@ -25205,7 +25205,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "718861a90db7f17d5c706da3f16a2b126fe25bbc65fd5a0f81f622101e04b5a0",
+            "request_id": "f1f0c34241ddee2fba442df37d9c15d62ee2df579f4f37e0f8322e716bae4818",
             "choice": "diagnose",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -25216,14 +25216,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "6a66141c7531aec02d2ff924783cbb25f73428df4ca54023a9b821b70c5230b2"
+              "77b5fb23be8b68e37a68a34a0952b69a722e229f98c65033073832132cd65a92"
             ]
           },
           {
             "point": "D2",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "028bf53b89e1d618ae24b867536fc6d5d153739af3a55237e231bb5942c97aab",
+            "request_id": "6a8728d3b1cd7c306d7a3ffbd3ac8a33cb85f5d22e5b3a8405b7c5c90eea2335",
             "choice": "query_belief",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -25233,7 +25233,7 @@
               "abstain"
             ],
             "evidence_ids": [
-              "6a66141c7531aec02d2ff924783cbb25f73428df4ca54023a9b821b70c5230b2"
+              "77b5fb23be8b68e37a68a34a0952b69a722e229f98c65033073832132cd65a92"
             ]
           }
         ]
@@ -25241,7 +25241,7 @@
       "diagnosis": {
         "status": "abstain",
         "reason": "missing_evidence",
-        "episode_id": "ev-coordination-60ac5a3fa4424bceae97c1118a1178ef",
+        "episode_id": "ev-coordination-5fa8b5925a0544fcab9790df5d25202c",
         "step": 17,
         "policy_version": "routine-unfitted-v1",
         "evidence_id": null,
@@ -25252,7 +25252,7 @@
     },
     {
       "topology": "hierarchical",
-      "evidence_id": "298d8d0847d5b269be2034e3c281e18dfc76172118dbfce2831a81149d03940e",
+      "evidence_id": "8a5430545df16a273c8f7ede5ea1a613cf36d4f4c51f0c007a6a057aa5574023",
       "coordination": {
         "status": "fallback",
         "reason": "missing_evidence",
@@ -25262,7 +25262,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "20260fd597c8b80dbe583424c7777b1522ee752b6e23240f4dccc86d9ea3f6d3",
+            "request_id": "f3ede7f95e9b135fce6684d402fe6ee1827993079e2ea81f1b87425ebeff38f9",
             "choice": "diagnose",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -25273,14 +25273,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "298d8d0847d5b269be2034e3c281e18dfc76172118dbfce2831a81149d03940e"
+              "8a5430545df16a273c8f7ede5ea1a613cf36d4f4c51f0c007a6a057aa5574023"
             ]
           },
           {
             "point": "D2",
             "role": "diagnosis",
             "status": "chosen",
-            "request_id": "9297428ae15ccc0b8f9c48bc5f412885114ccf98bf67524e21b57ad158471086",
+            "request_id": "bca7301812b9abffb6ba7ea7190ebdb6b04c5cc6029ae4a72f36fe5baa1e0356",
             "choice": "query_belief",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -25290,7 +25290,7 @@
               "abstain"
             ],
             "evidence_ids": [
-              "298d8d0847d5b269be2034e3c281e18dfc76172118dbfce2831a81149d03940e"
+              "8a5430545df16a273c8f7ede5ea1a613cf36d4f4c51f0c007a6a057aa5574023"
             ]
           }
         ]
@@ -25298,7 +25298,7 @@
       "diagnosis": {
         "status": "abstain",
         "reason": "missing_evidence",
-        "episode_id": "ev-coordination-8bc35601bdd949c881167c353081155c",
+        "episode_id": "ev-coordination-fa3f0c5d30a144e0918908c6c0089f9a",
         "step": 17,
         "policy_version": "routine-unfitted-v1",
         "evidence_id": null,
@@ -25309,7 +25309,7 @@
     },
     {
       "topology": "decentralized",
-      "evidence_id": "72fb2c90003ab2a29a000a9adf2d357512388047f6af4b1f0006b08712842725",
+      "evidence_id": "841cef2759b1288e24245195e4506386f5d1d758d5aac5843fe3387f4286306e",
       "coordination": {
         "status": "fallback",
         "reason": "missing_evidence",
@@ -25319,7 +25319,7 @@
             "point": "D1",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "7da8a5cc7fca2ae2c32dcfd305c8777fa2029c66c7399550b170c5f422c49419",
+            "request_id": "872cee82e083bd93f07418893f1d3cc720e3b476060338fce1c6e4db55246e9c",
             "choice": "diagnose",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -25330,14 +25330,14 @@
               "fallback"
             ],
             "evidence_ids": [
-              "72fb2c90003ab2a29a000a9adf2d357512388047f6af4b1f0006b08712842725"
+              "841cef2759b1288e24245195e4506386f5d1d758d5aac5843fe3387f4286306e"
             ]
           },
           {
             "point": "D2",
             "role": "coordinator",
             "status": "chosen",
-            "request_id": "9e8c0b5c82a8d7ce122a4631d36243ba8738a132acd0a5a3d13abc9b6fb97948",
+            "request_id": "a3a62ed550aaac9b0ab89b398b7b8a070bef8f453063d13b3b00e3c9511bdc33",
             "choice": "query_belief",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -25347,14 +25347,14 @@
               "abstain"
             ],
             "evidence_ids": [
-              "72fb2c90003ab2a29a000a9adf2d357512388047f6af4b1f0006b08712842725"
+              "841cef2759b1288e24245195e4506386f5d1d758d5aac5843fe3387f4286306e"
             ]
           },
           {
             "point": "D2",
             "role": "diagnosis",
             "status": "chosen",
-            "request_id": "9e8c0b5c82a8d7ce122a4631d36243ba8738a132acd0a5a3d13abc9b6fb97948",
+            "request_id": "a3a62ed550aaac9b0ab89b398b7b8a070bef8f453063d13b3b00e3c9511bdc33",
             "choice": "query_belief",
             "elapsed_seconds": 0.0,
             "input_tokens": null,
@@ -25364,7 +25364,7 @@
               "abstain"
             ],
             "evidence_ids": [
-              "72fb2c90003ab2a29a000a9adf2d357512388047f6af4b1f0006b08712842725"
+              "841cef2759b1288e24245195e4506386f5d1d758d5aac5843fe3387f4286306e"
             ]
           }
         ]
@@ -25372,7 +25372,7 @@
       "diagnosis": {
         "status": "abstain",
         "reason": "missing_evidence",
-        "episode_id": "ev-coordination-ba47537988f84d1bb539f8f30a62e06c",
+        "episode_id": "ev-coordination-ae1a82db9fec44a08de5d03ec9e7181c",
         "step": 17,
         "policy_version": "routine-unfitted-v1",
         "evidence_id": null,

@@ -1,0 +1,95 @@
+{
+  "schema": "home-response-joint-block-v1",
+  "status": "frozen_development_candidate",
+  "activation": "inactive",
+  "parameters": {
+    "scales": {
+      "temperature_c": 0.0001,
+      "heating_kwh": 0.0001,
+      "cooling_kwh": 0.0001,
+      "ev_grid_kwh": 0.0001,
+      "battery_terminal_kwh": 0.0001,
+      "battery_kwh": 0.001043581992284312
+    },
+    "fit_groups": {
+      "nominal": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "heating-half": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "cooling-half": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "ev-half": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "battery-discharge-quarter": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "battery-efficiency-loss": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "heat-and-ev": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "cool-and-battery": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ]
+    },
+    "numerical_floor": 0.0001,
+    "unknown_log_weight": -12.0,
+    "prior": "balanced_staged_catalogue"
+  },
+  "states": [
+    "nominal",
+    "heating-half",
+    "cooling-half",
+    "ev-half",
+    "battery-discharge-quarter",
+    "battery-efficiency-loss",
+    "heat-and-ev",
+    "cool-and-battery"
+  ],
+  "minimum_probability": 0.75,
+  "minimum_margin": 0.1,
+  "evidence_sha256": "6efb2bd449f4ce5f5fc9eeb1376dd17498d32a46ad07f0af23d11b71394ee3a0",
+  "supported_context": "fixed validation action sequence; constant regime after onset; exact simulator meters",
+  "unsupported_contexts": [
+    "general online policy trajectories",
+    "sensor noise or missing dimensions",
+    "thermal model mismatch",
+    "PV and forecast causes",
+    "battery capacity",
+    "cascades"
+  ],
+  "inference_unit": "joint episode response block; serial samples are not iid replicates",
+  "calibration_groups": 4,
+  "development_groups": 4,
+  "held_out_used": false,
+  "version": "49274141bbddde88aaf374f81ae5a83318daaa74e3c24c38fe81b6c2674f5c20"
+}

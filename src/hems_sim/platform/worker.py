@@ -20,6 +20,9 @@ def work_once(queue, *, checkpoint_path=None):
 
     def execute(record):
         manifest = StoredManifest.model_validate(record)
+        if manifest.fixture == 'rule_based_development_v1':
+            from .development import run_development
+            return run_development(manifest.development.scenario)
         gain = manifest.preference.ev_gain_kwh if manifest.preference is not None else .5
         model_provider = None
         if manifest.provider == 'gapgpt':

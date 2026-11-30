@@ -1,6 +1,26 @@
 # Remaining thesis tasks and acceptance criteria
 
-Snapshot dated 2026-11-25. The next task is **P7.9**. This execution guide expands the 26 unchecked tasks in the [canonical backlog](../docs/planning/PROJECT_BACKLOG.md). Requirements below interpret the agreed scope. Any numerical policy, selection criterion or experimental budget still open must be justified by development evidence and frozen at the appropriate gate.
+Reviewed 2026-11-30. The researcher requested finishing the broader P5/P6 gates before starting P8. Follow the [sequential acceptance register](../docs/planning/PHASE_5_6_COMPLETION_SEQUENCE.md); online diagnostic/probe integration and meaningful whole-home ablations remain next. P7.9 remains open independently. This execution guide expands all 26 unchecked tasks in the [canonical backlog](../docs/planning/PROJECT_BACKLOG.md): three in P7, fifteen in P8 and eight in P9. Four milestones (M5–M8) also remain unchecked. Requirements below interpret the agreed scope. Any numerical policy, selection criterion or experimental budget still open must be justified by development evidence and frozen at the appropriate gate.
+
+## Remaining gates within completed P5/P6 development tasks
+
+P5 and P6 checkmarks record bounded development acceptance, not validation of every device, cause or closed-loop experiment. The [2026-11-28 repair report](../reports/setup/phase5_6_7_issue_audit.md) records code fixes and fresh checks. These research and integration gates are still unfinished:
+
+| Area | Unfinished work |
+| --- | --- |
+| P5 likelihoods and diagnostic policy | Calibrate transferable likelihoods, unknown/abstention thresholds and risk/coverage beyond the matched EV and known weather-generator fixtures. Validate concurrent faults, multi-step dynamics and thermal mechanisms. |
+| P5 identifiability and baselines | Validate separating public measurements for battery equipment loss versus Twin mismatch and shared-service versus charger faults; extend matched rule/Bayesian baselines beyond the weather signature. Retain abstention for confounded explanations. |
+| P5 active tests and uncertainty | Supply simulator-supported likelihoods and paired outcomes for additional tests; establish uncertainty evidence beyond the sparse one-step empirical error envelope. |
+| P6 integration and M5 | Shared home executor, conditional multi-device simulator plans, fresh replans, deadline observation, restart claims and uncertain-delivery handling now have [fresh evidence](../reports/setup/phase5_6_execution_followup.md). General online diagnostic/probe integration and meaningful whole-home passive/single-action variants remain before M5 closure. |
+| P6 probes and planning | The 2026-11-27 notebook-study approval already authorizes three isolated one-interval, one-device probes with specified normalized limits. The bounded tool and 12 paired device/window tests pass. Connect value-based selection to supported online diagnosis; retain receding prediction limits before final comparisons. |
+| P7 platform follow-up | Verify responsive/authenticated journeys after the dashboard redesign; interval sensor streaming, general experiment orchestration and full prototype parity remain incomplete. New uncommitted multi-device development adapters must not be mistaken for final benchmark comparisons. |
+
+## Unfinished milestones
+
+- **M5:** safe intervention workflow operational (P6); general integration evidence remains separate from bounded fixture completion.
+- **M6:** architectures implemented and compared (P7 and P8.6).
+- **M7:** experimental results finalized (P8).
+- **M8:** publication and reproducibility package ready (P9).
 
 ## P7 Architectures and research platform
 

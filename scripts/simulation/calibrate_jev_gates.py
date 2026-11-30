@@ -8,7 +8,7 @@ from math import inf, isfinite
 from pathlib import Path
 
 from hems_sim.paths import ROOT
-from hems_sim.simulation.benchmark_sampling import split_access, split_roster
+from hems_sim.simulation.benchmark_sampling import split_access, split_roster, validate_splits
 
 
 POINTS = ('D1', 'D2', 'D5')
@@ -24,10 +24,15 @@ def summarize(rows, threshold):
 
 
 def freeze(rows, roster, *, model, max_error, min_accepted, transitions):
-    if not model or not 0 <= max_error < 1 or min_accepted < 1:
+    if (not isinstance(model, str) or not model.strip()
+            or type(max_error) not in (int, float) or not 0 <= max_error < 1
+            or type(min_accepted) is not int or min_accepted < 1
+            or type(transitions) is not int or transitions < 1):
         raise ValueError('Specify a model, valid accepted error limit and positive support requirement')
+    validate_splits(list(roster.values()))
     groups = defaultdict(list)
     seen = set()
+    provenance_splits = {}
     for row in rows:
         split, point, case = (row[key] for key in ('split', 'point', 'case'))
         if split not in ('fit', 'calibration') or point not in POINTS or case not in CASES:
@@ -43,9 +48,14 @@ def freeze(rows, roster, *, model, max_error, min_accepted, transitions):
                 or not isinstance(candidates, list) or not candidates or not isinstance(accepted, list)
                 or not all(isinstance(item, str) and item for item in [*candidates, *accepted])
                 or len(candidates) != len(set(candidates)) or not set(accepted) <= set(candidates)
+                or len(accepted) != len(set(accepted))
                 or (choice is not None and choice not in candidates)
                 or type(confidence) not in (int, float) or not isfinite(confidence) or not 0 <= confidence <= 1):
             raise ValueError('Invalid decision, model, label or provenance')
+        for kind, identifier in zip(('trace', 'label'), provenance, strict=True):
+            previous = provenance_splits.setdefault((kind, identifier), split)
+            if previous != split:
+                raise ValueError('Trace or label provenance reused across fit and calibration')
         seen.add(identity)
         groups[point, split].append(row)
     gates = {}
@@ -62,7 +72,10 @@ def freeze(rows, roster, *, model, max_error, min_accepted, transitions):
         fit_stats, calibration_stats = summarize(fit, threshold), summarize(calibration, threshold)
         if not isfinite(threshold) or not qualifies(calibration_stats):
             raise ValueError(f'{point} failed its independent calibration acceptance rule')
-        gates[point] = {'minimum_confidence': threshold, 'fit': fit_stats, 'calibration': calibration_stats}
+        gates[point] = {'minimum_confidence': threshold, 'fit': fit_stats, 'calibration': calibration_stats,
+                       'by_case': {split: {case: summarize([row for row in group if row['case'] == case], threshold)
+                                           for case in sorted(CASES)}
+                                   for split, group in (('fit', fit), ('calibration', calibration))}}
     return gates
 
 

@@ -1,7 +1,9 @@
 """Exercise the diagnosis decision and intervention contracts."""
 
 from dataclasses import asdict, replace
+from contextlib import closing
 import json
+import sqlite3
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -31,6 +33,10 @@ class DiagnosisTests(unittest.TestCase):
         self.assertEqual(select_probability_floor(rows, (.6, .8, .95), **options), .8)
         self.assertIsNone(select_probability_floor(tuple(row for row in rows if row.expected != 'unknown'),
                                                    (.8,), **options))
+        for invalid in (replace(rows[0], correct=False), replace(rows[0], correct='yes'),
+                        replace(rows[0], expected='unsupported', predicted='unsupported')):
+            with self.assertRaises(ValueError):
+                select_probability_floor((invalid,) + rows[1:], (.8,), **options)
     def test_matched_categorical_baselines(self):
         space = StateSpace('fixture', (JointState('healthy'), JointState('drift', ('bias',))))
         filter_ = JointFilter(space)
@@ -94,6 +100,23 @@ class DiagnosisTests(unittest.TestCase):
 
 
 class InterventionTests(unittest.TestCase):
+    def test_legacy_dispatch_database_is_preserved(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'legacy.sqlite'
+            with closing(sqlite3.connect(path)) as db, db:
+                db.execute('CREATE TABLE dispatch (episode TEXT, plan TEXT, step TEXT, '
+                           'payload_id TEXT NOT NULL, acknowledgement TEXT, verification TEXT, '
+                           'PRIMARY KEY (episode, plan, step))')
+                db.execute("INSERT INTO dispatch VALUES ('episode', 'plan', 'one', 'digest', 'accepted', 'verified')")
+            log = ExecutionLog(path)
+            key = DispatchId('episode', 'plan', 'one')
+            self.assertEqual(log.status(key), 'verified')
+            self.assertIsNone(log.cutoff(key))
+            self.assertEqual(ExecutionLog(path).status(key), 'verified')
+            new_key = DispatchId('episode', 'plan', 'two')
+            self.assertEqual(log.claim(new_key, 'new', cutoff=3), 'claimed')
+            self.assertEqual(ExecutionLog(path).cutoff(new_key), 3)
+
     def test_dispatch_reconciliation_and_restart(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / 'runtime.sqlite'
@@ -172,6 +195,9 @@ class InterventionTests(unittest.TestCase):
                              'observation_boundary_mismatch')
             self.assertEqual(verify_interval(log, first_id, request, observed_step=1), 'awaiting_observation')
             self.assertEqual(verify_interval(log, first_id, request, observed_step=1, ev_energy_kwh=12), 'verified')
+            self.assertEqual(resume_schedule(ExecutionLog(path), staged, request, schedule, **args),
+                             'observation_boundary_mismatch')
+            self.assertEqual(sends, [('schedule', 0)])
             later = replace(request, step=1, forecast_issue_step=1, ev_deadline=2,
                             intervals=(replace(request.intervals[0], step=1),))
             self.assertEqual(resume_schedule(ExecutionLog(path), staged, later, solve(later), **args), 'accepted')

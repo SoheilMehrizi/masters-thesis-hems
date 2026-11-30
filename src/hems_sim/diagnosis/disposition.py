@@ -44,8 +44,12 @@ def select_probability_floor(rows, thresholds, *, maximum_risk, minimum_groups):
     rows, thresholds = tuple(rows), tuple(thresholds)
     if (not 0 <= maximum_risk <= 1 or type(minimum_groups) is not int or minimum_groups < 1
             or not thresholds or not all(.5 <= threshold <= 1 for threshold in thresholds)
-            or any(not row.group_id or not 0 <= row.confidence <= 1
-                   or (row.correct and row.predicted != row.expected) for row in rows)):
+            or any(not isinstance(row.group_id, str) or not row.group_id.strip()
+                   or type(row.confidence) not in (int, float) or not 0 <= row.confidence <= 1
+                   or row.expected not in ('healthy', 'diagnosed', 'unknown')
+                   or row.predicted not in ('healthy', 'diagnosed', 'unknown', 'abstain')
+                   or type(row.correct) is not bool
+                   or row.correct != (row.predicted == row.expected) for row in rows)):
         raise ValueError('Invalid development selection bounds or rows')
     groups = {}
     for row in rows:

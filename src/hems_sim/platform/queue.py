@@ -41,6 +41,12 @@ class PostgresQueue:
             return db.execute('SELECT id,manifest,state,result FROM hems_runtime.runs WHERE id=%s',
                               (run_id,)).fetchone()
 
+    def list_runs(self, limit=50):
+        with connect(self._dsn, row_factory=dict_row) as db:
+            return db.execute(
+                'SELECT id,manifest,state FROM hems_runtime.runs '
+                'ORDER BY created_at DESC,id DESC LIMIT %s', (limit,)).fetchall()
+
     def ready(self):
         with connect(self._dsn) as db:
             db.execute('SELECT 1 FROM hems_runtime.runs LIMIT 1')
@@ -63,6 +69,16 @@ class PostgresQueue:
                   AND coalesce(manifest->>'provider','scripted')='scripted'
                 GROUP BY manifest->>'topology' ORDER BY topology
                 """, (condition,)).fetchall()
+
+    def development_results(self):
+        with connect(self._dsn, row_factory=dict_row) as db:
+            return db.execute("""
+                SELECT id, state, manifest->'development'->>'scenario' AS scenario,
+                       result->>'method' AS method, result->'metrics' AS metrics
+                FROM hems_runtime.runs
+                WHERE manifest->>'fixture'='rule_based_development_v1'
+                ORDER BY created_at DESC,id DESC
+                """).fetchall()
 
     def cancel(self, run_id):
         with connect(self._dsn) as db:

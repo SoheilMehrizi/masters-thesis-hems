@@ -1,0 +1,90 @@
+{
+  "version": "notebook-study-candidate-v1",
+  "status": "development_expansion_approved_final_protocol_pending",
+  "purpose": "Expand independent physical windows before diagnostic calibration and final comparisons",
+  "preserves_original_split_manifest": true,
+  "transitions": 72,
+  "lookback_rows": 24,
+  "forecast_lead_rows": 6,
+  "seeds": [
+    2022,
+    2023
+  ],
+  "physical_group_starts": {
+    "fit": [
+      240,
+      408,
+      576,
+      744
+    ],
+    "calibration": [
+      2568,
+      2736,
+      2904,
+      3072
+    ],
+    "development": [
+      4344,
+      4512,
+      4680,
+      4848
+    ],
+    "test": [
+      6744,
+      6912,
+      7080,
+      7248
+    ]
+  },
+  "test_access_enabled": false,
+  "inference_unit": "physical window; seeds and repeated model calls are nested, not independent groups",
+  "sample_size_status": "development coverage proposal; final power/precision and repeat count not yet justified",
+  "core_methods": [
+    "full",
+    "diagnosis_free",
+    "optimizer_only",
+    "rule_based"
+  ],
+  "diagnostic_substitutions": [
+    "rule_diagnosis",
+    "bayesian_diagnosis"
+  ],
+  "component_contrasts": [
+    "no_twin_ranking",
+    "passive_only",
+    "single_action"
+  ],
+  "paper_adaptations": [
+    "LA-UPAHEM",
+    "El Makroum"
+  ],
+  "probe_policy": {
+    "status": "authorized_simulation_only",
+    "environment": "isolated CityLearn experimental episode only; never a real device",
+    "duration_intervals": 1,
+    "maximum_probes_per_episode": 3,
+    "maximum_devices_per_probe": 1,
+    "maximum_normalized_command_change": {
+      "hvac": 0.01,
+      "battery": 0.1,
+      "ev": 0.08169934640522876
+    },
+    "constraints": "Independent authority and physical checks; unchanged comfort/deadline contract; no latent state or future rows in agent inputs",
+    "time_semantics": "Probe consumes one interval; its observation becomes available only at the next decision boundary",
+    "selection": "Positive expected decision value after explicit burden; otherwise passive observation"
+  },
+  "promotion_policy": "Operational candidates remain inactive until their version and validation evidence are approved",
+  "final_gates": [
+    "independent recoverability witnesses",
+    "calibrated diagnostic support",
+    "frozen endpoint scorer",
+    "approved statistical protocol",
+    "source-specific baseline fidelity"
+  ],
+  "approval": {
+    "reviewer": "researcher",
+    "date": "2026-11-27",
+    "scope": "four windows per split and bounded simulated probe policy",
+    "source": "explicit chat confirmation"
+  }
+}
