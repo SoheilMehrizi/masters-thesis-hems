@@ -1,0 +1,92 @@
+"""Small live-LLM closed-loop pilot (researcher decision 2026-11-30).
+
+Runs the whole-home `full` workflow with the GapGPT/Qwen provider on a few
+approved development episodes and the identical scripted episodes for pairing.
+A hard call budget stops further model calls; anything over budget is recorded
+as provider_unavailable and handled by the normal fallback path. The test split
+is never used. This is a behaviour/cost pilot, not a research result.
+
+    .\\.venv\\Scripts\\python.exe scripts\\simulation\\pilot_live_home.py --confirm-live
+"""
+import argparse
+from hashlib import sha256
+import json
+from datetime import datetime, timezone
+
+from hems_sim.paths import ROOT
+from hems_sim.controllers.chat_endpoint import ChatEndpoint
+from hems_sim.controllers.model_protocol import ProviderError
+from hems_sim.controllers.model_settings import load_gapgpt_settings, load_project_model_key
+from hems_sim.experiments.home_runtime import run_home
+
+WINDOWS = (4344, 4512)
+SCENARIOS = ('healthy', 'ev_power', 'cooling_capacity_035')
+
+
+class BudgetedProvider:
+    def __init__(self, endpoint, budget):
+        self.endpoint, self.budget, self.calls, self.refused = endpoint, budget, 0, 0
+
+    def __call__(self, system_prompt, user_message):
+        if self.calls >= self.budget:
+            self.refused += 1
+            raise ProviderError('Pilot call budget exhausted')
+        self.calls += 1
+        return self.endpoint(system_prompt, user_message)
+
+
+def summarize(run):
+    events = run['coordination']['events']
+    statuses = {}
+    for event in events:
+        statuses[event['status']] = statuses.get(event['status'], 0) + 1
+    tokens = [(e.get('input_tokens'), e.get('output_tokens')) for e in events]
+    return dict(metrics={k: v for k, v in run['metrics'].items() if not isinstance(v, (list, dict))},
+                event_statuses=statuses, model_events=len(events),
+                input_tokens=sum(t[0] or 0 for t in tokens), output_tokens=sum(t[1] or 0 for t in tokens),
+                fallback_intervals=sum(1 for d in run['decisions'] if d.get('fallback')))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--confirm-live', action='store_true', help='Required: this spends API calls')
+    parser.add_argument('--budget', type=int, default=200)
+    parser.add_argument('--tariff', choices=('flat', 'tou'), default='tou')
+    args = parser.parse_args()
+    if not args.confirm_live:
+        raise SystemExit('Refusing to call the live model without --confirm-live')
+    key = load_project_model_key()
+    if not key:
+        raise SystemExit('Set HEMS_LLM_API_KEY in the project .env file')
+    settings = load_gapgpt_settings()
+    provider = BudgetedProvider(ChatEndpoint(settings.base_url, settings.model, api_key=key,
+                                             protocol=settings.protocol), args.budget)
+    output = ROOT / 'outputs/live_home_pilot'
+    output.mkdir(parents=True, exist_ok=True)
+    pairs = []
+    for start in WINDOWS:
+        for scenario in SCENARIOS:
+            pair = dict(split='development', start=start, seed=2022, scenario=scenario)
+            for arm, model_provider in (('scripted', None), ('live', provider)):
+                try:
+                    run = run_home(split='development', start=start, seed=2022, scenario=scenario, method='full',
+                                   transitions=32, tariff=args.tariff, model_provider=model_provider)
+                    path = output / f'{start}-{scenario}-{arm}.json'
+                    path.write_text(json.dumps(run, allow_nan=False) + '\n', encoding='utf-8')
+                    pair[arm] = dict(status='completed', path=str(path.relative_to(ROOT)),
+                                     sha256=sha256(path.read_bytes()).hexdigest(), **summarize(run))
+                except Exception as error:  # retained in the denominator
+                    pair[arm] = dict(status='failed', error=type(error).__name__ + ': ' + str(error))
+            pairs.append(pair)
+            print(start, scenario, {arm: pair[arm].get('event_statuses', pair[arm]['status'])
+                                    for arm in ('scripted', 'live')}, f'calls={provider.calls}', flush=True)
+    receipt = dict(recorded_at_utc=datetime.now(timezone.utc).isoformat(), model=settings.model,
+                   base_url=settings.base_url, call_budget=args.budget, calls_made=provider.calls,
+                   calls_refused_over_budget=provider.refused, tariff=args.tariff, held_out_used=False,
+                   scope='behaviour and cost pilot; not a research comparison', pairs=pairs)
+    (ROOT / 'reports/setup/live_home_pilot.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+    print('calls made:', provider.calls, 'refused:', provider.refused)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,8 @@
+{
+  "version": "causal-intervention-v1",
+  "status": "development_parameters_pending_calibration",
+  "design": "docs/research/INTERVENTIONAL_DIAGNOSIS_DESIGN.md",
+  "support_mass": 0.9,
+  "support_max": 3,
+  "notes": "Development parameters for posterior-support candidate generation; justify on fit/calibration evidence before the P8 freeze."
+}

@@ -124,7 +124,12 @@ def _consult(provider, snapshot, choices, point, role, diagnostic=None):
         reply = provider(prompt, json.dumps(dict(body, request_id=request_id), allow_nan=False))
         if not isinstance(reply.content, str) or len(reply.content) > 8192:
             raise ValueError('Invalid response size')
-        output = json.loads(reply.content, object_pairs_hook=unique_fields)
+        content = reply.content.strip()
+        lines = content.splitlines()
+        # Live models often wrap JSON in one Markdown fence; accept exactly that form.
+        if len(lines) >= 3 and lines[0].strip().lower() in ('```json', '```') and lines[-1].strip() == '```':
+            content = '\n'.join(lines[1:-1])
+        output = json.loads(content, object_pairs_hook=unique_fields)
         if (not isinstance(output, dict) or set(output) != {'request_id', 'choice'}
                 or output['request_id'] != request_id
                 or (output['choice'] is not None and output['choice'] not in choices)):

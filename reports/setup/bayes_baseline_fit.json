@@ -1,0 +1,537 @@
+{
+  "source_sha256": "da868af1a36346de02a0279bdfee4975e382e25fbd6d6485a66cdf685047ef43",
+  "assignments": [
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "label": "nominal",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "label": "heating-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "label": "cooling-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "label": "ev-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "label": "battery-discharge-quarter",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "label": "battery-efficiency-loss",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "label": "heat-and-ev",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "label": "cool-and-battery",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2023,
+      "label": "nominal",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2023,
+      "label": "heating-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2023,
+      "label": "cooling-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2023,
+      "label": "ev-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2023,
+      "label": "battery-discharge-quarter",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2023,
+      "label": "battery-efficiency-loss",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2023,
+      "label": "heat-and-ev",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2023,
+      "label": "cool-and-battery",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "label": "nominal",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "label": "heating-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "label": "cooling-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "label": "ev-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "label": "battery-discharge-quarter",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "label": "battery-efficiency-loss",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "label": "heat-and-ev",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "label": "cool-and-battery",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2023,
+      "label": "nominal",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2023,
+      "label": "heating-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2023,
+      "label": "cooling-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2023,
+      "label": "ev-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2023,
+      "label": "battery-discharge-quarter",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2023,
+      "label": "battery-efficiency-loss",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2023,
+      "label": "heat-and-ev",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2023,
+      "label": "cool-and-battery",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2022,
+      "label": "nominal",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2022,
+      "label": "heating-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2022,
+      "label": "cooling-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2022,
+      "label": "ev-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2022,
+      "label": "battery-discharge-quarter",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2022,
+      "label": "battery-efficiency-loss",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2022,
+      "label": "heat-and-ev",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2022,
+      "label": "cool-and-battery",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2023,
+      "label": "nominal",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2023,
+      "label": "heating-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2023,
+      "label": "cooling-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2023,
+      "label": "ev-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2023,
+      "label": "battery-discharge-quarter",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2023,
+      "label": "battery-efficiency-loss",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2023,
+      "label": "heat-and-ev",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 576,
+      "seed": 2023,
+      "label": "cool-and-battery",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2022,
+      "label": "nominal",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2022,
+      "label": "heating-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2022,
+      "label": "cooling-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2022,
+      "label": "ev-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2022,
+      "label": "battery-discharge-quarter",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2022,
+      "label": "battery-efficiency-loss",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2022,
+      "label": "heat-and-ev",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2022,
+      "label": "cool-and-battery",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2023,
+      "label": "nominal",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2023,
+      "label": "heating-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2023,
+      "label": "cooling-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2023,
+      "label": "ev-half",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2023,
+      "label": "battery-discharge-quarter",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2023,
+      "label": "battery-efficiency-loss",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2023,
+      "label": "heat-and-ev",
+      "status": "completed"
+    },
+    {
+      "split": "fit",
+      "start": 744,
+      "seed": 2023,
+      "label": "cool-and-battery",
+      "status": "completed"
+    }
+  ],
+  "unsupported_intervals": 0,
+  "held_out_used": false,
+  "status": "fitted",
+  "policy": {
+    "schema": "home-bayes-baseline-v1",
+    "states": [
+      "nominal",
+      "heating-half",
+      "cooling-half",
+      "ev-half",
+      "battery-discharge-quarter",
+      "battery-efficiency-loss",
+      "heat-and-ev",
+      "cool-and-battery"
+    ],
+    "scales": {
+      "temperature_c": 0.0001,
+      "heating_kwh": 0.0001,
+      "cooling_kwh": 0.0001,
+      "ev_grid_kwh": 0.12899620696739186,
+      "battery_terminal_kwh": 0.0001,
+      "battery_kwh": 0.0003112114790129523
+    },
+    "samples": 1152,
+    "fit_groups": {
+      "nominal": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "heating-half": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "cooling-half": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "ev-half": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "battery-discharge-quarter": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "battery-efficiency-loss": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "heat-and-ev": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ],
+      "cool-and-battery": [
+        "fit:240",
+        "fit:408",
+        "fit:576",
+        "fit:744"
+      ]
+    },
+    "prior": {
+      "nominal": 0.9,
+      "other_total": 0.1
+    },
+    "minimum_probability": 0.59,
+    "minimum_margin": 0.1,
+    "held_out_used": false,
+    "version": "da536f9517e3574a0ebdc3b944f62ce6985792a888a9328df9b1fb5c467f0388",
+    "source_sha256": "da868af1a36346de02a0279bdfee4975e382e25fbd6d6485a66cdf685047ef43"
+  }
+}

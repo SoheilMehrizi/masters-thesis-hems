@@ -1,0 +1,21 @@
+{
+  "version": "causal-intervention-v2",
+  "status": "calibration_selected_development_pending",
+  "design": "docs/research/INTERVENTIONAL_DIAGNOSIS_DESIGN.md",
+  "support_mass": 0.99,
+  "support_max": 3,
+  "notes": "Selected on calibration windows only by the rule in scripts/simulation/calibrate_workflow.py.",
+  "ranking_tolerances": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "candidate_generation": "posterior_support",
+  "scm_policy": {
+    "scale_multiplier": 1.0,
+    "unknown_log_weight": -20.0,
+    "minimum_probability": 0.59,
+    "minimum_margin": 0.1
+  },
+  "evidence": "reports/setup/workflow_calibration.json"
+}

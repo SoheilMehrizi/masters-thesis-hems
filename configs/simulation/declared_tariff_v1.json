@@ -1,0 +1,15 @@
+{
+  "version": "declared-tou-v1",
+  "status": "researcher_decision_2026-11-30",
+  "source": "Published synthetic Alameda tariff audited in reports/setup/ev_tariff_validation.md (P1.5)",
+  "currency": "arbitrary currency/kWh",
+  "peak_price": 0.35,
+  "offpeak_price": 0.18,
+  "peak_hour_labels": [16, 17, 18, 19, 20],
+  "export_price": 0.0,
+  "lookup": "public dataset hour label of the controlled interval; no future rows or price forecasts are read",
+  "limitations": [
+    "Hour labels are dataset labels, not verified civil clock times",
+    "Synthetic tariff; no real-world cost claim"
+  ]
+}

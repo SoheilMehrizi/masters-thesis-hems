@@ -7,10 +7,24 @@ name = "hems-sim"
 version = "0.1.0"
 description = "Reproducible P1 CityLearn and Custom Alameda validation"
 requires-python = ">=3.11,<3.12"
-dependencies = ["citylearn==3.2.0"]
+# Pins match environments/simulation/requirements.lock. setup.ps1 installs
+# that lock first and the package with --no-deps, so these only document and
+# enforce the runtime the simulator, Twins and planner import directly.
+dependencies = [
+    "citylearn==3.2.0",
+    "numpy==1.26.4",
+    "pandas==3.0.6",
+    "scipy==1.17.1",
+    "torch==2.15.0",
+]
 
 [project.optional-dependencies]
 ui = ["streamlit==1.67.0", "plotly==7.1.0", "pyarrow==19.0.1"]
+# Separate platform environment (environments/platform/*.lock); it pins a
+# different uvicorn than the UI lock, so do not install both extras together.
+platform = ["fastapi==0.115.12", "uvicorn==0.34.2", "pydantic==2.14.4",
+            "psycopg==3.2.6", "psycopg-binary==3.2.6"]
+graph = ["langgraph==0.2.76", "langchain-core==0.3.72"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
