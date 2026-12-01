@@ -1,0 +1,10 @@
+{
+  "version": "probe_policy_v2",
+  "status": "approved_simulation_only",
+  "approval": {"reviewer": "researcher", "date": "2026-12-01", "source": "explicit chat confirmation",
+               "evidence": "reports/setup/probe_policy_calibration.json (calibration windows only)"},
+  "supersedes_for_h4": "notebook_study_candidate_v1.json probe_policy magnitudes (2026-11-27); other limits unchanged",
+  "maximum_normalized_command_change": {"hvac": 0.2, "battery": 0.75, "ev": 0.75},
+  "unchanged": ["duration_intervals 1", "maximum_probes_per_episode 3", "maximum_devices_per_probe 1",
+                "independent authority and physical checks", "value-of-information selection after explicit burden"]
+}

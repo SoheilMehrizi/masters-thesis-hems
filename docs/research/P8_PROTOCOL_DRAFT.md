@@ -33,11 +33,21 @@ method's outcome is inspected.
 * unknown cause — withheld mechanisms (PV output, battery capacity)
 * delivery failure — controller-independent; accounting checks only
 
-**Deviation to resolve:** the protocol's primary cohort starts from a *common
-already-violating handover state*. Development episodes start healthy and degrade at
-onset. Proposed: construct the final reactive cohort by handing over at the first
-post-onset hour in which the oracle witness also violates, so every method starts
-from the same violating state.
+**Common already-violating handover (implemented 2026-12-01, construction pending approval).**
+`scripts/simulation/build_handover_cohort.py` runs a shared pre-handover controller (the nominal
+diagnosis-free planner, i.e. a HEMS unaware of the fault) on each development (window, seed, fault).
+The handover is the first opening at or after onset whose true indoor temperature is outside the
+comfort band while a full verification window still fits. Every method then dispatches the shared
+controller's recorded commands up to the handover and controls from it; the runtime certifies the
+identical plant state by digest (`run_home(handover=...)`). Scoring time zero is the handover hour.
+The oracle witness labels recoverability from the handover state. Result
+(`configs/simulation/handover_cohort_candidate_v1.json`): 94 of 224 development fault episodes reach a
+violating handover (median 4 h after onset); the other 130 are prevention-type episodes.
+
+Known limitation: the trigger is a comfort violation, so EV-only and battery faults rarely enter
+(2/16 each); their violation is a missed EV deadline at the end of the episode, which leaves no
+verification window. An EV-progress trigger (projected deadline infeasibility) would be needed to
+include them.
 
 ## 3. Endpoint parameters (METRICS_PROTOCOL v1.0)
 
@@ -110,5 +120,17 @@ Implications:
 | Cohort construction (section 2) | pending |
 | Endpoint parameters (section 3) | pending |
 | Statistical plan (section 4) | pending |
-| Sample size (section 6) | pending |
+| Sample size (section 6) | **approved 2026-12-01: option (a)** — 8 test windows; H1 confirmatory; H2a/H2b, H3, H4, H-S1 and robustness contrasts estimation-only with window-cluster CIs |
 | Test-window execution | locked until all of the above are approved |
+
+### Researcher decisions, 2026-12-01
+
+* **Sample size:** option (a), as recorded in section 7.
+* **Uncertainty handling:** `full` stays as calibrated (`causal_intervention_v3`). Worst-case ranking
+  when uncertain (`full_robust`) and the sensor-aware SCM disposition are reported as robustness
+  variants, not defaults.
+* **H4 / probe policy:** the approved 2026-11-27 magnitudes are too small to be informative. A larger,
+  still bounded simulation-only probe policy is to be proposed (selected on calibration windows) and
+  approved before H4 is rerun.
+* **H-S1:** recorded as a negative supplementary result with `conditional_plan_candidate_v1` as reported.
+* **D5 payload v2** (objective, noise-free scores, merged duplicate commands) approved after the live pilot.

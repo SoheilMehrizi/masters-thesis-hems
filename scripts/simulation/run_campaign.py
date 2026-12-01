@@ -102,6 +102,20 @@ def plan_v2():
             for method in ('full_lookahead', 'full_conditional'):
                 jobs.append(dict(base, study='hs1', condition='noise_high', start=start, seed=seed,
                                  scenario=scenario, method=method))
+    # H4 rerun with the approved larger probe policy (probe_policy_v2); the passive
+    # reference is 'full' from the main and robustness studies (same jobs).
+    for (split, start), seed in product(development, (2022, 2023)):
+        for scenario in ALL_SCENARIOS:
+            jobs.append(dict(base, study='h4', start=start, seed=seed, scenario=scenario, method='full_active'))
+        for scenario in ROBUST_SCENARIOS:
+            jobs.append(dict(base, study='h4', condition='noise_high', start=start, seed=seed, scenario=scenario,
+                             method='full_active'))
+    # Common already-violating handover cohort (candidate construction, protocol
+    # draft section 2); only episodes with a violating handover are run.
+    for key, entry in sorted(HANDOVER.items()):
+        start, seed, scenario = key
+        for method in V2_METHODS:
+            jobs.append(dict(base, study='handover', start=start, seed=seed, scenario=scenario, method=method))
     for job in jobs:
         job['id'] = sha256(json.dumps(job, sort_keys=True).encode()).hexdigest()[:20]
     return jobs
@@ -138,6 +152,13 @@ def plan():
     return jobs
 
 
+HANDOVER_PATH = ROOT / 'configs/simulation/handover_cohort_candidate_v1.json'
+HANDOVER_VERSION = 'handover_cohort_candidate_v1'
+HANDOVER = ({(e['start'], e['seed'], e['scenario']): e
+             for e in json.loads(HANDOVER_PATH.read_text())['entries'] if e['status'] == 'violating_handover'}
+            if HANDOVER_PATH.exists() else {})
+
+
 def compact(run):
     rows = [dict(local=row['local_step'], scored=row['scored'], action=row['action'],
                  temperature=row['settled']['temperature_c'], battery_soc=row['settled']['battery_soc'],
@@ -161,10 +182,13 @@ def compact(run):
                               candidates=len(decision.get('candidates') or []),
                               model_events=len(decision.get('model_events') or []),
                               plan_step=decision.get('plan_step'), plan_stopped=decision.get('plan_stopped'),
-                              plan_issued=(decision.get('plan_issued') or {}).get('steps')))
+                              plan_issued=(decision.get('plan_issued') or {}).get('steps'),
+                              probe=((decision.get('probe') or {}).get('device')
+                                     if (decision.get('probe') or {}).get('status') == 'probe' else None)))
     metrics = {k: v for k, v in run['metrics'].items() if not isinstance(v, (list, dict))}
     return dict(metrics=metrics, rows=rows, decisions=decisions, contract=run['contract'],
                 workflow_version=run.get('intervention_config'), plan_stats=run.get('plan_stats'),
+                probes_used=run.get('probes_used'), probe_magnitudes=run.get('probe_magnitudes'),
                 contract_history=run['contract_history'], evaluator=run['evaluator'])
 
 
@@ -182,6 +206,13 @@ def execute(job):
                                                                           'minimum_probability', 'minimum_margin')}}
         if job.get('condition') == 'no_lookahead':
             options['workflow'] = {'tariff_lookahead': False}
+        if job.get('study') == 'h4':
+            options['probe_magnitudes'] = json.loads(
+                (ROOT / 'configs/simulation/probe_policy_v2.json').read_text())['maximum_normalized_command_change']
+        if job.get('study') == 'handover':
+            entry = HANDOVER[(job['start'], job['seed'], job['scenario'])]
+            options['handover'] = dict(step=entry['step'], actions=entry['actions'],
+                                       state_digest=entry['state_digest'], source=HANDOVER_VERSION)
     if method == 'full_causal':
         options.update(method='full', candidate_generation='posterior_support')
     else:

@@ -231,7 +231,7 @@ Deliverable: reviewable publication and reproducibility package. Submission/publ
 - [x] M2 — Degradation benchmark validated (P2).
 - [x] M3 — Control baselines established for development (P3).
 - [x] M4 — Twins and causal diagnosis validated for development (P4–P5).
-- [ ] M5 — Safe intervention workflow operational (P6).
+- [x] M5 — Safe intervention workflow operational (P6).
 - [ ] M6 — Agent architectures implemented and compared (P7 and P8.6).
 - [ ] M7 — Experimental results finalized (P8).
 - [ ] M8 — Publication and reproducibility package ready (P9).
@@ -259,6 +259,7 @@ Add a row whenever a task is completed, deferred, blocked, or materially re-scop
 | P5.8 | Complete for development | Matched rule and categorical Bayesian diagnosis baselines. [Validation scope](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
 | P5.11 | Complete for development | Versioned causal graph metadata and dashboard contract. [Validation scope](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
 | P6.9 | Complete for development | Matched intervention variant and ablation strategies. [Validation scope](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
+| M5 | Complete for development | Researcher sign-off 2026-12-01: online calibrated diagnosis, value-selected probes, passive/active and single-action/conditional variants on common admitted candidate sets; campaign v2 (10,160 runs) with zero physical/authority violations. [Gate 5](PHASE_5_6_COMPLETION_SEQUENCE.md) | 2026-12-01 |
 | P5.9 | Complete for development | Matched passive and active diagnostic test evaluation. [Scope and validation](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
 | P6.1 | Complete for development | Typed operation catalogue. [Scope and validation](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |
 | P6.2 | Complete for development | Conditional multi-step plan and termination contract. [Scope and validation](../../reports/setup/p5_p6_development_progress.md#accepted-development-scope) | 2026-11-25 |

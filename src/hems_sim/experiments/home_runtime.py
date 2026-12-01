@@ -109,6 +109,13 @@ D5_OBJECTIVE = ('Candidates are scored by the Digital Twin under the current dia
 SCORE_FIELDS = ('unsupported_outcome', 'ev_shortfall_kwh', 'comfort_violation_degree_hours', 'energy_cost')
 
 
+def state_digest(observation):
+    """Digest of the true plant state used to certify a common handover."""
+    record = dict(temperature=round(observation.temperature_c, 9), battery=round(observation.battery_soc, 9),
+                  ev=round(observation.ev_soc, 9), connected=observation.ev_connected, step=observation.step)
+    return sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+
+
 def public_value(value):
     """Remove floating-point noise before a value is shown to a language model."""
     if isinstance(value, float):
@@ -188,7 +195,7 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
              allowed_actions=frozenset({'hvac', 'battery', 'ev'}), capture_responses=False, response_policy=None,
              onset_step=DEFAULT_ONSET_STEP, uncertainty_policy='expected', tariff='flat', bayes_policy=None,
              candidate_generation=None, workflow=None, observation_noise=None, twin_mismatch=None,
-             ev_profile='fixed'):
+             ev_profile='fixed', probe_magnitudes=None, handover=None):
     """workflow: optional overrides of configs/simulation/causal_intervention_v1.json keys
     (support_mass, support_max, ranking_tolerances, scm_policy) for calibration sweeps."""
     observation_noise = validate_noise(observation_noise)
@@ -234,13 +241,22 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
         return _run_home(split, start, transitions, seed, scenario, method, topology, contract,
                          model_provider, allowed_actions, split_digest, capture_responses, response_policy,
                          onset_step, uncertainty_policy, tariff, bayes_policy, candidate_generation, workflow,
-                         observation_noise, twin_mismatch)
+                         observation_noise, twin_mismatch, probe_magnitudes, handover)
 
 
 def _run_home(split, start, transitions, seed, scenario, method, topology, contract, model_provider,
               allowed_actions, split_digest, capture_responses, response_policy, onset_step=DEFAULT_ONSET_STEP,
               uncertainty_policy='expected', tariff='flat', bayes_policy=None, candidate_generation='map',
-              workflow=None, observation_noise=None, twin_mismatch=None):
+              workflow=None, observation_noise=None, twin_mismatch=None, probe_magnitudes=None, handover=None):
+    # Common violating-handover cohort (protocol draft section 2): before
+    # handover['step'] every method dispatches the shared pre-handover
+    # controller's recorded commands, so all methods take over from the same
+    # plant state (checked by digest). Diagnosis still observes the shared prefix.
+    if handover is not None:
+        if (set(handover) != {'step', 'actions', 'state_digest', 'source'}
+                or type(handover['step']) is not int or not onset_step <= handover['step'] < transitions
+                or len(handover['actions']) != handover['step']):
+            raise ValueError('Invalid handover specification')
     intervention = dict(json.loads((ROOT / INTERVENTION_CONFIG).read_text()), **(workflow or {}))
     episode = uuid4().hex  # Opaque; scenario names never enter model requests.
     env = make_environment(dict(configuration(), simulation_start_time_step=start,
@@ -283,6 +299,13 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
         active_plan = None  # committed conditional plan (full_conditional only)
         plan_stats = dict(issued=0, committed_steps=0, replans=Counter())
         probe_policy = json.loads((ROOT / PROBE_POLICY_CONFIG).read_text())['probe_policy']
+        if probe_magnitudes is not None:
+            # Calibration of a candidate probe policy only; bounded per device.
+            if set(probe_magnitudes) - {'hvac', 'battery', 'ev'} or not all(
+                    0 < float(v) <= 1 for v in probe_magnitudes.values()):
+                raise ValueError('Invalid probe magnitudes')
+            probe_policy = dict(probe_policy, maximum_normalized_command_change=dict(
+                probe_policy['maximum_normalized_command_change'], **probe_magnitudes))
         candidates = ()
         injection_status = 'not_requested'
         for local in range(transitions):
@@ -307,8 +330,12 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                         injection_status = 'ineligible_onset'
                         raise
             scored = local >= 14
-            if local == 14:
+            if local == (14 if handover is None else handover['step']):
                 handover_violated = contract.comfort_loss(true_opening.temperature_c) > 1e-5
+            if handover is not None and local == handover['step']:
+                state = state_digest(true_opening)
+                if state != handover['state_digest']:
+                    raise RuntimeError('Handover state differs from the shared pre-handover run')
             meters = dict(opening.meters)
             pv = meters.get('pv_kwh', 0.)
             load = meters.get('fixed_load_kwh', 0.) + meters.get('dhw_kwh', 0.)
@@ -339,7 +366,15 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
             # dispatch and scored only when the completed meters arrive.
             continuing = False
             horizon_sequences = None
-            if scored and active_plan is not None:
+            prefix = handover is not None and local < handover['step']
+            if prefix:
+                # Shared pre-handover controller: identical commands for every method.
+                continuing = True
+                action = HomeAction(**handover['actions'][local])
+                selection, solver = 'handover_prefix', None
+                decision['handover_prefix'] = True
+                decision['diagnosis'] = diagnosis.latest
+            elif scored and active_plan is not None:
                 # Next committed step only if every condition holds; otherwise
                 # the plan stops and the controller replans this hour.
                 reason = None
@@ -387,7 +422,9 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     plan_stats['replans'][reason.split(':')[0]] += 1
                     decision['plan_stopped'] = reason
                     active_plan = None
-            if scored and method in ('rule_based', 'rule_based_tuned'):
+            if prefix:
+                pass
+            elif scored and method in ('rule_based', 'rule_based_tuned'):
                 due = next((t for t in contract.ev_deadlines if t > local), transitions)
                 public = {TEMPERATURE: opening.temperature_c, OUTDOOR: dict(opening.thermal_features)[OUTDOOR],
                           CONNECTED: float(opening.ev_connected), EV_SOC: opening.ev_soc}
@@ -539,7 +576,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     ev = (1. if 'ev' in allowed_actions and opening.ev_connected and opening.ev_soc < contract.ev_target_soc else 0.)
                     action = HomeAction(hvac, 0., ev)
                     decision['requires_clarification'] = True
-            if (scored and method == 'full_active' and fallback is None and candidates
+            if (scored and not prefix and method == 'full_active' and fallback is None and candidates
                     and local >= 15 and probes_used < probe_policy['maximum_probes_per_episode']):
                 # Active diagnosis (RQ4): value-based selection of one approved,
                 # one-device, one-hour probe; otherwise passive observation.
@@ -612,12 +649,12 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                 plan = InterventionPlan(f'contract-{contract.version}:cutoff-{opening.step}', episode, contract.version,
                                         evidence, opening.step, opening.step,
                                         (Step('schedule', Operation.RESCHEDULE, Stop.REPLAN, Stop.REPLAN),))
-                if continuing and fallback:
+                if continuing and not prefix and fallback:
                     # A delivery/physical fallback overrides the committed step.
                     plan_stats['replans']['fallback'] += 1
                     decision['plan_stopped'] = 'fallback:' + str(fallback)
                     active_plan, continuing = None, False
-                if continuing:
+                if continuing and not prefix:
                     plan, evidence = active_plan['plan'], active_plan['plan'].evidence_id
                 elif (method == 'full_conditional' and fallback is None and selection is not None
                       and horizon_sequences and selection in horizon_sequences and len(horizon_sequences[selection][0]) > 1
@@ -756,9 +793,12 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                                               for event in decision['model_events']]},
                     scope='one-step multi-device development; not final calibrated recovery evaluation',
                     held_out_used=False, diagnostic_calibration='online_candidate' if response_policy else 'provisional',
-                    evaluator={'scenario': scenario, 'injection_status': injection_status, 'onset_step': onset_step},
+                    evaluator={'scenario': scenario, 'injection_status': injection_status, 'onset_step': onset_step,
+                               'handover_step': None if handover is None else handover['step'],
+                               'handover_source': None if handover is None else handover['source']},
                     uncertainty_policy=uncertainty_policy, tariff=tariff, probes_used=probes_used,
                     plan_settings=plan_settings,
+                    probe_magnitudes=probe_policy['maximum_normalized_command_change'] if method == 'full_active' else None,
                     plan_stats=dict(issued=plan_stats['issued'], committed_steps=plan_stats['committed_steps'],
                                     replans=dict(plan_stats['replans'])) if plan_settings else None,
                     observation_noise=observation_noise, twin_mismatch=twin_mismatch, candidate_generation=candidate_generation,
