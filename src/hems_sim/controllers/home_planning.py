@@ -85,18 +85,62 @@ def admit(opening, action, prediction, contract, nominal, *, ev_minimum_kwh, all
     return ''
 
 
+def price_aware_allocation(remaining_kwh, hour_capacity_kwh, prices):
+    """Greedy cheapest-hours allocation of a linear charging requirement.
+
+    Exact for a single linear store with per-hour capacity and known prices:
+    fill the cheapest hours first (earlier hour first on equal price, which is
+    the safer choice). Returns the energy to deliver in each hour.
+    """
+    if remaining_kwh <= 0 or not prices:
+        return [0.] * len(prices)
+    allocation = [0.] * len(prices)
+    left = remaining_kwh
+    for index in sorted(range(len(prices)), key=lambda i: (prices[i], i)):
+        allocation[index] = min(hour_capacity_kwh, left)
+        left -= allocation[index]
+        if left <= 1e-12:
+            break
+    if left > 1e-9:  # not enough capacity: everything that is left is needed now
+        allocation[0] += left
+    return allocation
+
+
+def battery_shadow_price(nominal, future_prices):
+    """Value of one stored kWh: the highest declared price ahead times nominal efficiency."""
+    if not future_prices:
+        return 0.
+    curve = np.asarray(nominal['stationary_battery']['power_efficiency_curve'], dtype=float)
+    efficiency = float(np.mean(curve[:, 1] if curve.shape[1] == 2 else curve[1]))
+    return max(future_prices) * efficiency
+
+
 def schedule_candidates(twin, opening, contract, *, local_step, hypothesis, pv_kwh, load_kwh,
-                        import_price, export_price=0., allowed_actions=frozenset({'hvac', 'battery', 'ev'})):
+                        import_price, export_price=0., allowed_actions=frozenset({'hvac', 'battery', 'ev'}),
+                        hour_prices=None):
+    """hour_prices: optional declared prices for local_step, local_step+1, ... (tariff look-ahead).
+
+    Without it the original one-step equal-progress EV rule and zero battery
+    value are used, reproducing earlier receipts.
+    """
     nominal = twin.nominal
     ev_energy = opening.ev_soc * nominal['ev_battery']['capacity']
     due = next((step for step in contract.ev_deadlines if step > local_step), None)
     target = contract.ev_target_soc * nominal['ev_battery']['capacity']
-    # Explicit equal-progress receding policy; it does not claim guaranteed
-    # future connection, capacity, or full-horizon physical feasibility.
-    gain = max(0., target - ev_energy) / (due - local_step) if due and opening.ev_connected else 0.
-    ev_minimum = ev_energy + gain
     rating = nominal['ev_charger']['max_charging_power']
     scaled_conversion = rating * hypothesis.ev_power_scale * twin.ev_conversion
+    if hour_prices is not None and due and opening.ev_connected:
+        # Price-aware receding schedule: required now = this hour's share of the
+        # cheapest-hours allocation under the DIAGNOSED charger capacity.
+        gain = price_aware_allocation(max(0., target - ev_energy), scaled_conversion,
+                                      list(hour_prices[:due - local_step]))[0]
+    else:
+        # Explicit equal-progress receding policy; it does not claim guaranteed
+        # future connection, capacity, or full-horizon physical feasibility.
+        gain = max(0., target - ev_energy) / (due - local_step) if due and opening.ev_connected else 0.
+    ev_minimum = ev_energy + gain
+    battery_value = battery_shadow_price(nominal, list(hour_prices[1:])) if hour_prices is not None else 0.
+    battery_before = opening.battery_soc * nominal['stationary_battery']['capacity']
     minimum_action = min(1., gain / scaled_conversion) if gain else 0.
     early_action = min(1., max(0., target - ev_energy) / scaled_conversion) if opening.ev_connected else 0.
     ev_actions = sorted({0., minimum_action, early_action})
@@ -111,7 +155,8 @@ def schedule_candidates(twin, opening, contract, *, local_step, hypothesis, pv_k
         if reason:
             rejected[reason] = rejected.get(reason, 0) + 1
             continue
-        cost = import_price * max(prediction.grid_kwh, 0) - export_price * max(-prediction.grid_kwh, 0)
+        cost = (import_price * max(prediction.grid_kwh, 0) - export_price * max(-prediction.grid_kwh, 0)
+                - battery_value * (prediction.battery_kwh - battery_before))
         admissible.append(HomeCandidate(f'action-{len(admissible)}', action, prediction, cost))
     if not admissible:
         return (), dict(status='no_admissible_finite_candidate', rejected=rejected, ev_minimum_kwh=ev_minimum)
@@ -146,11 +191,12 @@ def schedule_candidates(twin, opening, contract, *, local_step, hypothesis, pv_k
         selected = admissible[int(np.argmax(result.x))]
         candidates.append(HomeCandidate(policy, selected.action, selected.prediction, selected.objective))
     return tuple(candidates), dict(status='scheduled' if candidates else 'solver_failure',
-                                  rejected=rejected, ev_minimum_kwh=ev_minimum, finite_candidates=len(admissible))
+                                  rejected=rejected, ev_minimum_kwh=ev_minimum, finite_candidates=len(admissible),
+                                  battery_value=battery_value)
 
 
 def rank_home_candidates(twin, opening, candidates, contract, hypotheses, probabilities, *, pv_kwh, load_kwh, price,
-                         ev_minimum_kwh, robust=False, tolerances=None):
+                         ev_minimum_kwh, robust=False, tolerances=None, battery_value=0.):
     """Rank candidates lexicographically by support, EV shortfall, comfort and cost.
 
     The default aggregates each component by its belief-weighted expectation.
@@ -186,7 +232,10 @@ def rank_home_candidates(twin, opening, candidates, contract, hypotheses, probab
             [max(0., ev_minimum_kwh - outcome.ev_kwh)
              if opening.ev_connected else 0. for outcome in outcomes],
             [contract.comfort_loss(outcome.temperature_c) for outcome in outcomes],
-            [max(outcome.grid_kwh, 0.) * price for outcome in outcomes]))
+            [max(outcome.grid_kwh, 0.) * price
+             - (battery_value * (outcome.battery_kwh - opening.battery_soc * twin.nominal['stationary_battery']['capacity'])
+                if battery_value else 0.)
+             for outcome in outcomes]))
         scores.append((score, candidate.candidate_id))
     remaining = list(scores)
     ordered = []

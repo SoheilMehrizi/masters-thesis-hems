@@ -1,0 +1,16 @@
+{
+  "version": "rule-based-hems-v2-tuned",
+  "status": "calibration_selected",
+  "gains": {
+    "hvac_gain": 0.05,
+    "outdoor_gain": 0.02,
+    "derivative_gain": 0.0
+  },
+  "original": {
+    "hvac_gain": 0.05,
+    "outdoor_gain": 0.02,
+    "derivative_gain": 0.0
+  },
+  "evidence": "reports/setup/rule_baseline_tuning.json",
+  "selection": "lowest calibration comfort violation, then cost; calibration windows only"
+}

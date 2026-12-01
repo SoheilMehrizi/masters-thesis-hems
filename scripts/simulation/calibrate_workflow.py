@@ -14,7 +14,7 @@ seed and scenarios), choose the lowest mean energy cost; ties keep the reference
 Stage C maximizes hour-level diagnostic correctness subject to zero false alarms,
 where correct means emitting the true cause set, or not emitting a known cause
 for a fault outside the catalogue. Development and test windows are never used.
-Writes configs/simulation/causal_intervention_v2.json and
+Writes configs/simulation/causal_intervention_v3.json and
 reports/setup/workflow_calibration.json.
 """
 from concurrent.futures import ProcessPoolExecutor
@@ -39,7 +39,9 @@ TRUTH = {
     'unmodeled_ev_power': ('ev_power',), 'heating_capacity_065': ('heating_capacity',),
     'cooling_capacity_035': ('cooling_capacity',), 'battery_discharge_040': ('battery_discharge',),
     'battery_efficiency_090': ('battery_efficiency',), 'pv_output': None, 'battery_capacity': None}
-WINDOWS = (2568, 2736, 2904, 3072)
+# Structural settings shared by every candidate configuration (not tuned here).
+BASE = {'tariff_lookahead': True}
+WINDOWS = tuple(json.loads((ROOT / 'configs/simulation/stratified_split_v2.json').read_text())['physical_group_starts']['calibration'])
 
 
 def run(options):
@@ -51,7 +53,9 @@ def run(options):
                    ev_shortfall=max([r['ev_shortfall_kwh'] for r in result['rows'] if r['ev_shortfall_kwh'] is not None],
                                     default=0.))
     if keep:
-        summary['trace'] = [dict(opening=r['opening'], settled=r['settled'], local=r['local_step'],
+        # Replay what the CONTROLLER saw: under a sensor model that is the noisy reading.
+        summary['trace'] = [dict(opening=r['opening'], settled=r.get('controller_settled') or r['settled'],
+                                 local=r['local_step'],
                                  predictions=r['response_predictions']) for r in result['rows'] if r['scored']]
     return summary
 
@@ -120,7 +124,7 @@ def main():
                    windows=['calibration:%d' % w for w in WINDOWS], seed=2022, tariff='tou', held_out_used=False)
     with ProcessPoolExecutor(2) as pool:
         # Stage A: Twin-ranking tolerances (support, EV kWh, comfort °C·h), MAP candidate generation.
-        stage_a = {f'tol_ev{ev}_c{c}': dict(ranking_tolerances=[0., ev, c])
+        stage_a = {f'tol_ev{ev}_c{c}': dict(BASE, ranking_tolerances=[0., ev, c])
                    for ev, c in product((0., .05), (0., .01, .05, .1))}
         table = sweep(pool, stage_a, lambda name: {})
         chosen_a, means_a = select(table, 'tol_ev0.0_c0.0')
@@ -129,9 +133,9 @@ def main():
         print('stage A', chosen_a, means_a[chosen_a], flush=True)
 
         # Stage B: posterior-support parameters with the chosen tolerances.
-        stage_b = {'map': dict(ranking_tolerances=tolerances)}
-        stage_b.update({f'support_m{m}_k{k}': dict(ranking_tolerances=tolerances, support_mass=m, support_max=k)
-                        for m, k in product((.8, .9, .95, .99), (2, 3, 5))})
+        stage_b = {'map': dict(BASE, ranking_tolerances=tolerances)}
+        stage_b.update({f'support_m{m}_k{k}': dict(BASE, ranking_tolerances=tolerances, support_mass=m, support_max=k)
+                        for m, k in product((.9, .95, .99), (2, 3, 5))})
         table = sweep(pool, stage_b, lambda name: {'candidate_generation': 'map' if name == 'map' else 'posterior_support'})
         chosen_b, means_b = select(table, 'map')
         receipt['stage_b'] = dict(means=means_b, chosen=chosen_b, reference='map')
@@ -156,8 +160,8 @@ def main():
     receipt['stage_c'] = dict(grid=list(grid.values()), chosen=grid[chosen_c], reference=grid[default])
     print('stage C', grid[chosen_c], 'reference', grid[default], flush=True)
 
-    config = dict(json.loads((ROOT / 'configs/simulation/causal_intervention_v1.json').read_text()))
-    config.update(version='causal-intervention-v2', status='calibration_selected_development_pending',
+    config = dict(json.loads((ROOT / 'configs/simulation/causal_intervention_v2.json').read_text()))
+    config.update(version='causal-intervention-v3', tariff_lookahead=True, status='calibration_selected_development_pending',
                   ranking_tolerances=tolerances, candidate_generation=generation,
                   support_mass=workflow.get('support_mass', config['support_mass']),
                   support_max=workflow.get('support_max', config['support_max']),
@@ -166,9 +170,9 @@ def main():
                   notes='Selected on calibration windows only by the rule in scripts/simulation/calibrate_workflow.py.')
     receipt['config'] = config
     receipt['source_sha256'] = sha256(b''.join(p.read_bytes() for p in sorted((ROOT / 'src/hems_sim').rglob('*.py')))).hexdigest()
-    (ROOT / 'configs/simulation/causal_intervention_v2.json').write_text(json.dumps(config, indent=2) + '\n')
+    (ROOT / 'configs/simulation/causal_intervention_v3.json').write_text(json.dumps(config, indent=2) + '\n')
     (ROOT / 'reports/setup/workflow_calibration.json').write_text(json.dumps(receipt, indent=1, default=str) + '\n')
-    print('wrote causal_intervention_v2.json', flush=True)
+    print('wrote causal_intervention_v3.json', flush=True)
 
 
 if __name__ == '__main__':

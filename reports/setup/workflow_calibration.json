@@ -1,10 +1,14 @@
 {
  "selection_rule": "(stated before looking at development data): among configurations\nwhose calibration means of comfort violation and EV shortfall are not worse than\nthe reference configuration (zero margin; strictly paired on the same windows,\nseed and scenarios), choose the lowest mean energy cost; ties keep the reference.\nStage C maximizes hour-level diagnostic correctness subject to zero false alarms,\nwhere correct means emitting the true cause set, or not emitting a known cause\nfor a fault outside the catalogue. Development and test windows are never used.",
  "windows": [
+  "calibration:120",
+  "calibration:864",
   "calibration:2568",
   "calibration:2736",
-  "calibration:2904",
-  "calibration:3072"
+  "calibration:3864",
+  "calibration:3984",
+  "calibration:6072",
+  "calibration:6192"
  ],
  "seed": 2022,
  "tariff": "tou",
@@ -12,44 +16,44 @@
  "stage_a": {
   "means": {
    "tol_ev0.0_c0.0": {
-    "comfort": 6.5930680093311125,
+    "comfort": 6.15864356358846,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 12.170052644169578
+    "cost": 12.370252921004738
    },
    "tol_ev0.0_c0.01": {
-    "comfort": 6.593275274549212,
+    "comfort": 6.169895353771391,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 12.151634126396939
+    "cost": 12.322457808942668
    },
    "tol_ev0.0_c0.05": {
-    "comfort": 6.596130348387218,
+    "comfort": 6.176976896467663,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 12.148264610461359
+    "cost": 12.313173561562746
    },
    "tol_ev0.0_c0.1": {
-    "comfort": 6.596130348387218,
+    "comfort": 6.180880626042684,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 12.146834618114822
+    "cost": 12.311654890490082
    },
    "tol_ev0.05_c0.0": {
-    "comfort": 6.593265896751767,
+    "comfort": 6.15864356358846,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 11.727649816493727
+    "cost": 12.370252921004738
    },
    "tol_ev0.05_c0.01": {
-    "comfort": 6.593473161969866,
+    "comfort": 6.169895353771391,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 11.687606516252496
+    "cost": 12.322457808942668
    },
    "tol_ev0.05_c0.05": {
-    "comfort": 6.601156529926119,
+    "comfort": 6.176976896467663,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 11.686690159893285
+    "cost": 12.313173561562746
    },
    "tol_ev0.05_c0.1": {
-    "comfort": 6.601156529926119,
+    "comfort": 6.180880626042684,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 11.684674330835366
+    "cost": 12.311654890490082
    }
   },
   "chosen": "tol_ev0.0_c0.0",
@@ -58,72 +62,57 @@
  "stage_b": {
   "means": {
    "map": {
-    "comfort": 6.5930680093311125,
+    "comfort": 6.1646151429130915,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 12.170052644169578
-   },
-   "support_m0.8_k2": {
-    "comfort": 6.593029816945394,
-    "ev_shortfall": 2.2496625809442428,
-    "cost": 12.182823145175794
-   },
-   "support_m0.8_k3": {
-    "comfort": 6.593029816945394,
-    "ev_shortfall": 2.2496625809442428,
-    "cost": 12.182823145175794
-   },
-   "support_m0.8_k5": {
-    "comfort": 6.593029816945394,
-    "ev_shortfall": 2.2496625809442428,
-    "cost": 12.182823145175794
+    "cost": 12.36661948083589
    },
    "support_m0.9_k2": {
-    "comfort": 6.582972276778448,
+    "comfort": 6.160099915095738,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 12.03245949635814
+    "cost": 12.372465459376215
    },
    "support_m0.9_k3": {
-    "comfort": 6.582972276778448,
+    "comfort": 6.160099915095738,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 12.03245949635814
+    "cost": 12.372465459376215
    },
    "support_m0.9_k5": {
-    "comfort": 6.582972276778448,
+    "comfort": 6.160099915095738,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 12.03245949635814
+    "cost": 12.372465459376215
    },
    "support_m0.95_k2": {
-    "comfort": 6.582972276778448,
+    "comfort": 6.159417708714803,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 11.965960425236924
+    "cost": 12.373090671441032
    },
    "support_m0.95_k3": {
-    "comfort": 6.582972276778448,
+    "comfort": 6.159417708714803,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 11.894429880054227
+    "cost": 12.37316241363507
    },
    "support_m0.95_k5": {
-    "comfort": 6.582972276778448,
+    "comfort": 6.159417708714803,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 11.894429880054227
+    "cost": 12.37316241363507
    },
    "support_m0.99_k2": {
-    "comfort": 6.582972276778448,
+    "comfort": 6.159417708714803,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 11.967828766688523
+    "cost": 12.373197692474795
    },
    "support_m0.99_k3": {
-    "comfort": 6.582972276778448,
+    "comfort": 6.15864356358846,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 11.890281116579263
+    "cost": 12.370252921004738
    },
    "support_m0.99_k5": {
-    "comfort": 6.582972276778448,
+    "comfort": 6.15864356358846,
     "ev_shortfall": 2.2496625809442428,
-    "cost": 11.890313266302861
+    "cost": 12.370055146151712
    }
   },
-  "chosen": "support_m0.99_k3",
+  "chosen": "map",
   "reference": "map"
  },
  "stage_c": {
@@ -135,229 +124,229 @@
      "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
+    "accuracy": 0.4365079365079365,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 0.5,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.43584656084656087,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 0.5,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.36607142857142855,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 0.5,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.43915343915343913,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 0.5,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.4384920634920635,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 0.5,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.3683862433862434,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 0.5,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.4623015873015873,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 0.5,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.43882275132275134,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 0.5,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.37136243386243384,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 0.5,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.46494708994708994,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 0.5,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.4642857142857143,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 0.5,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.3968253968253968,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.4947089947089947,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.4923941798941799,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.4183201058201058,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5228174603174603,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5198412698412699,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.4487433862433862,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.7080026455026455,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6990740740740741,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
     "accuracy": 0.6170634920634921,
     "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 0.5,
-     "unknown_log_weight": -4.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6164021164021164,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 0.5,
-     "unknown_log_weight": -4.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.5165343915343915,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 0.5,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6858465608465608,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 0.5,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6772486772486772,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 0.5,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.5509259259259259,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 0.5,
-     "unknown_log_weight": -12.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6937830687830688,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 0.5,
-     "unknown_log_weight": -12.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6858465608465608,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 0.5,
-     "unknown_log_weight": -12.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.5972222222222222,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 0.5,
-     "unknown_log_weight": -20.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6964285714285714,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 0.5,
-     "unknown_log_weight": -20.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6964285714285714,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 0.5,
-     "unknown_log_weight": -20.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6091269841269841,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 1.0,
-     "unknown_log_weight": -4.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.7222222222222222,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 1.0,
-     "unknown_log_weight": -4.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.716931216931217,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 1.0,
-     "unknown_log_weight": -4.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6104497354497355,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 1.0,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.7314814814814815,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 1.0,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.7222222222222222,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 1.0,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6170634920634921,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 1.0,
-     "unknown_log_weight": -12.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.7380952380952381,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 1.0,
-     "unknown_log_weight": -12.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.7328042328042328,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 1.0,
-     "unknown_log_weight": -12.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6243386243386243,
-    "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -366,9 +355,9 @@
      "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.7427248677248677,
+    "accuracy": 0.7361111111111112,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -377,9 +366,9 @@
      "minimum_probability": 0.75,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.7374338624338624,
+    "accuracy": 0.7298280423280423,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -388,9 +377,9 @@
      "minimum_probability": 0.9,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.6335978835978836,
+    "accuracy": 0.6557539682539683,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -399,9 +388,9 @@
      "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.7083333333333334,
+    "accuracy": 0.7033730158730159,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -410,9 +399,9 @@
      "minimum_probability": 0.75,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.6666666666666666,
+    "accuracy": 0.6891534391534392,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -421,9 +410,9 @@
      "minimum_probability": 0.9,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.5555555555555556,
+    "accuracy": 0.6031746031746031,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -432,9 +421,9 @@
      "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.7142857142857143,
+    "accuracy": 0.7116402116402116,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -443,9 +432,9 @@
      "minimum_probability": 0.75,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.6752645502645502,
+    "accuracy": 0.7017195767195767,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -454,9 +443,9 @@
      "minimum_probability": 0.9,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.5641534391534392,
+    "accuracy": 0.6207010582010583,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -465,9 +454,9 @@
      "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.7228835978835979,
+    "accuracy": 0.7136243386243386,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -476,9 +465,9 @@
      "minimum_probability": 0.75,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.6812169312169312,
+    "accuracy": 0.7040343915343915,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -487,9 +476,9 @@
      "minimum_probability": 0.9,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.5707671957671958,
+    "accuracy": 0.6233465608465608,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -498,9 +487,9 @@
      "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.7407407407407407,
+    "accuracy": 0.7146164021164021,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -509,9 +498,9 @@
      "minimum_probability": 0.75,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.7003968253968254,
+    "accuracy": 0.7053571428571429,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -520,251 +509,251 @@
      "minimum_probability": 0.9,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.5886243386243386,
+    "accuracy": 0.625,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
      "scale_multiplier": 5.0,
      "unknown_log_weight": -4.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6759259259259259,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 5.0,
-     "unknown_log_weight": -4.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6732804232804233,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 5.0,
-     "unknown_log_weight": -4.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.5601851851851852,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 5.0,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6798941798941799,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 5.0,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6765873015873016,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 5.0,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.5634920634920635,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 5.0,
-     "unknown_log_weight": -12.0,
      "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
     "accuracy": 0.6825396825396826,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6623677248677249,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5681216931216931,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.7096560846560847,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6868386243386243,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5830026455026455,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.7156084656084656,
+    "false_alarms": 0,
+    "hours": 3024
    },
    {
     "policy": {
      "scale_multiplier": 5.0,
      "unknown_log_weight": -12.0,
      "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6934523809523809,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5962301587301587,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.7271825396825397,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.7046957671957672,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6101190476190477,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6729497354497355,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6332671957671958,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.48412698412698413,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6805555555555556,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6408730158730159,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6785714285714286,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6448412698412699,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5036375661375662,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
     "accuracy": 0.6798941798941799,
     "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 5.0,
-     "unknown_log_weight": -12.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.5674603174603174,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 5.0,
-     "unknown_log_weight": -20.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6917989417989417,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 5.0,
-     "unknown_log_weight": -20.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6871693121693122,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 5.0,
-     "unknown_log_weight": -20.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.5727513227513228,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 10.0,
-     "unknown_log_weight": -4.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6382275132275133,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 10.0,
-     "unknown_log_weight": -4.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.628968253968254,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 10.0,
-     "unknown_log_weight": -4.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.47156084656084657,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 10.0,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6547619047619048,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 10.0,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6455026455026455,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 10.0,
-     "unknown_log_weight": -8.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.49007936507936506,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 10.0,
-     "unknown_log_weight": -12.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6574074074074074,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 10.0,
-     "unknown_log_weight": -12.0,
-     "minimum_probability": 0.75,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6474867724867724,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 10.0,
-     "unknown_log_weight": -12.0,
-     "minimum_probability": 0.9,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.49272486772486773,
-    "false_alarms": 0,
-    "hours": 1512
-   },
-   {
-    "policy": {
-     "scale_multiplier": 10.0,
-     "unknown_log_weight": -20.0,
-     "minimum_probability": 0.59,
-     "minimum_margin": 0.1
-    },
-    "accuracy": 0.6587301587301587,
-    "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -773,9 +762,9 @@
      "minimum_probability": 0.75,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.6494708994708994,
+    "accuracy": 0.6468253968253969,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -784,9 +773,9 @@
      "minimum_probability": 0.9,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.4947089947089947,
+    "accuracy": 0.5062830687830688,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -795,9 +784,9 @@
      "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.6117724867724867,
+    "accuracy": 0.6279761904761905,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -806,9 +795,9 @@
      "minimum_probability": 0.75,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.5985449735449735,
+    "accuracy": 0.609457671957672,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -817,9 +806,9 @@
      "minimum_probability": 0.9,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.3855820105820106,
+    "accuracy": 0.37896825396825395,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -828,9 +817,9 @@
      "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.6117724867724867,
+    "accuracy": 0.6279761904761905,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -839,9 +828,9 @@
      "minimum_probability": 0.75,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.5985449735449735,
+    "accuracy": 0.609457671957672,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -850,9 +839,9 @@
      "minimum_probability": 0.9,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.3855820105820106,
+    "accuracy": 0.3792989417989418,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -861,9 +850,9 @@
      "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.6117724867724867,
+    "accuracy": 0.6279761904761905,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -872,9 +861,9 @@
      "minimum_probability": 0.75,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.5985449735449735,
+    "accuracy": 0.609457671957672,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -883,9 +872,9 @@
      "minimum_probability": 0.9,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.3855820105820106,
+    "accuracy": 0.3792989417989418,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -894,9 +883,9 @@
      "minimum_probability": 0.59,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.6117724867724867,
+    "accuracy": 0.6279761904761905,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -905,9 +894,9 @@
      "minimum_probability": 0.75,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.5985449735449735,
+    "accuracy": 0.609457671957672,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    },
    {
     "policy": {
@@ -916,9 +905,9 @@
      "minimum_probability": 0.9,
      "minimum_margin": 0.1
     },
-    "accuracy": 0.3855820105820106,
+    "accuracy": 0.3792989417989418,
     "false_alarms": 0,
-    "hours": 1512
+    "hours": 3024
    }
   ],
   "chosen": {
@@ -928,9 +917,9 @@
     "minimum_probability": 0.59,
     "minimum_margin": 0.1
    },
-   "accuracy": 0.7427248677248677,
+   "accuracy": 0.7361111111111112,
    "false_alarms": 0,
-   "hours": 1512
+   "hours": 3024
   },
   "reference": {
    "policy": {
@@ -939,13 +928,13 @@
     "minimum_probability": 0.59,
     "minimum_margin": 0.1
    },
-   "accuracy": 0.7380952380952381,
+   "accuracy": 0.7080026455026455,
    "false_alarms": 0,
-   "hours": 1512
+   "hours": 3024
   }
  },
  "config": {
-  "version": "causal-intervention-v2",
+  "version": "causal-intervention-v3",
   "status": "calibration_selected_development_pending",
   "design": "docs/research/INTERVENTIONAL_DIAGNOSIS_DESIGN.md",
   "support_mass": 0.99,
@@ -956,14 +945,15 @@
    0.0,
    0.0
   ],
-  "candidate_generation": "posterior_support",
+  "candidate_generation": "map",
   "scm_policy": {
    "scale_multiplier": 1.0,
    "unknown_log_weight": -20.0,
    "minimum_probability": 0.59,
    "minimum_margin": 0.1
   },
-  "evidence": "reports/setup/workflow_calibration.json"
+  "evidence": "reports/setup/workflow_calibration.json",
+  "tariff_lookahead": true
  },
- "source_sha256": "29c77a3d553d20e1f2274c91f42ccd88ce528069cf22aae66ce5935ca301bf35"
+ "source_sha256": "25cf5d23507c62d7d17bc4c88f610ffa1f3d63ea0e14767faf216708f38b7888"
 }

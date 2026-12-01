@@ -14,59 +14,91 @@
     "temperature_c": 0.0001,
     "heating_kwh": 0.0001,
     "cooling_kwh": 0.0001,
-    "ev_grid_kwh": 0.12899620696739186,
+    "ev_grid_kwh": 0.07616807666533114,
     "battery_terminal_kwh": 0.0001,
-    "battery_kwh": 0.0003112114790129523
+    "battery_kwh": 0.0006018951692149284
   },
-  "samples": 1152,
+  "samples": 2266,
   "fit_groups": {
     "nominal": [
+      "fit:1416",
+      "fit:1536",
       "fit:240",
+      "fit:3624",
+      "fit:3744",
       "fit:408",
-      "fit:576",
-      "fit:744"
+      "fit:5832",
+      "fit:5952"
     ],
     "heating-half": [
+      "fit:1416",
+      "fit:1536",
       "fit:240",
+      "fit:3624",
+      "fit:3744",
       "fit:408",
-      "fit:576",
-      "fit:744"
+      "fit:5832",
+      "fit:5952"
     ],
     "cooling-half": [
+      "fit:1416",
+      "fit:1536",
       "fit:240",
+      "fit:3624",
+      "fit:3744",
       "fit:408",
-      "fit:576",
-      "fit:744"
+      "fit:5832",
+      "fit:5952"
     ],
     "ev-half": [
+      "fit:1416",
+      "fit:1536",
       "fit:240",
+      "fit:3624",
+      "fit:3744",
       "fit:408",
-      "fit:576",
-      "fit:744"
+      "fit:5832",
+      "fit:5952"
     ],
     "battery-discharge-quarter": [
+      "fit:1416",
+      "fit:1536",
       "fit:240",
+      "fit:3624",
+      "fit:3744",
       "fit:408",
-      "fit:576",
-      "fit:744"
+      "fit:5832",
+      "fit:5952"
     ],
     "battery-efficiency-loss": [
+      "fit:1416",
+      "fit:1536",
       "fit:240",
+      "fit:3624",
+      "fit:3744",
       "fit:408",
-      "fit:576",
-      "fit:744"
+      "fit:5832",
+      "fit:5952"
     ],
     "heat-and-ev": [
+      "fit:1416",
+      "fit:1536",
       "fit:240",
+      "fit:3624",
+      "fit:3744",
       "fit:408",
-      "fit:576",
-      "fit:744"
+      "fit:5832",
+      "fit:5952"
     ],
     "cool-and-battery": [
+      "fit:1416",
+      "fit:1536",
       "fit:240",
+      "fit:3624",
+      "fit:3744",
       "fit:408",
-      "fit:576",
-      "fit:744"
+      "fit:5832",
+      "fit:5952"
     ]
   },
   "prior": {
@@ -76,6 +108,6 @@
   "minimum_probability": 0.59,
   "minimum_margin": 0.1,
   "held_out_used": false,
-  "version": "da536f9517e3574a0ebdc3b944f62ce6985792a888a9328df9b1fb5c467f0388",
-  "source_sha256": "da868af1a36346de02a0279bdfee4975e382e25fbd6d6485a66cdf685047ef43"
+  "version": "b85fbd24956db7fc00c5bdeb1aa280b1f18a53a78efdc9d93693bf979caf3ac4",
+  "source_sha256": "98185ed224906a9c3d25880633602e5d767fdf1d0dc199dca7793f63fe8782e8"
 }

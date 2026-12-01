@@ -15,6 +15,7 @@ all methods are paired on the same window, seed and scenario.
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from hashlib import sha256
+from itertools import product
 import json
 import os
 import time
@@ -36,20 +37,75 @@ MAIN_METHODS = ('full', 'full_causal', 'full_robust', 'diagnosis_free', 'optimiz
                 'rule_based', 'rule_diagnosis', 'bayesian_diagnosis')
 
 
-def windows(splits):
-    config = json.loads((ROOT / 'configs/simulation/notebook_study_candidate_v1.json').read_text())
+def windows(splits, config_path='configs/simulation/stratified_split_v2.json'):
+    config = json.loads((ROOT / config_path).read_text())
     return [(split, start) for split in splits for start in config['physical_group_starts'][split]]
 
 
-def plan():
+NOISE = {
+    'noise_low': dict(observation_noise=dict(temperature_c=.1, meter_kwh=.05, soc=.01, missing_response_probability=.05)),
+    'noise_high': dict(observation_noise=dict(temperature_c=.3, meter_kwh=.15, soc=.03, missing_response_probability=.2)),
+    'twin_mismatch': dict(twin_mismatch=dict(hvac_power=1.15, ev_conversion=.9, battery_efficiency=.95)),
+}
+# Sensor-aware SCM disposition, re-selected on CALIBRATION windows under each sensor model
+# (scripts/simulation/calibrate_noise_policy.py). Same noise as the base condition.
+AWARE = {'noise_low_aware': 'noise_low', 'noise_high_aware': 'noise_high'}
+
+V2_METHODS = ('oracle_witness', 'full', 'full_active', 'full_causal', 'full_robust', 'no_twin_ranking', 'diagnosis_free', 'optimizer_only',
+              'rule_diagnosis', 'bayesian_diagnosis', 'rule_based')
+ROBUST_SCENARIOS = ('healthy', 'heating_capacity', 'cooling_capacity', 'ev_power', 'battery_discharge',
+                    'battery_efficiency', 'heating_and_ev', 'cooling_and_battery', 'unmodeled_ev_power',
+                    'heating_capacity_065', 'cooling_capacity_035', 'battery_discharge_040', 'battery_efficiency_090')
+
+
+V1_SPLIT = 'configs/simulation/notebook_study_candidate_v1.json'
+
+
+def plan_v2():
+    """Campaign v2: approved stratified development windows, both seeds, varied EV contracts."""
     jobs = []
-    evaluation = windows(('calibration', 'development'))
+    base = dict(split='development', tariff='tou', onset_step=16, ev_profile='varied', condition='clean')
+    development = windows(('development',))
+    for (split, start), seed in product(development, (2022, 2023)):
+        for scenario in ALL_SCENARIOS:
+            for method in V2_METHODS:
+                jobs.append(dict(base, study='main', start=start, seed=seed, scenario=scenario, method=method))
+        for condition in NOISE:
+            for scenario in ROBUST_SCENARIOS:
+                for method in ('oracle_witness', 'full', 'full_active', 'full_robust', 'diagnosis_free', 'bayesian_diagnosis'):
+                    jobs.append(dict(base, study='robustness', condition=condition, start=start, seed=seed,
+                                     scenario=scenario, method=method))
+    for (split, start), seed in product(development, (2022, 2023)):
+        for condition in AWARE:
+            for scenario in ROBUST_SCENARIOS:
+                for method in ('oracle_witness', 'full', 'full_robust'):
+                    jobs.append(dict(base, study='sensor_aware', condition=condition, start=start, seed=seed,
+                                     scenario=scenario, method=method))
+    for split, start in development:
+        for scenario in CATALOGUE_FAULTS:
+            for onset in (20, 24):
+                for method in ('oracle_witness', 'full', 'diagnosis_free'):
+                    jobs.append(dict(base, study='onset', start=start, seed=2022, scenario=scenario, method=method,
+                                     onset_step=onset))
+        for scenario in ('healthy', 'battery_efficiency', 'battery_discharge', 'ev_power'):
+            for method in ('full', 'optimizer_only', 'rule_based'):
+                jobs.append(dict(base, study='tariff', condition='no_lookahead', start=start, seed=2022,
+                                 scenario=scenario, method=method))
+    for job in jobs:
+        job['id'] = sha256(json.dumps(job, sort_keys=True).encode()).hexdigest()[:20]
+    return jobs
+
+
+def plan():
+    """Campaign v1 (kept for reproducibility of campaign_v1_runs.jsonl.gz)."""
+    jobs = []
+    evaluation = windows(('calibration', 'development'), V1_SPLIT)
     for split, start in evaluation:
         for scenario in ALL_SCENARIOS:
             for method in MAIN_METHODS:
                 jobs.append(dict(study='main', split=split, start=start, seed=2022, scenario=scenario,
                                  method=method, tariff='tou', onset_step=16))
-    development = windows(('development',))
+    development = windows(('development',), V1_SPLIT)
     for split, start in evaluation:  # seed replication for the core contrasts
         for scenario in ALL_SCENARIOS:
             for method in ('full', 'full_causal', 'diagnosis_free', 'rule_based'):
@@ -95,6 +151,7 @@ def compact(run):
                               model_events=len(decision.get('model_events') or [])))
     metrics = {k: v for k, v in run['metrics'].items() if not isinstance(v, (list, dict))}
     return dict(metrics=metrics, rows=rows, decisions=decisions, contract=run['contract'],
+                workflow_version=run.get('intervention_config'),
                 contract_history=run['contract_history'], evaluator=run['evaluator'])
 
 
@@ -103,6 +160,15 @@ def execute(job):
     method = job['method']
     options = dict(split=job['split'], start=job['start'], seed=job['seed'], scenario=job['scenario'],
                    transitions=32, tariff=job['tariff'], onset_step=job['onset_step'])
+    if 'ev_profile' in job:
+        options['ev_profile'] = job['ev_profile']
+        options.update(NOISE.get(AWARE.get(job.get('condition'), job.get('condition')), {}))
+        if job.get('condition') in AWARE:
+            policy = json.loads((ROOT / f"configs/simulation/scm_policy_{AWARE[job['condition']]}.json").read_text())
+            options['workflow'] = {'scm_policy': {k: policy[k] for k in ('scale_multiplier', 'unknown_log_weight',
+                                                                          'minimum_probability', 'minimum_margin')}}
+        if job.get('condition') == 'no_lookahead':
+            options['workflow'] = {'tariff_lookahead': False}
     if method == 'full_causal':
         options.update(method='full', candidate_generation='posterior_support')
     else:
@@ -119,13 +185,16 @@ def execute(job):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--workers', type=int, default=2)
-    parser.add_argument('--campaign', default='campaign_v1')
+    parser.add_argument('--campaign', default='campaign_v2')
     parser.add_argument('--studies', default='main,seed,onset,tariff')
+    parser.add_argument('--plan', choices=('v1', 'v2'), default='v2')
     args = parser.parse_args()
     output = ROOT / 'outputs/campaign' / args.campaign
     output.mkdir(parents=True, exist_ok=True)
     studies = set(args.studies.split(','))
-    jobs = [job for job in plan() if job['study'] in studies and not (output / f"{job['id']}.json").exists()]
+    if args.plan == 'v2' and args.studies == 'main,seed,onset,tariff':
+        studies = {'main', 'robustness', 'onset', 'tariff', 'sensor_aware'}
+    jobs = [job for job in (plan_v2() if args.plan == 'v2' else plan()) if job['study'] in studies and not (output / f"{job['id']}.json").exists()]
     print(f'{len(jobs)} runs to execute', flush=True)
     done = 0
     with ProcessPoolExecutor(args.workers) as pool:

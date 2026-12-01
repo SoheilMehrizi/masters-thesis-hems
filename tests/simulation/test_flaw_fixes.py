@@ -64,12 +64,17 @@ class RunConfigurationTest(unittest.TestCase):
             run_home(uncertainty_policy='optimistic')
 
     def test_expansion_windows_pass_row_access_check(self):
-        for split, starts in (('fit', (240, 408, 576, 744)), ('calibration', (2568, 2736, 2904, 3072)),
-                              ('development', (4344, 4512, 4680, 4848))):
-            for start in starts:
+        import json
+        from hems_sim.paths import ROOT
+        approved = json.loads((ROOT / 'configs/simulation/stratified_split_v2.json').read_text())
+        for split in ('fit', 'calibration', 'development'):
+            for start in approved['physical_group_starts'][split]:
                 self.assertTrue(_development_window(split, start, 32, 2022))
-        with self.assertRaises(ValueError):
-            _development_window('test', 6912, 32, 2022)
+        for start in approved['physical_group_starts']['test']:
+            with self.assertRaises(ValueError):
+                _development_window('test', start, 32, 2022)
+        with self.assertRaises(ValueError):  # dropped from the approved split
+            _development_window('development', 4680, 32, 2022)
 
 
 if __name__ == '__main__':

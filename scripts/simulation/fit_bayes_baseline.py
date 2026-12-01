@@ -27,7 +27,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--resume', action='store_true')
     args = parser.parse_args()
-    config = json.loads((ROOT / 'configs/simulation/notebook_study_candidate_v1.json').read_text())
+    config = json.loads((ROOT / 'configs/simulation/stratified_split_v2.json').read_text())
     source = sha256()
     for path in sorted((ROOT / 'src/hems_sim').rglob('*.py')) + [ROOT / 'scripts/simulation/fit_bayes_baseline.py']:
         source.update(str(path.relative_to(ROOT)).encode())

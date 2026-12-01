@@ -78,9 +78,9 @@ class OnlineHomeTests(unittest.TestCase):
             model.update(settled, following, [exact] * len(HYPOTHESES), battery_capacity_kwh=10.)
 
     def test_approved_expansion_excludes_held_out_and_unassigned_windows(self):
-        for start in (4344, 4512, 4680, 4848):
+        for start in (984, 1104, 1656, 1776, 4344, 4512, 6312, 6432):  # stratified_split_v2 (approved 2026-11-30)
             self.assertTrue(_development_window('development', start, 32, 2022))
-        for split, start in (('test', 6744), ('development', 4345), ('fit', 4512)):
+        for split, start in (('test', 6744), ('test', 1224), ('development', 4345), ('fit', 4512), ('development', 4848)):
             with self.assertRaises(ValueError):
                 _development_window(split, start, 32, 2022)
 

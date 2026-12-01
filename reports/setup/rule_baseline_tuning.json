@@ -1,0 +1,364 @@
+{
+ "windows": [
+  120,
+  864,
+  2568,
+  2736,
+  3864,
+  3984,
+  6072,
+  6192
+ ],
+ "scenarios": [
+  "healthy",
+  "heating_capacity",
+  "cooling_capacity",
+  "heating_capacity_065",
+  "occupied_temperature_update"
+ ],
+ "grid": [
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.0,
+   "comfort": 38.00010781288147,
+   "cost": 12.661131119519471
+  },
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.2,
+   "comfort": 61.86115460395813,
+   "cost": 20.864212493792184
+  },
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.4,
+   "comfort": 65.00156018733978,
+   "cost": 22.41471799378098
+  },
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.8,
+   "comfort": 66.70990028381348,
+   "cost": 23.51958312352001
+  },
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.0,
+   "comfort": 22.873694801330565,
+   "cost": 14.338213901191944
+  },
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.2,
+   "comfort": 58.65614080429077,
+   "cost": 20.988798631802204
+  },
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.4,
+   "comfort": 63.82457010746002,
+   "cost": 22.477831895843146
+  },
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.8,
+   "comfort": 66.95378608703614,
+   "cost": 23.893445543006056
+  },
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.0,
+   "comfort": 26.532158851623535,
+   "cost": 16.180524644106615
+  },
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.2,
+   "comfort": 53.974675464630124,
+   "cost": 20.64227364735305
+  },
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.4,
+   "comfort": 63.60471451282501,
+   "cost": 22.60598034846783
+  },
+  {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.8,
+   "comfort": 68.54407315254211,
+   "cost": 23.808072289496664
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.0,
+   "comfort": 33.12267780303955,
+   "cost": 14.301031693443662
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.2,
+   "comfort": 62.828977060317996,
+   "cost": 21.926773987814784
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.4,
+   "comfort": 63.924175548553464,
+   "cost": 23.314953724145884
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.8,
+   "comfort": 66.42041101455689,
+   "cost": 23.559349265962833
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.0,
+   "comfort": 25.41215510368347,
+   "cost": 14.94058441585302
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.2,
+   "comfort": 61.44080743789673,
+   "cost": 21.97837557801604
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.4,
+   "comfort": 64.47095255851745,
+   "cost": 23.009889320552347
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.8,
+   "comfort": 67.04791135787964,
+   "cost": 24.01057180093228
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.0,
+   "comfort": 29.32225160598755,
+   "cost": 16.367802766352895
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.2,
+   "comfort": 60.14422490596771,
+   "cost": 22.162459899112584
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.4,
+   "comfort": 64.50612206459046,
+   "cost": 22.90510159727932
+  },
+  {
+   "hvac_gain": 0.1,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.8,
+   "comfort": 68.29795641899109,
+   "cost": 24.037641480788587
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.0,
+   "comfort": 45.63288686275482,
+   "cost": 19.22516314198077
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.2,
+   "comfort": 64.50456130504608,
+   "cost": 23.493974365636703
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.4,
+   "comfort": 67.05024049282073,
+   "cost": 23.979560089126227
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.8,
+   "comfort": 67.12211124897003,
+   "cost": 23.940034284710883
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.0,
+   "comfort": 39.651301574707034,
+   "cost": 19.31447103323042
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.2,
+   "comfort": 63.625307178497316,
+   "cost": 23.636254889428614
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.4,
+   "comfort": 66.35407073497773,
+   "cost": 24.099743840321896
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.8,
+   "comfort": 67.53606951236725,
+   "cost": 24.14683050616086
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.0,
+   "comfort": 38.707807421684265,
+   "cost": 18.935565713331098
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.2,
+   "comfort": 59.64055376052856,
+   "cost": 23.157756646782158
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.4,
+   "comfort": 65.13122148513794,
+   "cost": 23.99033210100233
+  },
+  {
+   "hvac_gain": 0.2,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.8,
+   "comfort": 67.84020295143128,
+   "cost": 24.15769302359223
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.0,
+   "comfort": 52.59416570663452,
+   "cost": 22.388286679819224
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.2,
+   "comfort": 67.5356440782547,
+   "cost": 24.25452198089659
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.4,
+   "comfort": 68.67915635108947,
+   "cost": 24.301462834954258
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.0,
+   "derivative_gain": 0.8,
+   "comfort": 69.07602136135101,
+   "cost": 24.3677949974537
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.0,
+   "comfort": 46.9681535243988,
+   "cost": 22.546195046395063
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.2,
+   "comfort": 65.56544737815857,
+   "cost": 24.361427541896703
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.4,
+   "comfort": 67.82724108695984,
+   "cost": 24.339970508515837
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.8,
+   "comfort": 68.80864729881287,
+   "cost": 24.420349280580883
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.0,
+   "comfort": 44.332098603248596,
+   "cost": 23.14857490685582
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.2,
+   "comfort": 61.35856993198395,
+   "cost": 24.27724189344049
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.4,
+   "comfort": 66.21837153434754,
+   "cost": 24.529958863690496
+  },
+  {
+   "hvac_gain": 0.4,
+   "outdoor_gain": 0.05,
+   "derivative_gain": 0.8,
+   "comfort": 68.59970283508301,
+   "cost": 24.400133325889716
+  }
+ ],
+ "chosen": {
+  "hvac_gain": 0.05,
+  "outdoor_gain": 0.02,
+  "derivative_gain": 0.0,
+  "comfort": 22.873694801330565,
+  "cost": 14.338213901191944
+ }
+}

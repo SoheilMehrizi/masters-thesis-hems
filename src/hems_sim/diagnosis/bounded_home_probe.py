@@ -70,3 +70,85 @@ vector. Likelihoods describe one joint probe outcome per hypothesis.
     after = tuple(fsum(branch[k] for branch in branches) + burden[k] for k in range(3))
     delta = tuple(before - following for before, following in zip(passive, after, strict=True))
     return LexicographicTestValue('positive_value' if after < passive else 'prefer_passive', passive, after, delta)
+
+
+def _clusters(predictions, scales):
+    """Group hypotheses whose predicted meters agree within one residual scale."""
+    labels, representatives = [], []
+    for prediction in predictions:
+        for index, reference in enumerate(representatives):
+            if all(abs(getattr(prediction, key) - getattr(reference, key)) <= scales[key] for key in scales):
+                labels.append(index)
+                break
+        else:
+            representatives.append(prediction)
+            labels.append(len(representatives) - 1)
+    return labels, len(representatives)
+
+
+def _likelihoods(labels, width):
+    return tuple(tuple(1. if column == label else 0. for column in range(width)) for label in labels)
+
+
+def select_probe(*, opening, baseline, belief, hypotheses, decision_outcomes, predict, contract, nominal,
+                 policy, used_probes, allowed_actions, ev_minimum_kwh, scales, price):
+    """Value-based selection of one approved one-device probe (or passive observation).
+
+    belief/hypotheses: supported hypotheses and their probabilities (sum to 1).
+    decision_outcomes[d][h]: (EV shortfall kWh, comfort °C·h, cost) of the next
+    decision d if hypothesis h is true (from the Twin, evaluated by the caller).
+    predict(action, hypothesis) -> HomePrediction of the coming hour.
+    The passive comparator is the information revealed by the baseline command
+    itself; a probe must beat it after its own predicted burden and pass
+    admit_probe under every supported hypothesis.
+    Returns (action or None, record).
+    """
+    record = dict(status='passive', reason='no_valuable_probe', candidates=[])
+    if used_probes >= policy['maximum_probes_per_episode']:
+        record['reason'] = 'probe_budget_exhausted'
+        return None, record
+    if len(hypotheses) < 2:
+        record['reason'] = 'single_supported_hypothesis'
+        return None, record
+    base_predictions = [predict(baseline, h) for h in hypotheses]
+    labels, width = _clusters(base_predictions, scales)
+    passive = evaluate_test(belief, _likelihoods(labels, width), decision_outcomes, burden=(0., 0., 0.)).after_test
+    reference = base_predictions[int(max(range(len(belief)), key=lambda i: belief[i]))]
+    best = None
+    for name in ('hvac', 'battery', 'ev'):
+        if name not in allowed_actions:
+            continue
+        for sign in (1., -1.) if name != 'ev' else (1.,):
+            value = getattr(baseline, name) + sign * policy['maximum_normalized_command_change'][name]
+            low, high = (0., 1.) if name == 'ev' else (-1., 1.)
+            value = min(high, max(low, value))
+            if abs(value - getattr(baseline, name)) < 1e-12 or (name == 'ev' and not opening.ev_connected):
+                continue
+            proposal = type(baseline)(**{**vars(baseline), name: value})
+            predictions = [predict(proposal, h) for h in hypotheses]
+            if not all(p.supported for p in predictions):
+                continue
+            map_prediction = predictions[int(max(range(len(belief)), key=lambda i: belief[i]))]
+            burden = (0., max(0., contract.comfort_loss(map_prediction.temperature_c)
+                              - contract.comfort_loss(reference.temperature_c)),
+                      max(0., map_prediction.grid_kwh - reference.grid_kwh) * price)
+            probe_labels, probe_width = _clusters(predictions, scales)
+            if probe_width <= width:
+                record['candidates'].append(dict(device=name, value=value, status='no_extra_separation'))
+                continue
+            after = evaluate_test(belief, _likelihoods(probe_labels, probe_width), decision_outcomes,
+                                  burden=burden).after_test
+            reason = admit_probe(opening, baseline, proposal, predictions, contract, nominal, policy=policy,
+                                 used_probes=used_probes, allowed_actions=allowed_actions,
+                                 ev_minimum_kwh=ev_minimum_kwh, isolated_simulation=True)
+            record['candidates'].append(dict(device=name, value=value, separated_outcomes=probe_width,
+                                             after=list(after), admission=reason or 'admitted'))
+            if reason or not after < passive:
+                continue
+            if best is None or after < best[0]:
+                best = (after, proposal, name)
+    if best is None:
+        return None, record
+    record.update(status='probe', reason='positive_value_after_burden', device=best[2], passive=list(passive),
+                  after=list(best[0]))
+    return best[1], record

@@ -1,0 +1,114 @@
+# P8.1 / P8.13 — Protocol and analysis-plan freeze (DRAFT for researcher approval)
+
+Status: **draft, not approved.** Nothing below is frozen until the researcher approves
+it; held-out (test) windows stay locked until then. Values marked *proposed* come from
+development evidence (campaign v2, `reports/experiments/campaign_v2_runs.jsonl.gz`) and
+the calibration receipts; they are proposals, not decisions.
+
+## 1. Study identity
+
+| Item | Proposed frozen value | Source |
+| --- | --- | --- |
+| Simulator | CityLearn 3.2.0 @ `fd86484b`, building `resstock-amy2018-2021-release-1-102040` | P1 |
+| Split | `stratified_split_v2` (approved 2026-11-30): 8 fit, 8 calibration, 8 development, 8 test windows, 2 per season | approved |
+| Held-out set | the 8 test windows; never executed before approval of this document | approved |
+| Episode | 32 transitions; LSTM warm-up local 0–13; scored local 14–31 (18 h) | runtime |
+| Seeds | 2022, 2023 (nested within windows; EV contract and sensor noise draws depend on them) | split |
+| EV contracts | `ev_profile='varied'` (target 0.7/0.8/0.9, deadline local 29–31, seeded per window/seed) | campaign v2 |
+| Tariff | declared TOU (`declared_tariff_v1.json`), with look-ahead enabled for all optimizing methods | config v3 |
+| Workflow | `causal_intervention_v3.json` (calibration-selected) | receipt |
+| Baselines | rule-based HEMS v1 (tuning showed no better gains), Bayesian baseline `home_bayes_baseline_v1.json`, rule diagnosis | receipts |
+| Probe policy | approved 2026-11-27 (1 device, 1 h, ≤3/episode, normalized limits) | approved |
+
+## 2. Cohorts (labelled before method outcomes)
+
+Recoverability is labelled by the evaluator-only oracle witness (true fault, same
+planner and gate) on each (window, seed, scenario, condition) before any compared
+method's outcome is inspected.
+
+* reactive, recoverable — primary denominator N
+* reactive, infeasible — conflict-handling suite
+* healthy — false alarms / unnecessary interventions
+* preference change — negotiation suite (no original-contract recovery claimed)
+* unknown cause — withheld mechanisms (PV output, battery capacity)
+* delivery failure — controller-independent; accounting checks only
+
+**Deviation to resolve:** the protocol's primary cohort starts from a *common
+already-violating handover state*. Development episodes start healthy and degrade at
+onset. Proposed: construct the final reactive cohort by handing over at the first
+post-onset hour in which the oracle witness also violates, so every method starts
+from the same violating state.
+
+## 3. Endpoint parameters (METRICS_PROTOCOL v1.0)
+
+| Parameter | Proposed | Note |
+| --- | --- | --- |
+| Verification window W | 3 h | `HomeContract.verification_steps` |
+| Restoration cutoff c | scored hour 15 (= H − W) | latest start that still allows a full window |
+| Observation horizon H | 18 scored hours | episode length |
+| Analysis cap H* | 18 h | failure-penalized capped time |
+| EV tolerance ε_E | 0.01 kWh | |
+| Comfort status tolerance ε_T | 0.0 °C (raw degree-hours always reported) | |
+| Replay horizon (P8.14) | 3 h | development value |
+
+## 4. Hypotheses and statistics
+
+* **H1 (primary):** full − diagnosis-free verified recovery, percentage points.
+* **Secondary family (Holm, familywise α = 0.05):** H2a full vs rule diagnosis,
+  H2b full vs Bayesian diagnosis, H3 full vs no Twin ranking, H4 active vs
+  passive on the probe-eligible cohort.
+* **Supplementary:** H-S1 single-action vs conditional multi-step plans (needs the
+  multi-step plan generator), H5 Jev (P7.9), backbones, topologies, robustness.
+* **Estimator:** paired cluster bootstrap over physical windows, all methods and
+  nested seeds resampled together, 10,000 resamples (*proposed*), percentile 95%
+  intervals; one-sided p-values from the bootstrap distribution for Holm.
+* **Pooling:** equal weight per recoverable episode; stratified results by
+  season, family and severity reported alongside.
+* **Sample size:** *to be filled from campaign v2 variance* (section 6).
+
+## 5. Rerun and failure policy
+
+Method failures, timeouts and fallbacks stay in the denominator. Only
+infrastructure-invalid runs (simulator crash before the first controlled hour,
+host loss) may be rerun, under one rule applied to all methods. Every rerun is
+logged. Model/API version drift is recorded as a reproducibility limitation.
+
+## 6. Pilot precision and sample size
+
+*Filled in from campaign v2 (development windows, clean condition, 220 recoverable fault episodes per
+method). These are information for the researcher's decision, not a chosen target.*
+
+Unit: the physical window. Between-window SD of the per-window mean paired difference (method − full);
+half-width of a two-sided 95% t-interval for n windows; windows needed for 80% power at α = 0.05
+(two-sided, one-sample t on window means) if the true effect equals the development estimate. No Holm
+adjustment is applied here; with Holm over the family of section 4 the required counts grow.
+
+| Contrast | Metric | Mean diff | Between-window SD | ±95% n=8 | n=16 | n=24 | Windows for 80% power |
+|---|---|---|---|---|---|---|---|
+| H1 diagnosis-free | verified recovery | −0.177 | 0.051 | 0.042 | 0.027 | 0.021 | 3 |
+| H1 diagnosis-free | comfort °C·h | +2.53 | 0.75 | 0.62 | 0.40 | 0.32 | 3 |
+| H3 no Twin ranking | comfort °C·h | +0.056 | 0.071 | 0.059 | 0.038 | 0.030 | 15 |
+| H2a rule diagnosis | verified recovery | −0.033 | 0.037 | 0.031 | 0.020 | 0.016 | 13 |
+| H2a rule diagnosis | comfort °C·h | +0.69 | 0.24 | 0.20 | 0.13 | 0.10 | 4 |
+| H2b Bayesian | comfort °C·h | −0.22 | 0.33 | 0.28 | 0.18 | 0.14 | 20 |
+| robust when uncertain | comfort °C·h | −0.06 | 0.16 | 0.13 | 0.08 | 0.07 | 56 |
+
+Implications:
+
+* The locked test split has 8 windows. That is enough for H1 and for the H2a comfort contrast, but not for
+  H3, the H2a recovery contrast or H2b at the development effect sizes.
+* Recovery contrasts among diagnosis-aware variants are at a ceiling (zero variance) in clean conditions;
+  they can only be powered in the robustness conditions, where the variance is much larger.
+* Options for the researcher: (a) keep 8 test windows and pre-register H3/H2b as estimation-only;
+  (b) enlarge the held-out set before freezing (requires a new split approval; the fit, calibration and
+  development sets must not be reused); (c) designate co-primary endpoints only for H1.
+
+## 7. Approval
+
+| Item | Status |
+| --- | --- |
+| Cohort construction (section 2) | pending |
+| Endpoint parameters (section 3) | pending |
+| Statistical plan (section 4) | pending |
+| Sample size (section 6) | pending |
+| Test-window execution | locked until all of the above are approved |

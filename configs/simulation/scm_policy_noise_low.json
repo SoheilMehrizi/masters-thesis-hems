@@ -1,0 +1,13 @@
+{
+  "scale_multiplier": 10.0,
+  "unknown_log_weight": -20.0,
+  "minimum_probability": 0.59,
+  "minimum_margin": 0.1,
+  "sensor_model": {
+    "temperature_c": 0.1,
+    "meter_kwh": 0.05,
+    "soc": 0.01,
+    "missing_response_probability": 0.05
+  },
+  "evidence": "reports/setup/scm_policy_noise_low.json"
+}

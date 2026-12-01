@@ -1,0 +1,175 @@
+{
+ "policy": "Infrastructure-invalid: runtime accounting used a 1e-5 kWh EV tolerance while the executor used 1e-5 SOC; the consistency check aborted the run. Fixed (EV_SOC_TOLERANCE) without changing any decision; every affected run was rerun once, for all methods alike.",
+ "reruns": [
+  {
+   "id": "b30734ea015eea9f0121",
+   "study": "main",
+   "split": "development",
+   "start": 4344,
+   "seed": 2023,
+   "scenario": "unmodeled_ev_power",
+   "method": "rule_diagnosis",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "2e537b278270dd0af3d6",
+   "study": "main",
+   "split": "development",
+   "start": 6312,
+   "seed": 2022,
+   "scenario": "unmodeled_ev_power",
+   "method": "diagnosis_free",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "b88a6d3ec62786231241",
+   "study": "main",
+   "split": "development",
+   "start": 6312,
+   "seed": 2023,
+   "scenario": "unmodeled_ev_power",
+   "method": "optimizer_only",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "db84df325f8c18ed7a4a",
+   "study": "main",
+   "split": "development",
+   "start": 1776,
+   "seed": 2023,
+   "scenario": "unmodeled_ev_power",
+   "method": "optimizer_only",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "bc809566590ee19dec52",
+   "study": "main",
+   "split": "development",
+   "start": 1776,
+   "seed": 2023,
+   "scenario": "unmodeled_ev_power",
+   "method": "diagnosis_free",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "885a1f6fb936ab9b5309",
+   "study": "main",
+   "split": "development",
+   "start": 6432,
+   "seed": 2023,
+   "scenario": "unmodeled_ev_power",
+   "method": "diagnosis_free",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "2c78ef0084cda4ccb938",
+   "study": "main",
+   "split": "development",
+   "start": 6432,
+   "seed": 2022,
+   "scenario": "unmodeled_ev_power",
+   "method": "diagnosis_free",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "a6fd276f746a5cd26400",
+   "study": "main",
+   "split": "development",
+   "start": 6432,
+   "seed": 2022,
+   "scenario": "unmodeled_ev_power",
+   "method": "rule_diagnosis",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "deeebf5c913b33cd0b57",
+   "study": "main",
+   "split": "development",
+   "start": 4344,
+   "seed": 2023,
+   "scenario": "unmodeled_ev_power",
+   "method": "diagnosis_free",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "afbb0893f359d23e02cd",
+   "study": "main",
+   "split": "development",
+   "start": 6312,
+   "seed": 2023,
+   "scenario": "unmodeled_ev_power",
+   "method": "diagnosis_free",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "b84863b616452759ccc0",
+   "study": "main",
+   "split": "development",
+   "start": 1104,
+   "seed": 2022,
+   "scenario": "unmodeled_ev_power",
+   "method": "diagnosis_free",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "4618f2eefadad5b380e5",
+   "study": "main",
+   "split": "development",
+   "start": 4344,
+   "seed": 2023,
+   "scenario": "unmodeled_ev_power",
+   "method": "optimizer_only",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "58187989d6ea6256ff70",
+   "study": "main",
+   "split": "development",
+   "start": 1104,
+   "seed": 2022,
+   "scenario": "unmodeled_ev_power",
+   "method": "optimizer_only",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "1c5bd9c2011ead463602",
+   "study": "main",
+   "split": "development",
+   "start": 6432,
+   "seed": 2023,
+   "scenario": "unmodeled_ev_power",
+   "method": "optimizer_only",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "7ab710ea5e6d4550d1db",
+   "study": "main",
+   "split": "development",
+   "start": 6432,
+   "seed": 2022,
+   "scenario": "unmodeled_ev_power",
+   "method": "optimizer_only",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "a5bc1015612026480a1a",
+   "study": "main",
+   "split": "development",
+   "start": 1104,
+   "seed": 2022,
+   "scenario": "unmodeled_ev_power",
+   "method": "rule_diagnosis",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  },
+  {
+   "id": "4340633a3c2eb16f5665",
+   "study": "main",
+   "split": "development",
+   "start": 6312,
+   "seed": 2022,
+   "scenario": "unmodeled_ev_power",
+   "method": "optimizer_only",
+   "first_error": "RuntimeError: Observed home verification disagrees with outcome accounting"
+  }
+ ]
+}

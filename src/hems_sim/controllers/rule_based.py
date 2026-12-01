@@ -18,8 +18,15 @@ OUTDOOR_GAIN_PER_C = 0.02  # Approximate heat exchange with the outdoors.
 ACTION_NAMES = (HVAC, STORAGE, CHARGER)
 
 
-def decide(step, observation, contract, *, allowed_actions):
-    """Use the current permitted measurements and the active confirmed contract."""
+def decide(step, observation, contract, *, allowed_actions, hvac_gain=HVAC_GAIN_PER_C,
+           outdoor_gain=OUTDOOR_GAIN_PER_C, derivative_gain=0., previous_temperature=None):
+    """Use the current permitted measurements and the active confirmed contract.
+
+    Gains default to the original v1 baseline. A calibration-tuned thermostat
+    (configs/simulation/rule_baseline_v2.json) passes its own gains.
+    """
+    if not all(type(g) in (int, float) and isfinite(g) and g >= 0 for g in (hvac_gain, outdoor_gain, derivative_gain)):
+        raise ValueError('Invalid rule gains')
     if set(observation) - set(PUBLIC_OBSERVATIONS) or not all(isfinite(v) for v in observation.values()):
         raise ValueError('Invalid controller observation')
     if set(allowed_actions) - set(ACTION_NAMES):
@@ -34,7 +41,10 @@ def decide(step, observation, contract, *, allowed_actions):
     temperature = observation.get(TEMPERATURE)
     if HVAC in allowed_actions and temperature is not None:
         outdoor = observation.get(OUTDOOR, target)
-        demand = HVAC_GAIN_PER_C * (target - temperature) + OUTDOOR_GAIN_PER_C * (target - outdoor)
+        demand = hvac_gain * (target - temperature) + outdoor_gain * (target - outdoor)
+        if derivative_gain and previous_temperature is not None:
+            # Damping on the last observed hourly change (PD thermostat).
+            demand -= derivative_gain * (temperature - previous_temperature)
         if temperature <= lower:
             demand = max(0.0, demand)
         elif temperature >= upper:

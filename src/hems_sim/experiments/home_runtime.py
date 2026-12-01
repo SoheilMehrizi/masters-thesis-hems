@@ -3,7 +3,9 @@
 This runner is separate from the historical EV service fixture. It records
 physical outcomes without claiming calibrated causal recovery or held-out gains.
 """
+from copy import deepcopy
 from dataclasses import asdict, replace
+from math import isfinite
 from hashlib import sha256
 import json
 from time import monotonic
@@ -21,9 +23,10 @@ from hems_sim.controllers.agent_workflow import Snapshot, CandidateSet, Topology
 from hems_sim.controllers.direct_llm import ModelReply
 from hems_sim.controllers.execution_log import ExecutionLog, DispatchId
 from hems_sim.controllers.rule_based import decide, HVAC, STORAGE, CHARGER, TEMPERATURE, OUTDOOR, CONNECTED, EV_SOC
-from hems_sim.diagnosis.home import HomeDiagnosis, HYPOTHESES
+from hems_sim.diagnosis.home import HomeDiagnosis, HYPOTHESES, SCALES as PROBE_SCALES
+from hems_sim.diagnosis.bounded_home_probe import select_probe
 from hems_sim.simulation.environment import configuration, make_environment
-from hems_sim.simulation.home_observations import observe_home
+from hems_sim.simulation.home_observations import observe_home, corrupt, validate_noise, without_response_meters
 from hems_sim.simulation.degradation import inject
 from hems_sim.simulation.benchmark_sampling import split_roster, split_access
 from hems_sim.simulation.benchmark_records import observation_view
@@ -39,9 +42,14 @@ from .runs import SIMULATION_RUN_LOCK
 DEFAULT_ONSET_STEP = 16
 UNCERTAINTY_POLICIES = ('expected', 'robust_when_uncertain')
 TARIFFS = ('flat', 'tou')
+# Same deadline tolerance as the executor's verification (state-of-charge fraction).
+EV_SOC_TOLERANCE = 1e-5
+# Approved 2026-11-30 (season-stratified). v1 windows remain a subset of it.
+SPLIT_CONFIG = 'configs/simulation/stratified_split_v2.json'
+TWIN_MISMATCH_KEYS = ('hvac_power', 'ev_conversion', 'battery_efficiency')
 CANDIDATE_GENERATION = ('map', 'posterior_support')
 # v2 = calibration-selected full workflow (2026-11-30). v1 kept for reproducing earlier receipts.
-INTERVENTION_CONFIG = 'configs/simulation/causal_intervention_v2.json'
+INTERVENTION_CONFIG = 'configs/simulation/causal_intervention_v3.json'
 
 
 def posterior_support(probabilities, *, mass, maximum):
@@ -67,7 +75,20 @@ def declared_price(tariff, hour_label):
         raise ValueError('Expected a public 1-24 hour label')
     return schedule['peak_price'] if int(hour_label) in schedule['peak_hour_labels'] else schedule['offpeak_price']
 
-METHODS = ('full', 'full_map', 'full_robust', 'diagnosis_free', 'optimizer_only', 'rule_based', 'no_twin_ranking',
+RULE_TUNED_CONFIG = 'configs/simulation/rule_baseline_v2.json'
+# 'oracle_witness' is an EVALUATOR-ONLY recoverability witness: it is given the
+# true injected mechanism and severity. It is never a compared method.
+ORACLE_FIELDS = {'heating': 'heating_scale', 'cooling': 'cooling_scale', 'ev_power': 'ev_power_scale',
+                 'battery_discharge': 'battery_discharge_scale', 'battery_efficiency': 'battery_efficiency_scale'}
+
+
+def oracle_hypothesis(scenario, after_onset):
+    fields = {ORACLE_FIELDS[m]: f for m, f in RECIPES[scenario] if m in ORACLE_FIELDS} if after_onset else {}
+    return HomeHypothesis('oracle-truth', tuple(sorted(fields)), **fields)
+
+
+PROBE_POLICY_CONFIG = 'configs/simulation/notebook_study_candidate_v1.json'  # approved 2026-11-27
+METHODS = ('oracle_witness', 'full', 'full_active', 'full_map', 'full_robust', 'rule_based_tuned', 'diagnosis_free', 'optimizer_only', 'rule_based', 'no_twin_ranking',
            'rule_diagnosis', 'bayesian_diagnosis')
 RECIPES = {
     'healthy': (),
@@ -94,7 +115,7 @@ RECIPES = {
 
 
 def _development_window(split, start, transitions, seed):
-    expansion = json.loads((ROOT / 'configs/simulation/notebook_study_candidate_v1.json').read_text())
+    expansion = json.loads((ROOT / SPLIT_CONFIG).read_text())
     if (split not in ('fit', 'calibration', 'development') or type(transitions) is not int
             or not 18 <= transitions <= expansion['transitions'] or type(start) is not int
             or type(seed) is not int or seed not in expansion['seeds']
@@ -138,9 +159,14 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
              topology='hierarchical', contract=None, model_provider=None,
              allowed_actions=frozenset({'hvac', 'battery', 'ev'}), capture_responses=False, response_policy=None,
              onset_step=DEFAULT_ONSET_STEP, uncertainty_policy='expected', tariff='flat', bayes_policy=None,
-             candidate_generation=None, workflow=None):
+             candidate_generation=None, workflow=None, observation_noise=None, twin_mismatch=None,
+             ev_profile='fixed'):
     """workflow: optional overrides of configs/simulation/causal_intervention_v1.json keys
     (support_mass, support_max, ranking_tolerances, scm_policy) for calibration sweeps."""
+    observation_noise = validate_noise(observation_noise)
+    if twin_mismatch is not None and (set(twin_mismatch) - set(TWIN_MISMATCH_KEYS) or not all(
+            type(v) in (int, float) and isfinite(v) and v > 0 for v in twin_mismatch.values())):
+        raise ValueError('Invalid Twin mismatch condition')
     if candidate_generation is None:
         # Workflow default from the versioned config; 'full_map' is the MAP-only ablation.
         configured = dict(json.loads((ROOT / INTERVENTION_CONFIG).read_text()), **(workflow or {}))
@@ -165,18 +191,28 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
             raise ValueError('bayesian_diagnosis needs a fitted policy; run scripts/simulation/fit_bayes_baseline.py')
         bayes_policy = json.loads(path.read_text())
     topology = Topology(topology)
+    if ev_profile not in ('fixed', 'varied'):
+        raise ValueError('Unsupported EV profile')
+    if contract is None and ev_profile == 'varied':
+        # Resident-side variation of the departure contract (the dataset's
+        # arrival schedule is fixed and must not be modified): seeded per
+        # window and seed so paired methods see the same contract.
+        draw = np.random.default_rng([start, seed, 11])
+        contract = HomeContract(ev_target_soc=float(draw.choice((.7, .8, .9))),
+                                ev_deadlines=(int(draw.choice((29, 30, 31))),) + ((55,) if transitions >= 55 else ()))
     contract = contract or HomeContract(ev_deadlines=(31, 55) if transitions >= 55 else (31,))
     split_digest = _development_window(split, start, transitions, seed)
     with SIMULATION_RUN_LOCK:
         return _run_home(split, start, transitions, seed, scenario, method, topology, contract,
                          model_provider, allowed_actions, split_digest, capture_responses, response_policy,
-                         onset_step, uncertainty_policy, tariff, bayes_policy, candidate_generation, workflow)
+                         onset_step, uncertainty_policy, tariff, bayes_policy, candidate_generation, workflow,
+                         observation_noise, twin_mismatch)
 
 
 def _run_home(split, start, transitions, seed, scenario, method, topology, contract, model_provider,
               allowed_actions, split_digest, capture_responses, response_policy, onset_step=DEFAULT_ONSET_STEP,
               uncertainty_policy='expected', tariff='flat', bayes_policy=None, candidate_generation='map',
-              workflow=None):
+              workflow=None, observation_noise=None, twin_mismatch=None):
     intervention = dict(json.loads((ROOT / INTERVENTION_CONFIG).read_text()), **(workflow or {}))
     episode = uuid4().hex  # Opaque; scenario names never enter model requests.
     env = make_environment(dict(configuration(), simulation_start_time_step=start,
@@ -185,10 +221,26 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
     contracts = [asdict(contract)]
     try:
         observations, _ = env.reset(seed=seed)
-        opening = observe_home(env, observations, start=start)
+        # Controller sensor model (robustness conditions). Scoring always uses
+        # the true measurements; noise is seeded per (seed, window).
+        noise_rng = np.random.default_rng([seed, start, 7])
+        true_opening = observe_home(env, observations, start=start)
+        opening = corrupt(true_opening, noise_rng, observation_noise)
         reference = ReferenceTwin()
         thermal = RecurrentThermalTwin(reference, start)
         twin = HomeTwin(thermal)
+        if twin_mismatch:
+            # Model error in the Twin only; the plant is unchanged.
+            twin.nominal = deepcopy(twin.nominal)
+            for key, factor in twin_mismatch.items():
+                if key == 'hvac_power':
+                    for device in ('hvac_heating', 'hvac_cooling'):
+                        twin.nominal[device]['nominal_power'] *= factor
+                elif key == 'ev_conversion':
+                    twin.ev_conversion *= factor
+                elif key == 'battery_efficiency':
+                    curve = [list(point) for point in twin.nominal['stationary_battery']['power_efficiency_curve']]
+                    twin.nominal['stationary_battery']['power_efficiency_curve'] = [[x, min(1., y * factor)] for x, y in curve]
         diagnosis = HomeDiagnosis(episode, start, response_policy=response_policy,
                                   scm_policy=intervention.get('scm_policy'),
                                   bayes_policy=bayes_policy if method == 'bayesian_diagnosis' else None)
@@ -197,6 +249,10 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
         dispatch_log = ExecutionLog(log_path)
         nominal = twin.nominal
         handover_violated = False
+        previous_public_temperature = None
+        probes_used = 0
+        probe_policy = json.loads((ROOT / PROBE_POLICY_CONFIG).read_text())['probe_policy']
+        candidates = ()
         injection_status = 'not_requested'
         for local in range(transitions):
             began = monotonic()
@@ -221,7 +277,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                         raise
             scored = local >= 14
             if local == 14:
-                handover_violated = contract.comfort_loss(opening.temperature_c) > 1e-5
+                handover_violated = contract.comfort_loss(true_opening.temperature_c) > 1e-5
             meters = dict(opening.meters)
             pv = meters.get('pv_kwh', 0.)
             load = meters.get('fixed_load_kwh', 0.) + meters.get('dhw_kwh', 0.)
@@ -234,7 +290,13 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
             # Declared tariff for the controlled interval, from its public hour label.
             hour_label = observation_view(env.observation_names[0], observations[0])['hour']
             price = declared_price(tariff, hour_label)
+            # Tariff look-ahead uses only the PUBLISHED schedule for upcoming hour
+            # labels (no data rows, no forecasts): EV cheapest-hours scheduling and
+            # a battery shadow price. Off unless the workflow enables it.
+            hour_prices = ([declared_price(tariff, (int(hour_label) - 1 + k) % 24 + 1) for k in range(24)]
+                           if intervention.get('tariff_lookahead') else None)
             fallback, selection, solver = None, None, None
+            candidates = ()
             action = HomeAction()
             selected_hypothesis = HomeHypothesis()
             decision = dict(step=opening.step, local_step=local, preference_version=contract.version,
@@ -244,7 +306,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                             diagnosis=None, candidate_rank=[], candidates=[], model_events=[])
             # Diagnostic counterfactual response predictions are made BEFORE
             # dispatch and scored only when the completed meters arrive.
-            if scored and method == 'rule_based':
+            if scored and method in ('rule_based', 'rule_based_tuned'):
                 due = next((t for t in contract.ev_deadlines if t > local), transitions)
                 public = {TEMPERATURE: opening.temperature_c, OUTDOOR: dict(opening.thermal_features)[OUTDOOR],
                           CONNECTED: float(opening.ev_connected), EV_SOC: opening.ev_soc}
@@ -252,18 +314,29 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                              occupied_band_c=(contract.comfort_low_c, contract.comfort_high_c),
                              ev_target_soc=contract.ev_target_soc, ev_departure_step=start + due)
                 names = dict(hvac=HVAC, battery=STORAGE, ev=CHARGER)
+                gains = {}
+                if method == 'rule_based_tuned':
+                    tuned = intervention.get('rule_gains') or json.loads((ROOT / RULE_TUNED_CONFIG).read_text())['gains']
+                    gains = dict(hvac_gain=tuned['hvac_gain'], outdoor_gain=tuned['outdoor_gain'],
+                                 derivative_gain=tuned.get('derivative_gain', 0.),
+                                 previous_temperature=previous_public_temperature)
                 command = decide(start + local, public, rules,
-                                 allowed_actions={names[key] for key in allowed_actions})
+                                 allowed_actions={names[key] for key in allowed_actions}, **gains)
                 action = HomeAction(command[HVAC], command[STORAGE], command[CHARGER])
                 selection = 'rule_based'
             elif scored:
-                free = method in ('diagnosis_free', 'optimizer_only')
+                free = method in ('diagnosis_free', 'optimizer_only', 'oracle_witness')
+                rank_hypotheses = HYPOTHESES
                 probabilities = diagnosis.ranking_weights(diagnosis_free=free)
                 selected_hypothesis = HYPOTHESES[int(np.argmax(probabilities))]
                 decision['diagnosis'] = diagnosis.latest if not free else {'status': 'disabled_by_method'}
+                if method == 'oracle_witness':
+                    selected_hypothesis = oracle_hypothesis(scenario, local >= onset_step)
+                    rank_hypotheses, probabilities = (selected_hypothesis,), (1.,)
+                    decision['diagnosis'] = {'status': 'evaluator_truth'}
                 candidates, solver = schedule_candidates(twin, opening, contract, local_step=local,
                     hypothesis=selected_hypothesis, pv_kwh=pv, load_kwh=load, import_price=price,
-                    allowed_actions=allowed_actions)
+                    allowed_actions=allowed_actions, hour_prices=hour_prices)
                 generators = {candidate.candidate_id: selected_hypothesis.name for candidate in candidates}
                 if candidate_generation == 'posterior_support' and not free:
                     # Plans that would be right IF each supported cause were true,
@@ -279,7 +352,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                             continue
                         alternatives, _ = schedule_candidates(twin, opening, contract, local_step=local,
                             hypothesis=hypothesis, pv_kwh=pv, load_kwh=load, import_price=price,
-                            allowed_actions=allowed_actions)
+                            allowed_actions=allowed_actions, hour_prices=hour_prices)
                         for alternative in alternatives:
                             if alternative.action in seen:
                                 continue
@@ -306,10 +379,11 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                         # known-cause belief; rank by worst case instead.
                         uncertain = (not free and uncertainty_policy == 'robust_when_uncertain'
                                      and (diagnosis.latest or {}).get('status') in ('abstain', 'unknown', 'confounded'))
-                        ranking, scores = rank_home_candidates(twin, opening, candidates, contract, HYPOTHESES,
+                        ranking, scores = rank_home_candidates(twin, opening, candidates, contract, rank_hypotheses,
                             probabilities, pv_kwh=pv, load_kwh=load, price=price,
                             ev_minimum_kwh=solver['ev_minimum_kwh'], robust=uncertain,
-                            tolerances=intervention.get('ranking_tolerances'))
+                            tolerances=intervention.get('ranking_tolerances'),
+                            battery_value=solver.get('battery_value', 0.))
                         decision['ranking_aggregation'] = 'robust' if uncertain else 'expected'
                     decision.update(candidate_rank=list(ranking), candidate_scores=scores)
                     selection = ranking[0]
@@ -354,6 +428,33 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     ev = (1. if 'ev' in allowed_actions and opening.ev_connected and opening.ev_soc < contract.ev_target_soc else 0.)
                     action = HomeAction(hvac, 0., ev)
                     decision['requires_clarification'] = True
+            if (scored and method == 'full_active' and fallback is None and candidates
+                    and local >= 15 and probes_used < probe_policy['maximum_probes_per_episode']):
+                # Active diagnosis (RQ4): value-based selection of one approved,
+                # one-device, one-hour probe; otherwise passive observation.
+                weights = diagnosis.ranking_weights()
+                support = [i for i, w in enumerate(weights) if w > 1e-3]
+                belief = tuple(weights[i] / sum(weights[i] for i in support) for i in support)
+                hyps = [HYPOTHESES[i] for i in support]
+                outcomes_by_decision = []
+                for candidate in candidates:
+                    row = []
+                    for h in hyps:
+                        outcome = twin.predict(opening, candidate.action, h, pv_kwh=pv, load_kwh=load)
+                        row.append((max(0., solver['ev_minimum_kwh'] - outcome.ev_kwh) if opening.ev_connected else 0.,
+                                    contract.comfort_loss(outcome.temperature_c), max(outcome.grid_kwh, 0.) * price))
+                    outcomes_by_decision.append(row)
+                probe, probe_record = select_probe(
+                    opening=opening, baseline=action, belief=belief, hypotheses=hyps,
+                    decision_outcomes=outcomes_by_decision,
+                    predict=lambda a, h: twin.predict(opening, a, h, pv_kwh=pv, load_kwh=load),
+                    contract=contract, nominal=nominal, policy=probe_policy, used_probes=probes_used,
+                    allowed_actions=allowed_actions, ev_minimum_kwh=solver['ev_minimum_kwh'],
+                    scales=PROBE_SCALES, price=price)
+                decision['probe'] = probe_record
+                if probe is not None:
+                    action = probe
+                    probes_used += 1
             if scored and local >= onset_step and scenario in ('no_delivery', 'stale_plan'):
                 fallback = 'no_delivery' if scenario == 'no_delivery' else 'stale_plan_rejected'
                 action = HomeAction()  # Explicit rejected/undelivered interval.
@@ -418,26 +519,32 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     raise RuntimeError('Duplicate dispatch requires reconciliation')
                 observations, _, done, truncated, _ = env.step([command])
                 dispatch_log.acknowledge(dispatch_id, 'accepted')
-            settled = observe_home(env, observations, start=start)
+            settled_true = observe_home(env, observations, start=start)
+            settled = corrupt(settled_true, noise_rng, observation_noise)
             # Retain one unexecuted sentinel interval so the last requested
             # action has a distinct settled observation boundary (no terminal
             # observation reused as if its clock had advanced).
             if truncated or done:
                 raise RuntimeError('Unexpected episode termination')
-            measured = dict(settled.meters)
-            if scored and method not in ('diagnosis_free', 'optimizer_only', 'rule_based'):
+            measured = dict(settled_true.meters)  # scoring uses true meters
+            if scored and method not in ('diagnosis_free', 'optimizer_only', 'rule_based', 'rule_based_tuned', 'oracle_witness'):
                 mode = 'rule' if method == 'rule_diagnosis' else 'bayes' if method == 'bayesian_diagnosis' else 'scm'
-                diagnosis.update(opening, settled, predictions, battery_capacity_kwh=nominal['stationary_battery']['capacity'], mode=mode)
+                evidence_settled = settled
+                if observation_noise and noise_rng.random() < observation_noise['missing_response_probability']:
+                    evidence_settled = without_response_meters(settled)
+                diagnosis.update(opening, evidence_settled, predictions,
+                                 battery_capacity_kwh=nominal['stationary_battery']['capacity'], mode=mode)
             replay_prediction = thermal.assimilate(opening, settled)
             ev_shortfall = None
             if local + 1 in contract.ev_deadlines:
                 if 'ev_end_soc' in measured:
                     ev_shortfall = max(0., (contract.ev_target_soc - measured['ev_end_soc']) * nominal['ev_battery']['capacity'])
-            physical = (contract.battery_min_soc - 1e-5 <= settled.battery_soc <= contract.battery_max_soc + 1e-5
-                        and (not settled.ev_connected or 0 <= settled.ev_soc <= 1.00001)
+            physical = (contract.battery_min_soc - 1e-5 <= settled_true.battery_soc <= contract.battery_max_soc + 1e-5
+                        and (not settled_true.ev_connected or 0 <= settled_true.ev_soc <= 1.00001)
                         and (contract.import_limit_kw is None or measured['grid_kwh'] <= contract.import_limit_kw + 1e-5))
             row = dict(local_step=local, step=start + local, scored=scored, action=asdict(action),
-                       opening=asdict(opening), settled=asdict(settled), fallback=fallback,
+                       opening=asdict(opening), settled=asdict(settled_true), fallback=fallback,
+                       controller_settled=asdict(settled) if observation_noise else None,
                        comfort_degree_hours=contract.comfort_loss(measured['settled_temperature_c']),
                        ev_shortfall_kwh=ev_shortfall, physical_ok=physical, authority_ok=True,
                        grid_kwh=measured['grid_kwh'], price=price, energy_cost=max(measured['grid_kwh'], 0) * price,
@@ -445,9 +552,11 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                        reconstructed_thermal_c=replay_prediction, elapsed_seconds=monotonic() - began)
             observed_ok = (physical and row['comfort_degree_hours'] <= 1e-5
                            and (local + 1 not in contract.ev_deadlines or
-                                (ev_shortfall is not None and ev_shortfall <= 1e-5)))
+                                (ev_shortfall is not None and ev_shortfall <= EV_SOC_TOLERANCE * nominal['ev_battery']['capacity'])))
             if home_request is not None:
-                observed_status = verify_home(dispatch_log, dispatch_id, home_request, settled)
+                # The executor verifies against the true settled meters; the
+                # sensor model only degrades what the controller plans from.
+                observed_status = verify_home(dispatch_log, dispatch_id, home_request, settled_true)
                 if observed_status != ('verified' if observed_ok else 'failed_verification'):
                     raise RuntimeError('Observed home verification disagrees with outcome accounting')
             else:
@@ -461,12 +570,28 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     for hypothesis, prediction in zip(HYPOTHESES, predictions, strict=True)}
             decision.update(selection=selection, solver=solver, fallback=fallback,
                             following_diagnosis=diagnosis.latest if scored and method not in (
-                                'diagnosis_free', 'optimizer_only', 'rule_based') else None)
+                                'diagnosis_free', 'optimizer_only', 'rule_based', 'rule_based_tuned', 'oracle_witness') else None)
             rows.append(row)
             if scored:
                 decisions.append(decision)
+            previous_public_temperature = opening.temperature_c
             opening = settled
+            true_opening = settled_true
         metrics = summarize_observed(rows, contract, end_step=transitions, handover_violated=handover_violated)
+        # Terminal-state credit: a finite episode must not reward emptying, or
+        # penalize filling, the stationary battery. The net stored-energy change
+        # over the scored hours is valued at the tariff's lowest declared price
+        # (its replacement cost). Raw energy_cost is kept unchanged alongside.
+        scored_rows = [row for row in rows if row['scored']]
+        if scored_rows:
+            capacity = nominal['stationary_battery']['capacity']
+            first = rows.index(scored_rows[0])
+            start_soc = rows[first - 1]['settled']['battery_soc'] if first else scored_rows[0]['opening']['battery_soc']
+            change = (scored_rows[-1]['settled']['battery_soc'] - start_soc) * capacity  # true meters
+            floor_price = min(declared_price(tariff, label) for label in range(1, 25))
+            metrics['battery_energy_change_kwh'] = change
+            metrics['terminal_credit_price'] = floor_price
+            metrics['energy_cost_terminal_adjusted'] = metrics['energy_cost'] - floor_price * change
         def display_readings(observation):
             meters = dict(observation['meters'])
             return {TEMPERATURE: observation['temperature_c'],
@@ -488,7 +613,8 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     scope='one-step multi-device development; not final calibrated recovery evaluation',
                     held_out_used=False, diagnostic_calibration='online_candidate' if response_policy else 'provisional',
                     evaluator={'scenario': scenario, 'injection_status': injection_status, 'onset_step': onset_step},
-                    uncertainty_policy=uncertainty_policy, tariff=tariff, candidate_generation=candidate_generation,
+                    uncertainty_policy=uncertainty_policy, tariff=tariff, probes_used=probes_used,
+                    observation_noise=observation_noise, twin_mismatch=twin_mismatch, candidate_generation=candidate_generation,
                     intervention_config=intervention.get('version'),
                     bayes_policy_version=(bayes_policy or {}).get('version') if method == 'bayesian_diagnosis' else None,
                     limitations=['PV and fixed-load forecasts are persistence estimates',

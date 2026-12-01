@@ -1,0 +1,125 @@
+{
+  "version": "stratified-split-v2",
+  "status": "approved_development_split",
+  "test_access_enabled": false,
+  "transitions": 72,
+  "lookback_rows": 24,
+  "forecast_lead_rows": 6,
+  "seeds": [
+    2022,
+    2023
+  ],
+  "season_definition": "meteorological months on the 2018 AMY hourly row index; civil clock unverified",
+  "windows_per_split_and_season": 2,
+  "physical_group_starts": {
+    "fit": [
+      240,
+      408,
+      1416,
+      1536,
+      3624,
+      3744,
+      5832,
+      5952
+    ],
+    "calibration": [
+      120,
+      864,
+      2568,
+      2736,
+      3864,
+      3984,
+      6072,
+      6192
+    ],
+    "development": [
+      984,
+      1104,
+      1656,
+      1776,
+      4344,
+      4512,
+      6312,
+      6432
+    ],
+    "test": [
+      1224,
+      1896,
+      2016,
+      4104,
+      4224,
+      6744,
+      6912,
+      8016
+    ]
+  },
+  "season_of_window": {
+    "fit": {
+      "240": "winter",
+      "408": "winter",
+      "1416": "spring",
+      "1536": "spring",
+      "3624": "summer",
+      "3744": "summer",
+      "5832": "autumn",
+      "5952": "autumn"
+    },
+    "calibration": {
+      "120": "winter",
+      "864": "winter",
+      "2568": "spring",
+      "2736": "spring",
+      "3864": "summer",
+      "3984": "summer",
+      "6072": "autumn",
+      "6192": "autumn"
+    },
+    "development": {
+      "984": "winter",
+      "1104": "winter",
+      "1656": "spring",
+      "1776": "spring",
+      "4344": "summer",
+      "4512": "summer",
+      "6312": "autumn",
+      "6432": "autumn"
+    },
+    "test": {
+      "1224": "winter",
+      "8016": "winter",
+      "1896": "spring",
+      "2016": "spring",
+      "4104": "summer",
+      "4224": "summer",
+      "6744": "autumn",
+      "6912": "autumn"
+    }
+  },
+  "existing_windows_retained_in_original_split": true,
+  "existing_windows_not_selected": {
+    "fit": [
+      576,
+      744
+    ],
+    "calibration": [
+      2904,
+      3072
+    ],
+    "development": [
+      4680,
+      4848
+    ],
+    "test": [
+      7080,
+      7248
+    ]
+  },
+  "reserved_test_scenario_note": "The reserved autumn heating + PV-overforecast scenario still needs heating demand; keep it on autumn/winter test windows.",
+  "inference_unit": "physical window; seeds nested",
+  "approval": {
+    "reviewer": "Researcher",
+    "approved_on": "2026-11-30",
+    "test_access": "disabled"
+  },
+  "supersedes": "notebook-study-candidate-v1"
+}

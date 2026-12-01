@@ -91,3 +91,53 @@ def completed_thermal_features(opening, settled, nominal):
             nominal['hvac_' + mode], outdoor, heating=mode == 'heating')
     features[TEMPERATURE] = meters['settled_temperature_c']
     return features
+
+
+NOISE_KEYS = ('temperature_c', 'meter_kwh', 'soc', 'missing_response_probability')
+RESPONSE_METERS = ('heating_kwh', 'cooling_kwh', 'ev_grid_kwh', 'battery_terminal_kwh')
+
+
+def validate_noise(noise):
+    if noise is None:
+        return None
+    if set(noise) - set(NOISE_KEYS) or any(type(noise.get(k, 0.)) not in (int, float) or not isfinite(noise.get(k, 0.))
+                                           or noise.get(k, 0.) < 0 for k in NOISE_KEYS) \
+            or noise.get('missing_response_probability', 0.) > 1:
+        raise ValueError('Invalid observation-noise condition')
+    return {k: float(noise.get(k, 0.)) for k in NOISE_KEYS}
+
+
+def corrupt(observation, rng, noise):
+    """Controller-side sensor model: Gaussian errors on readings, never on scoring.
+
+    Temperatures get N(0, temperature_c), completed-interval meters N(0, meter_kwh)
+    and states of charge N(0, soc) clipped to [0, 1]. Exogenous weather and
+    occupancy features are published data and stay exact. Returns a new
+    observation with the same timestamps.
+    """
+    if noise is None:
+        return observation
+    from dataclasses import replace
+
+    def soc(value):
+        return min(1., max(0., value + rng.normal(0., noise['soc'])))
+
+    meters = []
+    for key, value in observation.meters:
+        if key == 'settled_temperature_c':
+            value = value + rng.normal(0., noise['temperature_c'])
+        elif key == 'ev_end_soc':
+            value = soc(value)
+        else:
+            value = value + rng.normal(0., noise['meter_kwh'])
+        meters.append((key, float(value)))
+    return replace(observation, temperature_c=float(observation.temperature_c + rng.normal(0., noise['temperature_c'])),
+                   battery_soc=float(soc(observation.battery_soc)),
+                   ev_soc=float(soc(observation.ev_soc)) if observation.ev_connected else observation.ev_soc,
+                   meters=tuple(meters))
+
+
+def without_response_meters(observation):
+    """The same observation with the diagnostic response meters missing."""
+    from dataclasses import replace
+    return replace(observation, meters=tuple((k, v) for k, v in observation.meters if k not in RESPONSE_METERS))

@@ -1,0 +1,1918 @@
+{
+ "by_condition": {
+  "clean": {
+   "episodes": 80,
+   "episodes_with_probe": 5,
+   "probes": 6,
+   "evaluated_hours": 1309,
+   "reason:no_valuable_probe": 1156,
+   "reason:single_supported_hypothesis": 147,
+   "reason:positive_value_after_burden": 6
+  },
+  "noise_high": {
+   "episodes": 80,
+   "episodes_with_probe": 0,
+   "probes": 0,
+   "evaluated_hours": 1276,
+   "reason:single_supported_hypothesis": 471,
+   "reason:no_valuable_probe": 805
+  }
+ },
+ "runs": [
+  {
+   "start": 984,
+   "scenario": "healthy",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "healthy",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "heating_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 6,
+   "passive_reasons": {
+    "no_valuable_probe": 6
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "heating_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 8,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 5
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "cooling_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "cooling_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "ev_power",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 4,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "ev_power",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 15,
+   "passive_reasons": {
+    "single_supported_hypothesis": 10,
+    "no_valuable_probe": 5
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "battery_discharge",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 1,
+    "no_valuable_probe": 15
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "battery_discharge",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 11
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "battery_efficiency",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "battery_efficiency",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "heating_capacity_065",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 14,
+   "passive_reasons": {
+    "single_supported_hypothesis": 10,
+    "no_valuable_probe": 4
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "heating_capacity_065",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 12,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 5
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "cooling_capacity_035",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "cooling_capacity_035",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "battery_discharge_040",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "battery_discharge_040",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "battery_efficiency_090",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 984,
+   "scenario": "battery_efficiency_090",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "healthy",
+   "condition": "clean",
+   "probes": 1,
+   "devices": [
+    "battery"
+   ],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "positive_value_after_burden": 1,
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "healthy",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "heating_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 8,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 6
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "heating_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 10,
+   "passive_reasons": {
+    "single_supported_hypothesis": 4,
+    "no_valuable_probe": 6
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "cooling_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "cooling_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "ev_power",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "ev_power",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 9,
+    "no_valuable_probe": 7
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "battery_discharge",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 1,
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "battery_discharge",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 13
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "battery_efficiency",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "battery_efficiency",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "heating_capacity_065",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 15,
+   "passive_reasons": {
+    "single_supported_hypothesis": 9,
+    "no_valuable_probe": 6
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "heating_capacity_065",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 15,
+   "passive_reasons": {
+    "single_supported_hypothesis": 9,
+    "no_valuable_probe": 6
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "cooling_capacity_035",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "cooling_capacity_035",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "battery_discharge_040",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "battery_discharge_040",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 13
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "battery_efficiency_090",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1104,
+   "scenario": "battery_efficiency_090",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "healthy",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "healthy",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "heating_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 15,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "heating_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 13,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 7
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "cooling_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "cooling_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 15,
+   "passive_reasons": {
+    "single_supported_hypothesis": 4,
+    "no_valuable_probe": 11
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "ev_power",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 8,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "ev_power",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 15,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 8
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "battery_discharge",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 1,
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "battery_discharge",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "battery_efficiency",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "battery_efficiency",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "heating_capacity_065",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 8,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "heating_capacity_065",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 12,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 5
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "cooling_capacity_035",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "cooling_capacity_035",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 15,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "battery_discharge_040",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "battery_discharge_040",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "battery_efficiency_090",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1656,
+   "scenario": "battery_efficiency_090",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "healthy",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "healthy",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "heating_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 7,
+   "passive_reasons": {
+    "single_supported_hypothesis": 1,
+    "no_valuable_probe": 6
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "heating_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 7,
+   "passive_reasons": {
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 2
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "cooling_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "cooling_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "ev_power",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "ev_power",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 15,
+   "passive_reasons": {
+    "single_supported_hypothesis": 8,
+    "no_valuable_probe": 7
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "battery_discharge",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 1,
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "battery_discharge",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 9,
+    "no_valuable_probe": 7
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "battery_efficiency",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "battery_efficiency",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "heating_capacity_065",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 11,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 5
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "heating_capacity_065",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 12,
+   "passive_reasons": {
+    "single_supported_hypothesis": 10,
+    "no_valuable_probe": 2
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "cooling_capacity_035",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "cooling_capacity_035",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "battery_discharge_040",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "battery_discharge_040",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "battery_efficiency_090",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 1776,
+   "scenario": "battery_efficiency_090",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 16,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "healthy",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "healthy",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "heating_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "heating_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 15
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "cooling_capacity",
+   "condition": "clean",
+   "probes": 1,
+   "devices": [
+    "battery"
+   ],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "positive_value_after_burden": 1,
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 13
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "cooling_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 8,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "ev_power",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "ev_power",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "battery_discharge",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "battery_discharge",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "battery_efficiency",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 15
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "battery_efficiency",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "heating_capacity_065",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "heating_capacity_065",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "cooling_capacity_035",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 4,
+    "no_valuable_probe": 13
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "cooling_capacity_035",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 9,
+    "no_valuable_probe": 8
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "battery_discharge_040",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "battery_discharge_040",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "battery_efficiency_090",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 4344,
+   "scenario": "battery_efficiency_090",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "healthy",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "healthy",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "heating_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 15
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "heating_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "cooling_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "cooling_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 9,
+    "no_valuable_probe": 8
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "ev_power",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 11
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "ev_power",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "battery_discharge",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "battery_discharge",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "battery_efficiency",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 15
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "battery_efficiency",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 11
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "heating_capacity_065",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 15
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "heating_capacity_065",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "cooling_capacity_035",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 4,
+    "no_valuable_probe": 13
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "cooling_capacity_035",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 9,
+    "no_valuable_probe": 8
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "battery_discharge_040",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "battery_discharge_040",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "battery_efficiency_090",
+   "condition": "clean",
+   "probes": 1,
+   "devices": [
+    "battery"
+   ],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "positive_value_after_burden": 1,
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 4512,
+   "scenario": "battery_efficiency_090",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 12
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "healthy",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "healthy",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 8,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "heating_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "heating_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 8,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "cooling_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "cooling_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 10,
+    "no_valuable_probe": 7
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "ev_power",
+   "condition": "clean",
+   "probes": 1,
+   "devices": [
+    "battery"
+   ],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "positive_value_after_burden": 1,
+    "single_supported_hypothesis": 5,
+    "no_valuable_probe": 11
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "ev_power",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 11,
+    "no_valuable_probe": 6
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "battery_discharge",
+   "condition": "clean",
+   "probes": 2,
+   "devices": [
+    "battery",
+    "battery"
+   ],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "positive_value_after_burden": 2,
+    "no_valuable_probe": 15
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "battery_discharge",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 8,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "battery_efficiency",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 1,
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "battery_efficiency",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 8,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "heating_capacity_065",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "heating_capacity_065",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 11,
+    "no_valuable_probe": 6
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "cooling_capacity_035",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 15
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "cooling_capacity_035",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 9,
+    "no_valuable_probe": 8
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "battery_discharge_040",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "battery_discharge_040",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 8,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "battery_efficiency_090",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 6312,
+   "scenario": "battery_efficiency_090",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 8,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "healthy",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "healthy",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "heating_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 4,
+    "no_valuable_probe": 13
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "heating_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 6,
+    "no_valuable_probe": 11
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "cooling_capacity",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 15
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "cooling_capacity",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "ev_power",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 7,
+    "no_valuable_probe": 10
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "ev_power",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 11,
+    "no_valuable_probe": 6
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "battery_discharge",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 1,
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "battery_discharge",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 4,
+    "no_valuable_probe": 13
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "battery_efficiency",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 1,
+    "no_valuable_probe": 16
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "battery_efficiency",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "heating_capacity_065",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 4,
+    "no_valuable_probe": 13
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "heating_capacity_065",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 8,
+    "no_valuable_probe": 9
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "cooling_capacity_035",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "cooling_capacity_035",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 2,
+    "no_valuable_probe": 15
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "battery_discharge_040",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "battery_discharge_040",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "battery_efficiency_090",
+   "condition": "clean",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "no_valuable_probe": 17
+   }
+  },
+  {
+   "start": 6432,
+   "scenario": "battery_efficiency_090",
+   "condition": "noise_high",
+   "probes": 0,
+   "devices": [],
+   "evaluated_hours": 17,
+   "passive_reasons": {
+    "single_supported_hypothesis": 3,
+    "no_valuable_probe": 14
+   }
+  }
+ ]
+}
