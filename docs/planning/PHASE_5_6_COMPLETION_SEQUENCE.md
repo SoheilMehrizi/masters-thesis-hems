@@ -17,7 +17,7 @@ the test split stays disabled.
 | 2 | P5 public identifiability and matched baselines | Public-meter battery equipment/model factorial; common-evidence rule/Bayesian comparisons; distinguish observable cause sets from unexcited/confounded mechanisms and mediated cascade symptoms. | 32 matched battery factorial cases passed. Rule/Bayesian baseline errors retained: 64/72 calibration and 70/72 development correct. Cascade without headroom evidence remains confounded. |
 | 3 | P5 selective tests and interventional uncertainty | Paired isolated one-interval tests within the approved numerical probe policy, supported likelihoods, value/burden calculation, and multi-step prediction support/uncertainty limits. | 12 matched device/window cases and three no-dispatch rejection cases passed. Unit-preserving lexicographic test value implemented. Multi-step support is receding validation, not an open-loop thermal guarantee. |
 | 4 | P6 Twin-supported conditional multi-device execution | Independent safety/authority validation at each step, fresh replan bindings, expiry, immutable delivery records, restart/reconciliation, observed outcome verification, all-device thermal/EV/storage witnesses and failed paths. | Ten simulator cases passed, including nominal deadline checks, lost acknowledgement and revoked authority. Shared executor integrated into the whole-home runner; 47/47 development assignments completed with zero recorded physical/authority violations. |
-| 5 | P6 baselines/probes and M5 reconciliation | Common admitted candidate sets, valid passive/single-action contrasts, bounded probes and end-to-end integration receipts; reconcile completed/remaining registers. | Still open: online calibrated diagnosis and automatic probe selection are not connected; the whole-home runner still rejects passive-only/single-action variants rather than exposing ineffective aliases. |
+| 5 | P6 baselines/probes and M5 reconciliation | Common admitted candidate sets, valid passive/single-action contrasts, bounded probes and end-to-end integration receipts; reconcile completed/remaining registers. | Implemented 2026-12-01, pending researcher sign-off: calibrated online SCM diagnosis (causal_intervention_v3, sensor-aware policies) and value-based probe selection (`full_active`) are connected; passive (`full`) vs active and single-action (`full_lookahead`) vs conditional multi-step (`full_conditional`) variants run on common admitted candidate sets. Campaign v2: 10,160 development runs, zero physical/authority violations. H4 and H-S1 are null/negative development results. |
 | 6 | P8 first implementation task | Start only after gates 1–5. Resolve protocol/scorer/statistical dependencies explicitly; no final execution before the approved freeze. | Not started. |
 
 ## Gate 1 work
@@ -52,3 +52,21 @@ single-action whole-home variants. P8 has not started; retaining that boundary
 honors the requested completion order. Existing experimental method failures
 and unknown recoverability labels are not implementation successes or recovery
 claims.
+
+## Gate 5 work — 2026-12-01
+
+- `src/hems_sim/controllers/home_horizon.py`: chained K-hour Twin rollout that never
+  mutates the Twin (persistence of exogenous features, PV/load and EV connection;
+  published tariff only), bounded continuations and lexicographic sequence ranking.
+- `full_lookahead` (K-hour ranking, single action) and `full_conditional` (the best
+  sequence committed as a typed K-step `InterventionPlan`). Each later step is dispatched
+  through the shared executor only after the previous step was verified, with unchanged
+  diagnosis and contract, measured state within tolerance of the plan, and fresh admission
+  under a fresh EV-progress schedule; otherwise REPLAN. Plan parameters are the development
+  candidate `configs/simulation/conditional_plan_candidate_v1.json` (pending approval).
+- Tests: `tests/simulation/test_conditional_plans.py` (rollout isolation, continuations,
+  preconditions, plan expiry, and a simulator episode behind `HEMS_SLOW_TESTS=1`).
+- H-S1 study (1,088 runs): no service benefit from commitment at equal look-ahead, +0.51
+  terminal-adjusted cost; committed steps in 29% of clean hours and 2% under high noise.
+  See `notebooks/HEMS_Experiment_Results.ipynb` section 13b.
+- M5 is left for researcher sign-off; it is not marked complete here.

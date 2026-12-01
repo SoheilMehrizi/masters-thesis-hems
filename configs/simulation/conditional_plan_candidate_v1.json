@@ -1,0 +1,16 @@
+{
+  "version": "conditional_plan_candidate_v1",
+  "status": "development candidate - pending researcher approval (H-S1 supplementary)",
+  "plan": {
+    "steps": 3,
+    "follow_hvac_levels": [-1.0, -0.5, -0.25, 0.0, 0.25, 0.5, 1.0],
+    "temperature_tolerance_c": 0.5,
+    "soc_tolerance": 0.05
+  },
+  "notes": [
+    "steps: committed horizon K of a conditional plan and the look-ahead of full_lookahead",
+    "follow_hvac_levels: bounded continuations after the first hour (the one-hour planner's HVAC grid); battery and EV commands are held",
+    "tolerances: evidence preconditions for dispatching the next committed step (measured vs predicted state)",
+    "every step is re-admitted on fresh sensors and a fresh schedule; failure, rejection, changed diagnosis or contract stops the plan (REPLAN)"
+  ]
+}

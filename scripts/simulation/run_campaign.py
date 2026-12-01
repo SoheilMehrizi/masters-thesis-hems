@@ -91,6 +91,17 @@ def plan_v2():
             for method in ('full', 'optimizer_only', 'rule_based'):
                 jobs.append(dict(base, study='tariff', condition='no_lookahead', start=start, seed=2022,
                                  scenario=scenario, method=method))
+    # H-S1 (supplementary): conditional multi-step plans vs the same K-hour
+    # look-ahead restricted to a single action; 'full' comes from the main
+    # and robustness studies (same jobs, same seeds).
+    for (split, start), seed in product(development, (2022, 2023)):
+        for scenario in ALL_SCENARIOS:
+            for method in ('full_lookahead', 'full_conditional'):
+                jobs.append(dict(base, study='hs1', start=start, seed=seed, scenario=scenario, method=method))
+        for scenario in ROBUST_SCENARIOS:
+            for method in ('full_lookahead', 'full_conditional'):
+                jobs.append(dict(base, study='hs1', condition='noise_high', start=start, seed=seed,
+                                 scenario=scenario, method=method))
     for job in jobs:
         job['id'] = sha256(json.dumps(job, sort_keys=True).encode()).hexdigest()[:20]
     return jobs
@@ -148,10 +159,12 @@ def compact(run):
                               aggregation=decision.get('ranking_aggregation'),
                               generators=sorted(set((decision.get('candidate_generators') or {}).values())),
                               candidates=len(decision.get('candidates') or []),
-                              model_events=len(decision.get('model_events') or [])))
+                              model_events=len(decision.get('model_events') or []),
+                              plan_step=decision.get('plan_step'), plan_stopped=decision.get('plan_stopped'),
+                              plan_issued=(decision.get('plan_issued') or {}).get('steps')))
     metrics = {k: v for k, v in run['metrics'].items() if not isinstance(v, (list, dict))}
     return dict(metrics=metrics, rows=rows, decisions=decisions, contract=run['contract'],
-                workflow_version=run.get('intervention_config'),
+                workflow_version=run.get('intervention_config'), plan_stats=run.get('plan_stats'),
                 contract_history=run['contract_history'], evaluator=run['evaluator'])
 
 

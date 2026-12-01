@@ -8,6 +8,7 @@ from dataclasses import asdict, replace
 from math import isfinite
 from hashlib import sha256
 import json
+from collections import Counter
 from time import monotonic
 from uuid import uuid4
 
@@ -16,6 +17,7 @@ import numpy as np
 from hems_sim.paths import ROOT
 from hems_sim.controllers.home_contracts import HomeContract, HomeDecisionSnapshot, summarize_observed
 from hems_sim.controllers.home_planning import schedule_candidates, rank_home_candidates, admit, admit_physical, thermal_actions
+from hems_sim.controllers.home_horizon import rank_sequences, preconditions_hold, HorizonState, ASSUMPTIONS as HORIZON_ASSUMPTIONS
 from hems_sim.controllers.home_execution import HomeDispatchRequest, execute as execute_home, verify as verify_home
 from hems_sim.controllers.intervention import InterventionPlan, Step, Operation, Stop
 from hems_sim.diagnosis.joint_filter import digest
@@ -88,8 +90,11 @@ def oracle_hypothesis(scenario, after_onset):
 
 
 PROBE_POLICY_CONFIG = 'configs/simulation/notebook_study_candidate_v1.json'  # approved 2026-11-27
+# H-S1 conditional multi-step plans: development candidate, pending approval.
+PLAN_CONFIG = 'configs/simulation/conditional_plan_candidate_v1.json'
 METHODS = ('oracle_witness', 'full', 'full_active', 'full_map', 'full_robust', 'rule_based_tuned', 'diagnosis_free', 'optimizer_only', 'rule_based', 'no_twin_ranking',
-           'rule_diagnosis', 'bayesian_diagnosis')
+           'rule_diagnosis', 'bayesian_diagnosis', 'full_lookahead', 'full_conditional')
+HORIZON_METHODS = ('full_lookahead', 'full_conditional')
 RECIPES = {
     'healthy': (),
     'heating_capacity': (('heating', .5),),
@@ -251,6 +256,9 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
         handover_violated = False
         previous_public_temperature = None
         probes_used = 0
+        plan_settings = json.loads((ROOT / PLAN_CONFIG).read_text())['plan'] if method in HORIZON_METHODS else None
+        active_plan = None  # committed conditional plan (full_conditional only)
+        plan_stats = dict(issued=0, committed_steps=0, replans=Counter())
         probe_policy = json.loads((ROOT / PROBE_POLICY_CONFIG).read_text())['probe_policy']
         candidates = ()
         injection_status = 'not_requested'
@@ -306,6 +314,56 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                             diagnosis=None, candidate_rank=[], candidates=[], model_events=[])
             # Diagnostic counterfactual response predictions are made BEFORE
             # dispatch and scored only when the completed meters arrive.
+            continuing = False
+            horizon_sequences = None
+            if scored and active_plan is not None:
+                # Next committed step only if every condition holds; otherwise
+                # the plan stops and the controller replans this hour.
+                reason = None
+                position = active_plan['next']
+                latest = diagnosis.latest or {}
+                weights = diagnosis.ranking_weights()
+                if position >= len(active_plan['actions']):
+                    reason = 'completed'
+                elif dispatch_log.status(active_plan['last_key']) != 'verified':
+                    reason = 'previous_step_not_verified'
+                elif contract.version != active_plan['contract_version']:
+                    reason = 'contract_changed'
+                elif HYPOTHESES[int(np.argmax(weights))].name != active_plan['hypothesis'] \
+                        or latest.get('status') != active_plan['diagnosis_status']:
+                    reason = 'diagnosis_changed'
+                elif not preconditions_hold(opening, active_plan['states'][position - 1],
+                                            temperature_tolerance_c=plan_settings['temperature_tolerance_c'],
+                                            soc_tolerance=plan_settings['soc_tolerance']):
+                    reason = 'precondition_failed'
+                else:
+                    planned = active_plan['actions'][position]
+                    hypothesis = next(h for h in HYPOTHESES if h.name == active_plan['hypothesis'])
+                    check = twin.predict(opening, planned, hypothesis, pv_kwh=pv, load_kwh=load)
+                    # RESCHEDULE precondition: a fresh validated schedule under the
+                    # confirmed contract; the step must meet its EV progress floor.
+                    _, fresh = schedule_candidates(twin, opening, contract, local_step=local, hypothesis=hypothesis,
+                        pv_kwh=pv, load_kwh=load, import_price=price, allowed_actions=allowed_actions,
+                        hour_prices=hour_prices)
+                    ev_minimum = fresh['ev_minimum_kwh']
+                    if local + 1 in contract.ev_deadlines:
+                        ev_minimum = max(ev_minimum, contract.ev_target_soc * nominal['ev_battery']['capacity'])
+                    reason = admit(opening, planned, check, contract, nominal, ev_minimum_kwh=ev_minimum,
+                                   allowed_actions=allowed_actions) or None
+                    if reason is None:
+                        continuing = True
+                        action, selected_hypothesis = planned, hypothesis
+                        selection = f"{active_plan['plan'].plan_id}:{active_plan['plan'].steps[position].step_id}"
+                        solver = {'ev_minimum_kwh': ev_minimum, 'status': 'committed_plan_step'}
+                        decision['diagnosis'] = latest
+                        decision['plan_step'] = dict(plan_id=active_plan['plan'].plan_id, position=position)
+                        plan_stats['committed_steps'] += 1
+                    else:
+                        reason = 'step_not_admitted:' + reason
+                if not continuing:
+                    plan_stats['replans'][reason.split(':')[0]] += 1
+                    decision['plan_stopped'] = reason
+                    active_plan = None
             if scored and method in ('rule_based', 'rule_based_tuned'):
                 due = next((t for t in contract.ev_deadlines if t > local), transitions)
                 public = {TEMPERATURE: opening.temperature_c, OUTDOOR: dict(opening.thermal_features)[OUTDOOR],
@@ -324,7 +382,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                                  allowed_actions={names[key] for key in allowed_actions}, **gains)
                 action = HomeAction(command[HVAC], command[STORAGE], command[CHARGER])
                 selection = 'rule_based'
-            elif scored:
+            elif scored and not continuing:
                 free = method in ('diagnosis_free', 'optimizer_only', 'oracle_witness')
                 rank_hypotheses = HYPOTHESES
                 probabilities = diagnosis.ranking_weights(diagnosis_free=free)
@@ -385,6 +443,20 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                             tolerances=intervention.get('ranking_tolerances'),
                             battery_value=solver.get('battery_value', 0.))
                         decision['ranking_aggregation'] = 'robust' if uncertain else 'expected'
+                        if method in HORIZON_METHODS:
+                            # K-hour look-ahead over bounded continuations of each
+                            # admitted first-hour candidate, under the belief.
+                            steps = min(plan_settings['steps'], transitions - local)
+                            horizon_prices = (hour_prices or [price] * 24)[:steps]
+                            horizon = rank_sequences(twin, opening, candidates, contract, rank_hypotheses,
+                                probabilities, steps=steps, local_step=local, pv_kwh=pv, load_kwh=load,
+                                prices=horizon_prices, ev_minimum_kwh=solver['ev_minimum_kwh'], robust=uncertain,
+                                battery_value=solver.get('battery_value', 0.),
+                                follow_levels=tuple(plan_settings['follow_hvac_levels']))
+                            if horizon is not None:
+                                ranking, horizon_scores, horizon_sequences = horizon
+                                decision['horizon'] = dict(steps=steps, ranking=list(ranking),
+                                                           scores={k: list(v) for k, v in horizon_scores.items()})
                     decision.update(candidate_rank=list(ranking), candidate_scores=scores)
                     selection = ranking[0]
                     if method != 'optimizer_only':
@@ -501,6 +573,35 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                 plan = InterventionPlan(f'contract-{contract.version}:cutoff-{opening.step}', episode, contract.version,
                                         evidence, opening.step, opening.step,
                                         (Step('schedule', Operation.RESCHEDULE, Stop.REPLAN, Stop.REPLAN),))
+                if continuing and fallback:
+                    # A delivery/physical fallback overrides the committed step.
+                    plan_stats['replans']['fallback'] += 1
+                    decision['plan_stopped'] = 'fallback:' + str(fallback)
+                    active_plan, continuing = None, False
+                if continuing:
+                    plan, evidence = active_plan['plan'], active_plan['plan'].evidence_id
+                elif (method == 'full_conditional' and fallback is None and selection is not None
+                      and horizon_sequences and selection in horizon_sequences and len(horizon_sequences[selection][0]) > 1
+                      and horizon_sequences[selection][0][0] == action):
+                    # Commit a bounded conditional plan: each step dispatches only
+                    # after the previous one is VERIFIED on measured outcomes; any
+                    # failure, rejection or changed evidence stops it (REPLAN).
+                    actions_planned, states_planned = horizon_sequences[selection]
+                    count = len(actions_planned)
+                    ids = [f's{i}' for i in range(count)]
+                    plan = InterventionPlan(f'contract-{contract.version}:cutoff-{opening.step}:conditional', episode,
+                        contract.version, evidence, opening.step, opening.step + count - 1,
+                        tuple(Step(ids[i], Operation.RESCHEDULE, ids[i + 1] if i + 1 < count else Stop.VERIFY,
+                                   Stop.REPLAN) for i in range(count)))
+                    latest = diagnosis.latest or {}
+                    active_plan = dict(plan=plan, actions=actions_planned, states=states_planned, next=1,
+                                       hypothesis=selected_hypothesis.name, diagnosis_status=latest.get('status'),
+                                       contract_version=contract.version, last_key=None)
+                    plan_stats['issued'] += 1
+                    decision['plan_issued'] = dict(plan_id=plan.plan_id, steps=count,
+                                                   actions=[asdict(a) for a in actions_planned],
+                                                   predicted=[asdict(x) for x in states_planned],
+                                                   assumptions=list(HORIZON_ASSUMPTIONS))
                 home_request = HomeDispatchRequest(episode, evidence, start, opening, contract, action,
                     selected_hypothesis, opening.step, pv, load, minimum, best_effort_reason=fallback)
                 delivery = []
@@ -512,6 +613,10 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                                                             allowed_actions=allowed_actions, deliver=deliver)
                 if delivery_status != 'accepted' or len(delivery) != 1:
                     raise RuntimeError('Home dispatch not acknowledged: ' + delivery_status)
+                if active_plan is not None and plan is active_plan['plan']:
+                    active_plan['last_key'] = dispatch_id
+                    if continuing:
+                        active_plan['next'] += 1
                 observations, _, done, truncated, _ = delivery[0]
                 payload_id = dispatch_log.payload_id(dispatch_id)
             else:
@@ -614,6 +719,9 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     held_out_used=False, diagnostic_calibration='online_candidate' if response_policy else 'provisional',
                     evaluator={'scenario': scenario, 'injection_status': injection_status, 'onset_step': onset_step},
                     uncertainty_policy=uncertainty_policy, tariff=tariff, probes_used=probes_used,
+                    plan_settings=plan_settings,
+                    plan_stats=dict(issued=plan_stats['issued'], committed_steps=plan_stats['committed_steps'],
+                                    replans=dict(plan_stats['replans'])) if plan_settings else None,
                     observation_noise=observation_noise, twin_mismatch=twin_mismatch, candidate_generation=candidate_generation,
                     intervention_config=intervention.get('version'),
                     bayes_policy_version=(bayes_policy or {}).get('version') if method == 'bayesian_diagnosis' else None,

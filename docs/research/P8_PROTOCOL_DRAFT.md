@@ -57,8 +57,8 @@ from the same violating state.
 * **Secondary family (Holm, familywise α = 0.05):** H2a full vs rule diagnosis,
   H2b full vs Bayesian diagnosis, H3 full vs no Twin ranking, H4 active vs
   passive on the probe-eligible cohort.
-* **Supplementary:** H-S1 single-action vs conditional multi-step plans (needs the
-  multi-step plan generator), H5 Jev (P7.9), backbones, topologies, robustness.
+* **Supplementary:** H-S1 single-action vs conditional multi-step plans (implemented as
+  `full_lookahead` vs `full_conditional`; plan parameters pending approval), H5 Jev (P7.9), backbones, topologies, robustness.
 * **Estimator:** paired cluster bootstrap over physical windows, all methods and
   nested seeds resampled together, 10,000 resamples (*proposed*), percentile 95%
   intervals; one-sided p-values from the bootstrap distribution for Holm.
