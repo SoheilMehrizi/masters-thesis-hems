@@ -14,7 +14,8 @@ class HomeDecisionSnapshot(Snapshot):
         if len(self.context_json) > 100000:
             raise ValueError('Home decision context exceeds budget')
         context = json.loads(self.context_json)
-        if not isinstance(context, dict) or set(context) - {'contract', 'diagnosis', 'twin_ranking', 'candidate_outcomes'}:
+        if not isinstance(context, dict) or set(context) - {'contract', 'diagnosis', 'twin_ranking', 'candidate_outcomes',
+                                                                'objective', 'candidate_scores'}:
             raise ValueError('Unsupported home decision context')
 
 

@@ -95,6 +95,29 @@ PLAN_CONFIG = 'configs/simulation/conditional_plan_candidate_v1.json'
 METHODS = ('oracle_witness', 'full', 'full_active', 'full_map', 'full_robust', 'rule_based_tuned', 'diagnosis_free', 'optimizer_only', 'rule_based', 'no_twin_ranking',
            'rule_diagnosis', 'bayesian_diagnosis', 'full_lookahead', 'full_conditional')
 HORIZON_METHODS = ('full_lookahead', 'full_conditional')
+# D5 payload contract v2 (researcher approval 2026-12-01, after the live pilot):
+# state the objective the Twin ranking optimizes, give each offered candidate its
+# scored components with floating-point noise removed, and merge candidates whose
+# commands are identical so names alone cannot drive the choice.
+D5_OBJECTIVE = ('Candidates are scored by the Digital Twin under the current diagnosis belief, lexicographically: '
+                '(1) unsupported_outcome (0 = within model support), (2) ev_shortfall_kwh against the progress needed '
+                'for the next deadline, (3) comfort_violation_degree_hours outside the confirmed comfort band (any '
+                'temperature inside the band scores 0; the band centre is not preferred), (4) energy_cost under the '
+                'declared tariff, net of stored-battery value. A lower value is better; a difference only matters if '
+                'all earlier components are equal. twin_ranking lists the offered candidates in this order. Values '
+                'below 1e-9 are reported as 0.')
+SCORE_FIELDS = ('unsupported_outcome', 'ev_shortfall_kwh', 'comfort_violation_degree_hours', 'energy_cost')
+
+
+def public_value(value):
+    """Remove floating-point noise before a value is shown to a language model."""
+    if isinstance(value, float):
+        return 0. if abs(value) < 1e-9 else round(value, 4)
+    if isinstance(value, dict):
+        return {k: public_value(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [public_value(v) for v in value]
+    return value
 RECIPES = {
     'healthy': (),
     'heating_capacity': (('heating', .5),),
@@ -462,11 +485,27 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     if method != 'optimizer_only':
                         evidence = sha256(json.dumps(asdict(opening), sort_keys=True).encode()).hexdigest()
                         # Actual public diagnosis/ranking is in the role payload.
+                        # Candidates with identical commands are merged (first in
+                        # ranking order is kept), so the top-ranked one is always offered.
+                        shown = horizon_scores if horizon_sequences else scores
+                        offered, seen = [], set()
+                        by_id = {c['candidate_id']: c for c in decision['candidates']}
+                        for name in ranking:
+                            command = tuple(sorted(by_id[name]['action'].items()))
+                            if command not in seen:
+                                seen.add(command)
+                                offered.append(name)
+                        decision['offered'] = offered
                         snapshot = HomeDecisionSnapshot(opening.step, contract.version,
                             ((TEMPERATURE, opening.temperature_c), ('electrical_storage_soc', opening.battery_soc),
                              (EV_SOC, opening.ev_soc), (CONNECTED, float(opening.ev_connected))), (evidence,),
-                            json.dumps({'contract': asdict(contract), 'diagnosis': decision['diagnosis'],
-                                        'twin_ranking': list(ranking), 'candidate_outcomes': decision['candidates']},
+                            json.dumps(public_value(dict(
+                                {'contract': asdict(contract), 'diagnosis': decision['diagnosis'],
+                                 'twin_ranking': offered, 'candidate_outcomes': [by_id[name] for name in offered]},
+                                # The no-Twin ablation receives no Twin scores or objective.
+                                **({'objective': D5_OBJECTIVE,
+                                    'candidate_scores': {name: dict(zip(SCORE_FIELDS, shown[name])) for name in offered}}
+                                   if shown else {}))),
                                        sort_keys=True, allow_nan=False))
                         def scripted(_prompt, body):
                             request = json.loads(body)
@@ -474,7 +513,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                             return ModelReply(json.dumps({'request_id': request['request_id'], 'choice': choice}),
                                               'scripted-home-development')
                         provider = model_provider or scripted
-                        result = coordinate(topology, snapshot, CandidateSet(('replan',), (), ranking),
+                        result = coordinate(topology, snapshot, CandidateSet(('replan',), (), tuple(offered)),
                                             {role: provider for role in ('coordinator', 'diagnosis', 'intervention')},
                                             call_budget=5)
                         decision['model_events'] = [asdict(event) for event in result.events]

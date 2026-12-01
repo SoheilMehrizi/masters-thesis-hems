@@ -11,6 +11,8 @@ is never used. This is a behaviour/cost pilot, not a research result.
 import argparse
 from hashlib import sha256
 import json
+import time
+import traceback
 from datetime import datetime, timezone
 
 from hems_sim.paths import ROOT
@@ -41,16 +43,18 @@ def summarize(run):
     for event in events:
         statuses[event['status']] = statuses.get(event['status'], 0) + 1
     tokens = [(e.get('input_tokens'), e.get('output_tokens')) for e in events]
-    return dict(metrics={k: v for k, v in run['metrics'].items() if not isinstance(v, (list, dict))},
+    return dict(metrics=run['metrics'],
                 event_statuses=statuses, model_events=len(events),
                 input_tokens=sum(t[0] or 0 for t in tokens), output_tokens=sum(t[1] or 0 for t in tokens),
                 fallback_intervals=sum(1 for d in run['decisions'] if d.get('fallback')))
 
 
 def main():
+    started = time.monotonic()
     parser = argparse.ArgumentParser()
     parser.add_argument('--confirm-live', action='store_true', help='Required: this spends API calls')
-    parser.add_argument('--budget', type=int, default=200)
+    # 6 episodes x ~36 calls; 230 leaves room for the whole second pilot.
+    parser.add_argument('--budget', type=int, default=230)
     parser.add_argument('--tariff', choices=('flat', 'tou'), default='tou')
     args = parser.parse_args()
     if not args.confirm_live:
@@ -61,7 +65,7 @@ def main():
     settings = load_gapgpt_settings()
     provider = BudgetedProvider(ChatEndpoint(settings.base_url, settings.model, api_key=key,
                                              protocol=settings.protocol), args.budget)
-    output = ROOT / 'outputs/live_home_pilot'
+    output = ROOT / 'outputs/live_home_pilot_v2'
     output.mkdir(parents=True, exist_ok=True)
     pairs = []
     for start in WINDOWS:
@@ -76,15 +80,20 @@ def main():
                     pair[arm] = dict(status='completed', path=str(path.relative_to(ROOT)),
                                      sha256=sha256(path.read_bytes()).hexdigest(), **summarize(run))
                 except Exception as error:  # retained in the denominator
-                    pair[arm] = dict(status='failed', error=type(error).__name__ + ': ' + str(error))
+                    pair[arm] = dict(status='failed',
+                                     error=(type(error).__name__ + ': ' + str(error)).replace(key, '[REDACTED]'),
+                                     traceback=traceback.format_exc().replace(key, '[REDACTED]'))
             pairs.append(pair)
             print(start, scenario, {arm: pair[arm].get('event_statuses', pair[arm]['status'])
                                     for arm in ('scripted', 'live')}, f'calls={provider.calls}', flush=True)
     receipt = dict(recorded_at_utc=datetime.now(timezone.utc).isoformat(), model=settings.model,
                    base_url=settings.base_url, call_budget=args.budget, calls_made=provider.calls,
                    calls_refused_over_budget=provider.refused, tariff=args.tariff, held_out_used=False,
-                   scope='behaviour and cost pilot; not a research comparison', pairs=pairs)
-    (ROOT / 'reports/setup/live_home_pilot.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+                   scope='behaviour and cost pilot; not a research comparison', pairs=pairs,
+                   protocol=settings.protocol, d5_payload='v2 (objective, noise-free scores, merged duplicates)',
+                   wall_seconds=time.monotonic() - started)
+    name = 'live_home_pilot_v2.json'
+    (ROOT / 'reports/setup' / name).write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
     print('calls made:', provider.calls, 'refused:', provider.refused)
 
 
