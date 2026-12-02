@@ -7,6 +7,12 @@ as provider_unavailable and handled by the normal fallback path. The test split
 is never used. This is a behaviour/cost pilot, not a research result.
 
     .\\.venv\\Scripts\\python.exe scripts\\simulation\\pilot_live_home.py --confirm-live
+    .\\.venv\\Scripts\\python.exe scripts\\simulation\\pilot_live_home.py --confirm-live --model gpt-6-luna --protocol chat
+
+Any model in configs/simulation/model_registry.json can be used (same base URL and
+key). Receipts: reports/setup/live_home_pilot_v2.json for the default model and
+reports/setup/live_pilot_<model-slug>.json otherwise. Scripted arms are identical
+across models and are reused from outputs/live_home_pilot_v2 when present.
 """
 import argparse
 from hashlib import sha256
@@ -56,6 +62,9 @@ def main():
     # 6 episodes x ~36 calls; 230 leaves room for the whole second pilot.
     parser.add_argument('--budget', type=int, default=230)
     parser.add_argument('--tariff', choices=('flat', 'tou'), default='tou')
+    parser.add_argument('--model', help='model ID (default: configs/simulation/gapgpt_model.json)')
+    parser.add_argument('--protocol', choices=('chat', 'responses'),
+                        help='API protocol (default: from model_connectivity.json, else gapgpt_model.json)')
     args = parser.parse_args()
     if not args.confirm_live:
         raise SystemExit('Refusing to call the live model without --confirm-live')
@@ -63,15 +72,30 @@ def main():
     if not key:
         raise SystemExit('Set HEMS_LLM_API_KEY in the project .env file')
     settings = load_gapgpt_settings()
-    provider = BudgetedProvider(ChatEndpoint(settings.base_url, settings.model, api_key=key,
-                                             protocol=settings.protocol), args.budget)
-    output = ROOT / 'outputs/live_home_pilot_v2'
+    model = args.model or settings.model
+    protocol = args.protocol
+    connectivity = ROOT / 'reports/setup/model_connectivity.json'
+    if protocol is None and connectivity.exists():
+        known = {m['model']: m['usable_protocol'] for m in json.loads(connectivity.read_text())['models']}
+        protocol = known.get(model)
+    protocol = protocol or settings.protocol
+    default = model == settings.model
+    slug = ''.join(c if c.isalnum() else '-' for c in model)
+    provider = BudgetedProvider(ChatEndpoint(settings.base_url, model, api_key=key, protocol=protocol), args.budget)
+    scripted_dir = ROOT / 'outputs/live_home_pilot_v2'
+    output = scripted_dir if default else ROOT / 'outputs/live_pilot' / slug
     output.mkdir(parents=True, exist_ok=True)
     pairs = []
     for start in WINDOWS:
         for scenario in SCENARIOS:
             pair = dict(split='development', start=start, seed=2022, scenario=scenario)
             for arm, model_provider in (('scripted', None), ('live', provider)):
+                cached = scripted_dir / f'{start}-{scenario}-scripted.json'
+                if arm == 'scripted' and not default and cached.exists():
+                    run = json.loads(cached.read_text(encoding='utf-8'))
+                    pair[arm] = dict(status='completed', path=str(cached.relative_to(ROOT)),
+                                     sha256=sha256(cached.read_bytes()).hexdigest(), reused=True, **summarize(run))
+                    continue
                 try:
                     run = run_home(split='development', start=start, seed=2022, scenario=scenario, method='full',
                                    transitions=32, tariff=args.tariff, model_provider=model_provider)
@@ -86,13 +110,13 @@ def main():
             pairs.append(pair)
             print(start, scenario, {arm: pair[arm].get('event_statuses', pair[arm]['status'])
                                     for arm in ('scripted', 'live')}, f'calls={provider.calls}', flush=True)
-    receipt = dict(recorded_at_utc=datetime.now(timezone.utc).isoformat(), model=settings.model,
+    receipt = dict(recorded_at_utc=datetime.now(timezone.utc).isoformat(), model=model,
                    base_url=settings.base_url, call_budget=args.budget, calls_made=provider.calls,
                    calls_refused_over_budget=provider.refused, tariff=args.tariff, held_out_used=False,
                    scope='behaviour and cost pilot; not a research comparison', pairs=pairs,
-                   protocol=settings.protocol, d5_payload='v2 (objective, noise-free scores, merged duplicates)',
+                   protocol=protocol, d5_payload='v2 (objective, noise-free scores, merged duplicates)',
                    wall_seconds=time.monotonic() - started)
-    name = 'live_home_pilot_v2.json'
+    name = 'live_home_pilot_v2.json' if default else f'live_pilot_{slug}.json'
     (ROOT / 'reports/setup' / name).write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
     print('calls made:', provider.calls, 'refused:', provider.refused)
 
