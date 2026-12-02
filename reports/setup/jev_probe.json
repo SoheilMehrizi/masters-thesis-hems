@@ -1,0 +1,135 @@
+{
+  "recorded_at_utc": "2026-12-02T09:50:25.485339+00:00",
+  "url": "https://api.gapgpt.ir/v1/systemone",
+  "model": "typesafe/jev-1.14",
+  "example": {
+    "request": {
+      "model": "typesafe/jev-1.14",
+      "state": {
+        "text": "The customer requests a refund for a duplicate payment."
+      },
+      "questions": {
+        "refund": {
+          "type": "noul",
+          "instructions": {
+            "question": "Is a refund requested?"
+          }
+        },
+        "team": {
+          "type": "choice",
+          "instructions": [
+            "Which team should handle this?"
+          ],
+          "criteria": {
+            "billing": "Payments and refunds",
+            "technical": "Software errors"
+          }
+        },
+        "urgency": {
+          "type": "score",
+          "instructions": "How urgent is it?",
+          "criteria": [
+            "Routine",
+            "Urgent",
+            "Emergency"
+          ]
+        }
+      }
+    },
+    "response": {
+      "http_status": 200,
+      "seconds": 1.59,
+      "json": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "refund": {
+            "type": "noul",
+            "noul": 0.99
+          },
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 1.0,
+            "probabilities": {
+              "billing": 1.0,
+              "technical": 0.0
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "score": 0.18,
+            "confidence": 0.73,
+            "legend": {
+              "0": "Routine",
+              "1": "Urgent",
+              "2": "Emergency"
+            },
+            "probabilities": {
+              "0": 0.82,
+              "1": 0.18,
+              "2": 0.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 382,
+          "output_tokens": 62
+        }
+      },
+      "raw": null
+    }
+  },
+  "hems_d5": {
+    "request": {
+      "model": "typesafe/jev-1.14",
+      "state": {
+        "text": "{\"objective\": \"Lexicographic: (1) unsupported_outcome, (2) ev_shortfall_kwh, (3) comfort_violation_degree_hours outside the band (any in-band temperature scores 0), (4) energy_cost. Lower is better.\", \"contract\": {\"comfort_low_c\": 22.5, \"comfort_high_c\": 23.5, \"ev_target_soc\": 0.8}, \"diagnosis\": {\"status\": \"hypothesis\", \"causes\": [\"ev_power\"]}, \"candidate_scores\": {\"battery_reserve\": {\"unsupported_outcome\": 0, \"ev_shortfall_kwh\": 0, \"comfort_violation_degree_hours\": 0, \"energy_cost\": 1.155}, \"comfort_center\": {\"unsupported_outcome\": 0, \"ev_shortfall_kwh\": 0, \"comfort_violation_degree_hours\": 0, \"energy_cost\": 1.205}}}"
+      },
+      "questions": {
+        "intervention": {
+          "type": "choice",
+          "instructions": [
+            "Choose the candidate that is best under the stated lexicographic objective."
+          ],
+          "criteria": {
+            "battery_reserve": "HVAC 0.053, battery 0.5, EV 1.0; predicted 22.51 C; scores 0/0/0/1.155",
+            "comfort_center": "HVAC 0.092, battery 0.5, EV 1.0; predicted 23.00 C; scores 0/0/0/1.205"
+          }
+        },
+        "confident": {
+          "type": "noul",
+          "instructions": {
+            "question": "Is one candidate clearly better than the other?"
+          }
+        }
+      }
+    },
+    "response": {
+      "http_status": 200,
+      "seconds": 2.95,
+      "json": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "confident": {
+            "type": "noul",
+            "noul": 0.88
+          },
+          "intervention": {
+            "type": "choice",
+            "choice": "battery_reserve",
+            "confidence": 1.0,
+            "probabilities": {
+              "battery_reserve": 1.0,
+              "comfort_center": 0.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 647,
+          "output_tokens": 55
+        }
+      },
+      "raw": null
+    }
+  }
+}

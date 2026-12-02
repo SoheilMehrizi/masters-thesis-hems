@@ -55,7 +55,16 @@ class ChatEndpoint:
             # Distinguish the failure kind for pilot diagnostics; never includes headers or the key.
             inner = getattr(error, 'reason', error)
             if isinstance(status, int):
-                reason = f'Model endpoint returned HTTP {status}'
+                # Keep the service's own short explanation (response body only; the
+                # request, its headers and the key are never included).
+                detail = ''
+                try:
+                    detail = error.read(400).decode('utf-8', 'replace').strip().replace('\n', ' ')
+                except Exception:
+                    pass
+                if self._api_key:
+                    detail = detail.replace(self._api_key, '[REDACTED]')
+                reason = f'Model endpoint returned HTTP {status}' + (f': {detail[:300]}' if detail else '')
             elif isinstance(inner, TimeoutError) or 'timed out' in str(inner).lower():
                 reason = 'Model endpoint timed out'
             elif 'name resolution' in str(inner).lower() or 'getaddrinfo' in str(inner).lower():

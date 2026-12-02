@@ -1,22 +1,19 @@
 {
-  "recorded_at_utc": "2026-12-02T08:02:24.774589+00:00",
+  "recorded_at_utc": "2026-12-02T09:47:26.990346+00:00",
   "base_url": "https://api.gapgpt.ir/v1",
   "models": [
     {
       "model": "gapgpt-qwen-3.6",
-      "usable_protocol": null,
+      "usable_protocol": "responses",
       "attempts": [
         {
           "protocol": "responses",
-          "ok": false,
-          "seconds": 0.08,
-          "error": "ProviderError: Model endpoint unreachable"
-        },
-        {
-          "protocol": "chat",
-          "ok": false,
-          "seconds": 0.03,
-          "error": "ProviderError: Model endpoint unreachable"
+          "ok": true,
+          "seconds": 2.94,
+          "valid_choice": true,
+          "input_tokens": 70,
+          "output_tokens": 15,
+          "reply_excerpt": "{\"request_id\": \"probe-1\", \"choice\": \"alpha\"}"
         }
       ]
     },
@@ -27,32 +24,29 @@
         {
           "protocol": "responses",
           "ok": false,
-          "seconds": 0.03,
-          "error": "ProviderError: Model endpoint unreachable"
+          "seconds": 1.45,
+          "error": "ProviderError: Model endpoint returned HTTP 400: {\"error\":{\"message\":\"model typesafe/jev-1.14 is served only through POST /v1/systemone (request id: 202612020946334926286358268d9d6F1YrkJgv)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"invalid_request\"}}"
         },
         {
           "protocol": "chat",
           "ok": false,
-          "seconds": 0.03,
-          "error": "ProviderError: Model endpoint unreachable"
+          "seconds": 1.34,
+          "error": "ProviderError: Model endpoint returned HTTP 400: {\"error\":{\"message\":\"model typesafe/jev-1.14 is served only through POST /v1/systemone (request id: 202612020946349906316778268d9d6LtH30mNJ)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"invalid_request\"}}"
         }
       ]
     },
     {
       "model": "gpt-6-luna",
-      "usable_protocol": null,
+      "usable_protocol": "responses",
       "attempts": [
         {
           "protocol": "responses",
-          "ok": false,
-          "seconds": 0.05,
-          "error": "ProviderError: Model endpoint unreachable"
-        },
-        {
-          "protocol": "chat",
-          "ok": false,
-          "seconds": 0.05,
-          "error": "ProviderError: Model endpoint unreachable"
+          "ok": true,
+          "seconds": 3.17,
+          "valid_choice": true,
+          "input_tokens": 63,
+          "output_tokens": 29,
+          "reply_excerpt": "{\"request_id\":\"probe-1\",\"choice\":\"alpha\"}"
         }
       ]
     },
@@ -63,53 +57,47 @@
         {
           "protocol": "responses",
           "ok": false,
-          "seconds": 0.05,
-          "error": "ProviderError: Model endpoint unreachable"
+          "seconds": 6.89,
+          "error": "ProviderError: Model endpoint returned HTTP 400: {\"error\":{\"message\":\"Provider API error: Developer instruction is not enabled for this model (request id: 202612020946395007389018268d9d67qs8khVc)\",\"type\":\"gemini_error\",\"param\":\"INVALID_ARGUMENT\",\"code\":400}}"
         },
         {
           "protocol": "chat",
           "ok": false,
-          "seconds": 0.05,
-          "error": "ProviderError: Model endpoint unreachable"
+          "seconds": 7.33,
+          "error": "ProviderError: Model endpoint returned HTTP 400: {\"error\":{\"message\":\"Provider API error: Developer instruction is not enabled for this model (request id: 202612020946468678885328268d9d6mqT9iqzx)\",\"type\":\"gemini_error\",\"param\":\"INVALID_ARGUMENT\",\"code\":400}}"
         }
       ]
     },
     {
       "model": "claude-sonnet-5-5",
-      "usable_protocol": null,
+      "usable_protocol": "responses",
       "attempts": [
         {
           "protocol": "responses",
-          "ok": false,
-          "seconds": 0.03,
-          "error": "ProviderError: Model endpoint unreachable"
-        },
-        {
-          "protocol": "chat",
-          "ok": false,
-          "seconds": 0.06,
-          "error": "ProviderError: Model endpoint unreachable"
+          "ok": true,
+          "seconds": 30.47,
+          "valid_choice": true,
+          "input_tokens": 115,
+          "output_tokens": 24,
+          "reply_excerpt": "{\"request_id\": \"probe-1\", \"choice\": \"alpha\"}"
         }
       ]
     },
     {
       "model": "gapgpt-deepseek-v4.1-flash",
-      "usable_protocol": null,
+      "usable_protocol": "responses",
       "attempts": [
         {
           "protocol": "responses",
-          "ok": false,
-          "seconds": 0.03,
-          "error": "ProviderError: Model endpoint unreachable"
-        },
-        {
-          "protocol": "chat",
-          "ok": false,
-          "seconds": 0.03,
-          "error": "ProviderError: Model endpoint unreachable"
+          "ok": true,
+          "seconds": 4.12,
+          "valid_choice": true,
+          "input_tokens": 85,
+          "output_tokens": 37,
+          "reply_excerpt": "{\"request_id\": \"probe-1\", \"choice\": \"alpha\"}"
         }
       ]
     }
   ],
-  "calls": 12
+  "calls": 8
 }

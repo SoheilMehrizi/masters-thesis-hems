@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 
 from hems_sim.paths import ROOT
 from hems_sim.controllers.chat_endpoint import ChatEndpoint
+from hems_sim.controllers.jev_endpoint import JevEndpoint
 from hems_sim.controllers.model_protocol import ProviderError
 from hems_sim.controllers.model_settings import load_gapgpt_settings, load_project_model_key
 from hems_sim.experiments.home_runtime import run_home
@@ -81,7 +82,16 @@ def main():
     protocol = protocol or settings.protocol
     default = model == settings.model
     slug = ''.join(c if c.isalnum() else '-' for c in model)
-    provider = BudgetedProvider(ChatEndpoint(settings.base_url, model, api_key=key, protocol=protocol), args.budget)
+    registry = {m['id']: m for m in json.loads((ROOT / 'configs/simulation/model_registry.json').read_text())['models']}
+    entry = registry.get(model, {})
+    if entry.get('excluded'):
+        raise SystemExit(f'{model} is excluded: {entry["role"]}')
+    if entry.get('endpoint') == '/v1/systemone':
+        protocol = 'systemone'
+        endpoint = JevEndpoint(settings.base_url, model, api_key=key)
+    else:
+        endpoint = ChatEndpoint(settings.base_url, model, api_key=key, protocol=protocol)
+    provider = BudgetedProvider(endpoint, args.budget)
     scripted_dir = ROOT / 'outputs/live_home_pilot_v2'
     output = scripted_dir if default else ROOT / 'outputs/live_pilot' / slug
     output.mkdir(parents=True, exist_ok=True)
@@ -114,7 +124,7 @@ def main():
                    base_url=settings.base_url, call_budget=args.budget, calls_made=provider.calls,
                    calls_refused_over_budget=provider.refused, tariff=args.tariff, held_out_used=False,
                    scope='behaviour and cost pilot; not a research comparison', pairs=pairs,
-                   protocol=protocol, d5_payload='v2 (objective, noise-free scores, merged duplicates)',
+                   protocol=protocol, jev_decisions=getattr(endpoint, 'records', None), d5_payload='v2 (objective, noise-free scores, merged duplicates)',
                    wall_seconds=time.monotonic() - started)
     name = 'live_home_pilot_v2.json' if default else f'live_pilot_{slug}.json'
     (ROOT / 'reports/setup' / name).write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')

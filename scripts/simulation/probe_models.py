@@ -45,6 +45,7 @@ def try_model(model, protocol, base_url, key):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--confirm-live', action='store_true')
+    parser.add_argument('--models', help='comma-separated model IDs to probe (default: all chat models)')
     args = parser.parse_args()
     if not args.confirm_live:
         raise SystemExit('Refusing to call live models without --confirm-live')
@@ -52,8 +53,17 @@ def main():
     if not key:
         raise SystemExit('Set HEMS_LLM_API_KEY in the project .env file')
     registry = json.loads((ROOT / 'configs/simulation/model_registry.json').read_text(encoding='utf-8'))
+    wanted = set(args.models.split(',')) if args.models else None
+    path = ROOT / 'reports/setup/model_connectivity.json'
+    previous = {m['model']: m for m in json.loads(path.read_text())['models']} if path.exists() and wanted else {}
     results = []
     for entry in registry['models']:
+        if entry.get('excluded') or entry.get('endpoint') == '/v1/systemone':
+            continue  # excluded, or Jev (checked by probe_jev.py)
+        if wanted is not None and entry['id'] not in wanted:
+            if entry['id'] in previous:
+                results.append(previous[entry['id']])
+            continue
         attempts = [try_model(entry['id'], 'responses', registry['base_url'], key)]
         if not (attempts[0]['ok'] and attempts[0].get('valid_choice')):
             attempts.append(try_model(entry['id'], 'chat', registry['base_url'], key))

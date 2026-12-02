@@ -3,11 +3,35 @@
   "note": "All models share the GapGPT base URL and the HEMS_LLM_API_KEY credential (researcher, 2026-12-02). Protocol is detected by scripts/simulation/probe_models.py and recorded per model.",
   "base_url": "https://api.gapgpt.ir/v1",
   "models": [
-    {"id": "gapgpt-qwen-3.6", "role": "primary backbone (pilot v1/v2)"},
-    {"id": "typesafe/jev-1.14", "role": "Jev (H5; D1/D2/D5 replace/cascade studies later)"},
-    {"id": "gpt-6-luna", "role": "backbone comparison (P8.11)"},
-    {"id": "gemini-3.8-flash-tts", "role": "backbone comparison (P8.11); name suggests a text-to-speech model, may not return text"},
-    {"id": "claude-sonnet-5-5", "role": "backbone comparison (P8.11)"},
-    {"id": "gapgpt-deepseek-v4.1-flash", "role": "backbone comparison (P8.11)"}
+    {
+      "id": "gapgpt-qwen-3.6",
+      "role": "primary backbone (pilot v1/v2)"
+    },
+    {
+      "id": "typesafe/jev-1.14",
+      "role": "Jev (H5): structured decision API at /v1/systemone (state + typed questions: noul/choice/score), not chat; adapter pending (scripts/simulation/probe_jev.py)",
+      "endpoint": "/v1/systemone"
+    },
+    {
+      "id": "gpt-6-luna",
+      "role": "backbone comparison (P8.11)"
+    },
+    {
+      "id": "gemini-3.8-flash-tts",
+      "role": "excluded: text-to-speech model (audio output via generate_content), cannot make text decisions",
+      "excluded": true
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "role": "backbone comparison (P8.11)"
+    },
+    {
+      "id": "gapgpt-deepseek-v4.1-flash",
+      "role": "backbone comparison (P8.11)"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "role": "backbone comparison (P8.11); replaces the TTS model (researcher, 2026-12-02)"
+    }
   ]
 }
