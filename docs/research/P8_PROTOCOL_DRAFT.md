@@ -156,3 +156,24 @@ Implications:
 * **Twin correction found while generalizing:** batteries with depth of discharge < 1 start below their
   floor. The Twin now lets them idle or charge (not discharge) from below the floor. The reference
   house (DoD = 1) is unaffected; its results are bit-identical.
+
+### Researcher decisions, 2026-12-03
+
+* **Primary cohort:** the common already-violating handover cohort is approved as the primary
+  reactive cohort, with a second trigger so EV and battery faults can enter. The EV trigger fires at
+  the first post-onset hour when the EV's measured energy is observably below what the shared
+  controller's own plan predicted, in an episode whose shared run then misses the EV deadline. The
+  comfort trigger is unchanged. Recoverability is labelled by the oracle witness from the handover
+  state. The onset cohort is reported as secondary.
+* **H5 non-inferiority margin:** δ_R = 5 percentage points of verified recovery. A Jev mode passes if
+  R_Jev − R_LLM > −5 points (lower 95% bound) and its inference cost per assigned episode is lower.
+* **Additional baseline:** an adaptive-model controller (online re-estimation of Twin device parameters
+  from observed responses, with no causal model and no abstention), compared with the full workflow on
+  the same episodes.
+* **H4 cohort:** H4 is evaluated on a predeclared probe-eligible cohort. Eligibility is defined from the
+  passive run only: at least one post-onset hour in which passive diagnosis abstains or is confounded.
+* **Additional metrics:** time to supported diagnosis; safety-gate interventions per method and model;
+  inference cost per episode (calls, tokens, latency); diagnosis reliability curves with expected
+  calibration error.
+* **Live-model validation:** H1 replicated with a live backbone in both arms on the handover cohort;
+  run-to-run repeatability of live choices (3 repeats of the pilot episodes per model).

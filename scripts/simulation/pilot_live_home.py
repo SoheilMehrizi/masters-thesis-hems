@@ -66,6 +66,8 @@ def main():
     parser.add_argument('--model', help='model ID (default: configs/simulation/gapgpt_model.json)')
     parser.add_argument('--protocol', choices=('chat', 'responses'),
                         help='API protocol (default: from model_connectivity.json, else gapgpt_model.json)')
+    parser.add_argument('--episodes', help='subset, e.g. "4344:ev_power,4512:cooling_capacity_035"')
+    parser.add_argument('--tag', help='repeat label (e.g. rep1): separate outputs and receipt, scripted arms reused')
     args = parser.parse_args()
     if not args.confirm_live:
         raise SystemExit('Refusing to call the live model without --confirm-live')
@@ -80,7 +82,7 @@ def main():
         known = {m['model']: m['usable_protocol'] for m in json.loads(connectivity.read_text())['models']}
         protocol = known.get(model)
     protocol = protocol or settings.protocol
-    default = model == settings.model
+    default = model == settings.model and not args.tag
     slug = ''.join(c if c.isalnum() else '-' for c in model)
     registry = {m['id']: m for m in json.loads((ROOT / 'configs/simulation/model_registry.json').read_text())['models']}
     entry = registry.get(model, {})
@@ -93,11 +95,16 @@ def main():
         endpoint = ChatEndpoint(settings.base_url, model, api_key=key, protocol=protocol)
     provider = BudgetedProvider(endpoint, args.budget)
     scripted_dir = ROOT / 'outputs/live_home_pilot_v2'
-    output = scripted_dir if default else ROOT / 'outputs/live_pilot' / slug
+    output = scripted_dir if default else ROOT / 'outputs/live_pilot' / slug / (args.tag or '')
     output.mkdir(parents=True, exist_ok=True)
     pairs = []
+    chosen = None
+    if args.episodes:
+        chosen = {(int(w), s) for w, s in (item.split(':') for item in args.episodes.split(','))}
     for start in WINDOWS:
         for scenario in SCENARIOS:
+            if chosen is not None and (start, scenario) not in chosen:
+                continue
             pair = dict(split='development', start=start, seed=2022, scenario=scenario)
             for arm, model_provider in (('scripted', None), ('live', provider)):
                 cached = scripted_dir / f'{start}-{scenario}-scripted.json'
@@ -125,8 +132,9 @@ def main():
                    calls_refused_over_budget=provider.refused, tariff=args.tariff, held_out_used=False,
                    scope='behaviour and cost pilot; not a research comparison', pairs=pairs,
                    protocol=protocol, jev_decisions=getattr(endpoint, 'records', None), d5_payload='v2 (objective, noise-free scores, merged duplicates)',
-                   wall_seconds=time.monotonic() - started)
-    name = 'live_home_pilot_v2.json' if default else f'live_pilot_{slug}.json'
+                   wall_seconds=time.monotonic() - started, tag=args.tag, episodes=args.episodes)
+    name = ('live_home_pilot_v2.json' if default else
+            f'live_pilot_{slug}' + (f'_{args.tag}' if args.tag else '') + '.json')
     (ROOT / 'reports/setup' / name).write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
     print('calls made:', provider.calls, 'refused:', provider.refused)
 

@@ -128,6 +128,21 @@ def plan_v2():
         start, seed, scenario = key
         for method in V2_METHODS:
             jobs.append(dict(base, study='handover', start=start, seed=seed, scenario=scenario, method=method))
+    # Approved primary cohort v2 (comfort + EV-progress triggers) with the
+    # adaptive-model baseline added (researcher decisions 2026-12-03).
+    for key, entry in sorted(HANDOVER_V2.items()):
+        start, seed, scenario = key
+        for method in V2_METHODS + ('adaptive_model',):
+            jobs.append(dict(base, study='handover_v2', start=start, seed=seed, scenario=scenario, method=method))
+    # Adaptive-model baseline on the main (clean) and high-noise designs; its
+    # comparators come from the main and robustness studies (same jobs).
+    for (split, start), seed in product(development, (2022, 2023)):
+        for scenario in ALL_SCENARIOS:
+            jobs.append(dict(base, study='adaptive', start=start, seed=seed, scenario=scenario,
+                             method='adaptive_model'))
+        for scenario in ROBUST_SCENARIOS:
+            jobs.append(dict(base, study='adaptive', condition='noise_high', start=start, seed=seed,
+                             scenario=scenario, method='adaptive_model'))
     for job in jobs:
         job['id'] = sha256(json.dumps(job, sort_keys=True).encode()).hexdigest()[:20]
     return jobs
@@ -169,6 +184,12 @@ HANDOVER_VERSION = 'handover_cohort_candidate_v1'
 HANDOVER = ({(e['start'], e['seed'], e['scenario']): e
              for e in json.loads(HANDOVER_PATH.read_text())['entries'] if e['status'] == 'violating_handover'}
             if HANDOVER_PATH.exists() else {})
+# Approved primary cohort (2026-12-03): comfort + EV-progress triggers.
+HANDOVER_V2_PATH = ROOT / 'configs/simulation/handover_cohort_v2.json'
+HANDOVER_V2_VERSION = 'handover_cohort_v2'
+HANDOVER_V2 = ({(e['start'], e['seed'], e['scenario']): e
+                for e in json.loads(HANDOVER_V2_PATH.read_text())['entries'] if e['status'] == 'violating_handover'}
+               if HANDOVER_V2_PATH.exists() else {})
 
 
 def compact(run):
@@ -224,10 +245,12 @@ def execute(job):
         if job.get('study') == 'h4':
             options['probe_magnitudes'] = json.loads(
                 (ROOT / 'configs/simulation/probe_policy_v2.json').read_text())['maximum_normalized_command_change']
-        if job.get('study') == 'handover':
-            entry = HANDOVER[(job['start'], job['seed'], job['scenario'])]
+        if job.get('study') in ('handover', 'handover_v2'):
+            cohort, version = ((HANDOVER, HANDOVER_VERSION) if job['study'] == 'handover'
+                               else (HANDOVER_V2, HANDOVER_V2_VERSION))
+            entry = cohort[(job['start'], job['seed'], job['scenario'])]
             options['handover'] = dict(step=entry['step'], actions=entry['actions'],
-                                       state_digest=entry['state_digest'], source=HANDOVER_VERSION)
+                                       state_digest=entry['state_digest'], source=version)
     if method == 'full_causal':
         options.update(method='full', candidate_generation='posterior_support')
     else:

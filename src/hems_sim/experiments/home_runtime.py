@@ -18,6 +18,7 @@ from hems_sim.paths import ROOT
 from hems_sim.controllers.home_contracts import HomeContract, HomeDecisionSnapshot, summarize_observed
 from hems_sim.controllers.home_planning import schedule_candidates, rank_home_candidates, admit, admit_physical, thermal_actions
 from hems_sim.simulation.buildings import building_context, REFERENCE_BUILDING
+from hems_sim.diagnosis.adaptive import AdaptiveModel
 from hems_sim.controllers.home_horizon import rank_sequences, preconditions_hold, HorizonState, ASSUMPTIONS as HORIZON_ASSUMPTIONS
 from hems_sim.controllers.home_execution import HomeDispatchRequest, execute as execute_home, verify as verify_home
 from hems_sim.controllers.intervention import InterventionPlan, Step, Operation, Stop
@@ -94,7 +95,7 @@ PROBE_POLICY_CONFIG = 'configs/simulation/notebook_study_candidate_v1.json'  # a
 # H-S1 conditional multi-step plans: development candidate, pending approval.
 PLAN_CONFIG = 'configs/simulation/conditional_plan_candidate_v1.json'
 METHODS = ('oracle_witness', 'full', 'full_active', 'full_map', 'full_robust', 'rule_based_tuned', 'diagnosis_free', 'optimizer_only', 'rule_based', 'no_twin_ranking',
-           'rule_diagnosis', 'bayesian_diagnosis', 'full_lookahead', 'full_conditional')
+           'rule_diagnosis', 'bayesian_diagnosis', 'full_lookahead', 'full_conditional', 'adaptive_model')
 HORIZON_METHODS = ('full_lookahead', 'full_conditional')
 # D5 payload contract v2 (researcher approval 2026-12-01, after the live pilot):
 # state the objective the Twin ranking optimizes, give each offered candidate its
@@ -311,6 +312,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
         handover_violated = False
         previous_public_temperature = None
         probes_used = 0
+        adaptive = AdaptiveModel() if method == 'adaptive_model' else None
         plan_settings = json.loads((ROOT / PLAN_CONFIG).read_text())['plan'] if method in HORIZON_METHODS else None
         active_plan = None  # committed conditional plan (full_conditional only)
         plan_stats = dict(issued=0, committed_steps=0, replans=Counter())
@@ -460,11 +462,16 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                 action = HomeAction(command[HVAC], command[STORAGE], command[CHARGER])
                 selection = 'rule_based'
             elif scored and not continuing:
-                free = method in ('diagnosis_free', 'optimizer_only', 'oracle_witness')
+                free = method in ('diagnosis_free', 'optimizer_only', 'oracle_witness', 'adaptive_model')
                 rank_hypotheses = HYPOTHESES
                 probabilities = diagnosis.ranking_weights(diagnosis_free=free)
                 selected_hypothesis = HYPOTHESES[int(np.argmax(probabilities))]
                 decision['diagnosis'] = diagnosis.latest if not free else {'status': 'disabled_by_method'}
+                if method == 'adaptive_model':
+                    # Non-causal competitor: plan and rank with the re-fitted point model.
+                    selected_hypothesis = adaptive.hypothesis()
+                    rank_hypotheses, probabilities = (selected_hypothesis,), (1.,)
+                    decision['diagnosis'] = adaptive.snapshot()
                 if method == 'oracle_witness':
                     selected_hypothesis = oracle_hypothesis(scenario, local >= onset_step)
                     rank_hypotheses, probabilities = (selected_hypothesis,), (1.,)
@@ -725,13 +732,17 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
             if truncated or done:
                 raise RuntimeError('Unexpected episode termination')
             measured = dict(settled_true.meters)  # scoring uses true meters
-            if scored and method not in ('diagnosis_free', 'optimizer_only', 'rule_based', 'rule_based_tuned', 'oracle_witness'):
+            if scored and method not in ('diagnosis_free', 'optimizer_only', 'rule_based', 'rule_based_tuned', 'oracle_witness', 'adaptive_model'):
                 mode = 'rule' if method == 'rule_diagnosis' else 'bayes' if method == 'bayesian_diagnosis' else 'scm'
                 evidence_settled = settled
                 if observation_noise and noise_rng.random() < observation_noise['missing_response_probability']:
                     evidence_settled = without_response_meters(settled)
                 diagnosis.update(opening, evidence_settled, predictions,
                                  battery_capacity_kwh=nominal['stationary_battery']['capacity'], mode=mode)
+            if scored and method == 'adaptive_model' and fallback is None:
+                adaptive.update(twin, opening, action, settled, pv_kwh=pv, load_kwh=load,
+                                battery_capacity_kwh=nominal['stationary_battery']['capacity'],
+                                ev_capacity_kwh=nominal['ev_battery']['capacity'])
             replay_prediction = thermal.assimilate(opening, settled)
             ev_shortfall = None
             if local + 1 in contract.ev_deadlines:
@@ -768,7 +779,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     for hypothesis, prediction in zip(HYPOTHESES, predictions, strict=True)}
             decision.update(selection=selection, solver=solver, fallback=fallback,
                             following_diagnosis=diagnosis.latest if scored and method not in (
-                                'diagnosis_free', 'optimizer_only', 'rule_based', 'rule_based_tuned', 'oracle_witness') else None)
+                                'diagnosis_free', 'optimizer_only', 'rule_based', 'rule_based_tuned', 'oracle_witness', 'adaptive_model') else (adaptive.snapshot() if adaptive else None))
             rows.append(row)
             if scored:
                 decisions.append(decision)
