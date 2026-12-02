@@ -1,0 +1,12 @@
+{
+  "version": "resstock-amy2018-2021-release-1-230680-reference-twin-v1",
+  "citylearn_commit": "fd86484b8b438f03eb40c3ec06dc90caa349842d",
+  "dataset": "ca_alameda_county_neighborhood",
+  "building_id": "resstock-amy2018-2021-release-1-230680",
+  "schema": "data/buildings/resstock-amy2018-2021-release-1-230680/schema.json",
+  "schema_sha256": "a91926d6dbf8dbdc4a1d0f518986aa3d44ab5201cda0826d4e112cb89fb52cb0",
+  "weights_sha256": "7d5deac972f14fd712d33f12646a5dbd5164c113009914862c0ffe24a835f90d",
+  "package_manifest": "data/buildings/resstock-amy2018-2021-release-1-230680/manifest.json",
+  "ev_definition": "Audit_EV_1",
+  "charger": "audit_charger"
+}

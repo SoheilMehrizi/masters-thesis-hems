@@ -1,0 +1,30 @@
+{
+  "building": "resstock-amy2018-2021-release-1-179247",
+  "dataset": "vt_chittenden_county_neighborhood",
+  "files": {
+    "building.csv": {
+      "sha256": "7b6782fe86803ccf75aca3b3c301785d5bbb1078f2e762ea35499d514f724384"
+    },
+    "ev_schedule.csv": {
+      "sha256": "fbe1b46e2b53f6bc94532b0236cd492ac7803c5e4e5696899acf0612cf3154ce"
+    },
+    "provenance.json": {
+      "sha256": "afd4a4fea4074ce07e8169fe1b4d5a4030762857cf3cd2482704515492d83518"
+    },
+    "resstock-amy2018-2021-release-1-179247.pth": {
+      "sha256": "33816108a9a82c8a5607b011d3bde404892d48a8110e982ff9b5bcb3499b06d9"
+    },
+    "schema.json": {
+      "sha256": "280b8f0771a8f9e867d437a2ea047661c4e6b85dcab279c7edb24fb8e92a3430"
+    },
+    "sizing.json": {
+      "sha256": "44e8d14941bddec024654481abaf5cd3e81e7fcf0bb54bd2b5aaef720062af9f"
+    },
+    "synthetic_tariff.csv": {
+      "sha256": "ddf0b9d0be8986afee7369ee705c220773b0e542d71d35d7359ad69102a10128"
+    },
+    "weather.csv": {
+      "sha256": "d8633bdbf78832f6d1c801b111e98a78254d0fc23b864412c3d6a8f09e63737f"
+    }
+  }
+}

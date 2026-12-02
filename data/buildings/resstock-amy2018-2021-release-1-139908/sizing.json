@@ -1,0 +1,129 @@
+{
+  "reference_rows": 8760,
+  "building": "resstock-amy2018-2021-release-1-139908",
+  "dataset": "ca_alameda_county_neighborhood",
+  "source": "official annual autosizing once, before rollout",
+  "devices": {
+    "cooling_device": {
+      "uid": "17791f99bd7544f48586c11e1d3c94f8",
+      "random_seed": 102040,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.2530364793533572,
+      "autosize_config": null,
+      "nominal_power": 1.3508141040802002,
+      "target_heating_temperature": 47.65182396766786,
+      "target_cooling_temperature": 8.591094380600715
+    },
+    "heating_device": {
+      "uid": "7417d767efce47f79ceaa9c1ab2140cf",
+      "random_seed": 102040,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.28111098474551455,
+      "autosize_config": null,
+      "nominal_power": 3.161870241165161,
+      "target_heating_temperature": 49.05554923727573,
+      "target_cooling_temperature": 9.433329542365437
+    },
+    "dhw_device": {
+      "uid": "8a5b7bc2cbed4d21994227ee5926ea8c",
+      "random_seed": 102040,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.9478312785782983,
+      "autosize_config": null,
+      "nominal_power": 14.634130477905273
+    },
+    "electrical_storage": {
+      "uid": "adc5c2f26a3a4d418dc8a96fe5bc99e5",
+      "random_seed": 102040,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.9544324946833582,
+      "autosize_config": {
+        "model": "PowerPlus LiFe2433P",
+        "demand": 4.364144802093506,
+        "duration": 2.8608123670839563,
+        "safety_factor": 1.0,
+        "unit_count": 3,
+        "capacity": 3.3,
+        "depth_of_discharge": 1.0,
+        "nominal_power": 1.61,
+        "efficiency": 0.96,
+        "loss_coefficient": 0.00159817,
+        "capacity_loss_coefficient": null
+      },
+      "nominal_power": 1.61,
+      "capacity": 9.899999999999999,
+      "loss_coefficient": 0.0015981699999999543,
+      "initial_soc": 0.0,
+      "round_trip_efficiency": 0.976950610155579,
+      "depth_of_discharge": 1.0,
+      "capacity_loss_coefficient": 7.123655651877804e-05,
+      "power_efficiency_curve": [
+        [
+          0.0,
+          0.3180406183541978,
+          0.7180406183541979,
+          0.8180406183541978,
+          1.0
+        ],
+        [
+          0.8437377090386521,
+          0.89145933377282,
+          0.9483318802128101,
+          0.9544324946833582,
+          0.9261929230838688
+        ]
+      ],
+      "capacity_power_curve": [
+        [
+          0.0,
+          0.8180406183541978,
+          1.0
+        ],
+        [
+          0.9840203091770989,
+          0.9340203091770989,
+          0.2680406183541978
+        ]
+      ]
+    },
+    "pv": {
+      "uid": "5072d3047ac7493dbe549df91d5608f6",
+      "random_seed": 102040,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.9047684211621236,
+      "autosize_config": {
+        "system_ID_1": "PGE-INT-119351006",
+        "system_ID_2": "-1",
+        "PV_system_size_DC": 7.68,
+        "nameplate_capacity_module_1": 0.32,
+        "bifacial_module_1": 0.0,
+        "inverter_loading_ratio": 1.0084034,
+        "tilt_1": 23.0,
+        "azimuth_1": 230.0,
+        "module_area": NaN,
+        "demand": "10599.249",
+        "epw_filepath": "/root/.cache/citylearn/v3.2.0/datasets/ca_alameda_county_neighborhood/weather.epw",
+        "use_sample_target": false,
+        "zero_net_energy_proportion": 0.8571526317431855,
+        "roof_area": 175.53819827914327,
+        "safety_factor": 1.0,
+        "pv_area": 1.68416,
+        "target_nominal_power": 5.44,
+        "roof_limit_nominal_power": 33.28,
+        "nominal_power": 5.44
+      },
+      "nominal_power": 5.44,
+      "generation_mode": "per_kw"
+    }
+  }
+}

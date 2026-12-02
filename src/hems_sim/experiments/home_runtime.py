@@ -17,6 +17,7 @@ import numpy as np
 from hems_sim.paths import ROOT
 from hems_sim.controllers.home_contracts import HomeContract, HomeDecisionSnapshot, summarize_observed
 from hems_sim.controllers.home_planning import schedule_candidates, rank_home_candidates, admit, admit_physical, thermal_actions
+from hems_sim.simulation.buildings import building_context, REFERENCE_BUILDING
 from hems_sim.controllers.home_horizon import rank_sequences, preconditions_hold, HorizonState, ASSUMPTIONS as HORIZON_ASSUMPTIONS
 from hems_sim.controllers.home_execution import HomeDispatchRequest, execute as execute_home, verify as verify_home
 from hems_sim.controllers.intervention import InterventionPlan, Step, Operation, Stop
@@ -195,7 +196,8 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
              allowed_actions=frozenset({'hvac', 'battery', 'ev'}), capture_responses=False, response_policy=None,
              onset_step=DEFAULT_ONSET_STEP, uncertainty_policy='expected', tariff='flat', bayes_policy=None,
              candidate_generation=None, workflow=None, observation_noise=None, twin_mismatch=None,
-             ev_profile='fixed', probe_magnitudes=None, handover=None):
+             ev_profile='fixed', probe_magnitudes=None, handover=None, building=None,
+             allow_uncalibrated=False):
     """workflow: optional overrides of configs/simulation/causal_intervention_v1.json keys
     (support_mass, support_max, ranking_tolerances, scm_policy) for calibration sweeps."""
     observation_noise = validate_noise(observation_noise)
@@ -220,6 +222,18 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
         uncertainty_policy = 'robust_when_uncertain'
     if tariff not in TARIFFS:
         raise ValueError('Unsupported tariff')
+    house = building_context(building)
+    calibration = house['calibration']
+    if house['building'] != REFERENCE_BUILDING:
+        # Per-house re-fitted parameters (researcher decision 2026-12-02).
+        if calibration is None and method != 'oracle_witness' and not allow_uncalibrated:
+            raise ValueError('House is not calibrated yet; run scripts/simulation/calibrate_house.py')
+        if calibration is not None:
+            workflow = dict(workflow or {})
+            workflow.setdefault('scm_policy', calibration['scm_policy'])
+            workflow.setdefault('rule_gains', calibration['rule_gains'])
+            if method == 'bayesian_diagnosis' and bayes_policy is None:
+                bayes_policy = calibration['bayes_policy']
     if method == 'bayesian_diagnosis' and bayes_policy is None:
         path = ROOT / BAYES_POLICY_PATH
         if not path.exists():
@@ -241,13 +255,15 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
         return _run_home(split, start, transitions, seed, scenario, method, topology, contract,
                          model_provider, allowed_actions, split_digest, capture_responses, response_policy,
                          onset_step, uncertainty_policy, tariff, bayes_policy, candidate_generation, workflow,
-                         observation_noise, twin_mismatch, probe_magnitudes, handover)
+                         observation_noise, twin_mismatch, probe_magnitudes, handover, house)
 
 
 def _run_home(split, start, transitions, seed, scenario, method, topology, contract, model_provider,
               allowed_actions, split_digest, capture_responses, response_policy, onset_step=DEFAULT_ONSET_STEP,
               uncertainty_policy='expected', tariff='flat', bayes_policy=None, candidate_generation='map',
-              workflow=None, observation_noise=None, twin_mismatch=None, probe_magnitudes=None, handover=None):
+              workflow=None, observation_noise=None, twin_mismatch=None, probe_magnitudes=None, handover=None,
+              house=None):
+    house = house or building_context(None)
     # Common violating-handover cohort (protocol draft section 2): before
     # handover['step'] every method dispatches the shared pre-handover
     # controller's recorded commands, so all methods take over from the same
@@ -259,7 +275,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
             raise ValueError('Invalid handover specification')
     intervention = dict(json.loads((ROOT / INTERVENTION_CONFIG).read_text()), **(workflow or {}))
     episode = uuid4().hex  # Opaque; scenario names never enter model requests.
-    env = make_environment(dict(configuration(), simulation_start_time_step=start,
+    env = make_environment(dict(configuration(), **house['config_overrides'], simulation_start_time_step=start,
                                 simulation_end_time_step=start + transitions + 1, random_seed=seed))
     rows, decisions = [], []
     contracts = [asdict(contract)]
@@ -270,7 +286,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
         noise_rng = np.random.default_rng([seed, start, 7])
         true_opening = observe_home(env, observations, start=start)
         opening = corrupt(true_opening, noise_rng, observation_noise)
-        reference = ReferenceTwin()
+        reference = ReferenceTwin(house['twin_manifest'])
         thermal = RecurrentThermalTwin(reference, start)
         twin = HomeTwin(thermal)
         if twin_mismatch:
@@ -433,7 +449,8 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                              ev_target_soc=contract.ev_target_soc, ev_departure_step=start + due)
                 names = dict(hvac=HVAC, battery=STORAGE, ev=CHARGER)
                 gains = {}
-                if method == 'rule_based_tuned':
+                if method == 'rule_based_tuned' or (method == 'rule_based' and house['building'] != REFERENCE_BUILDING):
+                    # Per-house re-fitted gains for non-reference houses (2026-12-02).
                     tuned = intervention.get('rule_gains') or json.loads((ROOT / RULE_TUNED_CONFIG).read_text())['gains']
                     gains = dict(hvac_gain=tuned['hvac_gain'], outdoor_gain=tuned['outdoor_gain'],
                                  derivative_gain=tuned.get('derivative_gain', 0.),
@@ -793,6 +810,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                                               for event in decision['model_events']]},
                     scope='one-step multi-device development; not final calibrated recovery evaluation',
                     held_out_used=False, diagnostic_calibration='online_candidate' if response_policy else 'provisional',
+                    building=house['building'], building_role=house['role'], climate=house['climate'],
                     evaluator={'scenario': scenario, 'injection_status': injection_status, 'onset_step': onset_step,
                                'handover_step': None if handover is None else handover['step'],
                                'handover_source': None if handover is None else handover['source']},

@@ -110,6 +110,18 @@ def plan_v2():
         for scenario in ROBUST_SCENARIOS:
             jobs.append(dict(base, study='h4', condition='noise_high', start=start, seed=seed, scenario=scenario,
                              method='full_active'))
+    # Multi-building study (researcher decisions 2026-12-02): the main design on
+    # every additional DEVELOPMENT house of building_set_v1 (per-house calibration);
+    # held-out test houses are never planned here.
+    houses = json.loads((ROOT / 'configs/simulation/building_set_v1.json').read_text())['houses']
+    for entry in houses:
+        if entry['role'] != 'development' or entry['building'].endswith('102040'):
+            continue
+        for (split, start), seed in product(development, (2022, 2023)):
+            for scenario in ALL_SCENARIOS:
+                for method in V2_METHODS:
+                    jobs.append(dict(base, study='houses', building=entry['building'], climate=entry['climate'],
+                                     start=start, seed=seed, scenario=scenario, method=method))
     # Common already-violating handover cohort (candidate construction, protocol
     # draft section 2); only episodes with a violating handover are run.
     for key, entry in sorted(HANDOVER.items()):
@@ -189,6 +201,7 @@ def compact(run):
     return dict(metrics=metrics, rows=rows, decisions=decisions, contract=run['contract'],
                 workflow_version=run.get('intervention_config'), plan_stats=run.get('plan_stats'),
                 probes_used=run.get('probes_used'), probe_magnitudes=run.get('probe_magnitudes'),
+                building=run.get('building'), climate=run.get('climate'),
                 contract_history=run['contract_history'], evaluator=run['evaluator'])
 
 
@@ -204,6 +217,8 @@ def execute(job):
             policy = json.loads((ROOT / f"configs/simulation/scm_policy_{AWARE[job['condition']]}.json").read_text())
             options['workflow'] = {'scm_policy': {k: policy[k] for k in ('scale_multiplier', 'unknown_log_weight',
                                                                           'minimum_probability', 'minimum_margin')}}
+        if job.get('building'):
+            options['building'] = job['building']
         if job.get('condition') == 'no_lookahead':
             options['workflow'] = {'tariff_lookahead': False}
         if job.get('study') == 'h4':

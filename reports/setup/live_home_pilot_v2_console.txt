@@ -1,0 +1,7 @@
+4344 healthy {'scripted': {'chosen': 36}, 'live': {'chosen': 36}} calls=36
+4344 ev_power {'scripted': {'chosen': 36}, 'live': {'chosen': 36}} calls=72
+4344 cooling_capacity_035 {'scripted': {'chosen': 36}, 'live': {'chosen': 36}} calls=108
+4512 healthy {'scripted': {'chosen': 36}, 'live': {'chosen': 34, 'invalid_output': 2}} calls=144
+4512 ev_power {'scripted': {'chosen': 36}, 'live': {'chosen': 35, 'invalid_output': 1}} calls=180
+4512 cooling_capacity_035 {'scripted': {'chosen': 36}, 'live': {'chosen': 36}} calls=216
+calls made: 216 refused: 0

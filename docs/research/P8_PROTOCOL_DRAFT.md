@@ -134,3 +134,25 @@ Implications:
   approved before H4 is rerun.
 * **H-S1:** recorded as a negative supplementary result with `conditional_plan_candidate_v1` as reported.
 * **D5 payload v2** (objective, noise-free scores, merged duplicate commands) approved after the live pilot.
+
+### Multi-building design (researcher decisions, 2026-12-02)
+
+* **Houses:** 12 additional CityLearn 3.2.0 ResStock houses, 4 per climate: mild (Alameda, CA),
+  cooling-dominated (Travis, TX) and heating-dominated (Chittenden, VT). They were drawn with
+  `default_rng(2022)` from the houses that pass a pre-stated screen: LSTM median monthly RMSE
+  ≤ 0.8 °C and the frozen heat pump meeting ≥ 90% of hourly heating and of cooling demand.
+  197 of 247 houses are eligible (`select_buildings.py`, `configs/simulation/building_set_v1.json`).
+* **Roles:** in each climate, 3 development houses and 1 **held-out test house never used in
+  development**. The runtime refuses any run on a test house until the protocol freeze. The
+  reference Alameda house stays a development house.
+* **Packages:** `build_building_package.py` freezes the annual autosizing and adds the same synthetic
+  EV schedule and declared TOU tariff as the reference house. It reproduces the recovered reference
+  package value-for-value. A house's hot-water tank stays passive (HEMS scope: HVAC, battery, EV).
+* **Calibration:** every house-specific parameter is re-fitted per house on that house's own fit and
+  calibration windows, with the reference-house rules (`calibrate_house.py`): the Bayesian baseline,
+  the SCM disposition (stage-C replay) and the rule-based gains. Workflow design choices stay global.
+* **Inference:** the house is the unit for cross-building claims (two-stage bootstrap: houses, then
+  windows within a house); climate is reported as a factor.
+* **Twin correction found while generalizing:** batteries with depth of discharge < 1 start below their
+  floor. The Twin now lets them idle or charge (not discharge) from below the floor. The reference
+  house (DoD = 1) is unaffected; its results are bit-identical.

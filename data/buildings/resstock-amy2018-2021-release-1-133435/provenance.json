@@ -1,0 +1,20 @@
+{
+  "official_base": "tx_travis_county_neighborhood",
+  "building": "resstock-amy2018-2021-release-1-133435",
+  "synthetic": {
+    "ev_capacity_kwh": 40,
+    "ev_arrival_hour": 18,
+    "ev_departure_hour": 8,
+    "ev_arrival_soc": 0.3,
+    "ev_required_departure_soc": 0.8,
+    "charger_kw": 7.2,
+    "tariff": "0.35 from 16:00 to 21:00, 0.18 otherwise; arbitrary currency/kWh"
+  },
+  "forecast_horizons_steps": [
+    6,
+    12,
+    24
+  ],
+  "measured_ev_or_tariff": false,
+  "builder": "scripts/simulation/build_building_package.py"
+}

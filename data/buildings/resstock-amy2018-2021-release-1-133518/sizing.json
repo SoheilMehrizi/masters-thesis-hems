@@ -1,0 +1,129 @@
+{
+  "reference_rows": 8760,
+  "building": "resstock-amy2018-2021-release-1-133518",
+  "dataset": "tx_travis_county_neighborhood",
+  "source": "official annual autosizing once, before rollout",
+  "devices": {
+    "cooling_device": {
+      "uid": "d7980151c993430dbcb65a35f29e2022",
+      "random_seed": 102188,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.2153010540033001,
+      "autosize_config": null,
+      "nominal_power": 9.343947410583496,
+      "target_heating_temperature": 45.76505270016501,
+      "target_cooling_temperature": 7.459031620099003
+    },
+    "heating_device": {
+      "uid": "b37df5dedade4d52a488bd7db7f9b56b",
+      "random_seed": 102188,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.26359865508148306,
+      "autosize_config": null,
+      "nominal_power": 14.768134117126465,
+      "target_heating_temperature": 48.17993275407415,
+      "target_cooling_temperature": 8.907959652444491
+    },
+    "dhw_device": {
+      "uid": "8d5a07cd2f784795afa7c3c4ab1c672f",
+      "random_seed": 102188,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.9018176484242467,
+      "autosize_config": null,
+      "nominal_power": 13.77865982055664
+    },
+    "electrical_storage": {
+      "uid": "eaf5ce028d8e4ba2acc1a3b37da4c38e",
+      "random_seed": 102188,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.9257770638853804,
+      "autosize_config": {
+        "model": "Enphase IQ Battery 3",
+        "demand": 6.877233505249023,
+        "duration": 2.144426597134509,
+        "safety_factor": 1.0,
+        "unit_count": 4,
+        "capacity": 3.5,
+        "depth_of_discharge": 0.96,
+        "nominal_power": 1.28,
+        "efficiency": 0.96,
+        "loss_coefficient": NaN,
+        "capacity_loss_coefficient": null
+      },
+      "nominal_power": 1.28,
+      "capacity": 14.0,
+      "loss_coefficient": 0.003577706388538049,
+      "initial_soc": 0.0,
+      "round_trip_efficiency": 0.9621730945549145,
+      "depth_of_discharge": 0.96,
+      "capacity_loss_coefficient": 3.899919687105291e-05,
+      "power_efficiency_curve": [
+        [
+          0.0,
+          0.28222132985672543,
+          0.6822213298567255,
+          0.7822213298567254,
+          1.0
+        ],
+        [
+          0.8018253883771942,
+          0.8481142415714632,
+          0.9132274762375211,
+          0.9257770638853804,
+          0.8884371411358839
+        ]
+      ],
+      "capacity_power_curve": [
+        [
+          0.0,
+          0.7822213298567254,
+          1.0
+        ],
+        [
+          0.9661106649283627,
+          0.9161106649283627,
+          0.23222132985672544
+        ]
+      ]
+    },
+    "pv": {
+      "uid": "07b536f654824a4ead66c8783162d8b8",
+      "random_seed": 102188,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.8480218206700744,
+      "autosize_config": {
+        "system_ID_1": "SCE-INT-NST-294007",
+        "system_ID_2": "-1",
+        "PV_system_size_DC": 3.85,
+        "nameplate_capacity_module_1": 0.35,
+        "bifacial_module_1": 0.0,
+        "inverter_loading_ratio": 1.0274887,
+        "tilt_1": 1.0,
+        "azimuth_1": 196.0,
+        "module_area": NaN,
+        "demand": "25411.533",
+        "epw_filepath": "/root/.cache/citylearn/v3.2.0/datasets/tx_travis_county_neighborhood/weather.epw",
+        "use_sample_target": false,
+        "zero_net_energy_proportion": 0.7720327310051115,
+        "roof_area": 168.215450954481,
+        "safety_factor": 1.0,
+        "pv_area": 1.8420499999999997,
+        "target_nominal_power": 15.049999999999999,
+        "roof_limit_nominal_power": 31.849999999999998,
+        "nominal_power": 15.049999999999999
+      },
+      "nominal_power": 15.049999999999999,
+      "generation_mode": "per_kw"
+    }
+  }
+}

@@ -60,8 +60,9 @@ class TemperaturePrediction:
 class ReferenceTwin:
     """Own an inference-only network and nominal parameters without a plant handle."""
 
-    def __init__(self):
-        manifest_bytes = MANIFEST.read_bytes()
+    def __init__(self, manifest=None):
+        # manifest: a house's reference-Twin manifest (multi-building); default = reference house.
+        manifest_bytes = (manifest or MANIFEST).read_bytes()
         manifest = json.loads(manifest_bytes)
         schema_path = ROOT / manifest['schema']
         schema = json.loads(_verified_bytes(schema_path, manifest['schema_sha256']))

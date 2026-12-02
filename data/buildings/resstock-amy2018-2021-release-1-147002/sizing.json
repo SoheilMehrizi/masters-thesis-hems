@@ -1,0 +1,129 @@
+{
+  "reference_rows": 8760,
+  "building": "resstock-amy2018-2021-release-1-147002",
+  "dataset": "vt_chittenden_county_neighborhood",
+  "source": "official annual autosizing once, before rollout",
+  "devices": {
+    "cooling_device": {
+      "uid": "0ab811ca122649d3aae00cc775ba7931",
+      "random_seed": 112208,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.20059058679582062,
+      "autosize_config": null,
+      "nominal_power": 4.223397731781006,
+      "target_heating_temperature": 45.02952933979103,
+      "target_cooling_temperature": 7.017717603874618
+    },
+    "heating_device": {
+      "uid": "06114ad721d94f7bafc7e45f19e58508",
+      "random_seed": 112208,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.20055092014998083,
+      "autosize_config": null,
+      "nominal_power": 26.37035369873047,
+      "target_heating_temperature": 45.02754600749904,
+      "target_cooling_temperature": 7.016527604499424
+    },
+    "dhw_device": {
+      "uid": "0d3702b98c044656ae2eef15307e562e",
+      "random_seed": 112208,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.9847150123060622,
+      "autosize_config": null,
+      "nominal_power": 18.077016830444336
+    },
+    "electrical_storage": {
+      "uid": "3946d1e9786744d3a6d2402d0cbca455",
+      "random_seed": 112208,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.9152417679888171,
+      "autosize_config": {
+        "model": "Enphase IQ Battery 10",
+        "demand": 7.328712463378906,
+        "duration": 1.8810441997204266,
+        "safety_factor": 1.0,
+        "unit_count": 1,
+        "capacity": 10.5,
+        "depth_of_discharge": 0.96,
+        "nominal_power": 3.84,
+        "efficiency": 0.96,
+        "loss_coefficient": NaN,
+        "capacity_loss_coefficient": null
+      },
+      "nominal_power": 3.84,
+      "capacity": 10.5,
+      "loss_coefficient": 0.0025241767988817276,
+      "initial_soc": 0.0,
+      "round_trip_efficiency": 0.956682689290873,
+      "depth_of_discharge": 0.96,
+      "capacity_loss_coefficient": 2.7146988987419195e-05,
+      "power_efficiency_curve": [
+        [
+          0.0,
+          0.2690522099860213,
+          0.6690522099860213,
+          0.7690522099860213,
+          1.0
+        ],
+        [
+          0.7866741919663447,
+          0.8324362803657855,
+          0.9004244082993808,
+          0.9152417679888171,
+          0.8747108930948864
+        ]
+      ],
+      "capacity_power_curve": [
+        [
+          0.0,
+          0.7690522099860213,
+          1.0
+        ],
+        [
+          0.9595261049930106,
+          0.9095261049930107,
+          0.21905220998602135
+        ]
+      ]
+    },
+    "pv": {
+      "uid": "0195f6fca583448c877af4456f740c77",
+      "random_seed": 112208,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.9272752240090251,
+      "autosize_config": {
+        "system_ID_1": "SCE-INT-NST-07010",
+        "system_ID_2": "-1",
+        "PV_system_size_DC": 10.35,
+        "nameplate_capacity_module_1": 0.345,
+        "bifacial_module_1": 0.0,
+        "inverter_loading_ratio": 1.078125,
+        "tilt_1": 18.0,
+        "azimuth_1": 180.0,
+        "module_area": NaN,
+        "demand": "32876.562",
+        "epw_filepath": "/root/.cache/citylearn/v3.2.0/datasets/vt_chittenden_county_neighborhood/weather.epw",
+        "use_sample_target": false,
+        "zero_net_energy_proportion": 0.8909128360135375,
+        "roof_area": 255.93260925576897,
+        "safety_factor": 1.0,
+        "pv_area": 1.8157349999999999,
+        "target_nominal_power": 24.494999999999997,
+        "roof_limit_nominal_power": 48.3,
+        "nominal_power": 24.494999999999997
+      },
+      "nominal_power": 24.494999999999997,
+      "generation_mode": "per_kw"
+    }
+  }
+}

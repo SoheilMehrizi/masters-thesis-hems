@@ -1,0 +1,12 @@
+{
+  "version": "resstock-amy2018-2021-release-1-355180-reference-twin-v1",
+  "citylearn_commit": "fd86484b8b438f03eb40c3ec06dc90caa349842d",
+  "dataset": "vt_chittenden_county_neighborhood",
+  "building_id": "resstock-amy2018-2021-release-1-355180",
+  "schema": "data/buildings/resstock-amy2018-2021-release-1-355180/schema.json",
+  "schema_sha256": "61f7e92e86621aea87f2afdef03fb784b44fd0cb12c37a09934a5ff6c887fd01",
+  "weights_sha256": "89aa75f662c079e25a586ec5eea06380dba9d1c1456fb57927f3770096d21282",
+  "package_manifest": "data/buildings/resstock-amy2018-2021-release-1-355180/manifest.json",
+  "ev_definition": "Audit_EV_1",
+  "charger": "audit_charger"
+}

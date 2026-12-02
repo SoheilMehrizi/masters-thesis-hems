@@ -1,0 +1,30 @@
+{
+  "building": "resstock-amy2018-2021-release-1-523457",
+  "dataset": "tx_travis_county_neighborhood",
+  "files": {
+    "building.csv": {
+      "sha256": "0d6fe8a41e94f9c5cfc20d8efc5a76cc82d7c11c13ab35e150740f4af8aa2f32"
+    },
+    "ev_schedule.csv": {
+      "sha256": "fbe1b46e2b53f6bc94532b0236cd492ac7803c5e4e5696899acf0612cf3154ce"
+    },
+    "provenance.json": {
+      "sha256": "88cf205d6686dc26b79a1865cb483474c42a509d61e7897dd364288a83656341"
+    },
+    "resstock-amy2018-2021-release-1-523457.pth": {
+      "sha256": "408854c24b253a43e2b2886a2a1cc602bfe98fb484905f013917d0dbef737264"
+    },
+    "schema.json": {
+      "sha256": "d4ccb932d5aa6abda5cc3ba3e9679f1600ac14e180e85642639f6cea93023c53"
+    },
+    "sizing.json": {
+      "sha256": "72c18a73fe53260ce55bb0ed222e4b995444ff22d1808725ff4b1f471c461872"
+    },
+    "synthetic_tariff.csv": {
+      "sha256": "ddf0b9d0be8986afee7369ee705c220773b0e542d71d35d7359ad69102a10128"
+    },
+    "weather.csv": {
+      "sha256": "177f64b9c1fda0b60db96af80cf7c8040994d11670745f73866ca016b8e2d80d"
+    }
+  }
+}

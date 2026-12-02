@@ -1,0 +1,12 @@
+{
+  "version": "resstock-amy2018-2021-release-1-406573-reference-twin-v1",
+  "citylearn_commit": "fd86484b8b438f03eb40c3ec06dc90caa349842d",
+  "dataset": "tx_travis_county_neighborhood",
+  "building_id": "resstock-amy2018-2021-release-1-406573",
+  "schema": "data/buildings/resstock-amy2018-2021-release-1-406573/schema.json",
+  "schema_sha256": "b7575e2f733821d64dfc162d4f7fc660b765bd0d0ce9fa50558cba4b9d87c0dd",
+  "weights_sha256": "a6cbec6af9ea1c21722d41306df2d9a75ce396247e9c10596f297a2ae0bbdec6",
+  "package_manifest": "data/buildings/resstock-amy2018-2021-release-1-406573/manifest.json",
+  "ev_definition": "Audit_EV_1",
+  "charger": "audit_charger"
+}

@@ -80,6 +80,13 @@ class Event:
     output_tokens: int | None = None
     eligible_choices: tuple[str, ...] = ()
     evidence_ids: tuple[str, ...] = ()
+    # Live-pilot diagnostics (2026-12-02): fence flag, exception class and, for
+    # invalid replies only, a bounded excerpt. Excerpts are kept only for the
+    # model's own reply text; request headers and credentials never enter it.
+    reply_fenced: bool = False
+    error_type: str | None = None
+    error_detail: str | None = None
+    reply_excerpt: str | None = None
 
 
 @dataclass(frozen=True)
@@ -120,6 +127,7 @@ def _consult(provider, snapshot, choices, point, role, diagnostic=None):
     started = monotonic()
     reply = None
     choice = None
+    fenced, error_type, error_detail, excerpt = False, None, None, None
     try:
         reply = provider(prompt, json.dumps(dict(body, request_id=request_id), allow_nan=False))
         if not isinstance(reply.content, str) or len(reply.content) > 8192:
@@ -128,6 +136,7 @@ def _consult(provider, snapshot, choices, point, role, diagnostic=None):
         lines = content.splitlines()
         # Live models often wrap JSON in one Markdown fence; accept exactly that form.
         if len(lines) >= 3 and lines[0].strip().lower() in ('```json', '```') and lines[-1].strip() == '```':
+            fenced = True
             content = '\n'.join(lines[1:-1])
         output = json.loads(content, object_pairs_hook=unique_fields)
         if (not isinstance(output, dict) or set(output) != {'request_id', 'choice'}
@@ -136,14 +145,20 @@ def _consult(provider, snapshot, choices, point, role, diagnostic=None):
             raise ValueError('Invalid response contract')
         choice = output['choice']
         status = 'chosen' if choice is not None else 'abstained'
-    except (ProviderError, TimeoutError):
-        status = 'provider_unavailable'
-    except (ValueError, TypeError, AttributeError, RecursionError):
-        status = 'invalid_output'
+    except (ProviderError, TimeoutError) as error:
+        status, error_type = 'provider_unavailable', type(error).__name__
+        error_detail = str(error)[:200]
+    except (ValueError, TypeError, AttributeError, RecursionError) as error:
+        status, error_type = 'invalid_output', type(error).__name__
+        error_detail = str(error)[:200]
+        text = getattr(reply, 'content', None)
+        if isinstance(text, str):
+            excerpt = text[:300]
     usage = (getattr(reply, 'input_tokens', None), getattr(reply, 'output_tokens', None))
     safe_usage = tuple(value if type(value) is int and value >= 0 else None for value in usage)
     return Event(point, role, status, request_id, choice, monotonic() - started, *safe_usage,
-                 eligible_choices=choices, evidence_ids=snapshot.evidence_ids)
+                 eligible_choices=choices, evidence_ids=snapshot.evidence_ids, reply_fenced=fenced,
+                 error_type=error_type, error_detail=error_detail, reply_excerpt=excerpt)
 
 
 def coordinate(topology, snapshot, candidates, providers, *, call_budget, diagnostic_tool=None):

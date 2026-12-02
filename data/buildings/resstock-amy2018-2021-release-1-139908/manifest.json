@@ -1,0 +1,30 @@
+{
+  "building": "resstock-amy2018-2021-release-1-139908",
+  "dataset": "ca_alameda_county_neighborhood",
+  "files": {
+    "building.csv": {
+      "sha256": "5e8f8218781a5e66156175660cc5ae23d7e17ad6fca2014ca1f1673efd61fc71"
+    },
+    "ev_schedule.csv": {
+      "sha256": "fbe1b46e2b53f6bc94532b0236cd492ac7803c5e4e5696899acf0612cf3154ce"
+    },
+    "provenance.json": {
+      "sha256": "47b29eaf04644d7745c85de1d88144c567386737a64641c4319cf45c2646abb8"
+    },
+    "resstock-amy2018-2021-release-1-139908.pth": {
+      "sha256": "9fc2df3c9707bd15fe424f5512b1e4451c906195b2e025bb0e8717a956e199ee"
+    },
+    "schema.json": {
+      "sha256": "67e63a9bf82f3b32eadff7b67af536785013acf252801e1c8c9f65be29f3efde"
+    },
+    "sizing.json": {
+      "sha256": "d7aab8a3df8c0afe48ae221865930b9ca59c09cacfbe29b422d6e85582584b6a"
+    },
+    "synthetic_tariff.csv": {
+      "sha256": "ddf0b9d0be8986afee7369ee705c220773b0e542d71d35d7359ad69102a10128"
+    },
+    "weather.csv": {
+      "sha256": "c9fc22906252bab1f00e8940f79c17d3e7a2fa30dca05203d0fd7e7b73560265"
+    }
+  }
+}

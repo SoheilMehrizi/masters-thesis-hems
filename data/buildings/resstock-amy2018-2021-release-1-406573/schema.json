@@ -1,0 +1,487 @@
+{
+  "random_seed": 102188,
+  "root_directory": null,
+  "central_agent": true,
+  "simulation_start_time_step": 0,
+  "simulation_end_time_step": 8759,
+  "episode_time_steps": null,
+  "rolling_episode_split": false,
+  "random_episode_split": false,
+  "seconds_per_time_step": 3600,
+  "observations": {
+    "month": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "hour": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "day_type": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "daylight_savings_status": {
+      "active": false,
+      "shared_in_central_agent": true
+    },
+    "outdoor_dry_bulb_temperature": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "outdoor_relative_humidity": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "diffuse_solar_irradiance": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "direct_solar_irradiance": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "outdoor_dry_bulb_temperature_predicted_1": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "outdoor_dry_bulb_temperature_predicted_2": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "outdoor_dry_bulb_temperature_predicted_3": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "outdoor_relative_humidity_predicted_1": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "outdoor_relative_humidity_predicted_2": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "outdoor_relative_humidity_predicted_3": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "diffuse_solar_irradiance_predicted_1": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "diffuse_solar_irradiance_predicted_2": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "diffuse_solar_irradiance_predicted_3": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "direct_solar_irradiance_predicted_1": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "direct_solar_irradiance_predicted_2": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "direct_solar_irradiance_predicted_3": {
+      "active": true,
+      "shared_in_central_agent": true
+    },
+    "electricity_pricing": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "electricity_pricing_predicted_1": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "electricity_pricing_predicted_2": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "electricity_pricing_predicted_3": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "carbon_intensity": {
+      "active": false,
+      "shared_in_central_agent": true
+    },
+    "indoor_dry_bulb_temperature": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "average_unmet_cooling_setpoint_difference": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "indoor_relative_humidity": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "non_shiftable_load": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "dhw_demand": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "cooling_demand": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "heating_demand": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "solar_generation": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "occupant_count": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "indoor_dry_bulb_temperature_cooling_set_point": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "indoor_dry_bulb_temperature_heating_set_point": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "comfort_band": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "indoor_dry_bulb_temperature_cooling_delta": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "indoor_dry_bulb_temperature_heating_delta": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "hvac_mode": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "power_outage": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "cooling_storage_soc": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "heating_storage_soc": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "dhw_storage_soc": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "electrical_storage_soc": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "net_electricity_consumption": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "cooling_electricity_consumption": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "heating_electricity_consumption": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "dhw_electricity_consumption": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "cooling_storage_electricity_consumption": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "heating_storage_electricity_consumption": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "dhw_storage_electricity_consumption": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "electrical_storage_electricity_consumption": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "cooling_device_efficiency": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "heating_device_efficiency": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "dhw_device_efficiency": {
+      "active": false,
+      "shared_in_central_agent": false
+    },
+    "electric_vehicle_charger_connected_state": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "connected_electric_vehicle_at_charger_battery_capacity": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "connected_electric_vehicle_at_charger_departure_time": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "connected_electric_vehicle_at_charger_required_soc_departure": {
+      "active": true,
+      "shared_in_central_agent": false
+    },
+    "connected_electric_vehicle_at_charger_soc": {
+      "active": true,
+      "shared_in_central_agent": false
+    }
+  },
+  "actions": {
+    "cooling_storage": {
+      "active": false
+    },
+    "heating_storage": {
+      "active": false
+    },
+    "dhw_storage": {
+      "active": true
+    },
+    "electrical_storage": {
+      "active": true
+    },
+    "cooling_device": {
+      "active": false
+    },
+    "heating_device": {
+      "active": false
+    },
+    "cooling_or_heating_device": {
+      "active": true
+    },
+    "electric_vehicle_storage": {
+      "active": true
+    }
+  },
+  "agent": {
+    "type": "citylearn.agents.base.BaselineAgent",
+    "attributes": null
+  },
+  "reward_function": {
+    "type": "citylearn.reward_function.RewardFunction",
+    "attributes": null
+  },
+  "buildings": {
+    "resstock-amy2018-2021-release-1-406573": {
+      "type": "citylearn.building.LSTMDynamicsBuilding",
+      "include": true,
+      "energy_simulation": "building.csv",
+      "weather": "weather.csv",
+      "carbon_intensity": null,
+      "pricing": "synthetic_tariff.csv",
+      "inactive_observations": [],
+      "inactive_actions": [
+        "dhw_storage"
+      ],
+      "cooling_device": {
+        "type": "citylearn.energy_model.HeatPump",
+        "autosize": false,
+        "attributes": {
+          "nominal_power": 4.605648517608643,
+          "efficiency": 0.2921690669682249,
+          "target_cooling_temperature": 9.765072009046747,
+          "target_heating_temperature": 49.608453348411246
+        }
+      },
+      "heating_device": {
+        "type": "citylearn.energy_model.HeatPump",
+        "autosize": false,
+        "attributes": {
+          "nominal_power": 7.815409183502197,
+          "efficiency": 0.26659261826632685,
+          "target_cooling_temperature": 8.997778547989807,
+          "target_heating_temperature": 48.32963091331634
+        }
+      },
+      "dhw_device": {
+        "type": "citylearn.energy_model.ElectricHeater",
+        "autosize": false,
+        "attributes": {
+          "nominal_power": 7.765349864959717,
+          "efficiency": 0.9477800270507714
+        }
+      },
+      "cooling_storage": null,
+      "heating_storage": null,
+      "dhw_storage": {
+        "type": "citylearn.energy_model.StorageTank",
+        "autosize": false,
+        "attributes": {
+          "capacity": 10.494902797511807,
+          "loss_coefficient": 0.004407745991525602
+        }
+      },
+      "electrical_storage": {
+        "type": "citylearn.energy_model.Battery",
+        "autosize": false,
+        "attributes": {
+          "capacity": 21.6,
+          "nominal_power": 2.88,
+          "efficiency": 0.9764110398428152,
+          "depth_of_discharge": 0.9,
+          "loss_coefficient": 0.008641103984281528,
+          "capacity_loss_coefficient": 9.596241982316708e-05,
+          "power_efficiency_curve": [
+            [
+              0.0,
+              0.8765797481591392
+            ],
+            [
+              0.34551379980351893,
+              0.9254003001512799
+            ],
+            [
+              0.745513799803519,
+              0.9755349647630573
+            ],
+            [
+              0.8455137998035189,
+              0.9764110398428152
+            ],
+            [
+              1.0,
+              0.9555687064263221
+            ]
+          ],
+          "capacity_power_curve": [
+            [
+              0.0,
+              0.9977568999017595
+            ],
+            [
+              0.8455137998035189,
+              0.9477568999017595
+            ],
+            [
+              1.0,
+              0.29551379980351894
+            ]
+          ]
+        }
+      },
+      "pv": {
+        "type": "citylearn.energy_model.PV",
+        "autosize": false,
+        "attributes": {
+          "nominal_power": 16.195,
+          "efficiency": 0.934033736281193,
+          "generation_mode": "per_kw"
+        }
+      },
+      "dynamics": {
+        "type": "citylearn.dynamics.LSTMDynamics",
+        "attributes": {
+          "input_size": null,
+          "hidden_size": 8,
+          "num_layers": 2,
+          "lookback": 13,
+          "filename": "resstock-amy2018-2021-release-1-406573.pth",
+          "input_normalization_minimum": [
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -7.8,
+            0.0,
+            5.645993096168803
+          ],
+          "input_normalization_maximum": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            27.970233001343487,
+            26.61591076870681,
+            1032.0,
+            487.5,
+            42.8,
+            2.0,
+            43.27269497257915
+          ],
+          "input_observation_names": [
+            "month_sin",
+            "month_cos",
+            "day_type_sin",
+            "day_type_cos",
+            "hour_sin",
+            "hour_cos",
+            "cooling_demand",
+            "heating_demand",
+            "direct_solar_irradiance",
+            "diffuse_solar_irradiance",
+            "outdoor_dry_bulb_temperature",
+            "occupant_count",
+            "indoor_dry_bulb_temperature"
+          ]
+        }
+      },
+      "chargers": {
+        "audit_charger": {
+          "type": "citylearn.electric_vehicle_charger.Charger",
+          "charger_simulation": "ev_schedule.csv",
+          "autosize": false,
+          "attributes": {
+            "nominal_power": 7.2,
+            "efficiency": 0.95,
+            "charger_type": 0,
+            "max_charging_power": 7.2,
+            "min_charging_power": 0.0,
+            "max_discharging_power": 0.0,
+            "min_discharging_power": 0.0
+          }
+        }
+      }
+    }
+  },
+  "electric_vehicles_def": {
+    "Audit_EV_1": {
+      "include": true,
+      "battery": {
+        "type": "citylearn.energy_model.Battery",
+        "autosize": false,
+        "attributes": {
+          "capacity": 40.0,
+          "nominal_power": 7.2,
+          "initial_soc": 0.25,
+          "depth_of_discharge": 0.9,
+          "efficiency": 0.95
+        }
+      }
+    }
+  }
+}

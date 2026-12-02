@@ -1,0 +1,129 @@
+{
+  "reference_rows": 8760,
+  "building": "resstock-amy2018-2021-release-1-523457",
+  "dataset": "tx_travis_county_neighborhood",
+  "source": "official annual autosizing once, before rollout",
+  "devices": {
+    "cooling_device": {
+      "uid": "966fdd4985f546aeae2702892ced0dcf",
+      "random_seed": 102188,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.23376971629303858,
+      "autosize_config": null,
+      "nominal_power": 5.459340572357178,
+      "target_heating_temperature": 46.688485814651926,
+      "target_cooling_temperature": 8.013091488791158
+    },
+    "heating_device": {
+      "uid": "21185232c8ce4d3787f58c7b71d38375",
+      "random_seed": 102188,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.2991262841101865,
+      "autosize_config": null,
+      "nominal_power": 7.239315032958984,
+      "target_heating_temperature": 49.95631420550932,
+      "target_cooling_temperature": 9.973788523305593
+    },
+    "dhw_device": {
+      "uid": "838d72a342fd4609800afd43119bacd0",
+      "random_seed": 102188,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.94484853468043,
+      "autosize_config": null,
+      "nominal_power": 7.959128379821777
+    },
+    "electrical_storage": {
+      "uid": "9ecd01938707422b92febf4e686b2f03",
+      "random_seed": 102188,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.946283752368819,
+      "autosize_config": {
+        "model": "Tesla Powerwall 2",
+        "demand": 3.8039731979370117,
+        "duration": 2.6570938092204752,
+        "safety_factor": 1.0,
+        "unit_count": 1,
+        "capacity": 13.5,
+        "depth_of_discharge": NaN,
+        "nominal_power": 3.3,
+        "efficiency": 0.9,
+        "loss_coefficient": NaN,
+        "capacity_loss_coefficient": null
+      },
+      "nominal_power": 3.3,
+      "capacity": 13.5,
+      "loss_coefficient": 0.005628375236881866,
+      "initial_soc": 0.0,
+      "round_trip_efficiency": 0.9727711716374098,
+      "depth_of_discharge": 1.0,
+      "capacity_loss_coefficient": 6.20692214149214e-05,
+      "power_efficiency_curve": [
+        [
+          0.0,
+          0.30785469046102376,
+          0.7078546904610238,
+          0.8078546904610238,
+          1.0
+        ],
+        [
+          0.8317146663042932,
+          0.8790288539227342,
+          0.9383074680377614,
+          0.946283752368819,
+          0.9153936508248562
+        ]
+      ],
+      "capacity_power_curve": [
+        [
+          0.0,
+          0.8078546904610238,
+          1.0
+        ],
+        [
+          0.9789273452305118,
+          0.9289273452305119,
+          0.25785469046102377
+        ]
+      ]
+    },
+    "pv": {
+      "uid": "0185304bff954e88a0e45fef2ef7985d",
+      "random_seed": 102188,
+      "simulation_time_steps": 8760,
+      "seconds_per_time_step": 3600,
+      "time_step_ratio": 1.0,
+      "efficiency": 0.9627483026940551,
+      "autosize_config": {
+        "system_ID_1": "PGE-INT-119233164",
+        "system_ID_2": "-1",
+        "PV_system_size_DC": 3.05,
+        "nameplate_capacity_module_1": 0.305,
+        "bifacial_module_1": 0.0,
+        "inverter_loading_ratio": 1.2708334,
+        "tilt_1": 23.0,
+        "azimuth_1": 270.0,
+        "module_area": NaN,
+        "demand": "14405.562",
+        "epw_filepath": "/root/.cache/citylearn/v3.2.0/datasets/tx_travis_county_neighborhood/weather.epw",
+        "use_sample_target": false,
+        "zero_net_energy_proportion": 0.9441224540410825,
+        "roof_area": 205.45240500449012,
+        "safety_factor": 1.0,
+        "pv_area": 1.6052149999999998,
+        "target_nominal_power": 10.98,
+        "roof_limit_nominal_power": 38.735,
+        "nominal_power": 10.98
+      },
+      "nominal_power": 10.98,
+      "generation_mode": "per_kw"
+    }
+  }
+}

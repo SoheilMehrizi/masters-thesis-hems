@@ -1,0 +1,115 @@
+{
+  "recorded_at_utc": "2026-12-02T08:02:24.774589+00:00",
+  "base_url": "https://api.gapgpt.ir/v1",
+  "models": [
+    {
+      "model": "gapgpt-qwen-3.6",
+      "usable_protocol": null,
+      "attempts": [
+        {
+          "protocol": "responses",
+          "ok": false,
+          "seconds": 0.08,
+          "error": "ProviderError: Model endpoint unreachable"
+        },
+        {
+          "protocol": "chat",
+          "ok": false,
+          "seconds": 0.03,
+          "error": "ProviderError: Model endpoint unreachable"
+        }
+      ]
+    },
+    {
+      "model": "typesafe/jev-1.14",
+      "usable_protocol": null,
+      "attempts": [
+        {
+          "protocol": "responses",
+          "ok": false,
+          "seconds": 0.03,
+          "error": "ProviderError: Model endpoint unreachable"
+        },
+        {
+          "protocol": "chat",
+          "ok": false,
+          "seconds": 0.03,
+          "error": "ProviderError: Model endpoint unreachable"
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "usable_protocol": null,
+      "attempts": [
+        {
+          "protocol": "responses",
+          "ok": false,
+          "seconds": 0.05,
+          "error": "ProviderError: Model endpoint unreachable"
+        },
+        {
+          "protocol": "chat",
+          "ok": false,
+          "seconds": 0.05,
+          "error": "ProviderError: Model endpoint unreachable"
+        }
+      ]
+    },
+    {
+      "model": "gemini-3.8-flash-tts",
+      "usable_protocol": null,
+      "attempts": [
+        {
+          "protocol": "responses",
+          "ok": false,
+          "seconds": 0.05,
+          "error": "ProviderError: Model endpoint unreachable"
+        },
+        {
+          "protocol": "chat",
+          "ok": false,
+          "seconds": 0.05,
+          "error": "ProviderError: Model endpoint unreachable"
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "usable_protocol": null,
+      "attempts": [
+        {
+          "protocol": "responses",
+          "ok": false,
+          "seconds": 0.03,
+          "error": "ProviderError: Model endpoint unreachable"
+        },
+        {
+          "protocol": "chat",
+          "ok": false,
+          "seconds": 0.06,
+          "error": "ProviderError: Model endpoint unreachable"
+        }
+      ]
+    },
+    {
+      "model": "gapgpt-deepseek-v4.1-flash",
+      "usable_protocol": null,
+      "attempts": [
+        {
+          "protocol": "responses",
+          "ok": false,
+          "seconds": 0.03,
+          "error": "ProviderError: Model endpoint unreachable"
+        },
+        {
+          "protocol": "chat",
+          "ok": false,
+          "seconds": 0.03,
+          "error": "ProviderError: Model endpoint unreachable"
+        }
+      ]
+    }
+  ],
+  "calls": 12
+}

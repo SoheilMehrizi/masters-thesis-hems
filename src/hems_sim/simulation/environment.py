@@ -11,7 +11,11 @@ def configuration(path=None):
 
 def load_schema(config, thermal=False):
     path = ROOT / config['thermal_schema_path' if thermal else 'schema_path']
-    if config.get('strict_artifact_validation', True):
+    if config.get('package_manifest'):
+        # Multi-building package (data/buildings/<id>/), hash-checked.
+        from .buildings import verify_package
+        verify_package(ROOT / config['package_manifest'])
+    elif config.get('strict_artifact_validation', True):
         recovered = ROOT / 'data/recovered'
         manifest = json.loads((recovered / 'PACKAGE_MANIFEST.json').read_text())
         for name, expected in manifest['files'].items():

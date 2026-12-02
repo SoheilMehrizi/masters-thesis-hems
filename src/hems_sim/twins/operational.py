@@ -77,14 +77,19 @@ def battery_transfer(battery, energy_before_kwh, terminal_transfer_kwh, *, versi
     capacity = battery['capacity']
     rating = battery['nominal_power']
     minimum = capacity * (1 - battery['depth_of_discharge'])
+    # A battery that starts below its depth-of-discharge floor (DoD < 1) may idle or
+    # charge but not discharge. With DoD = 1 (reference house) the floor is 0 and
+    # this branch never applies.
+    below = isfinite(energy_before_kwh) and 0 <= energy_before_kwh < minimum
     if (not isfinite(energy_before_kwh) or not isfinite(terminal_transfer_kwh)
-            or not minimum <= energy_before_kwh <= capacity or abs(terminal_transfer_kwh) > rating):
+            or not (minimum <= energy_before_kwh <= capacity or below) or abs(terminal_transfer_kwh) > rating
+            or (below and terminal_transfer_kwh < 0)):
         return BatteryPrediction('outside_nominal_limits', version_id, None, None)
     curve = np.asarray(battery['power_efficiency_curve']).T
     eta = sqrt(float(np.interp(abs(terminal_transfer_kwh) / rating, *curve))) * efficiency_scale
     delta = terminal_transfer_kwh * eta if terminal_transfer_kwh >= 0 else terminal_transfer_kwh / eta
     energy = energy_before_kwh + delta
-    if not minimum <= energy <= capacity:
+    if not (minimum <= energy <= capacity or (below and energy_before_kwh <= energy <= capacity)):
         return BatteryPrediction('outside_nominal_limits', version_id, None, None)
     return BatteryPrediction('predicted', version_id, energy, eta)
 

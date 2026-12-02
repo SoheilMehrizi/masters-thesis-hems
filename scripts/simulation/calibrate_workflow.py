@@ -86,13 +86,14 @@ def select(table, reference):
     return chosen, means
 
 
-def replay_scores(traces, policy):
+def replay_scores(traces, policy, capacity=None):
     from hems_sim.diagnosis.home import HomeDiagnosis
     from hems_sim.simulation.home_observations import HomeObservation
     from hems_sim.twins.home import HomePrediction
     from hems_sim.diagnosis.home import HYPOTHESES
     from hems_sim.twins.reference import ReferenceTwin
-    capacity = ReferenceTwin().nominal_parameters()['stationary_battery']['capacity']
+    if capacity is None:  # reference house; other houses pass their own battery capacity
+        capacity = ReferenceTwin().nominal_parameters()['stationary_battery']['capacity']
 
     def observation(record):
         record = dict(record)

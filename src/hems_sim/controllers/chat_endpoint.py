@@ -52,7 +52,16 @@ class ChatEndpoint:
                 raw = response.read(1_000_001)
         except (URLError, OSError, ValueError, HTTPException) as error:
             status = getattr(error, 'code', None)
-            reason = f'Model endpoint returned HTTP {status}' if isinstance(status, int) else 'Model endpoint unreachable'
+            # Distinguish the failure kind for pilot diagnostics; never includes headers or the key.
+            inner = getattr(error, 'reason', error)
+            if isinstance(status, int):
+                reason = f'Model endpoint returned HTTP {status}'
+            elif isinstance(inner, TimeoutError) or 'timed out' in str(inner).lower():
+                reason = 'Model endpoint timed out'
+            elif 'name resolution' in str(inner).lower() or 'getaddrinfo' in str(inner).lower():
+                reason = 'Model endpoint unreachable (DNS resolution failed)'
+            else:
+                reason = f'Model endpoint unreachable ({type(inner).__name__})'
             raise ProviderError(reason) from None
 
         try:
