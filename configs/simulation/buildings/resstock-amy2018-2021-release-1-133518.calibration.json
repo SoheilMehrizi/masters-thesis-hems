@@ -1,0 +1,131 @@
+{
+  "building": "resstock-amy2018-2021-release-1-133518",
+  "climate": "cooling-dominated (TX)",
+  "status": "re-fitted per house",
+  "scm_policy": {
+    "scale_multiplier": 1.0,
+    "unknown_log_weight": -20.0,
+    "minimum_probability": 0.59,
+    "minimum_margin": 0.1
+  },
+  "bayes_policy": {
+    "schema": "home-bayes-baseline-v1",
+    "states": [
+      "nominal",
+      "heating-half",
+      "cooling-half",
+      "ev-half",
+      "battery-discharge-quarter",
+      "battery-efficiency-loss",
+      "heat-and-ev",
+      "cool-and-battery"
+    ],
+    "scales": {
+      "temperature_c": 0.0001,
+      "heating_kwh": 0.0001,
+      "cooling_kwh": 0.0001,
+      "ev_grid_kwh": 0.06643954253833982,
+      "battery_terminal_kwh": 0.0001,
+      "battery_kwh": 0.0011183240348569105
+    },
+    "samples": 2262,
+    "fit_groups": {
+      "nominal": [
+        "fit:1416",
+        "fit:1536",
+        "fit:240",
+        "fit:3624",
+        "fit:3744",
+        "fit:408",
+        "fit:5832",
+        "fit:5952"
+      ],
+      "heating-half": [
+        "fit:1416",
+        "fit:1536",
+        "fit:240",
+        "fit:3624",
+        "fit:3744",
+        "fit:408",
+        "fit:5832",
+        "fit:5952"
+      ],
+      "cooling-half": [
+        "fit:1416",
+        "fit:1536",
+        "fit:240",
+        "fit:3624",
+        "fit:3744",
+        "fit:408",
+        "fit:5832",
+        "fit:5952"
+      ],
+      "ev-half": [
+        "fit:1416",
+        "fit:1536",
+        "fit:240",
+        "fit:3624",
+        "fit:3744",
+        "fit:408",
+        "fit:5832",
+        "fit:5952"
+      ],
+      "battery-discharge-quarter": [
+        "fit:1416",
+        "fit:1536",
+        "fit:240",
+        "fit:3624",
+        "fit:3744",
+        "fit:408",
+        "fit:5832",
+        "fit:5952"
+      ],
+      "battery-efficiency-loss": [
+        "fit:1416",
+        "fit:1536",
+        "fit:240",
+        "fit:3624",
+        "fit:3744",
+        "fit:408",
+        "fit:5832",
+        "fit:5952"
+      ],
+      "heat-and-ev": [
+        "fit:1416",
+        "fit:1536",
+        "fit:240",
+        "fit:3624",
+        "fit:3744",
+        "fit:408",
+        "fit:5832",
+        "fit:5952"
+      ],
+      "cool-and-battery": [
+        "fit:1416",
+        "fit:1536",
+        "fit:240",
+        "fit:3624",
+        "fit:3744",
+        "fit:408",
+        "fit:5832",
+        "fit:5952"
+      ]
+    },
+    "prior": {
+      "nominal": 0.9,
+      "other_total": 0.1
+    },
+    "minimum_probability": 0.59,
+    "minimum_margin": 0.1,
+    "held_out_used": false,
+    "version": "e095e911ecc433acdbcf309bf39e58ef59cd7f2c21fd90e78d0f6bb701595ed3",
+    "building": "resstock-amy2018-2021-release-1-133518"
+  },
+  "rule_gains": {
+    "hvac_gain": 0.05,
+    "outdoor_gain": 0.02,
+    "derivative_gain": 0.0
+  },
+  "evidence": "reports/setup/houses/resstock-amy2018-2021-release-1-133518.json",
+  "held_out_used": false
+}

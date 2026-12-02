@@ -1,0 +1,925 @@
+{
+ "building": "resstock-amy2018-2021-release-1-406573",
+ "climate": "cooling-dominated (TX)",
+ "bayes": {
+  "records": 2246,
+  "unsupported": 58,
+  "runs": 128
+ },
+ "scm": {
+  "chosen": {
+   "policy": {
+    "scale_multiplier": 5.0,
+    "unknown_log_weight": -20.0,
+    "minimum_probability": 0.59,
+    "minimum_margin": 0.1
+   },
+   "accuracy": 0.6696428571428571,
+   "false_alarms": 0,
+   "hours": 3024
+  },
+  "v3_reference_policy": {
+   "policy": {
+    "scale_multiplier": 1.0,
+    "unknown_log_weight": -20.0,
+    "minimum_probability": 0.59,
+    "minimum_margin": 0.1
+   },
+   "accuracy": 0.6395502645502645,
+   "false_alarms": 0,
+   "hours": 3024
+  },
+  "grid": [
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.47685185185185186,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.47685185185185186,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.3776455026455027,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5112433862433863,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5085978835978836,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.419973544973545,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6203703703703703,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6200396825396826,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5049603174603174,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6395502645502645,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6395502645502645,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 1.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5393518518518519,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6369047619047619,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6365740740740741,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5307539682539683,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.640542328042328,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6398809523809523,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5370370370370371,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.642526455026455,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.642526455026455,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5396825396825397,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6471560846560847,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6468253968253969,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 2.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5443121693121693,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.638558201058201,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6332671957671958,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.515542328042328,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.66005291005291,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6557539682539683,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.53505291005291,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6623677248677249,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6587301587301587,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5400132275132276,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6696428571428571,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6656746031746031,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 5.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.5479497354497355,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6332671957671958,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.609457671957672,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.4666005291005291,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6412037037037037,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6167328042328042,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.4738756613756614,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6428571428571429,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6183862433862434,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.47585978835978837,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6428571428571429,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6183862433862434,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 10.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.47585978835978837,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.6025132275132276,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.548941798941799,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.31415343915343913,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.593584656084656,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.542989417989418,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.310515873015873,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.593584656084656,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.542989417989418,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.310515873015873,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.593584656084656,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.542989417989418,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 20.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.310515873015873,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.517526455026455,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.49206349206349204,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -4.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.17956349206349206,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.517526455026455,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.49206349206349204,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -8.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.17956349206349206,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.517526455026455,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.49206349206349204,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -12.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.17956349206349206,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.59,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.517526455026455,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.75,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.49206349206349204,
+    "false_alarms": 0,
+    "hours": 3024
+   },
+   {
+    "policy": {
+     "scale_multiplier": 50.0,
+     "unknown_log_weight": -20.0,
+     "minimum_probability": 0.9,
+     "minimum_margin": 0.1
+    },
+    "accuracy": 0.17956349206349206,
+    "false_alarms": 0,
+    "hours": 3024
+   }
+  ],
+  "runs": 168
+ },
+ "rule": {
+  "chosen": {
+   "hvac_gain": 0.05,
+   "outdoor_gain": 0.02,
+   "derivative_gain": 0.0,
+   "comfort": 17.541097005208332,
+   "cost": 14.647363446503874
+  },
+  "grid": [
+   {
+    "hvac_gain": 0.05,
+    "outdoor_gain": 0.0,
+    "derivative_gain": 0.0,
+    "comfort": 31.35714062054952,
+    "cost": 13.57321878244479
+   },
+   {
+    "hvac_gain": 0.05,
+    "outdoor_gain": 0.02,
+    "derivative_gain": 0.0,
+    "comfort": 17.541097005208332,
+    "cost": 14.647363446503874
+   },
+   {
+    "hvac_gain": 0.05,
+    "outdoor_gain": 0.05,
+    "derivative_gain": 0.0,
+    "comfort": 19.762913942337036,
+    "cost": 14.69846969683965
+   },
+   {
+    "hvac_gain": 0.1,
+    "outdoor_gain": 0.0,
+    "derivative_gain": 0.0,
+    "comfort": 25.49767009417216,
+    "cost": 15.184209818243984
+   },
+   {
+    "hvac_gain": 0.1,
+    "outdoor_gain": 0.02,
+    "derivative_gain": 0.0,
+    "comfort": 17.98307212193807,
+    "cost": 15.298516842772562
+   },
+   {
+    "hvac_gain": 0.1,
+    "outdoor_gain": 0.05,
+    "derivative_gain": 0.0,
+    "comfort": 30.197779575983684,
+    "cost": 16.42374958813191
+   },
+   {
+    "hvac_gain": 0.2,
+    "outdoor_gain": 0.0,
+    "derivative_gain": 0.0,
+    "comfort": 67.17515097061793,
+    "cost": 23.416586888283486
+   },
+   {
+    "hvac_gain": 0.2,
+    "outdoor_gain": 0.02,
+    "derivative_gain": 0.0,
+    "comfort": 64.30211483438809,
+    "cost": 24.089789627293744
+   },
+   {
+    "hvac_gain": 0.2,
+    "outdoor_gain": 0.05,
+    "derivative_gain": 0.0,
+    "comfort": 69.0681923031807,
+    "cost": 25.05011396671334
+   },
+   {
+    "hvac_gain": 0.4,
+    "outdoor_gain": 0.0,
+    "derivative_gain": 0.0,
+    "comfort": 109.47422615687053,
+    "cost": 28.121314231206966
+   },
+   {
+    "hvac_gain": 0.4,
+    "outdoor_gain": 0.02,
+    "derivative_gain": 0.0,
+    "comfort": 103.60220689574878,
+    "cost": 27.937329102357225
+   },
+   {
+    "hvac_gain": 0.4,
+    "outdoor_gain": 0.05,
+    "derivative_gain": 0.0,
+    "comfort": 103.21878949801128,
+    "cost": 27.967718830903376
+   }
+  ],
+  "runs": 288
+ },
+ "held_out_used": false
+}

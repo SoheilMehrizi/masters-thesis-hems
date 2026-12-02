@@ -247,6 +247,8 @@ def main():
     parser.add_argument('--campaign', default='campaign_v2')
     parser.add_argument('--studies', default='main,seed,onset,tariff')
     parser.add_argument('--plan', choices=('v1', 'v2'), default='v2')
+    parser.add_argument('--calibrated-only', action='store_true',
+                        help='houses study: only houses whose per-house calibration exists')
     args = parser.parse_args()
     output = ROOT / 'outputs/campaign' / args.campaign
     output.mkdir(parents=True, exist_ok=True)
@@ -254,6 +256,9 @@ def main():
     if args.plan == 'v2' and args.studies == 'main,seed,onset,tariff':
         studies = {'main', 'robustness', 'onset', 'tariff', 'sensor_aware'}
     jobs = [job for job in (plan_v2() if args.plan == 'v2' else plan()) if job['study'] in studies and not (output / f"{job['id']}.json").exists()]
+    if args.calibrated_only:
+        jobs = [job for job in jobs if not job.get('building') or
+                (ROOT / 'configs/simulation/buildings' / f"{job['building']}.calibration.json").exists()]
     print(f'{len(jobs)} runs to execute', flush=True)
     done = 0
     with ProcessPoolExecutor(args.workers) as pool:
