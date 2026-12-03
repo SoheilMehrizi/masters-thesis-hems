@@ -177,3 +177,14 @@ Implications:
   calibration error.
 * **Live-model validation:** H1 replicated with a live backbone in both arms on the handover cohort;
   run-to-run repeatability of live choices (3 repeats of the pilot episodes per model).
+* **D1 routing prompt (workflow prompt `d1-explicit-routes-v2`):** before the cross-model comparison,
+  D1 offered a single route (`replan`). A live recheck (Claude Sonnet 5.5, 2026-12-03) abstained at D1 in
+  26 hours, always with only `replan` offered, which silently sent those hours to the deterministic
+  fallback. Approved fix: D1 offers two explicit routes, each described in the payload
+  (`choice_descriptions`): `replan` (diagnosis-aware replanning, then D5) and `keep_current_schedule`
+  (dispatch the validated deterministic fallback). A null reply now means only "unsure". Consequences:
+  scripted arms always choose `replan`, so scripted results are unchanged; live receipts record
+  `workflow_prompt_version`, live runs under the earlier prompt are reported separately and never
+  pooled, and live H1 outputs are stored per prompt version. Model-chosen `keep_current_schedule`,
+  abstentions and provider or reply failures are reported as consultation outcomes, not counted as
+  safety-gate interventions.

@@ -21,6 +21,7 @@ import traceback
 import numpy as np
 
 from hems_sim.paths import ROOT
+from hems_sim.controllers.agent_workflow import WORKFLOW_PROMPT_VERSION
 from hems_sim.controllers.chat_endpoint import ChatEndpoint
 from hems_sim.controllers.jev_endpoint import JevEndpoint
 from hems_sim.controllers.model_settings import load_gapgpt_settings, load_project_model_key
@@ -88,7 +89,8 @@ def main():
         endpoint = ChatEndpoint(settings.base_url, args.model, api_key=key, protocol=protocol)
     provider = BudgetedProvider(endpoint, args.budget or 40 * 2 * args.episodes)
     slug = ''.join(c if c.isalnum() else '-' for c in args.model)
-    output = ROOT / 'outputs/live_h1' / slug
+    # Runs from an earlier workflow prompt are never resumed into a new study.
+    output = ROOT / 'outputs/live_h1' / slug / WORKFLOW_PROMPT_VERSION
     output.mkdir(parents=True, exist_ok=True)
     cohort = [e for e in json.loads(COHORT.read_text())['entries'] if e['status'] == 'violating_handover']
     records = []
@@ -126,6 +128,7 @@ def main():
                    cohort='handover_cohort_v2', episodes=args.episodes, arms=list(ARMS),
                    call_budget=provider.budget, calls_made=provider.calls, calls_refused_over_budget=provider.refused,
                    jev_decisions=getattr(endpoint, 'records', None), held_out_used=False, runs=records,
+                   workflow_prompt_version=WORKFLOW_PROMPT_VERSION,
                    wall_seconds=time.monotonic() - started)
     (ROOT / 'reports/setup' / f'live_h1_{slug}.json').write_text(json.dumps(receipt, indent=2) + '\n',
                                                                 encoding='utf-8')

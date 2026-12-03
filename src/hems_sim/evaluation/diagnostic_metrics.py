@@ -11,6 +11,10 @@
 from math import isfinite
 
 SCENARIO_FALLBACKS = frozenset({'no_delivery', 'stale_plan_rejected'})
+# Fallbacks caused by the model consultation itself (route choice, abstention,
+# provider or reply failure) are workflow outcomes, not safety-gate rejections.
+CONSULTATION_FALLBACKS = frozenset({'model_kept_schedule', 'abstained', 'provider_unavailable', 'invalid_output',
+                                    'call_budget_exhausted', 'peer_disagreement'})
 
 
 def time_to_supported_diagnosis(decisions, truth, onset):
@@ -47,7 +51,8 @@ def gate_interventions(decisions, first_scored=14):
     counts = {}
     for decision in decisions:
         reason = decision.get('fallback')
-        if decision['local'] >= first_scored and reason and str(reason) not in SCENARIO_FALLBACKS:
+        if (decision['local'] >= first_scored and reason and str(reason) not in SCENARIO_FALLBACKS
+                and str(reason) not in CONSULTATION_FALLBACKS):
             counts[str(reason)] = counts.get(str(reason), 0) + 1
     return counts
 

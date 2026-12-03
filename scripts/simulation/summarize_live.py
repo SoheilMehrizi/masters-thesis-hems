@@ -12,6 +12,7 @@ from collections import defaultdict
 import json
 from statistics import mean, median
 
+from hems_sim.controllers.agent_workflow import WORKFLOW_PROMPT_VERSION
 from hems_sim.paths import ROOT
 
 SCENARIO_FALLBACKS = {'no_delivery', 'stale_plan_rejected'}
@@ -36,6 +37,11 @@ def main():
     for path in receipts:
         receipt = json.loads(path.read_text(encoding='utf-8'))
         model, tag = receipt['model'], receipt.get('tag')
+        # Receipts from before the D1 two-route prompt (2026-12-03) are reported
+        # separately, never pooled with the current workflow.
+        version = receipt.get('workflow_prompt_version', 'd1-single-route-v1')
+        if version != WORKFLOW_PROMPT_VERSION:
+            model = f'{model} [{version}]'
         stats = models[model]
         stats['receipts'].append(path.name)
         stats['calls'].append(receipt['calls_made'])
@@ -52,6 +58,8 @@ def main():
                 stats['latency'].append(event['elapsed_seconds'])
                 stats['input_tokens'].append(event.get('input_tokens') or 0)
                 stats['output_tokens'].append(event.get('output_tokens') or 0)
+                stats['by_point'].append(f"{event.get('point')}:{event['status']}"
+                                         + (f":{event.get('choice')}" if event.get('point') == 'D1' else ''))
                 if event['status'] != 'chosen':
                     stats['non_chosen'].append({k: event.get(k) for k in (
                         'point', 'status', 'error_type', 'error_detail', 'reply_fenced', 'reply_excerpt')})
@@ -100,6 +108,7 @@ def main():
             jev_confidence_agree=mean([c for c in s['jev_conf_agree'] if c is not None]) if s['jev_conf_agree'] else None,
             jev_confidence_disagree=mean([c for c in s['jev_conf_disagree'] if c is not None])
             if s['jev_conf_disagree'] else None,
+            events_by_point={k: s['by_point'].count(k) for k in sorted(set(s['by_point']))},
             non_chosen_examples=s['non_chosen'][:20])
         runs_by_episode = [v for v in repeats[model].values() if len(v) > 1]
         if runs_by_episode:

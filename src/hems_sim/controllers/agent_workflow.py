@@ -13,6 +13,19 @@ from .model_protocol import ProviderError, unique_fields
 
 
 CONTRACT_VERSION = 'hems-agent-contract-v1'
+# D1 prompt revision approved 2026-12-03: D1 offers two explicit routes, each
+# described to the model, so an abstention means only "unsure" (P8 protocol).
+WORKFLOW_PROMPT_VERSION = 'd1-explicit-routes-v2'
+KEEP_SCHEDULE = 'keep_current_schedule'
+CHOICE_DESCRIPTIONS = {
+    'D1': {
+        'replan': ('Replan this hour: use the diagnosis and the Twin-ranked candidate schedules, '
+                   'then choose one of them at decision D5.'),
+        KEEP_SCHEDULE: ('Do not replan this hour: dispatch the validated deterministic fallback '
+                        '(comfort-first HVAC, charge the EV if below target, battery idle). '
+                        'Appropriate when nothing has changed that a new plan could improve.'),
+    },
+}
 
 
 class Topology(str, Enum):
@@ -58,7 +71,7 @@ class CandidateSet:
 
     def __post_init__(self):
         allowed = {
-            'route': {'diagnose', 'replan', 'clarify', 'fallback'},
+            'route': {'diagnose', 'replan', 'clarify', 'fallback', KEEP_SCHEDULE},
             'diagnostic_tool': {'read_residuals', 'query_belief', 'inspect_twin', 'abstain'},
         }
         for name, values in (('route', self.route), ('diagnostic_tool', self.diagnostic_tool),
@@ -118,12 +131,18 @@ def _consult(provider, snapshot, choices, point, role, diagnostic=None):
     if point not in ROLE_TOOLS[role]:
         raise ValueError('Role cannot make this decision')
     body = dict(version=CONTRACT_VERSION, snapshot=asdict(snapshot), point=point, choices=choices)
+    descriptions = {c: CHOICE_DESCRIPTIONS[point][c] for c in choices if c in CHOICE_DESCRIPTIONS.get(point, {})}
+    if descriptions:
+        body['choice_descriptions'] = descriptions
     if diagnostic is not None:
         body['diagnosis'] = asdict(diagnostic)
     request_id = sha256(json.dumps(body, sort_keys=True, allow_nan=False).encode()).hexdigest()
     prompt = (f'Role: {role}. Decision: {point}. Use only the public snapshot. '
               'Return JSON with exactly request_id and choice. Copy the request ID. '
               'Select an offered choice or return null. The independent validator controls dispatch.')
+    if descriptions:
+        prompt += (' Each offered choice is described in choice_descriptions; choose the one that fits the '
+                   'snapshot. Return null only if you cannot decide (the hour then uses the deterministic fallback).')
     started = monotonic()
     reply = None
     choice = None
@@ -201,6 +220,8 @@ def coordinate(topology, snapshot, candidates, providers, *, call_budget, diagno
             route = choice
             if route in ('clarify', 'fallback'):
                 return finish(route, 'selected_route')
+            if route == KEEP_SCHEDULE:
+                return finish('fallback', 'model_kept_schedule')
         if point == 'D2' and choice == 'abstain':
             return finish('fallback', 'diagnostic_abstention')
         if point == 'D2' and diagnostic_tool is not None:

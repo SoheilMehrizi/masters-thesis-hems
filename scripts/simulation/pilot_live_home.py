@@ -22,6 +22,7 @@ import traceback
 from datetime import datetime, timezone
 
 from hems_sim.paths import ROOT
+from hems_sim.controllers.agent_workflow import WORKFLOW_PROMPT_VERSION
 from hems_sim.controllers.chat_endpoint import ChatEndpoint
 from hems_sim.controllers.jev_endpoint import JevEndpoint
 from hems_sim.controllers.model_protocol import ProviderError
@@ -132,6 +133,7 @@ def main():
                    calls_refused_over_budget=provider.refused, tariff=args.tariff, held_out_used=False,
                    scope='behaviour and cost pilot; not a research comparison', pairs=pairs,
                    protocol=protocol, jev_decisions=getattr(endpoint, 'records', None), d5_payload='v2 (objective, noise-free scores, merged duplicates)',
+                   workflow_prompt_version=WORKFLOW_PROMPT_VERSION,
                    wall_seconds=time.monotonic() - started, tag=args.tag, episodes=args.episodes)
     name = ('live_home_pilot_v2.json' if default else
             f'live_pilot_{slug}' + (f'_{args.tag}' if args.tag else '') + '.json')

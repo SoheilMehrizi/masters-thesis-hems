@@ -38,9 +38,12 @@ class JevEndpoint:
         context = json.loads(body['snapshot']['context_json']) if body.get('snapshot') else {}
         outcomes = {c['candidate_id']: c for c in context.get('candidate_outcomes', [])}
         scores = context.get('candidate_scores', {})
+        described = body.get('choice_descriptions') or {}
         out = {}
         for choice in choices:
-            if choice in outcomes:
+            if choice in described:
+                out[choice] = described[choice]
+            elif choice in outcomes:
                 c = outcomes[choice]
                 action = ', '.join(f'{k} {v:.3f}' for k, v in c['action'].items())
                 p = c.get('prediction', {})

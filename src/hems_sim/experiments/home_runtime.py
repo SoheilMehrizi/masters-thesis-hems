@@ -23,7 +23,7 @@ from hems_sim.controllers.home_horizon import rank_sequences, preconditions_hold
 from hems_sim.controllers.home_execution import HomeDispatchRequest, execute as execute_home, verify as verify_home
 from hems_sim.controllers.intervention import InterventionPlan, Step, Operation, Stop
 from hems_sim.diagnosis.joint_filter import digest
-from hems_sim.controllers.agent_workflow import Snapshot, CandidateSet, Topology, coordinate
+from hems_sim.controllers.agent_workflow import KEEP_SCHEDULE, Snapshot, CandidateSet, Topology, coordinate
 from hems_sim.controllers.direct_llm import ModelReply
 from hems_sim.controllers.execution_log import ExecutionLog, DispatchId
 from hems_sim.controllers.rule_based import decide, HVAC, STORAGE, CHARGER, TEMPERATURE, OUTDOOR, CONNECTED, EV_SOC
@@ -574,7 +574,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                             return ModelReply(json.dumps({'request_id': request['request_id'], 'choice': choice}),
                                               'scripted-home-development')
                         provider = model_provider or scripted
-                        result = coordinate(topology, snapshot, CandidateSet(('replan',), (), tuple(offered)),
+                        result = coordinate(topology, snapshot, CandidateSet(('replan', KEEP_SCHEDULE), (), tuple(offered)),
                                             {role: provider for role in ('coordinator', 'diagnosis', 'intervention')},
                                             call_budget=5)
                         decision['model_events'] = [asdict(event) for event in result.events]
