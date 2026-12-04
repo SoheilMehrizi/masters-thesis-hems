@@ -1,0 +1,18 @@
+﻿10000 runs read
+20000 runs read
+30000 runs read
+40000 runs read
+50000 runs read
+60000 runs read
+70000 runs read
+80000 runs read
+90000 runs read
+100000 runs read
+110000 runs read
+120000 runs read
+130000 runs read
+140000 runs read
+150000 runs read
+160000 runs read
+170000 runs read
+170176 runs (0 not completed), 817152 diagnosis hours -> reports\experiments\campaign_v3_*

@@ -11,9 +11,11 @@ set WORKERS=%1
 if "%WORKERS%"=="" set /a WORKERS=%NUMBER_OF_PROCESSORS%-1
 if %WORKERS% LSS 1 set WORKERS=1
 echo Using %WORKERS% workers
-".venv\Scripts\python.exe" -m unittest discover -s tests -t . > reports\setup\tests_20261204.txt 2>&1
+rem tests\ is not a package, so discovery must not pass "-t ." (it crashed with ImportError on 2026-12-04).
+".venv\Scripts\python.exe" -m unittest discover -s tests > reports\setup\tests_20261204.txt 2>&1
 type reports\setup\tests_20261204.txt | findstr /R "^Ran ^OK ^FAILED"
-findstr /R "^FAILED" reports\setup\tests_20261204.txt >nul && goto end
+rem Continue only on an explicit OK line: a failure or a discovery crash both stop here.
+findstr /R "^OK" reports\setup\tests_20261204.txt >nul || goto end
 ".venv\Scripts\python.exe" scripts\simulation\calibrate_thermal_mismatch.py > reports\setup\thermal_mismatch_console.txt 2>&1
 type reports\setup\thermal_mismatch_console.txt
 ".venv\Scripts\python.exe" scripts\simulation\fit_reference_diagnosers.py > reports\setup\reference_diagnosers_console.txt 2>&1

@@ -1,0 +1,875 @@
+{
+  "gapgpt-qwen-3.6 [d1-single-route-v1]": {
+    "receipts": [
+      "live_home_pilot_v2.json"
+    ],
+    "calls": 216,
+    "episodes": 6,
+    "failed_pairs": [],
+    "chosen": 0.9861111111111112,
+    "abstained": 0.0,
+    "invalid": 0.013888888888888888,
+    "provider_unavailable": 0.0,
+    "agreement": 0.9722222222222222,
+    "mean_cost_diff": 0.04752852010726949,
+    "mean_comfort_diff": 0.0,
+    "violations": 0,
+    "gate_fallbacks": 3,
+    "calls_per_episode": 36,
+    "tokens_per_episode": 51295.666666666664,
+    "input_tokens": 291227,
+    "output_tokens": 16547,
+    "latency_median_s": 2.828499999945052,
+    "latency_mean_s": 3.048199074073367,
+    "latency_max_s": 5.359999999869615,
+    "jev_confidence_agree": null,
+    "jev_confidence_disagree": null,
+    "events_by_point": {
+      "D1:chosen:replan": 108,
+      "D5:chosen": 105,
+      "D5:invalid_output": 3
+    },
+    "non_chosen_examples": [
+      {
+        "point": "D5",
+        "status": "invalid_output",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": null,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D5",
+        "status": "invalid_output",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": null,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D5",
+        "status": "invalid_output",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": null,
+        "reply_excerpt": null
+      }
+    ]
+  },
+  "claude-sonnet-5-5 [d1-single-route-v1]": {
+    "receipts": [
+      "live_pilot_claude-sonnet-5-5.json",
+      "live_pilot_claude-sonnet-5-5_recheck-20261203.json"
+    ],
+    "calls": 311,
+    "episodes": 12,
+    "failed_pairs": [],
+    "chosen": 0.594855305466238,
+    "abstained": 0.09646302250803858,
+    "invalid": 0.00964630225080386,
+    "provider_unavailable": 0.2990353697749196,
+    "agreement": 0.39351851851851855,
+    "mean_cost_diff": 1.8894961431821198,
+    "mean_comfort_diff": 0.10940138498942058,
+    "violations": 0,
+    "gate_fallbacks": 126,
+    "calls_per_episode": 25.916666666666668,
+    "tokens_per_episode": 42860.75,
+    "input_tokens": 474382,
+    "output_tokens": 39947,
+    "latency_median_s": 6.484999999869615,
+    "latency_mean_s": 10.155022508041016,
+    "latency_max_s": 45.78099999995902,
+    "jev_confidence_agree": null,
+    "jev_confidence_disagree": null,
+    "events_by_point": {
+      "D1:abstained:None": 30,
+      "D1:chosen:replan": 95,
+      "D1:invalid_output:None": 3,
+      "D1:provider_unavailable:None": 88,
+      "D5:chosen": 90,
+      "D5:provider_unavailable": 5
+    },
+    "non_chosen_examples": [
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D5",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007530 (request id: 202612022119187795604708268d9d6PjVP",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007604 (request id: 202612022119202758755338268d9d6W4aR",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007584 (request id: 202612022119221172633508268d9d6YmAT",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007558 (request id: 202612022119233127633938268d9d6SNYr",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007584 (request id: 202612022119245618214908268d9d6cKgH",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007112 (request id: 202612022119269124165008268d9d6UG15",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007602 (request id: 202612022119281138820228268d9d6M424",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007622 (request id: 202612022119294063915558268d9d6WB29",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007972 (request id: 202612022119309347086558268d9d6CJ8G",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007956 (request id: 202612022119323381750238268d9d6N1Ga",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.008318 (request id: 202612022119336410024768268d9d60ZJP",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007526 (request id: 202612022119349461694538268d9d6tzUS",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007410 (request id: 202612022119362627422288268d9d6XiIl",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007702 (request id: 202612022119376927020018268d9d67PQb",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007570 (request id: 202612022119389519836068268d9d6o8Dp",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007594 (request id: 202612022119403366172208268d9d6xUnc",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      }
+    ],
+    "repeat_consistency": 0.6203703703703703,
+    "repeated_episodes": 6
+  },
+  "claude-sonnet-5-5": {
+    "receipts": [
+      "live_pilot_claude-sonnet-5-5_rep1.json",
+      "live_pilot_claude-sonnet-5-5_rep2.json"
+    ],
+    "calls": 138,
+    "episodes": 4,
+    "failed_pairs": [],
+    "chosen": 0.9927536231884058,
+    "abstained": 0.0,
+    "invalid": 0.0,
+    "provider_unavailable": 0.007246376811594203,
+    "agreement": 0.9027777777777778,
+    "mean_cost_diff": 0.2788422101736081,
+    "mean_comfort_diff": 0.03187704086303711,
+    "violations": 0,
+    "gate_fallbacks": 6,
+    "calls_per_episode": 34.5,
+    "tokens_per_episode": 91997.5,
+    "input_tokens": 267781,
+    "output_tokens": 100209,
+    "latency_median_s": 6.648499999995693,
+    "latency_mean_s": 9.585449275362011,
+    "latency_max_s": 45.40600000000268,
+    "jev_confidence_agree": null,
+    "jev_confidence_disagree": null,
+    "events_by_point": {
+      "D1:chosen:keep_current_schedule": 5,
+      "D1:chosen:replan": 66,
+      "D1:provider_unavailable:None": 1,
+      "D5:chosen": 66
+    },
+    "non_chosen_examples": [
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      }
+    ],
+    "repeat_consistency": 0.8333333333333334,
+    "repeated_episodes": 2
+  },
+  "gapgpt-deepseek-v4.1-flash [d1-single-route-v1]": {
+    "receipts": [
+      "live_pilot_gapgpt-deepseek-v4-1-flash.json"
+    ],
+    "calls": 201,
+    "episodes": 6,
+    "failed_pairs": [],
+    "chosen": 0.9253731343283582,
+    "abstained": 0.014925373134328358,
+    "invalid": 0.0,
+    "provider_unavailable": 0.05970149253731343,
+    "agreement": 0.8518518518518519,
+    "mean_cost_diff": 0.41476361232996056,
+    "mean_comfort_diff": 0.0,
+    "violations": 0,
+    "gate_fallbacks": 15,
+    "calls_per_episode": 33.5,
+    "tokens_per_episode": 46586.5,
+    "input_tokens": 247149,
+    "output_tokens": 32370,
+    "latency_median_s": 5.609000000171363,
+    "latency_mean_s": 9.299437810941392,
+    "latency_max_s": 46.093000000109896,
+    "jev_confidence_agree": null,
+    "jev_confidence_disagree": null,
+    "events_by_point": {
+      "D1:abstained:None": 3,
+      "D1:chosen:replan": 93,
+      "D1:provider_unavailable:None": 12,
+      "D5:chosen": 93
+    },
+    "non_chosen_examples": [
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      }
+    ]
+  },
+  "gapgpt-qwen-3.6": {
+    "receipts": [
+      "live_pilot_gapgpt-qwen-3-6_rep1.json",
+      "live_pilot_gapgpt-qwen-3-6_rep2.json",
+      "live_pilot_gapgpt-qwen-3-6_rep3.json"
+    ],
+    "calls": 211,
+    "episodes": 6,
+    "failed_pairs": [],
+    "chosen": 0.985781990521327,
+    "abstained": 0.0,
+    "invalid": 0.014218009478672985,
+    "provider_unavailable": 0.0,
+    "agreement": 0.9351851851851852,
+    "mean_cost_diff": 0.2696194295485818,
+    "mean_comfort_diff": 0.0442040761311849,
+    "violations": 0,
+    "gate_fallbacks": 7,
+    "calls_per_episode": 35.166666666666664,
+    "tokens_per_episode": 52031,
+    "input_tokens": 296027,
+    "output_tokens": 16159,
+    "latency_median_s": 2.5460000000020955,
+    "latency_mean_s": 2.876236966824776,
+    "latency_max_s": 15.280999999988126,
+    "jev_confidence_agree": null,
+    "jev_confidence_disagree": null,
+    "events_by_point": {
+      "D1:chosen:keep_current_schedule": 4,
+      "D1:chosen:replan": 103,
+      "D1:invalid_output:None": 1,
+      "D5:chosen": 101,
+      "D5:invalid_output": 2
+    },
+    "non_chosen_examples": [
+      {
+        "point": "D5",
+        "status": "invalid_output",
+        "error_type": "ValueError",
+        "error_detail": "Invalid response contract",
+        "reply_fenced": false,
+        "reply_excerpt": "{\n  \"request_id\": \"63f0dd29888790f0e916ec62d692c5aa9d7e104976b02563d23e058d677ea73\",\n  \"choice\": \"comfort_center\"\n}"
+      },
+      {
+        "point": "D1",
+        "status": "invalid_output",
+        "error_type": "ValueError",
+        "error_detail": "Invalid response contract",
+        "reply_fenced": false,
+        "reply_excerpt": "{\n  \"request_id\": \"f99adad49f6bf6faf8d41b5ffce68f588c0c0cfe8e9704d8\",\n  \"choice\": \"replan\"\n}"
+      },
+      {
+        "point": "D5",
+        "status": "invalid_output",
+        "error_type": "ValueError",
+        "error_detail": "Invalid response contract",
+        "reply_fenced": false,
+        "reply_excerpt": "{\n  \"request_id\": \"3c56bec0bf48e472912998df2728152e3dc745a9292d4238ce1688dd4f2609a\",\n  \"choice\": \"battery_reserve\"\n}"
+      }
+    ],
+    "repeat_consistency": 0.8333333333333334,
+    "repeated_episodes": 2
+  },
+  "gemini-3.8-flash [d1-single-route-v1]": {
+    "receipts": [
+      "live_pilot_gemini-3-8-flash.json"
+    ],
+    "calls": 160,
+    "episodes": 6,
+    "failed_pairs": [],
+    "chosen": 0.64375,
+    "abstained": 0.2875,
+    "invalid": 0.0,
+    "provider_unavailable": 0.06875,
+    "agreement": 0.4537037037037037,
+    "mean_cost_diff": 2.01196872997284,
+    "mean_comfort_diff": 0.13355350494384766,
+    "violations": 0,
+    "gate_fallbacks": 57,
+    "calls_per_episode": 26.666666666666668,
+    "tokens_per_episode": 69326,
+    "input_tokens": 211544,
+    "output_tokens": 204412,
+    "latency_median_s": 11.898999999975786,
+    "latency_mean_s": 15.125481250000302,
+    "latency_max_s": 45.75,
+    "jev_confidence_agree": null,
+    "jev_confidence_disagree": null,
+    "events_by_point": {
+      "D1:abstained:None": 46,
+      "D1:chosen:replan": 52,
+      "D1:provider_unavailable:None": 10,
+      "D5:chosen": 51,
+      "D5:provider_unavailable": 1
+    },
+    "non_chosen_examples": [
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "abstained",
+        "error_type": null,
+        "error_detail": null,
+        "reply_fenced": true,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D5",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      }
+    ]
+  },
+  "gpt-6-luna [d1-single-route-v1]": {
+    "receipts": [
+      "live_pilot_gpt-6-luna.json"
+    ],
+    "calls": 216,
+    "episodes": 6,
+    "failed_pairs": [],
+    "chosen": 1.0,
+    "abstained": 0.0,
+    "invalid": 0.0,
+    "provider_unavailable": 0.0,
+    "agreement": 0.9907407407407407,
+    "mean_cost_diff": -0.00020047187805113018,
+    "mean_comfort_diff": 0.0,
+    "violations": 0,
+    "gate_fallbacks": 0,
+    "calls_per_episode": 36,
+    "tokens_per_episode": 46073.666666666664,
+    "input_tokens": 259279,
+    "output_tokens": 17163,
+    "latency_median_s": 4.047000000020489,
+    "latency_mean_s": 4.734277777779089,
+    "latency_max_s": 23.984000000171363,
+    "jev_confidence_agree": null,
+    "jev_confidence_disagree": null,
+    "events_by_point": {
+      "D1:chosen:replan": 108,
+      "D5:chosen": 108
+    },
+    "non_chosen_examples": []
+  },
+  "gpt-6-luna": {
+    "receipts": [
+      "live_pilot_gpt-6-luna_rep1.json",
+      "live_pilot_gpt-6-luna_rep2.json",
+      "live_pilot_gpt-6-luna_rep3.json"
+    ],
+    "calls": 214,
+    "episodes": 6,
+    "failed_pairs": [],
+    "chosen": 0.985981308411215,
+    "abstained": 0.0,
+    "invalid": 0.014018691588785047,
+    "provider_unavailable": 0.0,
+    "agreement": 0.9629629629629629,
+    "mean_cost_diff": -0.0007462998032570963,
+    "mean_comfort_diff": 0.0,
+    "violations": 0,
+    "gate_fallbacks": 3,
+    "calls_per_episode": 35.666666666666664,
+    "tokens_per_episode": 50046.833333333336,
+    "input_tokens": 268522,
+    "output_tokens": 31759,
+    "latency_median_s": 3.0160000000032596,
+    "latency_mean_s": 3.484186915887757,
+    "latency_max_s": 18.281000000002678,
+    "jev_confidence_agree": null,
+    "jev_confidence_disagree": null,
+    "events_by_point": {
+      "D1:chosen:replan": 106,
+      "D1:invalid_output:None": 2,
+      "D5:chosen": 105,
+      "D5:invalid_output": 1
+    },
+    "non_chosen_examples": [
+      {
+        "point": "D5",
+        "status": "invalid_output",
+        "error_type": "ValueError",
+        "error_detail": "Invalid response contract",
+        "reply_fenced": false,
+        "reply_excerpt": "{\"request_id\":\"0047643f467ed54795724a49aa3cf4d99cc1deb5ac8d95094ace2840e937b\",\"choice\":\"comfort_center\"}"
+      },
+      {
+        "point": "D1",
+        "status": "invalid_output",
+        "error_type": "ValueError",
+        "error_detail": "Invalid response contract",
+        "reply_fenced": false,
+        "reply_excerpt": "{\"request_id\":\"90dc1d00819fd13b0c2b2cbf7567bcfcaab9cbc51398c59b2084c4bf895dea4f\",\"choice\":\"replan\"}"
+      },
+      {
+        "point": "D1",
+        "status": "invalid_output",
+        "error_type": "ValueError",
+        "error_detail": "Invalid response contract",
+        "reply_fenced": false,
+        "reply_excerpt": "{\"request_id\":\"e00178585b6e19f4f67251bca49076114e2d19a9760a148855bc98ff8bd09352\",\"choice\":\"replan\"}"
+      }
+    ],
+    "repeat_consistency": 0.8888888888888888,
+    "repeated_episodes": 2
+  },
+  "typesafe/jev-1.14 [d1-single-route-v1]": {
+    "receipts": [
+      "live_pilot_typesafe-jev-1-14.json"
+    ],
+    "calls": 216,
+    "episodes": 6,
+    "failed_pairs": [],
+    "chosen": 1.0,
+    "abstained": 0.0,
+    "invalid": 0.0,
+    "provider_unavailable": 0.0,
+    "agreement": 0.8796296296296297,
+    "mean_cost_diff": 0.009241770803929109,
+    "mean_comfort_diff": -0.13023980458577475,
+    "violations": 0,
+    "gate_fallbacks": 0,
+    "calls_per_episode": 36,
+    "tokens_per_episode": 35580.5,
+    "input_tokens": 206641,
+    "output_tokens": 6842,
+    "latency_median_s": 2.0625,
+    "latency_mean_s": 2.274865740739861,
+    "latency_max_s": 9.186999999918044,
+    "jev_confidence_agree": 0.7797894736842105,
+    "jev_confidence_disagree": 0.24769230769230768,
+    "events_by_point": {
+      "D1:chosen:replan": 108,
+      "D5:chosen": 108
+    },
+    "non_chosen_examples": []
+  },
+  "typesafe/jev-1.14": {
+    "receipts": [
+      "live_pilot_typesafe-jev-1-14_rep1.json",
+      "live_pilot_typesafe-jev-1-14_rep2.json",
+      "live_pilot_typesafe-jev-1-14_rep3.json"
+    ],
+    "calls": 210,
+    "episodes": 6,
+    "failed_pairs": [],
+    "chosen": 1.0,
+    "abstained": 0.0,
+    "invalid": 0.0,
+    "provider_unavailable": 0.0,
+    "agreement": 0.7962962962962963,
+    "mean_cost_diff": 0.15729360850651938,
+    "mean_comfort_diff": -0.1941493352254232,
+    "violations": 0,
+    "gate_fallbacks": 6,
+    "calls_per_episode": 35,
+    "tokens_per_episode": 35955.666666666664,
+    "input_tokens": 208122,
+    "output_tokens": 7612,
+    "latency_median_s": 1.3435000000026776,
+    "latency_mean_s": 1.5421904761906868,
+    "latency_max_s": 11.187000000005355,
+    "jev_confidence_agree": 0.8032558139534883,
+    "jev_confidence_disagree": 0.211875,
+    "events_by_point": {
+      "D1:chosen:keep_current_schedule": 6,
+      "D1:chosen:replan": 102,
+      "D5:chosen": 102
+    },
+    "non_chosen_examples": [],
+    "repeat_consistency": 0.9444444444444444,
+    "repeated_episodes": 2
+  }
+}

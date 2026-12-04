@@ -1,0 +1,76 @@
+﻿python.exe : ....s.
+At line:1 char:346
++ ... s=Get-Date; & .\.venv\Scripts\python.exe -m unittest tests.simulation ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (....s.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 6 tests in 22.710s
+
+OK (skipped=1)
+battery_capacity 984 2023 full completed calls=24
+battery_capacity 984 2023 diagnosis_free completed calls=47
+battery_capacity 4512 2023 full completed calls=72
+battery_capacity 4512 2023 diagnosis_free completed calls=98
+battery_capacity 6432 2022 full completed calls=124
+battery_capacity 6432 2022 diagnosis_free completed calls=150
+battery_discharge 1104 2022 full completed calls=176
+battery_discharge 1104 2022 diagnosis_free completed calls=202
+battery_discharge 1776 2022 full completed calls=227
+battery_discharge 1776 2022 diagnosis_free completed calls=252
+battery_discharge 4512 2022 full completed calls=278
+battery_discharge 4512 2022 diagnosis_free completed calls=304
+battery_discharge_040 1104 2023 full completed calls=330
+battery_discharge_040 1104 2023 diagnosis_free completed calls=356
+battery_discharge_040 1656 2023 full completed calls=382
+battery_discharge_040 1656 2023 diagnosis_free completed calls=408
+battery_discharge_040 6312 2023 full completed calls=434
+battery_discharge_040 6312 2023 diagnosis_free completed calls=458
+battery_efficiency 1656 2022 full completed calls=483
+battery_efficiency 1656 2022 diagnosis_free completed calls=509
+battery_efficiency 4344 2022 full completed calls=535
+battery_efficiency 4344 2022 diagnosis_free completed calls=561
+battery_efficiency 6312 2023 full completed calls=587
+battery_efficiency 6312 2023 diagnosis_free completed calls=613
+battery_efficiency_090 4344 2023 full completed calls=639
+battery_efficiency_090 4344 2023 diagnosis_free completed calls=665
+battery_efficiency_090 4512 2023 full completed calls=691
+battery_efficiency_090 4512 2023 diagnosis_free completed calls=717
+battery_efficiency_090 6432 2022 full completed calls=743
+battery_efficiency_090 6432 2022 diagnosis_free completed calls=769
+cooling_and_battery 984 2023 full completed calls=793
+cooling_and_battery 984 2023 diagnosis_free completed calls=817
+cooling_and_battery 1776 2023 full completed calls=842
+cooling_and_battery 1776 2023 diagnosis_free completed calls=868
+cooling_and_battery 6312 2022 full completed calls=894
+cooling_and_battery 6312 2022 diagnosis_free completed calls=920
+cooling_capacity 984 2022 full completed calls=944
+cooling_capacity 984 2022 diagnosis_free completed calls=968
+cooling_capacity 1104 2023 full completed calls=994
+cooling_capacity 1104 2023 diagnosis_free completed calls=1016
+cooling_capacity_035 1104 2022 full completed calls=1029
+cooling_capacity_035 1104 2022 diagnosis_free completed calls=1042
+cooling_capacity_035 6312 2022 full completed calls=1055
+cooling_capacity_035 6312 2022 diagnosis_free completed calls=1068
+ev_power 1104 2022 full completed calls=1081
+ev_power 1104 2022 diagnosis_free completed calls=1094
+ev_power 4344 2022 full completed calls=1107
+ev_power 4344 2022 diagnosis_free completed calls=1120
+heating_and_ev 1104 2022 full completed calls=1124
+heating_and_ev 1104 2022 diagnosis_free completed calls=1132
+heating_and_ev 4512 2023 full completed calls=1145
+heating_and_ev 4512 2023 diagnosis_free completed calls=1158
+heating_capacity 984 2023 full completed calls=1160
+heating_capacity 984 2023 diagnosis_free completed calls=1164
+heating_capacity 1104 2022 full completed calls=1168
+heating_capacity 1104 2022 diagnosis_free completed calls=1176
+heating_capacity_065 1656 2023 full completed calls=1189
+heating_capacity_065 1656 2023 diagnosis_free completed calls=1202
+heating_capacity_065 4344 2022 full completed calls=1215
+heating_capacity_065 4344 2022 diagnosis_free completed calls=1228
+intermittent_ev_power 4344 2022 full completed calls=1241
+intermittent_ev_power 4344 2022 diagnosis_free completed calls=1254
+intermittent_ev_power 4512 2022 full completed calls=1267
+intermittent_ev_power 4512 2022 diagnosis_free completed calls=1280
+pv_output 4344 2022 full completed calls=1293

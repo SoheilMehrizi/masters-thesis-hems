@@ -1,0 +1,18 @@
+﻿{
+ "horizon_hours": 3,
+ "episodes": 64,
+ "decision_hours": 856,
+ "assessable_fraction": 1.0,
+ "zero_regret_share": 0.9158878504672897,
+ "regret_by_component": {
+  "None": 784,
+  "0": 0,
+  "1": 57,
+  "2": 15
+ },
+ "mean_cost_regret_when_cost_component": 0.09466630498568224,
+ "changed_commands": 851,
+ "omission_assessable": 851,
+ "avoidable_rate": 0.17743830787309048,
+ "scope": "full workflow (v3), development windows, seed 2022, plant replay; finite-candidate regret, not global optimality"
+}

@@ -1,0 +1,39 @@
+﻿PASS version_and_provenance
+PASS artifact_integrity
+PASS official_dataset
+PASS schema_and_data
+PASS lstm_artifact
+PASS environment_initialization
+PASS bounded_rollout
+PASS determinism
+PASS thermal_response
+.\.venv\Scripts\python.exe : ......................s.................................................s.................
+.................................................127.0.0.1 - - [05/Dec/2026 02:13:50] "HEAD 
+/HEMS_Research_Landing_Final_Title_Updated.html HTTP/1.1" 302 -
+At line:1 char:333
++ ... NG='utf-8'; .\.venv\Scripts\python.exe -m unittest discover -s tests  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (..................HTTP/1.1" 302 -:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+127.0.0.1 - - [05/Dec/2026 02:13:51] "GET /site/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] "HEAD /PROJECT_BACKLOG.html?lang=fa HTTP/1.1" 302 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] "GET /site/backlog.html?lang=fa HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] "HEAD /literature/article-03.html HTTP/1.1" 302 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] "GET /site/literature/article-03.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] "HEAD /literature/inventory.json HTTP/1.1" 302 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] "GET /site/literature/inventory.json HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] "HEAD /EVALUATION_SPECIFICATION.md HTTP/1.1" 302 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] "GET /research/EVALUATION_SPECIFICATION.md HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] "GET /reports/setup_validation.md HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] "GET /site/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] "GET /agent/USER_MANUAL.md HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 02:13:51] code 404, message File not found
+127.0.0.1 - - [05/Dec/2026 02:13:51] "GET /reports/%2e%2e/agent/agent.md HTTP/1.1" 404 -
+..2026-12-05 02:14:09.238 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': 
+missing ScriptRunContext! This warning can be ignored when running in bare mode.
+...
+----------------------------------------------------------------------
+Ran 144 tests in 37.763s
+
+OK (skipped=2)
