@@ -1,0 +1,459 @@
+{
+  "recorded_at_utc": "2026-12-02T21:21:20.496003+00:00",
+  "model": "claude-sonnet-5-5",
+  "base_url": "https://api.gapgpt.ir/v1",
+  "call_budget": 230,
+  "calls_made": 154,
+  "calls_refused_over_budget": 0,
+  "tariff": "tou",
+  "held_out_used": false,
+  "scope": "behaviour and cost pilot; not a research comparison",
+  "pairs": [
+    {
+      "split": "development",
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "healthy",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4344-healthy-scripted.json",
+        "sha256": "e69b9c711d7ed41318e800aa9e09ff3709178161619479b9a184e2ecdcf5719b",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.26170349121094,
+          "export_kwh": 11.063188552856445,
+          "energy_cost": 9.087359660863875,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.342410274624823
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\claude-sonnet-5-5\\4344-healthy-live.json",
+        "sha256": "dcb20b97a5adb6c94f08d452a43870df0c8835ef1c9adc73f74a0374638668b7",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.26170349121094,
+          "export_kwh": 11.063188552856445,
+          "energy_cost": 9.087359660863875,
+          "fallback_intervals": 1,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.342410274624823
+        },
+        "event_statuses": {
+          "chosen": 34,
+          "abstained": 1
+        },
+        "model_events": 35,
+        "input_tokens": 70585,
+        "output_tokens": 8650,
+        "fallback_intervals": 1
+      }
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4344-ev_power-scripted.json",
+        "sha256": "43259062c1345aca5e21edc946f532f7c89170590414afb55cf2f974b81158b3",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.467572927474976,
+          "export_kwh": 11.063188552856445,
+          "energy_cost": 9.124416159391401,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.37946677315235
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\claude-sonnet-5-5\\4344-ev_power-live.json",
+        "sha256": "039915da09b7252182255b794eee00d661d4c6256f2cb626fd3416bf22abef49",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.73046171665192,
+          "export_kwh": 10.707592487335205,
+          "energy_cost": 9.385281348228457,
+          "fallback_intervals": 1,
+          "battery_energy_change_kwh": 9.707323944568632,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.637963038206103
+        },
+        "event_statuses": {
+          "chosen": 34,
+          "abstained": 1
+        },
+        "model_events": 35,
+        "input_tokens": 75824,
+        "output_tokens": 8910,
+        "fallback_intervals": 1
+      }
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4344-cooling_capacity_035-scripted.json",
+        "sha256": "7107451fa134eb7508b1055c6ab2645d7171c52bc923a5a4993e2c25680797be",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 2.7390995025634766,
+          "comfort_violation_intervals": 4,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.64633798599243,
+          "export_kwh": 11.656033277511597,
+          "energy_cost": 8.974146922826765,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.229197536587714
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\claude-sonnet-5-5\\4344-cooling_capacity_035-live.json",
+        "sha256": "55a1337e773c8bbd579990910d986b1cd0f0275be249b8913259ffa304db41d7",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 2.8883056640625,
+          "comfort_violation_intervals": 4,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 46.85404062271118,
+          "export_kwh": 13.374320983886719,
+          "energy_cost": 8.831998654603959,
+          "fallback_intervals": 7,
+          "battery_energy_change_kwh": 7.462777304649352,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.4886987397670755
+        },
+        "event_statuses": {
+          "abstained": 2,
+          "chosen": 23,
+          "provider_unavailable": 5
+        },
+        "model_events": 30,
+        "input_tokens": 57823,
+        "output_tokens": 7981,
+        "fallback_intervals": 7
+      }
+    },
+    {
+      "split": "development",
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "healthy",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4512-healthy-scripted.json",
+        "sha256": "c901686618b488131823484321ed703e7cecafc9fcdb0c0ce6c9b39a8d2bb95c",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.68275034427643,
+          "export_kwh": 11.589943885803223,
+          "energy_cost": 8.962433227300643,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.217483841061592
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\claude-sonnet-5-5\\4512-healthy-live.json",
+        "sha256": "3b147227986af6602cb0afc4ce808e8a46bd1928138b408b9a2dd309f06db255",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 44.38283848762512,
+          "export_kwh": 14.293967247009277,
+          "energy_cost": 11.64095685482025,
+          "fallback_intervals": 18,
+          "battery_energy_change_kwh": 0.0,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 11.64095685482025
+        },
+        "event_statuses": {
+          "provider_unavailable": 18
+        },
+        "model_events": 18,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 18
+      }
+    },
+    {
+      "split": "development",
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4512-ev_power-scripted.json",
+        "sha256": "b9879ecea01c803ff97c735af4da1b7eb17db78dff7fb18f53796bcebccb6a03",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.88862097263336,
+          "export_kwh": 11.589943885803223,
+          "energy_cost": 8.999489940404889,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.254540554165837
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\claude-sonnet-5-5\\4512-ev_power-live.json",
+        "sha256": "c56517c91b7fcd9a404d5b73e90466bacaca4b3e068f669469793981633e7c1e",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 42.37518072128296,
+          "export_kwh": 14.293967247009277,
+          "energy_cost": 9.560090265274045,
+          "fallback_intervals": 18,
+          "battery_energy_change_kwh": 0.0,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 9.560090265274045
+        },
+        "event_statuses": {
+          "provider_unavailable": 18
+        },
+        "model_events": 18,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 18
+      }
+    },
+    {
+      "split": "development",
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4512-cooling_capacity_035-scripted.json",
+        "sha256": "bda66e5ee586ca3ef930bd2bd7076a00f271a2da501c075d17858ffaf9267c5b",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 3.9027862548828125,
+          "comfort_violation_intervals": 5,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.13836646080017,
+          "export_kwh": 12.506450176239014,
+          "energy_cost": 8.863378401994705,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.118429015755654
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\claude-sonnet-5-5\\4512-cooling_capacity_035-live.json",
+        "sha256": "bc962a3a38a06e90cd1f34e1f165851afd86e9c8a57a0acd95b53033a8c2c16a",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 4.318845748901367,
+          "comfort_violation_intervals": 5,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 43.85408592224121,
+          "export_kwh": 14.929453372955322,
+          "energy_cost": 11.519973502159118,
+          "fallback_intervals": 18,
+          "battery_energy_change_kwh": 0.0,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 11.519973502159118
+        },
+        "event_statuses": {
+          "provider_unavailable": 18
+        },
+        "model_events": 18,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 18
+      }
+    }
+  ],
+  "protocol": "responses",
+  "jev_decisions": null,
+  "d5_payload": "v2 (objective, noise-free scores, merged duplicates)",
+  "wall_seconds": 871.655999999959
+}

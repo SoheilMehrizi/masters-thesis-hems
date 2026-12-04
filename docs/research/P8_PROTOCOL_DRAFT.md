@@ -188,3 +188,33 @@ Implications:
   pooled, and live H1 outputs are stored per prompt version. Model-chosen `keep_current_schedule`,
   abstentions and provider or reply failures are reported as consultation outcomes, not counted as
   safety-gate interventions.
+
+### Researcher decisions, 2026-12-04 (audit fixes, Parts 0–2)
+
+* **Primary cohort replaced (supersedes 2026-12-03):** the v2 handover was triggered by the
+  diagnosis-free planner's own failure and that planner was also the H1 comparator, so H1 was
+  selected on the comparator's failure (0/21 EV-trigger recoveries by construction). The primary
+  cohort is now `handover_cohort_v3`: every development fault episode hands over at a fixed hour,
+  onset + 3 h, after a prefix run by the evaluator-only `shared_fallback` controller (the shared
+  deterministic fallback; not a compared method). No episode is selected on an outcome; whether the
+  state already violates comfort at handover is recorded for a secondary subgroup. The onset cohort is
+  co-primary. Recoverability is labelled by the oracle witness from the handover state.
+* **Confirmatory condition:** `realistic` = low sensor noise + device Twin mismatch + a plant–Twin
+  thermal mismatch whose size is selected on FIT windows (`calibrate_thermal_mismatch.py`, target
+  one-hour Twin RMSE 0.3 °C). Clean results remain development references.
+* **H2c (confirmatory secondary, in the Holm family):** R_F − R_A > 0, where A is the adaptive-model
+  baseline. The secondary family is now H2a, H2b, H2c, H3, H4.
+* **D2 and topologies:** D1 may route to `diagnose`, which consults D2 (`query_belief` or `abstain`);
+  replanning continues only on a supported diagnosis. Off by default; scripted results without it are
+  unchanged. Topologies are run live in the home loop.
+* **Fixes affecting every study:** common random numbers for sensor noise; gate outcomes recorded per
+  category (rejected selection, blocked physical, blocked service, flagged service, planner infeasible,
+  model fallback, scenario); one rule-based HEMS definition (v1 rules) on every house; the adaptive
+  model learns every hour; one EV tolerance (0.01 kWh) in runtime, executor and scorer; run records
+  carry the code version and a campaign folder cannot be resumed by different code.
+* **New scenarios:** `temperature_sensor_bias` (indoor sensor +0.7 °C from onset; outside every
+  catalogue, so correct diagnosis is withheld/unknown), `intermittent_ev_power` (charger at 50% in
+  alternate hours), `sequential_heating_then_ev` (heating 50% at onset, EV charger 50% from onset + 4 h).
+* **New ablations:** no abstention/unknown, no confounded status (each on `full_robust` and `full`+D2),
+  open-loop (unsynchronized) Twin, model payload without the diagnosis (live only), blocking gate (on
+  `full`, diagnosis-free and rule-based HEMS).

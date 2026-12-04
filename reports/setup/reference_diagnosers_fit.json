@@ -1,0 +1,266 @@
+{
+  "resstock-amy2018-2021-release-1-102040": {
+    "rows": 3436,
+    "dbn_choice": [
+      3.0,
+      "weighted"
+    ],
+    "eecl_epsilon": 0.001,
+    "eecl_structure": {
+      "battery_discharge": [
+        "ev_grid_kwh"
+      ],
+      "battery_efficiency": [
+        "ev_grid_kwh"
+      ],
+      "cooling_capacity": [
+        "ev_grid_kwh"
+      ],
+      "ev_power": [
+        "ev_grid_kwh"
+      ],
+      "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+      ]
+    }
+  },
+  "resstock-amy2018-2021-release-1-139908": {
+    "rows": 3454,
+    "dbn_choice": [
+      3.0,
+      "weighted"
+    ],
+    "eecl_epsilon": 0.001,
+    "eecl_structure": {
+      "battery_discharge": [
+        "ev_grid_kwh"
+      ],
+      "battery_efficiency": [
+        "ev_grid_kwh"
+      ],
+      "cooling_capacity": [
+        "temperature_c"
+      ],
+      "ev_power": [
+        "ev_grid_kwh"
+      ],
+      "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+      ]
+    }
+  },
+  "resstock-amy2018-2021-release-1-464108": {
+    "rows": 3444,
+    "dbn_choice": [
+      3.0,
+      "weighted"
+    ],
+    "eecl_epsilon": 0.001,
+    "eecl_structure": {
+      "battery_discharge": [
+        "ev_grid_kwh"
+      ],
+      "battery_efficiency": [
+        "battery_kwh"
+      ],
+      "cooling_capacity": [
+        "ev_grid_kwh"
+      ],
+      "ev_power": [
+        "ev_grid_kwh",
+        "heating_kwh"
+      ],
+      "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+      ]
+    }
+  },
+  "resstock-amy2018-2021-release-1-230680": {
+    "rows": 3430,
+    "dbn_choice": [
+      3.0,
+      "weighted"
+    ],
+    "eecl_epsilon": 0.001,
+    "eecl_structure": {
+      "battery_discharge": [
+        "battery_kwh"
+      ],
+      "battery_efficiency": [
+        "battery_kwh"
+      ],
+      "cooling_capacity": [
+        "ev_grid_kwh"
+      ],
+      "ev_power": [
+        "ev_grid_kwh"
+      ],
+      "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+      ]
+    }
+  },
+  "resstock-amy2018-2021-release-1-133518": {
+    "rows": 3450,
+    "dbn_choice": [
+      3.0,
+      "weighted"
+    ],
+    "eecl_epsilon": 0.001,
+    "eecl_structure": {
+      "battery_discharge": [
+        "battery_kwh"
+      ],
+      "battery_efficiency": [
+        "ev_grid_kwh"
+      ],
+      "cooling_capacity": [
+        "cooling_kwh",
+        "temperature_c"
+      ],
+      "ev_power": [
+        "ev_grid_kwh",
+        "cooling_kwh"
+      ],
+      "heating_capacity": [
+        "temperature_c"
+      ]
+    }
+  },
+  "resstock-amy2018-2021-release-1-133435": {
+    "rows": 3446,
+    "dbn_choice": [
+      3.0,
+      "weighted"
+    ],
+    "eecl_epsilon": 0.001,
+    "eecl_structure": {
+      "battery_discharge": [
+        "battery_kwh"
+      ],
+      "battery_efficiency": [
+        "battery_kwh"
+      ],
+      "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+      ],
+      "ev_power": [
+        "ev_grid_kwh"
+      ],
+      "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+      ]
+    }
+  },
+  "resstock-amy2018-2021-release-1-406573": {
+    "rows": 3454,
+    "dbn_choice": [
+      3.0,
+      "weighted"
+    ],
+    "eecl_epsilon": 0.001,
+    "eecl_structure": {
+      "battery_discharge": [
+        "battery_kwh"
+      ],
+      "battery_efficiency": [
+        "battery_kwh"
+      ],
+      "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+      ],
+      "ev_power": [
+        "ev_grid_kwh"
+      ],
+      "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+      ]
+    }
+  },
+  "resstock-amy2018-2021-release-1-147002": {
+    "rows": 3446,
+    "dbn_choice": [
+      3.0,
+      "weighted"
+    ],
+    "eecl_epsilon": 0.001,
+    "eecl_structure": {
+      "battery_discharge": [
+        "ev_grid_kwh"
+      ],
+      "battery_efficiency": [
+        "battery_kwh"
+      ],
+      "cooling_capacity": [
+        "ev_grid_kwh"
+      ],
+      "ev_power": [
+        "ev_grid_kwh"
+      ],
+      "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+      ]
+    }
+  },
+  "resstock-amy2018-2021-release-1-387179": {
+    "rows": 3456,
+    "dbn_choice": [
+      3.0,
+      "weighted"
+    ],
+    "eecl_epsilon": 0.001,
+    "eecl_structure": {
+      "battery_discharge": [
+        "battery_kwh"
+      ],
+      "battery_efficiency": [
+        "battery_kwh"
+      ],
+      "cooling_capacity": [
+        "temperature_c"
+      ],
+      "ev_power": [
+        "ev_grid_kwh"
+      ],
+      "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+      ]
+    }
+  },
+  "resstock-amy2018-2021-release-1-179247": {
+    "rows": 3448,
+    "dbn_choice": [
+      3.0,
+      "weighted"
+    ],
+    "eecl_epsilon": 0.001,
+    "eecl_structure": {
+      "battery_discharge": [
+        "ev_grid_kwh"
+      ],
+      "battery_efficiency": [
+        "ev_grid_kwh"
+      ],
+      "cooling_capacity": [
+        "ev_grid_kwh"
+      ],
+      "ev_power": [
+        "ev_grid_kwh"
+      ],
+      "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+      ]
+    }
+  }
+}

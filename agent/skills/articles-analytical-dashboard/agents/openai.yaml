@@ -1,0 +1,4 @@
+interface:
+  display_name: "Articles Analytical Dashboard"
+  short_description: "Analyze PDFs in bilingual project research dashboards"
+  default_prompt: "Use $articles-analytical-dashboard to create or update my project's bilingual dashboard from uploaded article PDFs and deliver the complete project ZIP."

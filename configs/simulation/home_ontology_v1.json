@@ -1,0 +1,42 @@
+{
+  "version": "home_ontology_v1",
+  "basis": "Brick-schema style description of the simulated home's equipment, points and control loops (adapted from Li et al., Agentic FDD, section 2.2)",
+  "equipment": {
+    "hvac_heat_pump": {"type": "brick:Heat_Pump", "feeds": "zone", "points": ["heating_command", "cooling_command", "heating_kwh", "cooling_kwh"]},
+    "zone": {"type": "brick:HVAC_Zone", "points": ["indoor_temperature"]},
+    "ev_charger": {"type": "brick:Electric_Vehicle_Charging_Station", "points": ["ev_command", "ev_grid_kwh", "ev_soc"]},
+    "stationary_battery": {"type": "brick:Battery", "points": ["battery_command", "battery_terminal_kwh", "battery_soc"]},
+    "pv": {"type": "brick:PV_Array", "points": ["pv_kwh"]}
+  },
+  "points": {
+    "indoor_temperature": {"type": "brick:Zone_Air_Temperature_Sensor", "unit": "degC"},
+    "heating_kwh": {"type": "brick:Energy_Sensor", "unit": "kWh", "of": "hvac_heat_pump heating"},
+    "cooling_kwh": {"type": "brick:Energy_Sensor", "unit": "kWh", "of": "hvac_heat_pump cooling"},
+    "ev_grid_kwh": {"type": "brick:Energy_Sensor", "unit": "kWh", "of": "ev_charger"},
+    "battery_terminal_kwh": {"type": "brick:Energy_Sensor", "unit": "kWh", "of": "stationary_battery terminal"},
+    "battery_soc": {"type": "brick:Battery_State_Of_Charge_Sensor", "unit": "fraction"},
+    "ev_soc": {"type": "brick:State_Of_Charge_Sensor", "unit": "fraction"}
+  },
+  "control_loops": {
+    "indoor_temperature": {"controlled_point": "indoor_temperature", "setpoint": "confirmed comfort band", "actuator": "hvac_heat_pump", "virtual_model": "Digital Twin thermal model driven by measured heating/cooling energy"},
+    "ev_charging": {"controlled_point": "ev_soc", "setpoint": "EV target state of charge by the deadline", "actuator": "ev_charger"},
+    "battery": {"controlled_point": "battery_soc", "setpoint": "dispatched battery command", "actuator": "stationary_battery"}
+  },
+  "fault_classes": {
+    "A_sensor": "measurement differs from the virtual model output beyond its threshold",
+    "B_actuator": "commanded equipment delivers less energy than expected",
+    "C_load": "sensor and actuator normal, equipment at full command, objective still unmet",
+    "D_plant": "plant output in another loop deviates (e.g. stored battery energy)",
+    "E_setpoint": "all entities normal: setpoint or control choice unreasonable"
+  },
+  "cause_map": {
+    "indoor_temperature_sensor": "A_sensor (indoor temperature loop)",
+    "heating_capacity": "B_actuator (heat pump, heating)",
+    "cooling_capacity": "B_actuator (heat pump, cooling)",
+    "thermal_model_mismatch": "C_load (indoor temperature loop)",
+    "setpoint": "E_setpoint",
+    "ev_power": "B_actuator (EV charger)",
+    "battery_discharge": "B_actuator (battery discharge)",
+    "battery_efficiency": "D_plant (battery stored energy)"
+  }
+}

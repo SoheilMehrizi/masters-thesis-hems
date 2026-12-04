@@ -24,6 +24,9 @@ def provider(d1_choice, seen=None):
     return reply
 
 
+TWO_ROUTES = {k: CHOICE_DESCRIPTIONS['D1'][k] for k in ('replan', KEEP_SCHEDULE)}
+
+
 class D1RouteTests(unittest.TestCase):
     def run_d1(self, choice, seen=None):
         roles = {role: provider(choice, seen) for role in ('coordinator', 'diagnosis', 'intervention')}
@@ -35,7 +38,9 @@ class D1RouteTests(unittest.TestCase):
         prompt, body = seen[0]
         self.assertEqual(body['point'], 'D1')
         self.assertEqual(body['choices'], ['replan', KEEP_SCHEDULE])
-        self.assertEqual(body['choice_descriptions'], CHOICE_DESCRIPTIONS['D1'])
+        # Only offered routes are described, so the d1-explicit-routes-v2 payload is unchanged
+        # when D2 is not enabled ('diagnose' is offered only with D2, 2026-12-04).
+        self.assertEqual(body['choice_descriptions'], TWO_ROUTES)
         self.assertIn('choice_descriptions', prompt)
         # D5 payload is unchanged: no route descriptions.
         self.assertNotIn('choice_descriptions', seen[1][1])
@@ -54,9 +59,8 @@ class D1RouteTests(unittest.TestCase):
         self.assertEqual((abstain.reason, abstain.events[0].status), ('abstained', 'abstained'))
 
     def test_jev_criteria_use_route_descriptions(self):
-        body = dict(choices=['replan', KEEP_SCHEDULE], choice_descriptions=CHOICE_DESCRIPTIONS['D1'],
-                    snapshot=None)
-        self.assertEqual(JevEndpoint.criteria(body), CHOICE_DESCRIPTIONS['D1'])
+        body = dict(choices=['replan', KEEP_SCHEDULE], choice_descriptions=TWO_ROUTES, snapshot=None)
+        self.assertEqual(JevEndpoint.criteria(body), TWO_ROUTES)
 
     def test_consultation_fallbacks_are_not_gate_interventions(self):
         decisions = [dict(local=20, fallback='model_kept_schedule'), dict(local=21, fallback='abstained'),

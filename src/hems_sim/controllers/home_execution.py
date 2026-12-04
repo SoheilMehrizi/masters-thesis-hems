@@ -5,7 +5,7 @@ from math import isfinite
 from hems_sim.diagnosis.joint_filter import digest
 from hems_sim.simulation.home_observations import HomeObservation
 from hems_sim.twins.home import HomeAction, HomeHypothesis
-from .home_contracts import HomeContract
+from .home_contracts import HomeContract, EV_TOLERANCE_KWH
 from .execution_log import DispatchId, next_branch
 from .intervention import Operation, Stop, validate_structure
 from .home_planning import admit, admit_physical
@@ -114,7 +114,9 @@ def execute(log, plan, request, twin, *, allowed_actions, deliver):
     return acknowledgement, key
 
 
-def verify(log, key, request, settled):
+def verify(log, key, request, settled, *, ev_capacity_kwh=None):
+    """ev_capacity_kwh: when given, the EV deadline uses the shared kWh tolerance
+    (EV_TOLERANCE_KWH); without it, the historical 1e-5 state-of-charge tolerance."""
     if not log.request_matches(key, request):
         return 'verification_request_mismatch'
     if settled.step != request.opening.step + 1 or settled.meter_source_step != request.opening.step:
@@ -124,13 +126,14 @@ def verify(log, key, request, settled):
     if 'grid_kwh' not in meters or 'settled_temperature_c' not in meters:
         return 'awaiting_observation'
     due = settled.step - request.episode_start in contract.ev_deadlines
+    soc_tolerance = EV_TOLERANCE_KWH / ev_capacity_kwh if ev_capacity_kwh else 1e-5
     if due and 'ev_end_soc' not in meters:
         return 'awaiting_observation'
     physical = (contract.battery_min_soc - 1e-5 <= settled.battery_soc <= contract.battery_max_soc + 1e-5
                 and (not settled.ev_connected or 0 <= settled.ev_soc <= 1 + 1e-5)
                 and (contract.import_limit_kw is None or meters['grid_kwh'] <= contract.import_limit_kw + 1e-5))
     success = (physical and contract.comfort_loss(meters['settled_temperature_c']) <= 1e-5
-               and (not due or contract.ev_target_soc - 1e-5 <= meters['ev_end_soc'] <= 1 + 1e-5))
+               and (not due or contract.ev_target_soc - soc_tolerance <= meters['ev_end_soc'] <= 1 + 1e-5))
     outcome = 'verified' if success else 'failed_verification'
     log.verify(key, outcome)
     return outcome

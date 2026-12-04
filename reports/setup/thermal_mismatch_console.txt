@@ -1,0 +1,8 @@
+bias    0.0: RMSE 0.000 C, mean error -0.000 C, 2880 h
+bias  0.005: RMSE 0.188 C, mean error -0.180 C, 2880 h
+bias   0.01: RMSE 0.377 C, mean error -0.361 C, 2880 h
+bias   0.02: RMSE 0.754 C, mean error -0.722 C, 2880 h
+bias   0.03: RMSE 1.131 C, mean error -1.083 C, 2880 h
+bias   0.05: RMSE 1.885 C, mean error -1.805 C, 2880 h
+bias   0.08: RMSE 3.016 C, mean error -2.888 C, 2880 h
+selected 0.01

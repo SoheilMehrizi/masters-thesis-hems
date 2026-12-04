@@ -1,0 +1,7691 @@
+{
+ "version": "reference_diagnosers_v1",
+ "held_out_used": false,
+ "development_used": false,
+ "houses": {
+  "resstock-amy2018-2021-release-1-102040": {
+   "dbn": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.07408006185141588,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.000581964727967827
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "weighted",
+    "leak": 0.0,
+    "priors": "component 2 %, control 5 %, sensor 2 %",
+    "selection": [
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "uniform",
+      "aia": 0.26750578703703703,
+      "per_class": {
+       "healthy": 0.6597222222222222,
+       "heating_capacity": 0.6796875,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.265625,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "weighted",
+      "aia": 0.27922453703703703,
+      "per_class": {
+       "healthy": 0.6597222222222222,
+       "heating_capacity": 0.6796875,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.265625,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0703125
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "uniform",
+      "aia": 0.26750578703703703,
+      "per_class": {
+       "healthy": 0.6597222222222222,
+       "heating_capacity": 0.6796875,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.265625,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "weighted",
+      "aia": 0.27922453703703703,
+      "per_class": {
+       "healthy": 0.6597222222222222,
+       "heating_capacity": 0.6796875,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.265625,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0703125
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "uniform",
+      "aia": 0.3748553240740741,
+      "per_class": {
+       "healthy": 0.9444444444444444,
+       "heating_capacity": 0.7578125,
+       "cooling_capacity": 0.109375,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "weighted",
+      "aia": 0.3865740740740741,
+      "per_class": {
+       "healthy": 0.9444444444444444,
+       "heating_capacity": 0.7578125,
+       "cooling_capacity": 0.109375,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0703125
+      }
+     }
+    ],
+    "version": "b35fa7116fe4c56f"
+   },
+   "eecl": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.07408006185141588,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.000581964727967827
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "uniform",
+    "leak": 0.0,
+    "structure": {
+     "battery_discharge": [
+      "ev_grid_kwh"
+     ],
+     "battery_efficiency": [
+      "ev_grid_kwh"
+     ],
+     "cooling_capacity": [
+      "ev_grid_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh"
+     ],
+     "heating_capacity": [
+      "heating_kwh",
+      "temperature_c"
+     ]
+    },
+    "epsilon": 0.001,
+    "ranked_evidence": {
+     "battery_discharge": [
+      "ev_grid_kwh",
+      "battery_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "battery_efficiency": [
+      "ev_grid_kwh",
+      "battery_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "cooling_capacity": [
+      "ev_grid_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ],
+     "heating_capacity": [
+      "heating_kwh",
+      "temperature_c",
+      "ev_grid_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ]
+    },
+    "selection": [
+     {
+      "epsilon": 0.001,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.296875,
+      "sia": 0.09895833333333333,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.78125,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.002,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.296875,
+      "sia": 0.09895833333333333,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.78125,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.003,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.296875,
+      "sia": 0.09895833333333333,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.78125,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.004,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.296875,
+      "sia": 0.09895833333333333,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.78125,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.005,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.296875,
+      "sia": 0.09895833333333333,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.78125,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     }
+    ],
+    "pn_trace": {
+     "battery_discharge": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        90,
+        0,
+        90
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        90,
+        0,
+        90
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        90,
+        0,
+        90
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        90,
+        0,
+        90
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        90,
+        0,
+        90
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        90,
+        0,
+        90,
+        0
+       ]
+      }
+     ],
+     "battery_efficiency": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "cooling_capacity": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "ev_power": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "heating_capacity": [
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.9565217391304348,
+       "counts": [
+        92,
+        148,
+        4,
+        236
+       ]
+      }
+     ]
+    },
+    "version": "0af5c3c5b45fbc2e"
+   },
+   "afdd": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.07408006185141588,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.000581964727967827
+    },
+    "threshold_multiple": 3.0,
+    "version": "f9c2446b9cd92f06"
+   }
+  },
+  "resstock-amy2018-2021-release-1-139908": {
+   "dbn": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.0005973243681979641
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "weighted",
+    "leak": 0.0,
+    "priors": "component 2 %, control 5 %, sensor 2 %",
+    "selection": [
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "uniform",
+      "aia": 0.2488425925925926,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.3203125,
+       "cooling_capacity": 0.2265625,
+       "ev_power": 0.265625,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "weighted",
+      "aia": 0.26381655092592593,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.3203125,
+       "cooling_capacity": 0.2265625,
+       "ev_power": 0.265625,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.08984375
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "uniform",
+      "aia": 0.2488425925925926,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.3203125,
+       "cooling_capacity": 0.2265625,
+       "ev_power": 0.265625,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "weighted",
+      "aia": 0.26381655092592593,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.3203125,
+       "cooling_capacity": 0.2265625,
+       "ev_power": 0.265625,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.08984375
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "uniform",
+      "aia": 0.3396267361111111,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.33984375,
+       "cooling_capacity": 0.34375,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "weighted",
+      "aia": 0.3591579861111111,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.33984375,
+       "cooling_capacity": 0.34375,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.1171875
+      }
+     }
+    ],
+    "version": "bb8357e3bf3dffa5"
+   },
+   "eecl": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.0005973243681979641
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "uniform",
+    "leak": 0.0,
+    "structure": {
+     "battery_discharge": [
+      "ev_grid_kwh"
+     ],
+     "battery_efficiency": [
+      "ev_grid_kwh"
+     ],
+     "cooling_capacity": [
+      "temperature_c"
+     ],
+     "ev_power": [
+      "ev_grid_kwh"
+     ],
+     "heating_capacity": [
+      "temperature_c",
+      "heating_kwh"
+     ]
+    },
+    "epsilon": 0.001,
+    "ranked_evidence": {
+     "battery_discharge": [
+      "ev_grid_kwh",
+      "battery_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "battery_efficiency": [
+      "ev_grid_kwh",
+      "battery_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "cooling_kwh",
+      "battery_terminal_kwh"
+     ],
+     "cooling_capacity": [
+      "temperature_c",
+      "ev_grid_kwh",
+      "cooling_kwh",
+      "heating_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "cooling_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ],
+     "heating_capacity": [
+      "temperature_c",
+      "heating_kwh",
+      "ev_grid_kwh",
+      "battery_kwh",
+      "cooling_kwh",
+      "battery_terminal_kwh"
+     ]
+    },
+    "selection": [
+     {
+      "epsilon": 0.001,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.2942708333333333,
+      "sia": 0.09809027777777778,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.3515625,
+       "cooling_capacity": 0.4140625,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.002,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.2942708333333333,
+      "sia": 0.09809027777777778,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.3515625,
+       "cooling_capacity": 0.4140625,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.003,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.2942708333333333,
+      "sia": 0.09809027777777778,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.3515625,
+       "cooling_capacity": 0.4140625,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.004,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.2942708333333333,
+      "sia": 0.09809027777777778,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.3515625,
+       "cooling_capacity": 0.4140625,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.005,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.2942708333333333,
+      "sia": 0.09809027777777778,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.3515625,
+       "cooling_capacity": 0.4140625,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     }
+    ],
+    "pn_trace": {
+     "battery_discharge": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        210,
+        0,
+        210
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        210,
+        0,
+        210
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        210,
+        0,
+        210
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        210,
+        0,
+        210
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        210,
+        0,
+        210
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        210,
+        0,
+        210,
+        0
+       ]
+      }
+     ],
+     "battery_efficiency": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "cooling_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "cooling_capacity": [
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "heating_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "heating_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "ev_power": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "cooling_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "cooling_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "heating_capacity": [
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "cooling_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 1.0,
+       "counts": [
+        86,
+        154,
+        0,
+        240
+       ]
+      }
+     ]
+    },
+    "version": "55ef1746175d2253"
+   },
+   "afdd": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.0005973243681979641
+    },
+    "threshold_multiple": 3.0,
+    "version": "bc476604c4b6672a"
+   }
+  },
+  "resstock-amy2018-2021-release-1-464108": {
+   "dbn": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.003795819835241219
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "weighted",
+    "leak": 0.0,
+    "priors": "component 2 %, control 5 %, sensor 2 %",
+    "selection": [
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "uniform",
+      "aia": 0.26924189814814814,
+      "per_class": {
+       "healthy": 0.6388888888888888,
+       "heating_capacity": 0.65625,
+       "cooling_capacity": 0.046875,
+       "ev_power": 0.2734375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "weighted",
+      "aia": 0.2835648148148148,
+      "per_class": {
+       "healthy": 0.6388888888888888,
+       "heating_capacity": 0.65625,
+       "cooling_capacity": 0.046875,
+       "ev_power": 0.2734375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0859375
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "uniform",
+      "aia": 0.26924189814814814,
+      "per_class": {
+       "healthy": 0.6388888888888888,
+       "heating_capacity": 0.65625,
+       "cooling_capacity": 0.046875,
+       "ev_power": 0.2734375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "weighted",
+      "aia": 0.2835648148148148,
+      "per_class": {
+       "healthy": 0.6388888888888888,
+       "heating_capacity": 0.65625,
+       "cooling_capacity": 0.046875,
+       "ev_power": 0.2734375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0859375
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "uniform",
+      "aia": 0.3682725694444444,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.7265625,
+       "cooling_capacity": 0.12890625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "weighted",
+      "aia": 0.3884548611111111,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.7265625,
+       "cooling_capacity": 0.12890625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.12109375
+      }
+     }
+    ],
+    "version": "6f6cf285befef8fc"
+   },
+   "eecl": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.003795819835241219
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "uniform",
+    "leak": 0.0,
+    "structure": {
+     "battery_discharge": [
+      "ev_grid_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh"
+     ],
+     "cooling_capacity": [
+      "ev_grid_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "heating_kwh"
+     ],
+     "heating_capacity": [
+      "heating_kwh",
+      "temperature_c"
+     ]
+    },
+    "epsilon": 0.001,
+    "ranked_evidence": {
+     "battery_discharge": [
+      "ev_grid_kwh",
+      "battery_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh",
+      "ev_grid_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "cooling_capacity": [
+      "ev_grid_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "battery_kwh",
+      "cooling_kwh",
+      "battery_terminal_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "battery_kwh",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "heating_capacity": [
+      "heating_kwh",
+      "temperature_c",
+      "ev_grid_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ]
+    },
+    "selection": [
+     {
+      "epsilon": 0.001,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.31640625,
+      "sia": 0.0791015625,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.7734375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.125
+      }
+     },
+     {
+      "epsilon": 0.002,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.31640625,
+      "sia": 0.0791015625,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.7734375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.125
+      }
+     },
+     {
+      "epsilon": 0.003,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.31640625,
+      "sia": 0.0791015625,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.7734375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.125
+      }
+     },
+     {
+      "epsilon": 0.004,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.31640625,
+      "sia": 0.0791015625,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.7734375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.125
+      }
+     },
+     {
+      "epsilon": 0.005,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.31640625,
+      "sia": 0.0791015625,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.7734375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.125
+      }
+     }
+    ],
+    "pn_trace": {
+     "battery_discharge": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        180,
+        0,
+        180
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        180,
+        0,
+        180
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        180,
+        0,
+        180
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        180,
+        0,
+        180
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        180,
+        0,
+        180
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        180,
+        0,
+        180,
+        0
+       ]
+      }
+     ],
+     "battery_efficiency": [
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "cooling_capacity": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_kwh",
+        "cooling_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        1,
+        239,
+        1,
+        239
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "ev_power": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 1.0,
+       "counts": [
+        2,
+        238,
+        0,
+        240
+       ]
+      }
+     ],
+     "heating_capacity": [
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.9807692307692307,
+       "counts": [
+        104,
+        136,
+        2,
+        238
+       ]
+      }
+     ]
+    },
+    "version": "3f9cfaa2829e0d17"
+   },
+   "afdd": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.003795819835241219
+    },
+    "threshold_multiple": 3.0,
+    "version": "a44b111cfceb020d"
+   }
+  },
+  "resstock-amy2018-2021-release-1-230680": {
+   "dbn": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.004490285318290904
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "weighted",
+    "leak": 0.0,
+    "priors": "component 2 %, control 5 %, sensor 2 %",
+    "selection": [
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "uniform",
+      "aia": 0.21035879629629628,
+      "per_class": {
+       "healthy": 0.5277777777777778,
+       "heating_capacity": 0.6015625,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.1328125,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "weighted",
+      "aia": 0.22598379629629628,
+      "per_class": {
+       "healthy": 0.5277777777777778,
+       "heating_capacity": 0.6015625,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.1328125,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.09375
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "uniform",
+      "aia": 0.21166087962962962,
+      "per_class": {
+       "healthy": 0.5277777777777778,
+       "heating_capacity": 0.6015625,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.140625,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "weighted",
+      "aia": 0.22728587962962962,
+      "per_class": {
+       "healthy": 0.5277777777777778,
+       "heating_capacity": 0.6015625,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.140625,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.09375
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "uniform",
+      "aia": 0.3689236111111111,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.74609375,
+       "cooling_capacity": 0.11328125,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "weighted",
+      "aia": 0.3923611111111111,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.74609375,
+       "cooling_capacity": 0.11328125,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.140625
+      }
+     }
+    ],
+    "version": "fc3b913abbe90e67"
+   },
+   "eecl": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.004490285318290904
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "uniform",
+    "leak": 0.0,
+    "structure": {
+     "battery_discharge": [
+      "battery_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh"
+     ],
+     "cooling_capacity": [
+      "ev_grid_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh"
+     ],
+     "heating_capacity": [
+      "heating_kwh",
+      "temperature_c"
+     ]
+    },
+    "epsilon": 0.001,
+    "ranked_evidence": {
+     "battery_discharge": [
+      "battery_kwh",
+      "ev_grid_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh",
+      "ev_grid_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "cooling_capacity": [
+      "ev_grid_kwh",
+      "battery_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "battery_kwh",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "heating_capacity": [
+      "heating_kwh",
+      "temperature_c",
+      "ev_grid_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ]
+    },
+    "selection": [
+     {
+      "epsilon": 0.001,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.2771267361111111,
+      "sia": 0.06928168402777778,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.74609375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.002,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.2771267361111111,
+      "sia": 0.06928168402777778,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.74609375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.003,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.2771267361111111,
+      "sia": 0.06928168402777778,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.74609375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.004,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.2771267361111111,
+      "sia": 0.06928168402777778,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.74609375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.005,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.2771267361111111,
+      "sia": 0.06928168402777778,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.74609375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     }
+    ],
+    "pn_trace": {
+     "battery_discharge": [
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        60,
+        0,
+        60
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        60,
+        0,
+        60
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        60,
+        0,
+        60
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        60,
+        0,
+        60
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        60,
+        0,
+        60
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        60,
+        0,
+        60,
+        0
+       ]
+      }
+     ],
+     "battery_efficiency": [
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "cooling_capacity": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "ev_power": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "heating_capacity": [
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 1.0,
+       "counts": [
+        96,
+        144,
+        0,
+        240
+       ]
+      }
+     ]
+    },
+    "version": "acf6f7090ec882ff"
+   },
+   "afdd": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.004490285318290904
+    },
+    "threshold_multiple": 3.0,
+    "version": "1b7c1cfd7a517243"
+   }
+  },
+  "resstock-amy2018-2021-release-1-133518": {
+   "dbn": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.001077005764609809
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "weighted",
+    "leak": 0.0,
+    "priors": "component 2 %, control 5 %, sensor 2 %",
+    "selection": [
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "uniform",
+      "aia": 0.27944155092592593,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.28125,
+       "cooling_capacity": 0.39453125,
+       "ev_power": 0.3203125,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "weighted",
+      "aia": 0.28725405092592593,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.28125,
+       "cooling_capacity": 0.39453125,
+       "ev_power": 0.3203125,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.046875
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "uniform",
+      "aia": 0.27944155092592593,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.28125,
+       "cooling_capacity": 0.39453125,
+       "ev_power": 0.3203125,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "weighted",
+      "aia": 0.28725405092592593,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.28125,
+       "cooling_capacity": 0.39453125,
+       "ev_power": 0.3203125,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.046875
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "uniform",
+      "aia": 0.3643663194444444,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.29296875,
+       "cooling_capacity": 0.5390625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "weighted",
+      "aia": 0.3721788194444444,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.29296875,
+       "cooling_capacity": 0.5390625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.046875
+      }
+     }
+    ],
+    "version": "3175a275c7ab0a20"
+   },
+   "eecl": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.001077005764609809
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "uniform",
+    "leak": 0.0,
+    "structure": {
+     "battery_discharge": [
+      "battery_kwh"
+     ],
+     "battery_efficiency": [
+      "ev_grid_kwh"
+     ],
+     "cooling_capacity": [
+      "cooling_kwh",
+      "temperature_c"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "cooling_kwh"
+     ],
+     "heating_capacity": [
+      "temperature_c"
+     ]
+    },
+    "epsilon": 0.001,
+    "ranked_evidence": {
+     "battery_discharge": [
+      "battery_kwh",
+      "ev_grid_kwh",
+      "cooling_kwh",
+      "temperature_c",
+      "battery_terminal_kwh",
+      "heating_kwh"
+     ],
+     "battery_efficiency": [
+      "ev_grid_kwh",
+      "battery_kwh",
+      "cooling_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "battery_terminal_kwh"
+     ],
+     "cooling_capacity": [
+      "cooling_kwh",
+      "temperature_c",
+      "ev_grid_kwh",
+      "heating_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "cooling_kwh",
+      "temperature_c",
+      "battery_kwh",
+      "heating_kwh",
+      "battery_terminal_kwh"
+     ],
+     "heating_capacity": [
+      "temperature_c",
+      "ev_grid_kwh",
+      "heating_kwh",
+      "cooling_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ]
+    },
+    "selection": [
+     {
+      "epsilon": 0.001,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "cooling_kwh",
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3357204861111111,
+      "sia": 0.08393012152777778,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.29296875,
+       "cooling_capacity": 0.5390625,
+       "ev_power": 0.0,
+       "battery_discharge": 0.171875,
+       "battery_efficiency": 0.09375
+      }
+     },
+     {
+      "epsilon": 0.002,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "cooling_kwh",
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3357204861111111,
+      "sia": 0.08393012152777778,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.29296875,
+       "cooling_capacity": 0.5390625,
+       "ev_power": 0.0,
+       "battery_discharge": 0.171875,
+       "battery_efficiency": 0.09375
+      }
+     },
+     {
+      "epsilon": 0.003,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "cooling_kwh",
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3357204861111111,
+      "sia": 0.08393012152777778,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.29296875,
+       "cooling_capacity": 0.5390625,
+       "ev_power": 0.0,
+       "battery_discharge": 0.171875,
+       "battery_efficiency": 0.09375
+      }
+     },
+     {
+      "epsilon": 0.004,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "cooling_kwh",
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3357204861111111,
+      "sia": 0.08393012152777778,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.29296875,
+       "cooling_capacity": 0.5390625,
+       "ev_power": 0.0,
+       "battery_discharge": 0.171875,
+       "battery_efficiency": 0.09375
+      }
+     },
+     {
+      "epsilon": 0.005,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "cooling_kwh",
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3357204861111111,
+      "sia": 0.08393012152777778,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.29296875,
+       "cooling_capacity": 0.5390625,
+       "ev_power": 0.0,
+       "battery_discharge": 0.171875,
+       "battery_efficiency": 0.09375
+      }
+     }
+    ],
+    "pn_trace": {
+     "battery_discharge": [
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "temperature_c",
+        "battery_terminal_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "temperature_c",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        150,
+        0,
+        150,
+        0
+       ]
+      }
+     ],
+     "battery_efficiency": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "cooling_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "cooling_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "cooling_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "cooling_capacity": [
+      {
+       "nodes": [
+        "cooling_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "cooling_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "cooling_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "cooling_kwh",
+        "temperature_c",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "cooling_kwh",
+        "temperature_c"
+       ],
+       "pn": 1.0,
+       "counts": [
+        30,
+        210,
+        0,
+        240
+       ]
+      }
+     ],
+     "ev_power": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "heating_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "temperature_c",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.5000000000000001,
+       "counts": [
+        2,
+        238,
+        1,
+        239
+       ]
+      }
+     ],
+     "heating_capacity": [
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "cooling_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "cooling_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ]
+    },
+    "version": "dad7830cd7805468"
+   },
+   "afdd": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.001077005764609809
+    },
+    "threshold_multiple": 3.0,
+    "version": "d7448c8e70ddb5c3"
+   }
+  },
+  "resstock-amy2018-2021-release-1-133435": {
+   "dbn": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.005722689876442338
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "weighted",
+    "leak": 0.0,
+    "priors": "component 2 %, control 5 %, sensor 2 %",
+    "selection": [
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "uniform",
+      "aia": 0.2863859953703704,
+      "per_class": {
+       "healthy": 0.6909722222222222,
+       "heating_capacity": 0.32421875,
+       "cooling_capacity": 0.3984375,
+       "ev_power": 0.3046875,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "weighted",
+      "aia": 0.2974537037037037,
+      "per_class": {
+       "healthy": 0.6909722222222222,
+       "heating_capacity": 0.32421875,
+       "cooling_capacity": 0.3984375,
+       "ev_power": 0.3046875,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.06640625
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "uniform",
+      "aia": 0.2887008101851852,
+      "per_class": {
+       "healthy": 0.7048611111111112,
+       "heating_capacity": 0.32421875,
+       "cooling_capacity": 0.3984375,
+       "ev_power": 0.3046875,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "weighted",
+      "aia": 0.29976851851851855,
+      "per_class": {
+       "healthy": 0.7048611111111112,
+       "heating_capacity": 0.32421875,
+       "cooling_capacity": 0.3984375,
+       "ev_power": 0.3046875,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.06640625
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "uniform",
+      "aia": 0.3689236111111111,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.34765625,
+       "cooling_capacity": 0.51171875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "weighted",
+      "aia": 0.3845486111111111,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.34765625,
+       "cooling_capacity": 0.51171875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.09375
+      }
+     }
+    ],
+    "version": "4a280d52ad8a8951"
+   },
+   "eecl": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.005722689876442338
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "uniform",
+    "leak": 0.0,
+    "structure": {
+     "battery_discharge": [
+      "battery_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh"
+     ],
+     "cooling_capacity": [
+      "temperature_c",
+      "cooling_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh"
+     ],
+     "heating_capacity": [
+      "temperature_c",
+      "heating_kwh"
+     ]
+    },
+    "epsilon": 0.001,
+    "ranked_evidence": {
+     "battery_discharge": [
+      "battery_kwh",
+      "ev_grid_kwh",
+      "temperature_c",
+      "cooling_kwh",
+      "battery_terminal_kwh",
+      "heating_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh",
+      "ev_grid_kwh",
+      "temperature_c",
+      "cooling_kwh",
+      "heating_kwh",
+      "battery_terminal_kwh"
+     ],
+     "cooling_capacity": [
+      "temperature_c",
+      "cooling_kwh",
+      "ev_grid_kwh",
+      "heating_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "cooling_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ],
+     "heating_capacity": [
+      "temperature_c",
+      "heating_kwh",
+      "ev_grid_kwh",
+      "cooling_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ]
+    },
+    "selection": [
+     {
+      "epsilon": 0.001,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 5,
+      "aia": 0.3689236111111111,
+      "sia": 0.07378472222222222,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.34765625,
+       "cooling_capacity": 0.51171875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.002,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 5,
+      "aia": 0.3689236111111111,
+      "sia": 0.07378472222222222,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.34765625,
+       "cooling_capacity": 0.51171875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.003,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 5,
+      "aia": 0.3689236111111111,
+      "sia": 0.07378472222222222,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.34765625,
+       "cooling_capacity": 0.51171875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.004,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 5,
+      "aia": 0.3689236111111111,
+      "sia": 0.07378472222222222,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.34765625,
+       "cooling_capacity": 0.51171875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.005,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 5,
+      "aia": 0.3689236111111111,
+      "sia": 0.07378472222222222,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.34765625,
+       "cooling_capacity": 0.51171875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     }
+    ],
+    "pn_trace": {
+     "battery_discharge": [
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh",
+        "battery_terminal_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        150,
+        0,
+        150,
+        0
+       ]
+      }
+     ],
+     "battery_efficiency": [
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh",
+        "heating_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "cooling_capacity": [
+      {
+       "nodes": [
+        "temperature_c",
+        "cooling_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "cooling_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "cooling_kwh",
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "cooling_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "pn": 1.0,
+       "counts": [
+        30,
+        210,
+        0,
+        240
+       ]
+      }
+     ],
+     "ev_power": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "cooling_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "cooling_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "heating_capacity": [
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.9444444444444444,
+       "counts": [
+        36,
+        204,
+        2,
+        238
+       ]
+      }
+     ]
+    },
+    "version": "a9e9140341fc46a2"
+   },
+   "afdd": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.005722689876442338
+    },
+    "threshold_multiple": 3.0,
+    "version": "301eb558aafc6381"
+   }
+  },
+  "resstock-amy2018-2021-release-1-406573": {
+   "dbn": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.005824250578636732
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "weighted",
+    "leak": 0.0,
+    "priors": "component 2 %, control 5 %, sensor 2 %",
+    "selection": [
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "uniform",
+      "aia": 0.2800925925925926,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.30859375,
+       "cooling_capacity": 0.39453125,
+       "ev_power": 0.296875,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "weighted",
+      "aia": 0.30027488425925924,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.30859375,
+       "cooling_capacity": 0.39453125,
+       "ev_power": 0.296875,
+       "battery_discharge": 0.04296875,
+       "battery_efficiency": 0.078125
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "uniform",
+      "aia": 0.2800925925925926,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.30859375,
+       "cooling_capacity": 0.39453125,
+       "ev_power": 0.296875,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "weighted",
+      "aia": 0.3015769675925926,
+      "per_class": {
+       "healthy": 0.6805555555555556,
+       "heating_capacity": 0.30859375,
+       "cooling_capacity": 0.39453125,
+       "ev_power": 0.296875,
+       "battery_discharge": 0.05078125,
+       "battery_efficiency": 0.078125
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "uniform",
+      "aia": 0.3728298611111111,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.3359375,
+       "cooling_capacity": 0.546875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "weighted",
+      "aia": 0.4053819444444444,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.3359375,
+       "cooling_capacity": 0.546875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.07421875,
+       "battery_efficiency": 0.12109375
+      }
+     }
+    ],
+    "version": "fcfc3449b49ff8bc"
+   },
+   "eecl": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.005824250578636732
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "uniform",
+    "leak": 0.0,
+    "structure": {
+     "battery_discharge": [
+      "battery_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh"
+     ],
+     "cooling_capacity": [
+      "temperature_c",
+      "cooling_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh"
+     ],
+     "heating_capacity": [
+      "heating_kwh",
+      "temperature_c"
+     ]
+    },
+    "epsilon": 0.001,
+    "ranked_evidence": {
+     "battery_discharge": [
+      "battery_kwh",
+      "battery_terminal_kwh",
+      "ev_grid_kwh",
+      "cooling_kwh",
+      "temperature_c",
+      "heating_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh",
+      "ev_grid_kwh",
+      "temperature_c",
+      "cooling_kwh",
+      "heating_kwh",
+      "battery_terminal_kwh"
+     ],
+     "cooling_capacity": [
+      "temperature_c",
+      "cooling_kwh",
+      "ev_grid_kwh",
+      "heating_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "cooling_kwh",
+      "heating_kwh",
+      "battery_kwh",
+      "temperature_c",
+      "battery_terminal_kwh"
+     ],
+     "heating_capacity": [
+      "heating_kwh",
+      "temperature_c",
+      "ev_grid_kwh",
+      "cooling_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ]
+    },
+    "selection": [
+     {
+      "epsilon": 0.001,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 5,
+      "aia": 0.3728298611111111,
+      "sia": 0.07456597222222222,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.3359375,
+       "cooling_capacity": 0.546875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.002,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 5,
+      "aia": 0.3728298611111111,
+      "sia": 0.07456597222222222,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.3359375,
+       "cooling_capacity": 0.546875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.003,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 5,
+      "aia": 0.3728298611111111,
+      "sia": 0.07456597222222222,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.3359375,
+       "cooling_capacity": 0.546875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.004,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 5,
+      "aia": 0.3728298611111111,
+      "sia": 0.07456597222222222,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.3359375,
+       "cooling_capacity": 0.546875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.005,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 5,
+      "aia": 0.3728298611111111,
+      "sia": 0.07456597222222222,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.3359375,
+       "cooling_capacity": 0.546875,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     }
+    ],
+    "pn_trace": {
+     "battery_discharge": [
+      {
+       "nodes": [
+        "battery_kwh",
+        "battery_terminal_kwh",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        210,
+        0,
+        210
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "battery_terminal_kwh",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        210,
+        0,
+        210
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "battery_terminal_kwh",
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        210,
+        0,
+        210
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "battery_terminal_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        210,
+        0,
+        210
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        210,
+        0,
+        210,
+        0
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        210,
+        0,
+        210,
+        0
+       ]
+      }
+     ],
+     "battery_efficiency": [
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh",
+        "heating_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "cooling_capacity": [
+      {
+       "nodes": [
+        "temperature_c",
+        "cooling_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "cooling_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "cooling_kwh",
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "cooling_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "pn": 1.0,
+       "counts": [
+        58,
+        182,
+        0,
+        240
+       ]
+      }
+     ],
+     "ev_power": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "heating_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "heating_kwh",
+        "battery_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "heating_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "heating_capacity": [
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "cooling_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.9444444444444444,
+       "counts": [
+        72,
+        168,
+        4,
+        236
+       ]
+      }
+     ]
+    },
+    "version": "77f6b69a548767b5"
+   },
+   "afdd": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.005824250578636732
+    },
+    "threshold_multiple": 3.0,
+    "version": "da084fc6510785c4"
+   }
+  },
+  "resstock-amy2018-2021-release-1-147002": {
+   "dbn": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.00220663844297603
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "weighted",
+    "leak": 0.0,
+    "priors": "component 2 %, control 5 %, sensor 2 %",
+    "selection": [
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "uniform",
+      "aia": 0.2701822916666667,
+      "per_class": {
+       "healthy": 0.65625,
+       "heating_capacity": 0.58203125,
+       "cooling_capacity": 0.109375,
+       "ev_power": 0.2734375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "weighted",
+      "aia": 0.2838541666666667,
+      "per_class": {
+       "healthy": 0.65625,
+       "heating_capacity": 0.58203125,
+       "cooling_capacity": 0.109375,
+       "ev_power": 0.2734375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.08203125
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "uniform",
+      "aia": 0.2701822916666667,
+      "per_class": {
+       "healthy": 0.65625,
+       "heating_capacity": 0.58203125,
+       "cooling_capacity": 0.109375,
+       "ev_power": 0.2734375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "weighted",
+      "aia": 0.2838541666666667,
+      "per_class": {
+       "healthy": 0.65625,
+       "heating_capacity": 0.58203125,
+       "cooling_capacity": 0.109375,
+       "ev_power": 0.2734375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.08203125
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "uniform",
+      "aia": 0.3669704861111111,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.65625,
+       "cooling_capacity": 0.19140625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "weighted",
+      "aia": 0.38519965277777773,
+      "per_class": {
+       "healthy": 0.9166666666666666,
+       "heating_capacity": 0.65625,
+       "cooling_capacity": 0.19140625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.109375
+      }
+     }
+    ],
+    "version": "5fde36c549d7af4e"
+   },
+   "eecl": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.00220663844297603
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "uniform",
+    "leak": 0.0,
+    "structure": {
+     "battery_discharge": [
+      "ev_grid_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh"
+     ],
+     "cooling_capacity": [
+      "ev_grid_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh"
+     ],
+     "heating_capacity": [
+      "heating_kwh",
+      "temperature_c"
+     ]
+    },
+    "epsilon": 0.001,
+    "ranked_evidence": {
+     "battery_discharge": [
+      "ev_grid_kwh",
+      "battery_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh",
+      "ev_grid_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "cooling_capacity": [
+      "ev_grid_kwh",
+      "temperature_c",
+      "battery_kwh",
+      "heating_kwh",
+      "cooling_kwh",
+      "battery_terminal_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "battery_kwh",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "heating_capacity": [
+      "heating_kwh",
+      "temperature_c",
+      "battery_kwh",
+      "ev_grid_kwh"
+     ]
+    },
+    "selection": [
+     {
+      "epsilon": 0.001,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3046875,
+      "sia": 0.076171875,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.7109375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.1171875
+      }
+     },
+     {
+      "epsilon": 0.002,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3046875,
+      "sia": 0.076171875,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.7109375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.1171875
+      }
+     },
+     {
+      "epsilon": 0.003,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3046875,
+      "sia": 0.076171875,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.7109375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.1171875
+      }
+     },
+     {
+      "epsilon": 0.004,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3046875,
+      "sia": 0.076171875,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.7109375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.1171875
+      }
+     },
+     {
+      "epsilon": 0.005,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "heating_kwh",
+        "temperature_c"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3046875,
+      "sia": 0.076171875,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.7109375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.1171875
+      }
+     }
+    ],
+    "pn_trace": {
+     "battery_discharge": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        150,
+        0,
+        150
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        150,
+        0,
+        150,
+        0
+       ]
+      }
+     ],
+     "battery_efficiency": [
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "cooling_capacity": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "heating_kwh",
+        "cooling_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "heating_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "ev_power": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "heating_capacity": [
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 1.0,
+       "counts": [
+        88,
+        152,
+        0,
+        240
+       ]
+      }
+     ]
+    },
+    "version": "efa14e6e83190b59"
+   },
+   "afdd": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.00220663844297603
+    },
+    "threshold_multiple": 3.0,
+    "version": "9a31c38ed7e4320d"
+   }
+  },
+  "resstock-amy2018-2021-release-1-387179": {
+   "dbn": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.0016756973416229897
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "weighted",
+    "leak": 0.0,
+    "priors": "component 2 %, control 5 %, sensor 2 %",
+    "selection": [
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "uniform",
+      "aia": 0.2625868055555556,
+      "per_class": {
+       "healthy": 0.6458333333333334,
+       "heating_capacity": 0.359375,
+       "cooling_capacity": 0.2734375,
+       "ev_power": 0.296875,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "weighted",
+      "aia": 0.2899305555555556,
+      "per_class": {
+       "healthy": 0.6458333333333334,
+       "heating_capacity": 0.359375,
+       "cooling_capacity": 0.2734375,
+       "ev_power": 0.296875,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.1640625
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "uniform",
+      "aia": 0.2625868055555556,
+      "per_class": {
+       "healthy": 0.6458333333333334,
+       "heating_capacity": 0.359375,
+       "cooling_capacity": 0.2734375,
+       "ev_power": 0.296875,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "weighted",
+      "aia": 0.2899305555555556,
+      "per_class": {
+       "healthy": 0.6458333333333334,
+       "heating_capacity": 0.359375,
+       "cooling_capacity": 0.2734375,
+       "ev_power": 0.296875,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.1640625
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "uniform",
+      "aia": 0.3599537037037037,
+      "per_class": {
+       "healthy": 0.9097222222222222,
+       "heating_capacity": 0.421875,
+       "cooling_capacity": 0.390625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "weighted",
+      "aia": 0.3951099537037037,
+      "per_class": {
+       "healthy": 0.9097222222222222,
+       "heating_capacity": 0.421875,
+       "cooling_capacity": 0.390625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.2109375
+      }
+     }
+    ],
+    "version": "c914b16116679357"
+   },
+   "eecl": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.0016756973416229897
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "uniform",
+    "leak": 0.0,
+    "structure": {
+     "battery_discharge": [
+      "battery_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh"
+     ],
+     "cooling_capacity": [
+      "temperature_c"
+     ],
+     "ev_power": [
+      "ev_grid_kwh"
+     ],
+     "heating_capacity": [
+      "temperature_c",
+      "heating_kwh"
+     ]
+    },
+    "epsilon": 0.001,
+    "ranked_evidence": {
+     "battery_discharge": [
+      "battery_kwh",
+      "ev_grid_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "battery_efficiency": [
+      "battery_kwh",
+      "ev_grid_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "cooling_kwh",
+      "battery_terminal_kwh"
+     ],
+     "cooling_capacity": [
+      "temperature_c",
+      "ev_grid_kwh",
+      "battery_kwh",
+      "heating_kwh",
+      "cooling_kwh",
+      "battery_terminal_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "battery_kwh",
+      "cooling_kwh",
+      "battery_terminal_kwh"
+     ],
+     "heating_capacity": [
+      "temperature_c",
+      "heating_kwh",
+      "ev_grid_kwh",
+      "battery_kwh",
+      "cooling_kwh",
+      "battery_terminal_kwh"
+     ]
+    },
+    "selection": [
+     {
+      "epsilon": 0.001,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3599537037037037,
+      "sia": 0.08998842592592593,
+      "per_class": {
+       "healthy": 0.9097222222222222,
+       "heating_capacity": 0.421875,
+       "cooling_capacity": 0.390625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.002,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3599537037037037,
+      "sia": 0.08998842592592593,
+      "per_class": {
+       "healthy": 0.9097222222222222,
+       "heating_capacity": 0.421875,
+       "cooling_capacity": 0.390625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.003,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3599537037037037,
+      "sia": 0.08998842592592593,
+      "per_class": {
+       "healthy": 0.9097222222222222,
+       "heating_capacity": 0.421875,
+       "cooling_capacity": 0.390625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.004,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3599537037037037,
+      "sia": 0.08998842592592593,
+      "per_class": {
+       "healthy": 0.9097222222222222,
+       "heating_capacity": 0.421875,
+       "cooling_capacity": 0.390625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.005,
+      "structure": {
+       "battery_discharge": [
+        "battery_kwh"
+       ],
+       "battery_efficiency": [
+        "battery_kwh"
+       ],
+       "cooling_capacity": [
+        "temperature_c"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 4,
+      "aia": 0.3599537037037037,
+      "sia": 0.08998842592592593,
+      "per_class": {
+       "healthy": 0.9097222222222222,
+       "heating_capacity": 0.421875,
+       "cooling_capacity": 0.390625,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     }
+    ],
+    "pn_trace": {
+     "battery_discharge": [
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "battery_efficiency": [
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "cooling_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "cooling_capacity": [
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "cooling_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        1,
+        239
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "ev_power": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_kwh",
+        "cooling_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        1,
+        239
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "heating_capacity": [
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "cooling_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 1.0,
+       "counts": [
+        118,
+        122,
+        0,
+        240
+       ]
+      }
+     ]
+    },
+    "version": "002518c09346b36a"
+   },
+   "afdd": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.0016756973416229897
+    },
+    "threshold_multiple": 3.0,
+    "version": "93fefc8c7fd22d5a"
+   }
+  },
+  "resstock-amy2018-2021-release-1-179247": {
+   "dbn": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.005799404043333019
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "weighted",
+    "leak": 0.0,
+    "priors": "component 2 %, control 5 %, sensor 2 %",
+    "selection": [
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "uniform",
+      "aia": 0.2703993055555556,
+      "per_class": {
+       "healthy": 0.7083333333333334,
+       "heating_capacity": 0.46875,
+       "cooling_capacity": 0.109375,
+       "ev_power": 0.3359375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 0.5,
+      "cpt_case": "weighted",
+      "aia": 0.28604497354497355,
+      "per_class": {
+       "healthy": 0.7083333333333334,
+       "heating_capacity": 0.46875,
+       "cooling_capacity": 0.109375,
+       "ev_power": 0.3359375,
+       "battery_discharge": 0.007936507936507936,
+       "battery_efficiency": 0.0859375
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "uniform",
+      "aia": 0.2703993055555556,
+      "per_class": {
+       "healthy": 0.7083333333333334,
+       "heating_capacity": 0.46875,
+       "cooling_capacity": 0.109375,
+       "ev_power": 0.3359375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 1.0,
+      "cpt_case": "weighted",
+      "aia": 0.2926587301587302,
+      "per_class": {
+       "healthy": 0.7083333333333334,
+       "heating_capacity": 0.46875,
+       "cooling_capacity": 0.109375,
+       "ev_power": 0.3359375,
+       "battery_discharge": 0.047619047619047616,
+       "battery_efficiency": 0.0859375
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "uniform",
+      "aia": 0.34563078703703703,
+      "per_class": {
+       "healthy": 0.9097222222222222,
+       "heating_capacity": 0.53125,
+       "cooling_capacity": 0.1953125,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "threshold_multiple": 3.0,
+      "cpt_case": "weighted",
+      "aia": 0.37509300595238093,
+      "per_class": {
+       "healthy": 0.9097222222222222,
+       "heating_capacity": 0.53125,
+       "cooling_capacity": 0.1953125,
+       "ev_power": 0.4375,
+       "battery_discharge": 0.06349206349206349,
+       "battery_efficiency": 0.11328125
+      }
+     }
+    ],
+    "version": "6d45be02882bb661"
+   },
+   "eecl": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.005799404043333019
+    },
+    "threshold_multiple": 3.0,
+    "cpt_case": "uniform",
+    "leak": 0.0,
+    "structure": {
+     "battery_discharge": [
+      "ev_grid_kwh"
+     ],
+     "battery_efficiency": [
+      "ev_grid_kwh"
+     ],
+     "cooling_capacity": [
+      "ev_grid_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh"
+     ],
+     "heating_capacity": [
+      "temperature_c",
+      "heating_kwh"
+     ]
+    },
+    "epsilon": 0.001,
+    "ranked_evidence": {
+     "battery_discharge": [
+      "ev_grid_kwh",
+      "battery_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "battery_terminal_kwh",
+      "cooling_kwh"
+     ],
+     "battery_efficiency": [
+      "ev_grid_kwh",
+      "battery_kwh",
+      "heating_kwh",
+      "temperature_c",
+      "cooling_kwh",
+      "battery_terminal_kwh"
+     ],
+     "cooling_capacity": [
+      "ev_grid_kwh",
+      "temperature_c",
+      "cooling_kwh",
+      "heating_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ],
+     "ev_power": [
+      "ev_grid_kwh",
+      "temperature_c",
+      "heating_kwh",
+      "cooling_kwh",
+      "battery_kwh",
+      "battery_terminal_kwh"
+     ],
+     "heating_capacity": [
+      "temperature_c",
+      "heating_kwh",
+      "ev_grid_kwh",
+      "battery_kwh",
+      "cooling_kwh",
+      "battery_terminal_kwh"
+     ]
+    },
+    "selection": [
+     {
+      "epsilon": 0.001,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.2643229166666667,
+      "sia": 0.0881076388888889,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.5859375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.002,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.2643229166666667,
+      "sia": 0.0881076388888889,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.5859375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.003,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.2643229166666667,
+      "sia": 0.0881076388888889,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.5859375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.004,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.2643229166666667,
+      "sia": 0.0881076388888889,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.5859375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     },
+     {
+      "epsilon": 0.005,
+      "structure": {
+       "battery_discharge": [
+        "ev_grid_kwh"
+       ],
+       "battery_efficiency": [
+        "ev_grid_kwh"
+       ],
+       "cooling_capacity": [
+        "ev_grid_kwh"
+       ],
+       "ev_power": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "heating_capacity": [
+        "temperature_c",
+        "heating_kwh"
+       ]
+      },
+      "evidence_nodes": 3,
+      "aia": 0.2643229166666667,
+      "sia": 0.0881076388888889,
+      "per_class": {
+       "healthy": 1.0,
+       "heating_capacity": 0.5859375,
+       "cooling_capacity": 0.0,
+       "ev_power": 0.0,
+       "battery_discharge": 0.0,
+       "battery_efficiency": 0.0
+      }
+     }
+    ],
+    "pn_trace": {
+     "battery_discharge": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_terminal_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        180,
+        0,
+        180
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        180,
+        0,
+        180
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        180,
+        0,
+        180
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        180,
+        0,
+        180
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        180,
+        0,
+        180
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        180,
+        0,
+        180,
+        0
+       ]
+      }
+     ],
+     "battery_efficiency": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "cooling_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "cooling_capacity": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh",
+        "heating_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh",
+        "heating_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "ev_power": [
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "cooling_kwh",
+        "battery_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "cooling_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh",
+        "temperature_c"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        240,
+        0,
+        240,
+        0
+       ]
+      }
+     ],
+     "heating_capacity": [
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "cooling_kwh",
+        "battery_terminal_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "battery_kwh",
+        "cooling_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh",
+        "battery_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh",
+        "ev_grid_kwh"
+       ],
+       "pn": 0.0,
+       "counts": [
+        0,
+        240,
+        0,
+        240
+       ]
+      },
+      {
+       "nodes": [
+        "temperature_c",
+        "heating_kwh"
+       ],
+       "pn": 1.0,
+       "counts": [
+        44,
+        196,
+        0,
+        240
+       ]
+      }
+     ]
+    },
+    "version": "5b6c189c839aa2f1"
+   },
+   "afdd": {
+    "sigma": {
+     "temperature_c": 0.0001,
+     "heating_kwh": 0.0001,
+     "cooling_kwh": 0.0001,
+     "ev_grid_kwh": 0.05912692902136149,
+     "battery_terminal_kwh": 0.0001,
+     "battery_kwh": 0.005799404043333019
+    },
+    "threshold_multiple": 3.0,
+    "version": "33cb821e8dbb3377"
+   }
+  }
+ }
+}

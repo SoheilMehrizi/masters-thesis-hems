@@ -1,0 +1,466 @@
+{
+  "recorded_at_utc": "2026-12-02T22:40:52.144676+00:00",
+  "model": "gemini-3.8-flash",
+  "base_url": "https://api.gapgpt.ir/v1",
+  "call_budget": 230,
+  "calls_made": 160,
+  "calls_refused_over_budget": 0,
+  "tariff": "tou",
+  "held_out_used": false,
+  "scope": "behaviour and cost pilot; not a research comparison",
+  "pairs": [
+    {
+      "split": "development",
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "healthy",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4344-healthy-scripted.json",
+        "sha256": "e69b9c711d7ed41318e800aa9e09ff3709178161619479b9a184e2ecdcf5719b",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.26170349121094,
+          "export_kwh": 11.063188552856445,
+          "energy_cost": 9.087359660863875,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.342410274624823
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\gemini-3-8-flash\\4344-healthy-live.json",
+        "sha256": "ed8929c5eb44a2a431a419e8551849f027ba93ae364f1f3a8dcfe03a0151a8c5",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 41.05591535568237,
+          "export_kwh": 13.360437870025635,
+          "energy_cost": 9.833773766756057,
+          "fallback_intervals": 15,
+          "battery_energy_change_kwh": 1.4934887409210202,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 9.564945793390272
+        },
+        "event_statuses": {
+          "abstained": 15,
+          "chosen": 6
+        },
+        "model_events": 21,
+        "input_tokens": 30512,
+        "output_tokens": 36410,
+        "fallback_intervals": 15
+      }
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4344-ev_power-scripted.json",
+        "sha256": "43259062c1345aca5e21edc946f532f7c89170590414afb55cf2f974b81158b3",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.467572927474976,
+          "export_kwh": 11.063188552856445,
+          "energy_cost": 9.124416159391401,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.37946677315235
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\gemini-3-8-flash\\4344-ev_power-live.json",
+        "sha256": "be6975c5f970a838d988c52a2f4660c2257643650042d6bf8350f35b587633c6",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.70803689956665,
+          "export_kwh": 12.47687292098999,
+          "energy_cost": 9.390540236234665,
+          "fallback_intervals": 6,
+          "battery_energy_change_kwh": 8.250929188728332,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.905372982263565
+        },
+        "event_statuses": {
+          "abstained": 4,
+          "chosen": 25,
+          "provider_unavailable": 2
+        },
+        "model_events": 31,
+        "input_tokens": 41150,
+        "output_tokens": 28906,
+        "fallback_intervals": 6
+      }
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4344-cooling_capacity_035-scripted.json",
+        "sha256": "7107451fa134eb7508b1055c6ab2645d7171c52bc923a5a4993e2c25680797be",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 2.7390995025634766,
+          "comfort_violation_intervals": 4,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.64633798599243,
+          "export_kwh": 11.656033277511597,
+          "energy_cost": 8.974146922826765,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.229197536587714
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\gemini-3-8-flash\\4344-cooling_capacity_035-live.json",
+        "sha256": "e0a9344a7c3c009867ece4e6d983aee275a3ffb9d4346e619ca22d90f7d7768d",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 3.124361038208008,
+          "comfort_violation_intervals": 4,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 43.8482928276062,
+          "export_kwh": 13.74911379814148,
+          "energy_cost": 11.491023178100587,
+          "fallback_intervals": 12,
+          "battery_energy_change_kwh": 4.506902664899825,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 10.679780698418618
+        },
+        "event_statuses": {
+          "abstained": 7,
+          "chosen": 12,
+          "provider_unavailable": 5
+        },
+        "model_events": 24,
+        "input_tokens": 26823,
+        "output_tokens": 35380,
+        "fallback_intervals": 12
+      }
+    },
+    {
+      "split": "development",
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "healthy",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4512-healthy-scripted.json",
+        "sha256": "c901686618b488131823484321ed703e7cecafc9fcdb0c0ce6c9b39a8d2bb95c",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.68275034427643,
+          "export_kwh": 11.589943885803223,
+          "energy_cost": 8.962433227300643,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.217483841061592
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\gemini-3-8-flash\\4512-healthy-live.json",
+        "sha256": "61a5b2ee2ffe9d3d7d92713c36722e8c173922dff92418d9a3786ce1a4a84f49",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.580313324928284,
+          "export_kwh": 11.6858491897583,
+          "energy_cost": 11.036907970905302,
+          "fallback_intervals": 10,
+          "battery_energy_change_kwh": 5.241214513778686,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 10.093489358425138
+        },
+        "event_statuses": {
+          "chosen": 16,
+          "abstained": 9,
+          "provider_unavailable": 1
+        },
+        "model_events": 26,
+        "input_tokens": 35732,
+        "output_tokens": 35508,
+        "fallback_intervals": 10
+      }
+    },
+    {
+      "split": "development",
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4512-ev_power-scripted.json",
+        "sha256": "b9879ecea01c803ff97c735af4da1b7eb17db78dff7fb18f53796bcebccb6a03",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.88862097263336,
+          "export_kwh": 11.589943885803223,
+          "energy_cost": 8.999489940404889,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.254540554165837
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\gemini-3-8-flash\\4512-ev_power-live.json",
+        "sha256": "2b6a0563e1780c99fed29f38c7463fb46c3a9e6e5704b9ffd1633d8a4b527a9b",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.69332540035248,
+          "export_kwh": 12.496954202651978,
+          "energy_cost": 9.757411891221999,
+          "fallback_intervals": 4,
+          "battery_energy_change_kwh": 9.715725588798522,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 8.008581285238265
+        },
+        "event_statuses": {
+          "chosen": 28,
+          "abstained": 3,
+          "provider_unavailable": 1
+        },
+        "model_events": 32,
+        "input_tokens": 43530,
+        "output_tokens": 34503,
+        "fallback_intervals": 4
+      }
+    },
+    {
+      "split": "development",
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4512-cooling_capacity_035-scripted.json",
+        "sha256": "bda66e5ee586ca3ef930bd2bd7076a00f271a2da501c075d17858ffaf9267c5b",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 3.9027862548828125,
+          "comfort_violation_intervals": 5,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.13836646080017,
+          "export_kwh": 12.506450176239014,
+          "energy_cost": 8.863378401994705,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.118429015755654
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\gemini-3-8-flash\\4512-cooling_capacity_035-live.json",
+        "sha256": "d56ac091e8c38b4a29c46d82f1c109be3f556b8a792e35163190e99a62a27453",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 4.318845748901367,
+          "comfort_violation_intervals": 5,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 43.63058161735535,
+          "export_kwh": 14.126725912094116,
+          "energy_cost": 10.308236203193664,
+          "fallback_intervals": 10,
+          "battery_energy_change_kwh": 5.261477476358413,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 9.36117025744915
+        },
+        "event_statuses": {
+          "abstained": 8,
+          "provider_unavailable": 2,
+          "chosen": 16
+        },
+        "model_events": 26,
+        "input_tokens": 33797,
+        "output_tokens": 33705,
+        "fallback_intervals": 10
+      }
+    }
+  ],
+  "protocol": "responses",
+  "jev_decisions": null,
+  "d5_payload": "v2 (objective, noise-free scores, merged duplicates)",
+  "wall_seconds": 2443.780999999959
+}

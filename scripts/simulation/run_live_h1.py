@@ -1,15 +1,16 @@
 """Live-LLM replication of H1 on the approved handover cohort (researcher decision 2026-12-03).
 
 Both arms use the SAME live model: the full workflow and diagnosis-free replanning,
-on episodes of configs/simulation/handover_cohort_v2.json (development windows only;
-each takes over from the certified common violating state). A seeded sample,
+on reference-house episodes of configs/simulation/handover_cohort_v3.json (the neutral
+fixed-time handover approved 2026-12-04; development windows only; each takes over from
+the certified common state). A seeded sample,
 stratified by scenario, keeps the call budget bounded. Runs are saved one file per
 (episode, arm) and skipped when present, so the script resumes after a stop.
 Recoverability labels come from the campaign's oracle witness for the same episodes.
 
     .\\.venv\\Scripts\\python.exe scripts\\simulation\\run_live_h1.py --confirm-live --model gpt-6-luna --episodes 40
 
-Receipt: reports/setup/live_h1_<model-slug>.json
+Receipt: reports/setup/live_h1_<model-slug>_<topology>[-d2].json
 """
 import argparse
 from datetime import datetime, timezone
@@ -27,7 +28,7 @@ from hems_sim.controllers.jev_endpoint import JevEndpoint
 from hems_sim.controllers.model_settings import load_gapgpt_settings, load_project_model_key
 from hems_sim.experiments.home_runtime import run_home
 
-COHORT = ROOT / 'configs/simulation/handover_cohort_v2.json'
+COHORT = ROOT / 'configs/simulation/handover_cohort_v3.json'
 ARMS = ('full', 'diagnosis_free')
 BASE = dict(split='development', tariff='tou', onset_step=16, ev_profile='varied', transitions=32)
 
@@ -68,6 +69,10 @@ def main():
     parser.add_argument('--model', required=True)
     parser.add_argument('--episodes', type=int, default=40, help='handover episodes (x2 arms, ~30 calls each)')
     parser.add_argument('--budget', type=int, help='call cap (default: 40 per episode-arm)')
+    parser.add_argument('--topology', choices=('centralized', 'hierarchical', 'decentralized'), default='hierarchical')
+    parser.add_argument('--with-d2', action='store_true', help='consult decision D2 (diagnosis check) in the full arm')
+    parser.add_argument('--no-diagnosis-in-payload', action='store_true',
+                        help='ablation C3: the model never sees the diagnosis (planning still uses it)')
     args = parser.parse_args()
     if not args.confirm_live:
         raise SystemExit('Refusing to call the live model without --confirm-live')
@@ -90,25 +95,29 @@ def main():
     provider = BudgetedProvider(endpoint, args.budget or 40 * 2 * args.episodes)
     slug = ''.join(c if c.isalnum() else '-' for c in args.model)
     # Runs from an earlier workflow prompt are never resumed into a new study.
-    output = ROOT / 'outputs/live_h1' / slug / WORKFLOW_PROMPT_VERSION
+    variant = args.topology + ('-d2' if args.with_d2 else '') + ('-nodiag' if args.no_diagnosis_in_payload else '')
+    output = ROOT / 'outputs/live_h1' / slug / WORKFLOW_PROMPT_VERSION / 'handover_cohort_v3' / variant
     output.mkdir(parents=True, exist_ok=True)
-    cohort = [e for e in json.loads(COHORT.read_text())['entries'] if e['status'] == 'violating_handover']
+    cohort = [e for e in json.loads(COHORT.read_text())['entries']
+              if e.get('building') is None and e['condition'] == 'clean']
     records = []
     for item in sample(cohort, args.episodes):
         handover = dict(step=item['step'], actions=item['actions'], state_digest=item['state_digest'],
-                        source='handover_cohort_v2')
+                        source='handover_cohort_v3')
         for arm in ARMS:
             name = f"{item['start']}-{item['seed']}-{item['scenario']}-{arm}.json"
             path = output / name
             record = dict(start=item['start'], seed=item['seed'], scenario=item['scenario'], arm=arm,
-                          trigger=item.get('trigger'), path=str(path.relative_to(ROOT)))
+                          violating_at_handover=item.get('violating_at_handover'), path=str(path.relative_to(ROOT)))
             if path.exists():
                 record.update(status='completed', resumed=True, sha256=sha256(path.read_bytes()).hexdigest())
             else:
                 calls_before = provider.calls
                 try:
                     run = run_home(start=item['start'], seed=item['seed'], scenario=item['scenario'], method=arm,
-                                   handover=handover, model_provider=provider, **BASE)
+                                   handover=handover, model_provider=provider, topology=args.topology,
+                                   decision_points=('D1', 'D2', 'D5') if args.with_d2 else ('D1', 'D5'),
+                                   payload_ablation='no_diagnosis' if args.no_diagnosis_in_payload else None, **BASE)
                     path.write_text(json.dumps(run, allow_nan=False) + '\n', encoding='utf-8')
                     events = run['coordination']['events']
                     record.update(status='completed', sha256=sha256(path.read_bytes()).hexdigest(),
@@ -125,12 +134,12 @@ def main():
             print(item['scenario'], item['start'], item['seed'], arm, record['status'],
                   f'calls={provider.calls}', flush=True)
     receipt = dict(recorded_at_utc=datetime.now(timezone.utc).isoformat(), model=args.model, protocol=protocol,
-                   cohort='handover_cohort_v2', episodes=args.episodes, arms=list(ARMS),
+                   cohort='handover_cohort_v3', topology=args.topology, with_d2=args.with_d2, episodes=args.episodes, arms=list(ARMS),
                    call_budget=provider.budget, calls_made=provider.calls, calls_refused_over_budget=provider.refused,
                    jev_decisions=getattr(endpoint, 'records', None), held_out_used=False, runs=records,
                    workflow_prompt_version=WORKFLOW_PROMPT_VERSION,
                    wall_seconds=time.monotonic() - started)
-    (ROOT / 'reports/setup' / f'live_h1_{slug}.json').write_text(json.dumps(receipt, indent=2) + '\n',
+    (ROOT / 'reports/setup' / f'live_h1_{slug}_{variant}.json').write_text(json.dumps(receipt, indent=2) + '\n',
                                                                 encoding='utf-8')
     print('calls made:', provider.calls, 'refused:', provider.refused)
 

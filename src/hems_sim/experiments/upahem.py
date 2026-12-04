@@ -51,7 +51,8 @@ def make_agent(seed, steps):
 
 
 def run_episode(config, start, steps, seed, policy, *, training, active_band=None, diagnose_hvac=False,
-                thermostat_fallback=False):
+                thermostat_fallback=False, battery_kwh=BATTERY_KWH, battery_kw=BATTERY_KW):
+    # battery_kwh / battery_kw: the house's own battery (multi-building, 2026-12-04); defaults = Alameda.
     candidate, feature_band, agent = policy.candidate, policy.band, policy.agent
     band = feature_band if active_band is None else active_band
     if training and thermostat_fallback:
@@ -91,8 +92,8 @@ def run_episode(config, start, steps, seed, policy, *, training, active_band=Non
                     raise ValueError('Policy action outside approved range')
                 # Bound charging by visible headroom and discharging by a
                 # conservative fraction of the stored energy.
-                storage = min(max(0.0, 1 - soc) * BATTERY_KWH / BATTERY_KW, storage)
-                storage = max(-soc * BATTERY_KWH * 0.8 / BATTERY_KW, storage)
+                storage = min(max(0.0, 1 - soc) * battery_kwh / battery_kw, storage)
+                storage = max(-soc * battery_kwh * 0.8 / battery_kw, storage)
                 blocked = (temp <= band[0] and heat < 0) or (temp >= band[1] and heat > 0)
                 if diagnose_hvac:
                     hvac_counts['control_intervals'] += 1
@@ -115,7 +116,7 @@ def run_episode(config, start, steps, seed, policy, *, training, active_band=Non
             if diagnose_hvac and local >= WARMUP:
                 hvac_counts['executed_heat'] += bool(building.heating_device.electricity_consumption[local] > 1e-6)
                 hvac_counts['executed_cooling'] += bool(building.cooling_device.electricity_consumption[local] > 1e-6)
-            assert abs(float(building.electrical_storage.energy_balance[local])) <= BATTERY_KW + 1e-5
+            assert abs(float(building.electrical_storage.energy_balance[local])) <= battery_kw + 1e-5
             cost = price * max(0.0, float(building.net_electricity_consumption[local]))
             violation = max(band[0] - temp, temp - band[1], 0.0)
             if training and local >= WARMUP:

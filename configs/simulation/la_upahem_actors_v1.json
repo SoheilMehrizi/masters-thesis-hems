@@ -1,0 +1,428 @@
+{
+ "version": "la_upahem_actors_v1",
+ "paper": "Du et al. 2026, Applied Energy 415, 127976",
+ "held_out_used": false,
+ "development_used": false,
+ "houses": {
+  "resstock-amy2018-2021-release-1-102040": {
+   "original": {
+    "band": [
+     22.5,
+     23.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-102040/original.pt",
+    "sha256": "528c4d0283da12a169c82d507b763beb41719b35ba65f4efa99b488583288c0c",
+    "selected": "3.5",
+    "calibration_metrics": {
+     "import_cost": 6.425843021497131,
+     "comfort_degree_hours": 101.11883497238159,
+     "comfort_violation_intervals": 236,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "684d63e1af8f2b54bc2019c38221122119bae9607fbd7cdd04be35631570f697"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   },
+   "revised": {
+    "band": [
+     24.5,
+     25.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-102040/revised.pt",
+    "sha256": "f85b9b9316e8558dd33a625013d61496fdeb6a0b95be8bfbd9bb0b632860508b",
+    "selected": "3.4",
+    "calibration_metrics": {
+     "import_cost": 5.877553347088396,
+     "comfort_degree_hours": 132.53096413612366,
+     "comfort_violation_intervals": 243,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "b458884db84e08edb5ce914e24b2008b7ba5f5c580425a85d93fd10b7075dc9b"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   }
+  },
+  "resstock-amy2018-2021-release-1-139908": {
+   "original": {
+    "band": [
+     22.5,
+     23.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-139908/original.pt",
+    "sha256": "84b76a74bc314e9819de9291ce3cbc6699a5fc8d8383d3c426ddf0cea914b005",
+    "selected": "5.5",
+    "calibration_metrics": {
+     "import_cost": 3.650262026824057,
+     "comfort_degree_hours": 63.87278962135315,
+     "comfort_violation_intervals": 240,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "ee064156813e7551afdf101024ae1408309e71fc9ecc8292b229220b306a115c"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   },
+   "revised": {
+    "band": [
+     24.5,
+     25.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-139908/revised.pt",
+    "sha256": "c9f18a6ca6dabdaedf262cbc1b7d0eb1a58a5757ebfb21f6ade685b20238d03b",
+    "selected": "3.4",
+    "calibration_metrics": {
+     "import_cost": 3.580256560556591,
+     "comfort_degree_hours": 69.48694515228271,
+     "comfort_violation_intervals": 241,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "91d1aea11363a9ce7dde39c473217db54a6bf0829bb5f43b01becee0af85780f"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   }
+  },
+  "resstock-amy2018-2021-release-1-464108": {
+   "original": {
+    "band": [
+     22.5,
+     23.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-464108/original.pt",
+    "sha256": "ee219c9dee944ae9e6701f12108ce4cc968f23d2bd7dfd8fd47d1e79d5211dea",
+    "selected": "1.4",
+    "calibration_metrics": {
+     "import_cost": 4.170545187704265,
+     "comfort_degree_hours": 74.58082926273346,
+     "comfort_violation_intervals": 247,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "93660666f68d6ca3868226c04a88ade27b4626ef5030dbacd74adc37ceffa408"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   },
+   "revised": {
+    "band": [
+     24.5,
+     25.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-464108/revised.pt",
+    "sha256": "ae95810109b3eb9201c3094822fa044ec9e1fdfa0cef26d096a9f38eaf8d5a76",
+    "selected": "2.5",
+    "calibration_metrics": {
+     "import_cost": 4.153456542044878,
+     "comfort_degree_hours": 107.54603326320648,
+     "comfort_violation_intervals": 240,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "abdd505483d10e6c23a5109f15f26d7e087efc433d922506d8e117edf6c0cadf"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   }
+  },
+  "resstock-amy2018-2021-release-1-230680": {
+   "original": {
+    "band": [
+     22.5,
+     23.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-230680/original.pt",
+    "sha256": "251763250752a391c4cc1d3c4b566c209587b332c9e6b5efd68d61f220d51c90",
+    "selected": "4.4",
+    "calibration_metrics": {
+     "import_cost": 13.651406054943799,
+     "comfort_degree_hours": 66.56303310394287,
+     "comfort_violation_intervals": 245,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "343efa77fcf88038a4857619925ac2c0eb10ed5d7423c591ec04a221c290a8c4"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   },
+   "revised": {
+    "band": [
+     24.5,
+     25.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-230680/revised.pt",
+    "sha256": "8232405a249f2b7eeefcfef26b14d5cfca39f7865b58d79e77541427979027cb",
+    "selected": "5.4",
+    "calibration_metrics": {
+     "import_cost": 13.588239117711781,
+     "comfort_degree_hours": 100.3040509223938,
+     "comfort_violation_intervals": 250,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "118890b3907ab5e7210516244c43153bc2db2bacd39618efd08e9d66b9c7c204"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   }
+  },
+  "resstock-amy2018-2021-release-1-133518": {
+   "original": {
+    "band": [
+     22.5,
+     23.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-133518/original.pt",
+    "sha256": "8a089492e4b8037bbc1ceeeb6277ad5fac3987c15c99cf6b2d01675347d649e4",
+    "selected": "1.1",
+    "calibration_metrics": {
+     "import_cost": 7.96065762259066,
+     "comfort_degree_hours": 81.15313804149628,
+     "comfort_violation_intervals": 215,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "a32373a0da67277ecb5e56a8b219c1689099e683acde1240296705cd62df448c"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   },
+   "revised": {
+    "band": [
+     24.5,
+     25.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-133518/revised.pt",
+    "sha256": "65991ea1aca5c1506bae22c053f313eab4d8a9acd6e4bf1e154ab16a35846958",
+    "selected": "1.1",
+    "calibration_metrics": {
+     "import_cost": 8.280811335816978,
+     "comfort_degree_hours": 88.24185478687286,
+     "comfort_violation_intervals": 236,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "c89e2a9d720ac0b5455f72a0dbc89f5943b7f0576f02db0c7e4f2a744b8925dd"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   }
+  },
+  "resstock-amy2018-2021-release-1-133435": {
+   "original": {
+    "band": [
+     22.5,
+     23.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-133435/original.pt",
+    "sha256": "cf442f1dfff7207e46b63e3ee62176eaba2ec3b271ccafa16769a89a222e0197",
+    "selected": "1.5",
+    "calibration_metrics": {
+     "import_cost": 4.229557620361447,
+     "comfort_degree_hours": 107.61643660068512,
+     "comfort_violation_intervals": 233,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "fb0a45cf649036995aebebce104d92a92f90cd7037bbf656f4678207751b438f"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   },
+   "revised": {
+    "band": [
+     24.5,
+     25.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-133435/revised.pt",
+    "sha256": "b7f80d5e423bd1688fef5b111dede9b2cac37282b46823901ed6d28eaf347897",
+    "selected": "3.5",
+    "calibration_metrics": {
+     "import_cost": 4.03550451785326,
+     "comfort_degree_hours": 148.71401274204254,
+     "comfort_violation_intervals": 236,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "776f20802911314a7fe297f192f7e91767b2e5b3112691ee47bf03ccf5fdfde2"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   }
+  },
+  "resstock-amy2018-2021-release-1-406573": {
+   "original": {
+    "band": [
+     22.5,
+     23.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-406573/original.pt",
+    "sha256": "ea5f1b3e4719e6779d798d68585ae91f24ab41eb2ddb979743c1b4a7133086fb",
+    "selected": "1.4",
+    "calibration_metrics": {
+     "import_cost": 8.491212808191776,
+     "comfort_degree_hours": 72.26220679283142,
+     "comfort_violation_intervals": 225,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "be51acc4a22cf5c3b78f982378e1e099b8bcc08c390db8692b1b31911a3036d6"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   },
+   "revised": {
+    "band": [
+     24.5,
+     25.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-406573/revised.pt",
+    "sha256": "eb00068dd0cd75ccb2dc79586d8e66241eccc80c108a8615471d13ddc82a3447",
+    "selected": "1.5",
+    "calibration_metrics": {
+     "import_cost": 8.423582413643597,
+     "comfort_degree_hours": 67.71623229980469,
+     "comfort_violation_intervals": 223,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "633a9f6ff665e0a89540d1803191373008152400891d54a0c3e08108a175e35d"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   }
+  },
+  "resstock-amy2018-2021-release-1-147002": {
+   "original": {
+    "band": [
+     22.5,
+     23.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-147002/original.pt",
+    "sha256": "b17db64976d3e3635bc9989743b04023122b65f404615ee09ed6941a5a78103f",
+    "selected": "1.3",
+    "calibration_metrics": {
+     "import_cost": 11.061392699033021,
+     "comfort_degree_hours": 131.39434337615967,
+     "comfort_violation_intervals": 215,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "6a0953bbc912de0ee283aa65581424b704e5b89e4b24ab4e0915ff59658e51f5"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   },
+   "revised": {
+    "band": [
+     24.5,
+     25.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-147002/revised.pt",
+    "sha256": "c9211637316d097bb8f1bb231080e35a16a16fabad344e8ade162ef5c64ec6f4",
+    "selected": "3.5",
+    "calibration_metrics": {
+     "import_cost": 10.938688965514302,
+     "comfort_degree_hours": 181.01802611351013,
+     "comfort_violation_intervals": 246,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "2959e9ddf3276755b0760febc3535139c5bd4494fed6504c380231cbdeeee8f6"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   }
+  },
+  "resstock-amy2018-2021-release-1-387179": {
+   "original": {
+    "band": [
+     22.5,
+     23.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-387179/original.pt",
+    "sha256": "be233971153fca63f3004bfc22107084d74235fa79b4ea413eb74f2c74133739",
+    "selected": "4.5",
+    "calibration_metrics": {
+     "import_cost": 6.501588118821382,
+     "comfort_degree_hours": 107.63877987861633,
+     "comfort_violation_intervals": 231,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "7563fd20f3a223db82e1c252cae6ca68f6ea18254da49d94d40b7ae3a29a85e8"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   },
+   "revised": {
+    "band": [
+     24.5,
+     25.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-387179/revised.pt",
+    "sha256": "79ccaf5aee4b56b79cd2d64ab402def166e8e1bf653261b52c0ffdda00b61ac3",
+    "selected": "5.5",
+    "calibration_metrics": {
+     "import_cost": 7.727874466925859,
+     "comfort_degree_hours": 134.4570313692093,
+     "comfort_violation_intervals": 241,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "e4b0b6fbc55cb2ffae37c287f33aa487a98ecaeea18b01fa2f5bde31e636356c"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   }
+  },
+  "resstock-amy2018-2021-release-1-179247": {
+   "original": {
+    "band": [
+     22.5,
+     23.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-179247/original.pt",
+    "sha256": "20b6119c7b71190b8c7d78bbe08331661a79edce157345390cad8edafb30d44a",
+    "selected": "2.1",
+    "calibration_metrics": {
+     "import_cost": 5.74008533347398,
+     "comfort_degree_hours": 133.94684648513794,
+     "comfort_violation_intervals": 240,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "372949fb97b15c229a7b5d60a057bdd2a802c7dda578bf2dd0e61fca53e551d2"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   },
+   "revised": {
+    "band": [
+     24.5,
+     25.5
+    ],
+    "path": "outputs/la_upahem/resstock-amy2018-2021-release-1-179247/revised.pt",
+    "sha256": "687608f17c78116a8b5a3a53c762bf3db0789a1191a19c620f86cc9af26dfbad",
+    "selected": "5.1",
+    "calibration_metrics": {
+     "import_cost": 5.693547850176691,
+     "comfort_degree_hours": 191.17385983467102,
+     "comfort_violation_intervals": 252,
+     "meets_calibration_band": false,
+     "trained_actor_sha256": "4d700c911d25fe9b5a3dba11456ea2a70b9b876a4f58974c0e64a76ea64930c0"
+    },
+    "rounds": 5,
+    "candidates": 5,
+    "episodes_per_candidate": 90,
+    "roles": "scripted-fixture"
+   }
+  }
+ }
+}

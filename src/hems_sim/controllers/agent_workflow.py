@@ -24,6 +24,15 @@ CHOICE_DESCRIPTIONS = {
         KEEP_SCHEDULE: ('Do not replan this hour: dispatch the validated deterministic fallback '
                         '(comfort-first HVAC, charge the EV if below target, battery idle). '
                         'Appropriate when nothing has changed that a new plan could improve.'),
+        # Offered only when D2 is enabled in the home loop (decision 2026-12-04).
+        'diagnose': ('Check the causal diagnosis first (decision D2), then replan from the Twin-ranked '
+                     'candidates only if the diagnosis supports a cause; otherwise the hour uses the '
+                     'deterministic fallback.'),
+    },
+    'D2': {
+        'query_belief': ('Use the current causal diagnosis (status, causes and probabilities in the snapshot). '
+                         'Replanning continues only if it names a supported cause or confirms a healthy home.'),
+        'abstain': 'Do not rely on the diagnosis this hour; the hour uses the deterministic fallback.',
     },
 }
 

@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-02T09:47:26.990346+00:00",
+  "recorded_at_utc": "2026-12-02T09:59:44.640854+00:00",
   "base_url": "https://api.gapgpt.ir/v1",
   "models": [
     {
@@ -18,24 +18,6 @@
       ]
     },
     {
-      "model": "typesafe/jev-1.14",
-      "usable_protocol": null,
-      "attempts": [
-        {
-          "protocol": "responses",
-          "ok": false,
-          "seconds": 1.45,
-          "error": "ProviderError: Model endpoint returned HTTP 400: {\"error\":{\"message\":\"model typesafe/jev-1.14 is served only through POST /v1/systemone (request id: 202612020946334926286358268d9d6F1YrkJgv)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"invalid_request\"}}"
-        },
-        {
-          "protocol": "chat",
-          "ok": false,
-          "seconds": 1.34,
-          "error": "ProviderError: Model endpoint returned HTTP 400: {\"error\":{\"message\":\"model typesafe/jev-1.14 is served only through POST /v1/systemone (request id: 202612020946349906316778268d9d6LtH30mNJ)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"invalid_request\"}}"
-        }
-      ]
-    },
-    {
       "model": "gpt-6-luna",
       "usable_protocol": "responses",
       "attempts": [
@@ -47,24 +29,6 @@
           "input_tokens": 63,
           "output_tokens": 29,
           "reply_excerpt": "{\"request_id\":\"probe-1\",\"choice\":\"alpha\"}"
-        }
-      ]
-    },
-    {
-      "model": "gemini-3.8-flash-tts",
-      "usable_protocol": null,
-      "attempts": [
-        {
-          "protocol": "responses",
-          "ok": false,
-          "seconds": 6.89,
-          "error": "ProviderError: Model endpoint returned HTTP 400: {\"error\":{\"message\":\"Provider API error: Developer instruction is not enabled for this model (request id: 202612020946395007389018268d9d67qs8khVc)\",\"type\":\"gemini_error\",\"param\":\"INVALID_ARGUMENT\",\"code\":400}}"
-        },
-        {
-          "protocol": "chat",
-          "ok": false,
-          "seconds": 7.33,
-          "error": "ProviderError: Model endpoint returned HTTP 400: {\"error\":{\"message\":\"Provider API error: Developer instruction is not enabled for this model (request id: 202612020946468678885328268d9d6mqT9iqzx)\",\"type\":\"gemini_error\",\"param\":\"INVALID_ARGUMENT\",\"code\":400}}"
         }
       ]
     },
@@ -97,7 +61,22 @@
           "reply_excerpt": "{\"request_id\": \"probe-1\", \"choice\": \"alpha\"}"
         }
       ]
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "usable_protocol": "responses",
+      "attempts": [
+        {
+          "protocol": "responses",
+          "ok": true,
+          "seconds": 4.73,
+          "valid_choice": true,
+          "input_tokens": 56,
+          "output_tokens": 166,
+          "reply_excerpt": "{\"request_id\": \"probe-1\", \"choice\": \"alpha\"}"
+        }
+      ]
     }
   ],
-  "calls": 8
+  "calls": 5
 }

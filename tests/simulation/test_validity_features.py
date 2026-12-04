@@ -56,11 +56,12 @@ class SensorModelTest(unittest.TestCase):
 
 class WitnessAndOptionsTest(unittest.TestCase):
     def test_oracle_uses_exact_recipe_after_onset_only(self):
-        self.assertEqual(oracle_hypothesis('heating_capacity_065', True).heating_scale, .65)
-        self.assertEqual(oracle_hypothesis('heating_capacity_065', False).heating_scale, 1.)
-        both = oracle_hypothesis('cooling_and_battery', True)
+        # Signature (scenario, local hour, onset) since 2026-12-04 (time-varying truth).
+        self.assertEqual(oracle_hypothesis('heating_capacity_065', 16, 16).heating_scale, .65)
+        self.assertEqual(oracle_hypothesis('heating_capacity_065', 15, 16).heating_scale, 1.)
+        both = oracle_hypothesis('cooling_and_battery', 20, 16)
         self.assertEqual((both.cooling_scale, both.battery_efficiency_scale), (.5, .8))
-        self.assertEqual(oracle_hypothesis('pv_output', True).causes, ())  # not representable in the Twin
+        self.assertEqual(oracle_hypothesis('pv_output', 20, 16).causes, ())  # not representable in the Twin
 
     def test_invalid_conditions_rejected_before_simulation(self):
         for options in (dict(ev_profile='random'), dict(observation_noise=dict(soc=-1.)),

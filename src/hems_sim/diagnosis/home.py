@@ -38,8 +38,20 @@ SCALES = {'temperature_c': .05, 'heating_kwh': .02, 'cooling_kwh': .02,
 
 
 class HomeDiagnosis:
-    def __init__(self, episode, start, *, response_policy=None, bayes_policy=None, scm_policy=None):
+    def __init__(self, episode, start, *, response_policy=None, bayes_policy=None, scm_policy=None, ablations=(),
+                 reference=None):
         self.response_policy = response_policy
+        # Reference-paper diagnoser (approved 2026-12-04): an object from
+        # diagnosis.reference_baselines (DiagnosticBN, EECL or AgenticFDD); used by modes
+        # 'dbn', 'eecl' and 'afdd'. It never touches the SCM filter state.
+        self.reference = reference
+        self._reference_probabilities = None
+        # Ablations approved 2026-12-04: 'no_abstention' (no unknown state, no abstention
+        # threshold: always the MAP known cause) and 'no_confounded' (no interventional
+        # equivalence status; an ambiguous winner is a plain abstention).
+        self.ablations = frozenset(ablations)
+        if self.ablations - {'no_abstention', 'no_confounded'}:
+            raise ValueError('Unknown diagnosis ablation')
         # Development-calibrated SCM disposition (scripts/simulation/calibrate_scm_policy.py).
         self.scm_policy = dict(DEFAULT_SCM_POLICY, **(scm_policy or {}))
         if (self.scm_policy['scale_multiplier'] <= 0 or self.scm_policy['unknown_log_weight'] > 0
@@ -69,8 +81,8 @@ class HomeDiagnosis:
         self._consumed_intervals = set()
         self.latest = dict(status='abstain', reason='no_completed_response', probabilities=list(self.state.belief.probabilities))
 
-    def update(self, opening, settled, predictions, *, battery_capacity_kwh, mode='scm'):
-        if mode not in ('scm', 'rule', 'bayes'):
+    def update(self, opening, settled, predictions, *, battery_capacity_kwh, mode='scm', context=None):
+        if mode not in ('scm', 'rule', 'bayes', 'dbn', 'eecl', 'afdd'):
             raise ValueError('Unsupported diagnostic mode')
         if (settled.step != opening.step + 1 or settled.meter_source_step != opening.step
                 or opening.step < self.state.episode_start or opening.step in self._consumed_intervals
@@ -111,13 +123,24 @@ class HomeDiagnosis:
         best = min(losses)
         # Broad unmodeled alternative prevents forcing an arbitrary known cause
         # when all mechanisms fail. Each interval is one grouped evidence block.
-        log_weights = tuple(-min(loss, 1e6) for loss in losses) + (float(self.scm_policy['unknown_log_weight']),)
+        unknown_weight = -1e6 if 'no_abstention' in self.ablations else float(self.scm_policy['unknown_log_weight'])
+        log_weights = tuple(-min(loss, 1e6) for loss in losses) + (unknown_weight,)
         if mode == 'rule':
             eligible = [index for index, loss in enumerate(losses) if loss <= 4.5]
             weights = tuple(float(i in eligible) for i in range(len(losses))) + (float(not eligible),)
             log_weights = tuple(0. if value else None for value in weights)
         if mode == 'bayes':
             return self._bayes_update(opening, settled, predictions, observed)
+        if mode in ('dbn', 'eecl', 'afdd'):
+            if self.reference is None:
+                raise ValueError('Reference diagnoser mode needs its fitted policy')
+            expected = {key: getattr(predictions[0], key) for key in SCALES}  # nominal, dispatched action
+            result = self.reference.update(observed, expected, **(context or {}))
+            self._consumed_intervals.add(opening.step)
+            self._reference_probabilities = tuple(result['probabilities'])
+            self.latest = dict(result, source_step=opening.step, available_at=settled.step,
+                               calibration_status='fit_split_reference_method')
+            return self.latest
         source = sha256(json.dumps(asdict(settled), sort_keys=True).encode()).hexdigest()
         item = EvidenceItem(self.state.episode_id, EvidenceStamp(source, settled.step),
                             (f'home-meters:{opening.step}',), opening.step)
@@ -131,7 +154,8 @@ class HomeDiagnosis:
         winner = order[0]
         margin = probabilities[winner] - probabilities[order[1]]
         status = 'unknown' if winner == len(HYPOTHESES) else 'hypothesis'
-        if probabilities[winner] < self.scm_policy['minimum_probability'] or margin < self.scm_policy['minimum_margin']:
+        if ('no_abstention' not in self.ablations and (probabilities[winner] < self.scm_policy['minimum_probability']
+                                                       or margin < self.scm_policy['minimum_margin'])):
             status = 'abstain'
         # Interventional equivalence: hypotheses whose predictions under the
         # dispatched command match the winner's within one residual scale on
@@ -153,7 +177,8 @@ class HomeDiagnosis:
             unverified = sorted({cause for causes in class_causes for cause in causes}
                                 - set(HYPOTHESES[winner].causes))
             runner_up = order[1]
-            if (status == 'abstain' and runner_up < len(HYPOTHESES) and runner_up in members
+            if ('no_confounded' not in self.ablations
+                    and status == 'abstain' and runner_up < len(HYPOTHESES) and runner_up in members
                     and HYPOTHESES[runner_up].causes != HYPOTHESES[winner].causes):
                 status = 'confounded'
         self.latest = dict(status=status, reason='provisional_response_model',
@@ -209,6 +234,8 @@ class HomeDiagnosis:
             return (1.,) + (0.,) * (len(HYPOTHESES) - 1)
         if self._bayes_probabilities is not None:
             return self._bayes_probabilities
+        if self._reference_probabilities is not None:
+            return self._reference_probabilities
         if self.bayes_policy is not None:
             from .bayes_baseline import prior
             states = tuple(self.bayes_policy['states'])

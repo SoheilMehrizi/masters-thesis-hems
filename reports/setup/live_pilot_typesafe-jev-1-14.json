@@ -1,0 +1,3528 @@
+{
+  "recorded_at_utc": "2026-12-02T21:06:05.326809+00:00",
+  "model": "typesafe/jev-1.14",
+  "base_url": "https://api.gapgpt.ir/v1",
+  "call_budget": 230,
+  "calls_made": 216,
+  "calls_refused_over_budget": 0,
+  "tariff": "tou",
+  "held_out_used": false,
+  "scope": "behaviour and cost pilot; not a research comparison",
+  "pairs": [
+    {
+      "split": "development",
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "healthy",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4344-healthy-scripted.json",
+        "sha256": "e69b9c711d7ed41318e800aa9e09ff3709178161619479b9a184e2ecdcf5719b",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.26170349121094,
+          "export_kwh": 11.063188552856445,
+          "energy_cost": 9.087359660863875,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.342410274624823
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\typesafe-jev-1-14\\4344-healthy-live.json",
+        "sha256": "16deaf1f35d0a20afc1ef02b6f8ca192070cb55a54eac2c028402b301ab9b62b",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.210087060928345,
+          "export_kwh": 11.202069282531738,
+          "energy_cost": 9.082929159402845,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.337979773163793
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 34957,
+        "output_tokens": 1141,
+        "fallback_intervals": 0
+      }
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4344-ev_power-scripted.json",
+        "sha256": "43259062c1345aca5e21edc946f532f7c89170590414afb55cf2f974b81158b3",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.467572927474976,
+          "export_kwh": 11.063188552856445,
+          "energy_cost": 9.124416159391401,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.37946677315235
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\typesafe-jev-1-14\\4344-ev_power-live.json",
+        "sha256": "ac8034fc5da0487aec83d9b57cdc879e8de74ab4f7ba5086bc19a14df464e377",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.45769476890564,
+          "export_kwh": 11.131075859069824,
+          "energy_cost": 9.12362692952156,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.3786775432825085
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 34223,
+        "output_tokens": 1140,
+        "fallback_intervals": 0
+      }
+    },
+    {
+      "split": "development",
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4344-cooling_capacity_035-scripted.json",
+        "sha256": "7107451fa134eb7508b1055c6ab2645d7171c52bc923a5a4993e2c25680797be",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 2.7390995025634766,
+          "comfort_violation_intervals": 4,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.64633798599243,
+          "export_kwh": 11.656033277511597,
+          "energy_cost": 8.974146922826765,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.229197536587714
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\typesafe-jev-1-14\\4344-cooling_capacity_035-live.json",
+        "sha256": "07e981ceb82dfe338ec54051c788a62715998916003325af6ae922fee2d86098",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 2.390960693359375,
+          "comfort_violation_intervals": 4,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.7433705329895,
+          "export_kwh": 11.708141088485718,
+          "energy_cost": 9.00038522362709,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.255435837388038
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 34230,
+        "output_tokens": 1141,
+        "fallback_intervals": 0
+      }
+    },
+    {
+      "split": "development",
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "healthy",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4512-healthy-scripted.json",
+        "sha256": "c901686618b488131823484321ed703e7cecafc9fcdb0c0ce6c9b39a8d2bb95c",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.68275034427643,
+          "export_kwh": 11.589943885803223,
+          "energy_cost": 8.962433227300643,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.217483841061592
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\typesafe-jev-1-14\\4512-healthy-live.json",
+        "sha256": "e419383d77a25380d27bd8c3a6f2cd4552d867fb4cd2cb25eddaf41375c1dce4",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.682455599308014,
+          "export_kwh": 11.691954135894775,
+          "energy_cost": 8.96345533311367,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.218505946874618
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 34896,
+        "output_tokens": 1140,
+        "fallback_intervals": 0
+      }
+    },
+    {
+      "split": "development",
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4512-ev_power-scripted.json",
+        "sha256": "b9879ecea01c803ff97c735af4da1b7eb17db78dff7fb18f53796bcebccb6a03",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.88862097263336,
+          "export_kwh": 11.589943885803223,
+          "energy_cost": 8.999489940404889,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.254540554165837
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\typesafe-jev-1-14\\4512-ev_power-live.json",
+        "sha256": "b7273bdc7a0c2da030b0c62d24cc1452a623b284e71c785436bede6af5ccffe9",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.8804966211319,
+          "export_kwh": 11.683851957321167,
+          "energy_cost": 9.00276177883148,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.257812392592429
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 34232,
+        "output_tokens": 1140,
+        "fallback_intervals": 0
+      }
+    },
+    {
+      "split": "development",
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4512-cooling_capacity_035-scripted.json",
+        "sha256": "bda66e5ee586ca3ef930bd2bd7076a00f271a2da501c075d17858ffaf9267c5b",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 3.9027862548828125,
+          "comfort_violation_intervals": 5,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.13836646080017,
+          "export_kwh": 12.506450176239014,
+          "energy_cost": 8.863378401994705,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.118429015755654
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\typesafe-jev-1-14\\4512-cooling_capacity_035-live.json",
+        "sha256": "78cb98b9f007cba9a182fd1d5db6d2e9d6d51bb13e80c5186624edc814fa4240",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 3.4694862365722656,
+          "comfort_violation_intervals": 5,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.24767827987671,
+          "export_kwh": 12.550554990768433,
+          "energy_cost": 8.893516513109208,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.148567126870157
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 34103,
+        "output_tokens": 1140,
+        "fallback_intervals": 0
+      }
+    }
+  ],
+  "protocol": "systemone",
+  "jev_decisions": [
+    {
+      "request_id": "54ac4605e6b77abb908e7876f3b522c217f6af7f2a72a74d4ed164c67dd080f8",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "89ded6890c1e2426a8c4155ef998d3c134bfc4cd630f07b69314de091ed7d552",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.04,
+        "comfort_center": 0.96
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "65c1f22bfde831363473c462a6cad16b9a22603a6664e080c192a8747d2f9487",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "92281a27775900884028b5f5f9e43f0df36bb0a15e6aca30b9f13d77f141ece7",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.12,
+      "probabilities": {
+        "battery_reserve": 0.56,
+        "comfort_center": 0.44
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "1410728cf23aa4a171808287474f01b3f4e1836b169d88bb59379eef2a98647b",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b13f8002f816fbf4903d5d9b2dc9c88ddb7488ed8fcd81b057f688a9b3ea0fe0",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.04,
+      "probabilities": {
+        "battery_reserve": 0.52,
+        "comfort_center": 0.48
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "3098db57412a69c3de58002bb8b43ddf724d0f68f4977e63fafb7dc1671102ce",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "0e71b2e9ee0364729f0b811d7211fa726418174c16fe279af8ec63f9dcb9d6f4",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.35,
+      "probabilities": {
+        "battery_reserve": 0.41,
+        "comfort_center": 0.57,
+        "early_ev": 0.02
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b7d65fbddefbefdbd3452799bbffa6bfef4de0aa1f3feb297b1a18d1c69f906b",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "a637020f769c26f55b948c9a70e3209ee2692f8c6e33df2226840023382927f1",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.44,
+      "probabilities": {
+        "battery_reserve": 0.34,
+        "comfort_center": 0.63,
+        "early_ev": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "acd4de62c0baa771c0fc6c1992529ac6dbae7b9d6bb5e3ede0488d888235f437",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "2576bb9af3bf995396a7efa866d8869cbd7f26adccdc8967bbbba78b761cb7d4",
+      "point": "D5",
+      "choices": [
+        "economic",
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "economic",
+      "confidence": 0.79,
+      "probabilities": {
+        "battery_reserve": 0.02,
+        "comfort_center": 0.13,
+        "early_ev": 0.01,
+        "economic": 0.84
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "3fe5c8df004a5ead48e2e2cf4f038a1df671a0027146b73398ecdfd4de06153a",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "4f3ad65c9fb7b1898e610b1376f8e46bf1a3cbe000d6212e50ba48072ca5bc78",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.62,
+      "probabilities": {
+        "battery_reserve": 0.81,
+        "comfort_center": 0.19
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "2d7b5e8958a6c1f8fe9cc13c5bd9b77b7c66e37e46f1593390aef7579574007f",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "fa0d0bb99e50a02bce8d10ff3e2557691669299b5fc956942492856ac77d2d1d",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.74,
+      "probabilities": {
+        "battery_reserve": 0.13,
+        "comfort_center": 0.87
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "e37a07ef96d2e7f4c5b8c0323f8e88d130337d86eae3e6393d7ef4cc1a5a0817",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "81b86537f8e0504e5e694a1b3fbff81da3862db1bec0f2778eaba04df9de821f",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "3afbdcd2ce76a62a8d3a8000587b03e390cfee63e5bf0b377db875ffc0cb22c6",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "6847f8b82faf1463111f197512ec72468d8819ef15c3666b65fc03b8779bec43",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.88,
+      "probabilities": {
+        "battery_reserve": 0.94,
+        "comfort_center": 0.06
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "7a5a84d95530d9ec69502282cbc8dc34630c72e1cde848444f23738826de6383",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "88e7ea713f5557a41905f8601fb986ba7cb747741692dbe3d71e0194744f3c2c",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "e8119c6f91d62d176632a6ba5e3b04bdc78330eaadb85137e642b0a7e10faecd",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "3b19e696749eb27608b5b4140be3669b9dcdaddd9642e7da1f18238a9ceb226d",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "5669f886b12842533abf6369229346bfd3e14db3ea36f229570486ec21de1676",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "ef78ebbeb545ef724085ea95350cc4982e45bbe62b4c82b33e8917f530c468ba",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.88,
+      "probabilities": {
+        "battery_reserve": 0.94,
+        "comfort_center": 0.06
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "a9e8a5cc76734856bb387edd974aa4fa06f53631e28142552854120ea35b2777",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "0b1eda8cd6911e0620fefc1e912b94f8973ec3408952b0ce7717798808fc6687",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "57dc5b181b55468ddd70409bd003a959db717ae17a2410dc431e86f1e4b3ae67",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "196dd9f24a23d6b14721a3f4765bd2d355692820d3dbb65b1d6f339e4669d21c",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.84,
+      "probabilities": {
+        "battery_reserve": 0.92,
+        "comfort_center": 0.08
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "fd5e2137c0d0d0d2af235ed09547496efbf765f3195f0eddab1342d5a8c810bc",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "e227fb2b099abbfdcfd2a65af38b2f22c7ecbfcfd4e9b706e4d8653bf17e96e9",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.95,
+        "comfort_center": 0.05
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "c74704b847b801a2e1dba8cab8b98b48ad5410f6ef46867d305f0ffa63e3bc50",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "81e4257ec4979790a6be4daee170ead9668986e783df9c293da7a6043884d0b8",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "51d91f1b8a64ea69ed36bb8a53de35878c08fedb318ec571036d2207c6db7f3e",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "e35408af4408256cdf0c39aeaa2159be4eb036e90bc1cb3551f4fdb486a7c8bc",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.86,
+      "probabilities": {
+        "battery_reserve": 0.93,
+        "comfort_center": 0.07
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "54ac4605e6b77abb908e7876f3b522c217f6af7f2a72a74d4ed164c67dd080f8",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "89ded6890c1e2426a8c4155ef998d3c134bfc4cd630f07b69314de091ed7d552",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.05,
+        "comfort_center": 0.95
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "65c1f22bfde831363473c462a6cad16b9a22603a6664e080c192a8747d2f9487",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "92281a27775900884028b5f5f9e43f0df36bb0a15e6aca30b9f13d77f141ece7",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.2,
+      "probabilities": {
+        "battery_reserve": 0.6,
+        "comfort_center": 0.4
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "1410728cf23aa4a171808287474f01b3f4e1836b169d88bb59379eef2a98647b",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b13f8002f816fbf4903d5d9b2dc9c88ddb7488ed8fcd81b057f688a9b3ea0fe0",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.14,
+      "probabilities": {
+        "battery_reserve": 0.43,
+        "comfort_center": 0.57
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "e762d5a40c54b851ba2c3ea4f5a8061e2752b5ed5e97c857586e6e931e8511e7",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "0373f0c9e8b31a1bc4da397ea3c24e384537317520712e0c680347d7f50f5317",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.37,
+      "probabilities": {
+        "battery_reserve": 0.39,
+        "comfort_center": 0.58,
+        "early_ev": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "73330056929d45753449347e24f258ea7e6e42cede71b744456bb0aa9e536f4b",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "2d686b8d44fdf8c5e5e88f57290386b94bc310da093040415f1a49418785fb36",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.38,
+      "probabilities": {
+        "battery_reserve": 0.39,
+        "comfort_center": 0.59,
+        "early_ev": 0.02
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "d6b15620c515e863f3cbf78588514c4294a9efb2d65f3b72a5661e90b966fd7d",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "6842ba26382127e307cb09eed491e016191f76ad55d49d68cf613553df88c93d",
+      "point": "D5",
+      "choices": [
+        "economic",
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "economic",
+      "confidence": 0.89,
+      "probabilities": {
+        "battery_reserve": 0.01,
+        "comfort_center": 0.07,
+        "early_ev": 0.0,
+        "economic": 0.92
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "6e51651773bafe9bac1892d735b8d0beba39a4f6e268c1555c28de5bba7db18c",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "bdcabaae9ec6650d2d59aef2d769969116e3c64fede3f67bd151f317c46dd0b0",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.0,
+      "probabilities": {
+        "battery_reserve": 0.5,
+        "comfort_center": 0.5
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "48c40ef2f826ceb11317b09920d9fa9b1e3de44d8ac7543abe88ab99fde4c3e2",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "06cb623add78a238205d6300582a5c4187d6756332629881516f6f76acab0275",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.82,
+      "probabilities": {
+        "battery_reserve": 0.09,
+        "comfort_center": 0.91
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "91e8840c27db006cc512ecfaab8e71702ef63c13fd5f8657d71934f0ed7f2587",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "83f15990cfce938b8dc2b357306fb77ca9cdf817273fc40ec8fc918041189e3a",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "76c5b8f22bedf733f594b5c927f0e705c4a5151a20116902b6ebfb73844db1e0",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "d5da8c8c5296bce3acbdd5155149e55bb53fd767483981d7708ae818e6134934",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.94,
+      "probabilities": {
+        "battery_reserve": 0.97,
+        "comfort_center": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "935acec92ebfc30e39b1413d9088a8ddd18ef5d88491bf517ec5e7e6b2c9aa3f",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "5a77af67349e8850819a10d7da8f0ec4ddd42ed9a7b5e4e480004e2a66559e34",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.94,
+      "probabilities": {
+        "battery_reserve": 0.97,
+        "comfort_center": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "9d74983aadc5a812332293510377a6c94a59cdee15e64d88a01f6b3558f8d971",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "99836060262552334d5818efcc6e2443ecd3d0d7bece5fb79fa4215db659f974",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.94,
+      "probabilities": {
+        "battery_reserve": 0.97,
+        "comfort_center": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "5fb77e0dd2157123689450de771d0fff4a108b37c77a352e84cbc937a1e88e84",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "355b43d65c5c4f7ffd2930439d15f44725210882144ff23a15674114ff03fa23",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "ab81ef2fdae4d6b8e240a965f2cef436d857bdaccb5e72ffc50f7780e5db273f",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "68b2626bb271510d89418f06fe25f8625534ec68464308c456b0e6a4a19f2415",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.94,
+      "probabilities": {
+        "battery_reserve": 0.97,
+        "comfort_center": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "7681b7d15d465a5611d08679e42d278827c9b548ad67520768f7018e2b7d1b8b",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "83f28b78ddb3f9fa0ba5c43a0ef014465c619217518e19f9c890d046f9a78e80",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.86,
+      "probabilities": {
+        "battery_reserve": 0.93,
+        "comfort_center": 0.07
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "0ce70b6e7242c0f8e054e473d518e0dcf46540f58025770faf764543962dbc6b",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "2260b2b22e1da20829052e068c30d6f46a0ff5efcb4dedf228cfcb43e72dd487",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.86,
+      "probabilities": {
+        "battery_reserve": 0.93,
+        "comfort_center": 0.07
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "4026b9279514513dcc086c2116bf20c3275e7c0e3815ec284903c6a51f14f1db",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "a92d831e8068ac7cb6a9a3654bdccb921ce6aace68a6d812710652708d3c8c2c",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.8,
+      "probabilities": {
+        "battery_reserve": 0.9,
+        "comfort_center": 0.1
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "1fc3262833b669bef3330bd2195d3885ac5ea74294cb2a08d799047ad1a7cbfe",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "244b427e3aa15fc39ae541203d323a4bedbed90e9cea9a70ae928152f1706084",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.82,
+      "probabilities": {
+        "battery_reserve": 0.91,
+        "comfort_center": 0.09
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "54ac4605e6b77abb908e7876f3b522c217f6af7f2a72a74d4ed164c67dd080f8",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "89ded6890c1e2426a8c4155ef998d3c134bfc4cd630f07b69314de091ed7d552",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.88,
+      "probabilities": {
+        "battery_reserve": 0.06,
+        "comfort_center": 0.94
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "65c1f22bfde831363473c462a6cad16b9a22603a6664e080c192a8747d2f9487",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "92281a27775900884028b5f5f9e43f0df36bb0a15e6aca30b9f13d77f141ece7",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.06,
+      "probabilities": {
+        "battery_reserve": 0.53,
+        "comfort_center": 0.47
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "1410728cf23aa4a171808287474f01b3f4e1836b169d88bb59379eef2a98647b",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b13f8002f816fbf4903d5d9b2dc9c88ddb7488ed8fcd81b057f688a9b3ea0fe0",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.08,
+      "probabilities": {
+        "battery_reserve": 0.54,
+        "comfort_center": 0.46
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "f93c9779094dd95ae9b0c33b75afa40d0f38b861ab6a9d43d8acc5f5caf86460",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "2a0815e694e83211d770bc1935a378a9a5246969a1878b32f717f524a856eb56",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.4,
+      "probabilities": {
+        "battery_reserve": 0.36,
+        "comfort_center": 0.6,
+        "early_ev": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "668a7e6f052d5877678c94df90b536de8f20b29977cd7464e3ea01973a775bbc",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "9f24a630b8432e85c3706542b3704c79fae3b0ae46e5f8ba81406f107ff8a921",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.43,
+      "probabilities": {
+        "battery_reserve": 0.32,
+        "comfort_center": 0.62,
+        "early_ev": 0.06
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "c83d4e3051906090f38dfeb05375ef4412f4746f0a2b9060400930b57cdea9f4",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "47f2fd7943a95c5e5b8ba89adfe78b2453ee6c9bc288828ced16662560681233",
+      "point": "D5",
+      "choices": [
+        "economic",
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "economic",
+      "confidence": 0.76,
+      "probabilities": {
+        "battery_reserve": 0.03,
+        "comfort_center": 0.13,
+        "early_ev": 0.02,
+        "economic": 0.82
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "3ba62a14021ea14757f75cac1fa95e7762a6a26c510fbc5b83a223e31f8d1622",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "30a6d070fe3fed20f9b7e1e4ea29ef3d93f617df647d79277cd7b6970db70fb1",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.82,
+      "probabilities": {
+        "battery_reserve": 0.91,
+        "comfort_center": 0.09
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "ab4e2631fc1a29c2463f73961d01baa20a50682ce2a0d5c5914913f18b675374",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "709ea4f5bd3f57039dc2f8f0b8c0f4b79762892d13484d4060667d4d0817c2e9",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "46ce88a0a9311c001173c5a192bf767f19432100aea740e2a1cfd6a835a0c1dc",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "0aa7ad06f50adcb16f33d5445055e93ae03943ad384c93963af479ec5711ef43",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.72,
+      "probabilities": {
+        "battery_reserve": 0.14,
+        "comfort_center": 0.86
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "f4a8036b7fa1b5b44edc122d84b032aeb654c9d3339d6c8e8da8adae5f00ec49",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "f427e0f8dafd3fc60d8e4f7feaaae700e221cf52ac5124dd96ef9a8cf6e28e08",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.86,
+      "probabilities": {
+        "battery_reserve": 0.93,
+        "comfort_center": 0.07
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "e01869bfdab3cf7ec00854ae2001109fe7075ab37c35bfe84390a0f45d278a27",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "d85d32de4ad36554e814433d988ddc90b6b2dde23e8197f30cbe9710a1c601b9",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "ea2b49e67ea47ba259642156e2827c2b65b3c2e563584d62a8c14d65f49daf96",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "ceda674e56cbc379948c675a3aa03910d55426cd01ce20e53a39b3e650abc665",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.95,
+        "comfort_center": 0.05
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "2d393bae768b05a686ac7cd6217d4f1080a4dedea38a2fe30e0c44b2819232d2",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "cfaae7d6a222ce598bf1b81fae0d0d43a304ab31a33db20000dba144a4590a91",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b8fefc4267c544e83b0232a5fbcf1b48fcee0c244c7d3f877af7e6bb933a1108",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b801c0e6ee25c1101ab311d066bf39c5c9fd98e9b94e7d9e863d737ac0d44d7b",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.88,
+      "probabilities": {
+        "battery_reserve": 0.94,
+        "comfort_center": 0.06
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b05a004da026c56751bde098fb4d0f7b2aa6b01bf4ece7cfda5beac1d49526e2",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "696f10aeed62b0b065cf526a8e9d1b327e62bdfc80be3afdbd7e080cd682967e",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.82,
+      "probabilities": {
+        "battery_reserve": 0.91,
+        "comfort_center": 0.09
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "293d6e466af8021e2632e22b7039bf685d42d190e6b1480fff89499f2d01a3d6",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "39b48d785bc8e9ae5b09c1748607ca379f1b2648658b77d3360f2ce3c142d097",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.8,
+      "probabilities": {
+        "battery_reserve": 0.9,
+        "comfort_center": 0.1
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "6d7582eaafe567918bda8d7ccb10b6e78295c7b292118130233d12bf6a2e373e",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "48738b8d6f1e3bf061db26d513e77115a66812ead16cd97d767aa1311815d0c8",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.88,
+      "probabilities": {
+        "battery_reserve": 0.94,
+        "comfort_center": 0.06
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b5aa1211d89c43f98757ef4f405e850f4c6d4d08b39ac2876810d43ce1fdbc1d",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "1d63b9644db91d677409805dd317e022e10500dec6b2ec182c2b760aac7d43e3",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.95,
+        "comfort_center": 0.05
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "5e679bca63f3d115421aeb3c11d439619c92af4811b2657cb626f70ffefd9a49",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "4b668116e58c66ef48a9c6c1fe369258ddb2432aa96f6c99496d08a496c96d47",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.04,
+        "comfort_center": 0.96
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "e66993a0902352b17103797ec7cdbb4c770656de1ba1cc09241cd20fc77f4b60",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "63f0dd29888790f0e916ec62d6926c5aa9d7e104976b02563d23e058d677ea73",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.04,
+      "probabilities": {
+        "battery_reserve": 0.52,
+        "comfort_center": 0.48
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "fb33ab6e95e1ec0bfba48564233e4de60baa5ff58ac29347d4e115ad3df6f48a",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "33f15d7cab466534d0aecac9b205ee6584dc9ebadd79f04a28e690afc651f2c3",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.02,
+      "probabilities": {
+        "battery_reserve": 0.49,
+        "comfort_center": 0.51
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b483b03c2f5ced34cfcd030c153fb3c5db3e845b4db9601f1a242cbe8cf51e94",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "6986dbd6a143d0478ed4b1839d0025d9f45fab320626bb553ae91b77e704f36f",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.33,
+      "probabilities": {
+        "battery_reserve": 0.42,
+        "comfort_center": 0.55,
+        "early_ev": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "bffcfa891070af17752cc85bbe4cdff2fa16a9ac4c2cfc51df4bd1a900a59384",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b791c99ffdb5f3611ca6bf1dc98c59f8f64a1a93e0c7f5a59f0b97818737d7f8",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.38,
+      "probabilities": {
+        "battery_reserve": 0.38,
+        "comfort_center": 0.59,
+        "early_ev": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "902fe4d6e5491d2a41867a5a4095841ac1b9bfe018817aadc4cfd1292e3e66fe",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "2a9e9e6a980028baaf24441aa8bfa3b2d4f8df203c32877ce279ae74a382da66",
+      "point": "D5",
+      "choices": [
+        "economic",
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "economic",
+      "confidence": 0.87,
+      "probabilities": {
+        "battery_reserve": 0.01,
+        "comfort_center": 0.08,
+        "early_ev": 0.01,
+        "economic": 0.9
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "04e8a06a5f552b11aa39897b85b18dafbe203368becac4bc2019289cbfb4729a",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "08afb0858b0f876f5efc794760eaba57f360cb27586df6bbecf37b948ec891ad",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.54,
+      "probabilities": {
+        "battery_reserve": 0.77,
+        "comfort_center": 0.23
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "d969960d75e78e90b9734f51ecccefb62c103c99f6e4b4f17eebd5a00e6ac363",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "26f00fc62d14946635667c49127ba45922fea1d29558e1f786d68bac85849b17",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.95,
+        "comfort_center": 0.05
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "13219cdd1825445ffdf2bca6c8a07df6780f87fef1a70087673f77544184bae7",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "de468b5b5db70ca45c0374c5a09e05d1d47bbb3d7531b52cab5b090208072148",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.78,
+      "probabilities": {
+        "battery_reserve": 0.11,
+        "comfort_center": 0.89
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "a943db301e36a91f9505f5df9215932af0b39b8fbcb125cb90689edefd006ebb",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b733c315cd32e6457cd673ad3b8b823604f3c8c0bda1adaab4e9043d26f29ae0",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.86,
+      "probabilities": {
+        "battery_reserve": 0.93,
+        "comfort_center": 0.07
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "75829f0defa320c4691472ae5e8457f6d88f3c902a5c9dee45d2b7f3635dfdb1",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "c4185e3cf5035d7a268ee451174a9714d0766437aaf19a0f23312ff45f7a4da6",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.94,
+      "probabilities": {
+        "battery_reserve": 0.97,
+        "comfort_center": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "ac5094d6e80f090d94308a429149bfa6d418820d45a20c173d8a6b9057014e25",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "3056a49be399164615c36105bdd3da365b3490709cbe0f4da4afdf02eb7af676",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "57b7b120c85e88f80e7ef29332d6f6dbd596bd81bda7312749a260e6c801737e",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b4aedb8e9d91adc2888c339363acbe374fcdfa74989bc58a7b7a469da024bf19",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.94,
+      "probabilities": {
+        "battery_reserve": 0.97,
+        "comfort_center": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "816e5a2a728cb0a25f85c9b8b0b41b9f1044ec131096247c34843dbf442f291c",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "16856fc79eab56bf17f88377e1e981c5f2316970cffc52b048ea799ba8973598",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.95,
+        "comfort_center": 0.05
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "c7b54a8b4b0f8f7d83ac076dc3979f8e9c2479bb88d41dd4451e80c7827ca24e",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "66569c5ed428b5304d0312fa57db07aefefc383299f8ae7db9e55ccea1661157",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.84,
+      "probabilities": {
+        "battery_reserve": 0.92,
+        "comfort_center": 0.08
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "0262ea9857d53d0f0100ba061180dd6190123bab9cbc728161d782008a7c8183",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "d90a4560f9f5c93bc098fed1a6007b8bc9b9db21a08fe5592d0f64d41f8c9167",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.88,
+      "probabilities": {
+        "battery_reserve": 0.94,
+        "comfort_center": 0.06
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b06dbc83e0589a15db7bf5eea9262cfdc4af5d32069cf41ca14233ee7998e162",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "9caa0fc035c6f725baf2d8ccfa32b7239abad17dad376f64426ebd731976bc4d",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.95,
+        "comfort_center": 0.05
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "4824e2f0fddbcb3788dc363021be2e50240f7336bc12affbccdc95449d65a9c3",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "015ab6467f3d59f51f37655eb3ed337c51e1c49f35ed28cabd9cb7708ff112b6",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.86,
+      "probabilities": {
+        "battery_reserve": 0.93,
+        "comfort_center": 0.07
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "5e679bca63f3d115421aeb3c11d439619c92af4811b2657cb626f70ffefd9a49",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "4b668116e58c66ef48a9c6c1fe369258ddb2432aa96f6c99496d08a496c96d47",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.05,
+        "comfort_center": 0.95
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "e66993a0902352b17103797ec7cdbb4c770656de1ba1cc09241cd20fc77f4b60",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "63f0dd29888790f0e916ec62d6926c5aa9d7e104976b02563d23e058d677ea73",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.08,
+      "probabilities": {
+        "battery_reserve": 0.46,
+        "comfort_center": 0.54
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "c4d19ef397d863ce96c654036d36826966a06f1ae71cd572469cdfce7f88548c",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "71721c1f7a198148002ef96242220f8c469ac521fd1fae406c226b2de0e243ef",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.14,
+      "probabilities": {
+        "battery_reserve": 0.57,
+        "comfort_center": 0.43
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "71db9e7d66de337f67fa1e39a85327247ca700801ec6daa9959700fbada15ffe",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "4e3b7172b71a44cc4e7ddf60d429307ef1c21b3713bd9850cab45fd638986cc2",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.42,
+      "probabilities": {
+        "battery_reserve": 0.36,
+        "comfort_center": 0.61,
+        "early_ev": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b30991c058f1b42373d8c5bfdc213f5a3c63f233846c268a687feef6567140b5",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "126de06b0e429164782cadeae775a61f31494e5426d277891ebf4516eb053f36",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.4,
+      "probabilities": {
+        "battery_reserve": 0.37,
+        "comfort_center": 0.6,
+        "early_ev": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "d8be94b6779fbb596ba1192fe065636c6c8f72daf58d7599c6187bb5f7fb5203",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "deb62c331c8e1fbc802a54adeea0dd8986ddcd57df9d634d92e82bef89ae0109",
+      "point": "D5",
+      "choices": [
+        "economic",
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "economic",
+      "confidence": 0.85,
+      "probabilities": {
+        "battery_reserve": 0.01,
+        "comfort_center": 0.09,
+        "early_ev": 0.01,
+        "economic": 0.89
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b511912e1acf8dbb69a482e9b3cdd244e90c692a34eeb54b294248e2b6f3baff",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "e0cb3b7dc7cf6680a9496f6bc7c7156cc7d6b9d2cd644446f3d48cb211b24542",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.58,
+      "probabilities": {
+        "battery_reserve": 0.79,
+        "comfort_center": 0.21
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "33c09c64759e99bf6ebd7740cf3ec20e05fde40835b42a7dac5a4d2fc83f107c",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "58e75abe785cd206da6eef7b413346c25d1f79aeb79258779146e418755779e4",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "c94fc5983fd4ad5c846a51888ab072c5a9ae481dde04463a19909b0d54071da4",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "581717bfc2ee3b3840819ee07780daf5ccaf9906d8264c3a5c89a10363dbad45",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.76,
+      "probabilities": {
+        "battery_reserve": 0.12,
+        "comfort_center": 0.88
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "f1b30e0acc0f79413484be07b61b4e6ecf31610dd7e346f440f01413f26a6b6d",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "429116f5ab4aef733d39a5c98e3ac89ffd8c99a110572cebf7411bb06617d3c9",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.94,
+      "probabilities": {
+        "battery_reserve": 0.97,
+        "comfort_center": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b860b983d235f014b009f02208086189e5e3cc77b4dd300e65bfcff251354e72",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "84b7dbd31f59f0b0d08ee24a75530b26bf722aecbe015465496b4a232ddc90b0",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.94,
+      "probabilities": {
+        "battery_reserve": 0.97,
+        "comfort_center": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "0d7b1c81606a7ca34e4fc8f148319b9c78e4f31e54bd7c501b175ef35887585a",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "22660d4cad765abd4ff0f96022708fba7dd4315d360bbe75a45d7bccbd6e7d27",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "5c35f7d1f77219255808ac043af8b7bc3d5d80af9e0141674241072e8ba1fa82",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b265bf54c6a636ac69eac982454bb6ed606baf142eb140b99a06e763ade3123a",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.95,
+        "comfort_center": 0.05
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "8b4cf2707431e9dc55257c9e0884922e99ade9b8711dd3ab6808aab5bd2f78ae",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "10ab5d5259126bcfb9df75bc68dd63d47da8cb94476414c9a40e6e8b6c4898d6",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "43115dffb3f1845b8912eedcd27c37925569308e8cf036ca0e6700b851741f9e",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "462a89815aa04b41992f193fe215037a6addb682462a6cbf84d8effbcc993a0d",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.88,
+      "probabilities": {
+        "battery_reserve": 0.94,
+        "comfort_center": 0.06
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "00661508c47089c9e89dbc0094a4d9c0b57a25dc990fe9131ef6e5aa032e36ec",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "ab1d76a115cb9b06a3455c5b02d0f66fe4983c0f367a9a129e700f5993d57974",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.88,
+      "probabilities": {
+        "battery_reserve": 0.94,
+        "comfort_center": 0.06
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "f2d10a50b3aaba6c72ca25d6858cf0acb8d82ab3e33006ddc8eb565030a9fe38",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "41a06a30fda9a61cd71480079c1550f38ff4e50fd0b57dc9184488c41c2f3c0e",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.84,
+      "probabilities": {
+        "battery_reserve": 0.92,
+        "comfort_center": 0.08
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "238d91394f85fee8e57ce37f61c6e4f7c8df40e87c1441bc5135eb88df0b016e",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "0b6dd8d48059fa64949eb2fa15462784a4ff91aef5a0ac789b9eb64d3f6ef393",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.88,
+      "probabilities": {
+        "battery_reserve": 0.94,
+        "comfort_center": 0.06
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "5e679bca63f3d115421aeb3c11d439619c92af4811b2657cb626f70ffefd9a49",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "4b668116e58c66ef48a9c6c1fe369258ddb2432aa96f6c99496d08a496c96d47",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.04,
+        "comfort_center": 0.96
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "e66993a0902352b17103797ec7cdbb4c770656de1ba1cc09241cd20fc77f4b60",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "63f0dd29888790f0e916ec62d6926c5aa9d7e104976b02563d23e058d677ea73",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.1,
+      "probabilities": {
+        "battery_reserve": 0.55,
+        "comfort_center": 0.45
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "fb33ab6e95e1ec0bfba48564233e4de60baa5ff58ac29347d4e115ad3df6f48a",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "33f15d7cab466534d0aecac9b205ee6584dc9ebadd79f04a28e690afc651f2c3",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.02,
+      "probabilities": {
+        "battery_reserve": 0.49,
+        "comfort_center": 0.51
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "9e1ad6b775d2b4c12787054e792825182d209db49ca668da6f0ca7f300813939",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "96592d3886c4d8d3c1428d9af14518ecbcd4a38a2c250a5d1b0c0ba0d8dc34a8",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.43,
+      "probabilities": {
+        "battery_reserve": 0.32,
+        "comfort_center": 0.62,
+        "early_ev": 0.06
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "3a721f426a3308e836fb1d01935eb40af21899922962d52b7041442787048ca7",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "db7c6cfb3c5596b71f3f1db9530688aee16a6fdd52c8b2452d3d7403822b3d14",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center",
+        "early_ev"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.46,
+      "probabilities": {
+        "battery_reserve": 0.31,
+        "comfort_center": 0.64,
+        "early_ev": 0.05
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "49fb636e78689ef28afc1edbf2752c758e2ce509a1030b19cdb6ebc0d674b23c",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "9d969bb629c7a7771e6c26e62494742bbfd1b27a1beebc65d7af59962e8f2278",
+      "point": "D5",
+      "choices": [
+        "economic",
+        "comfort_center",
+        "battery_reserve",
+        "early_ev"
+      ],
+      "choice": "economic",
+      "confidence": 0.75,
+      "probabilities": {
+        "battery_reserve": 0.04,
+        "comfort_center": 0.12,
+        "early_ev": 0.03,
+        "economic": 0.81
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "a5fd392821e9b1742b3b4a64e63301990664134ea3e67792c37e6f94a74deaba",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "3ae7eaa4443cf705e0356e016158e0a207a1ecbd01ed76fe9ccd254f3adff088",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.74,
+      "probabilities": {
+        "battery_reserve": 0.87,
+        "comfort_center": 0.13
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "0cc73347caa789ce1f8c6011faeea2d32b75491f69a9db23e148f739badf333b",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "7db529f4de3b3baa775d037f24cf3e1e671a17ed4df34741957d93517056c7c8",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.95,
+        "comfort_center": 0.05
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "89dbfcb9a28dfddc0961c8e317f0c2088e01517e70e3f63c99587f55b19c9e7e",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "fa00a1b4be3bdde9602c9a5efaed36019f258b6a0c55972e8dc9cd8b29b25e35",
+      "point": "D5",
+      "choices": [
+        "comfort_center",
+        "battery_reserve"
+      ],
+      "choice": "comfort_center",
+      "confidence": 0.82,
+      "probabilities": {
+        "battery_reserve": 0.09,
+        "comfort_center": 0.91
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "5c7fd5eaf57e510cbab1925a113ffe97a0499f7fb43e1d5d6aea5ff4131cd1f9",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "fcf523a1a63d14581ede6cb1e9bb4c5d0ea3d25c1fbc8e6ea35d9f67c6f41dff",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.8,
+      "probabilities": {
+        "battery_reserve": 0.9,
+        "comfort_center": 0.1
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b63622a35ff961b54571852eb5c1736eb41b5ef523d35683df57d9723bd26ee5",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "d553839f4e36d95a57183f1e79cff033561576fc268e29155a3ae7e30e22a728",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.95,
+        "comfort_center": 0.05
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "8d3b17e02cc6f7623b3a662e6d82ce12551c729beb26a3d1d2ba36e345a9c748",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "c58b17785428f8a091e26a598e46526de8d9523080dac15fc450a9245448db77",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.9,
+      "probabilities": {
+        "battery_reserve": 0.95,
+        "comfort_center": 0.05
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "2e7458644676f4a93c725157f86dd4eef386e2757053f2efe806abe8ba4a6647",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "22ae5b922df8fd89375b7a0846756bd968c478455ffd03051fd2ed50fb8c7786",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.92,
+      "probabilities": {
+        "battery_reserve": 0.96,
+        "comfort_center": 0.04
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "5188cfc121feb4481742cd6f2c7499a82ad24811797d1c26cb120bc6115a0472",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "0b20e1dbd1b48fb9c23dbb769a1f0ac39fe6bb32ca5ecfd90210b198cd99b8a8",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.94,
+      "probabilities": {
+        "battery_reserve": 0.97,
+        "comfort_center": 0.03
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "f48b510b8dcb9abdc837714c512d8054840584dee1d3671ad3b396c287a0bffc",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "81cc7cad1c89884683b70d05d2b3754aa1430f0ed323fe598d0e226a07a46a5b",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.8,
+      "probabilities": {
+        "battery_reserve": 0.9,
+        "comfort_center": 0.1
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "1bfb92e33ee097052922cd8182aa1050ace3663529b92f9e89a98423db638bec",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "f51961a2f656e5215aa52a1c0722b30f908776bb20119ce4f9df19ea08bbb1cd",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.84,
+      "probabilities": {
+        "battery_reserve": 0.92,
+        "comfort_center": 0.08
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "64104129e2fe2bc5e3a1199c828df255771d456a360df699e4bcb76ddf55e81c",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "d18aecff8274e85cdcfb73dd3fcaab3dc63eda6554442436513ea1e414578f0d",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.84,
+      "probabilities": {
+        "battery_reserve": 0.92,
+        "comfort_center": 0.08
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "b0252be1ad32dd914c8661ad7957d9285004a044047f3c2e807608882b3bd570",
+      "point": "D1",
+      "choices": [
+        "replan"
+      ],
+      "choice": "replan",
+      "confidence": 1.0,
+      "probabilities": {
+        "replan": 1.0
+      },
+      "model": "jev-1.14.0"
+    },
+    {
+      "request_id": "279178fef06f0f9c84a6d5cdc91be333e10934dc913c9f6a862bd095b503358c",
+      "point": "D5",
+      "choices": [
+        "battery_reserve",
+        "comfort_center"
+      ],
+      "choice": "battery_reserve",
+      "confidence": 0.86,
+      "probabilities": {
+        "battery_reserve": 0.93,
+        "comfort_center": 0.07
+      },
+      "model": "jev-1.14.0"
+    }
+  ],
+  "d5_payload": "v2 (objective, noise-free scores, merged duplicates)",
+  "wall_seconds": 566.0780000002123
+}

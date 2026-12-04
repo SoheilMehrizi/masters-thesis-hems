@@ -1,0 +1,7 @@
+4344 healthy {'scripted': {'chosen': 36}, 'live': {'chosen': 16, 'abstained': 7, 'provider_unavailable': 4}} calls=27
+4344 ev_power {'scripted': {'chosen': 36}, 'live': {'chosen': 24, 'abstained': 5, 'provider_unavailable': 1}} calls=57
+4344 cooling_capacity_035 {'scripted': {'chosen': 36}, 'live': {'chosen': 20, 'abstained': 7, 'invalid_output': 1}} calls=85
+4512 healthy {'scripted': {'chosen': 36}, 'live': {'provider_unavailable': 4, 'chosen': 22, 'abstained': 2, 'invalid_output': 2}} calls=115
+4512 ev_power {'scripted': {'chosen': 36}, 'live': {'abstained': 5, 'chosen': 12, 'provider_unavailable': 7}} calls=139
+4512 cooling_capacity_035 {'scripted': {'chosen': 36}, 'live': {'provider_unavailable': 18}} calls=157
+calls made: 157 refused: 0

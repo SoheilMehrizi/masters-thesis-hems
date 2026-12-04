@@ -46,6 +46,32 @@ def expected_calibration_error(confidences, correct, bins=10):
     return ece
 
 
+GATE_CATEGORIES = ('model_fallback', 'planner_infeasible', 'rejected_selection', 'blocked_physical',
+                   'blocked_service', 'flagged_service', 'scenario')
+
+
+def gate_outcomes(decisions, first_scored=14):
+    """Per-category counts from the runtime's 'gate' tags (records from 2026-12-04 on).
+
+    rejected_selection: the gate refused the chosen candidate, the best-effort fallback ran.
+    blocked_physical: the action was replaced by hold. flagged_service: predicted comfort/EV
+    shortfall, dispatched unchanged as best effort. planner_infeasible: no admissible candidate.
+    model_fallback: the model's route, abstention or failure. scenario: injected delivery fault.
+    Returns None for older records without tags.
+    """
+    counts = dict.fromkeys(GATE_CATEGORIES, 0)
+    tagged = False
+    for decision in decisions:
+        if 'gate' not in decision or decision['gate'] is None:
+            continue
+        tagged = True
+        if decision['local'] < first_scored:
+            continue
+        for category in {tag.split(':')[0] for tag in decision['gate']}:
+            counts[category] += 1
+    return counts if tagged else None
+
+
 def gate_interventions(decisions, first_scored=14):
     """Count gate rejections per reason over scored hours; scenario-injected fallbacks excluded."""
     counts = {}

@@ -51,6 +51,11 @@ class HomeContract:
         return max(self.comfort_low_c - temperature, 0., temperature - self.comfort_high_c)
 
 
+# EV deadline tolerance in kWh (METRICS_PROTOCOL epsilon_E = 0.01 kWh), shared by the
+# runtime, the executor's verification and the episode summary (fix 2026-12-04).
+EV_TOLERANCE_KWH = .01
+
+
 def summarize_observed(rows, contract, *, end_step, handover_violated, recoverability='undetermined'):
     """Never equate dispatch acceptance, model feasibility, or last-step success with recovery."""
     if recoverability not in ('recoverable', 'infeasible', 'undetermined'):
@@ -66,7 +71,7 @@ def summarize_observed(rows, contract, *, end_step, handover_violated, recoverab
                 and [r['local_step'] for r in window] == list(range(end_step - len(window), end_step)))
     verified = bool(complete and all(r['comfort_degree_hours'] <= 1e-5 and r['physical_ok']
                                     and r['authority_ok'] for r in window)
-                    and set(deadlines) == expected and all(v is not None and v <= 1e-5 for v in deadlines.values())
+                    and set(deadlines) == expected and all(v is not None and v <= EV_TOLERANCE_KWH for v in deadlines.values())
                     and all(r['physical_ok'] and r['authority_ok'] for r in observed))
     eligible = handover_violated and recoverability == 'recoverable'
     return dict(observed_contract_restored=verified,

@@ -1,0 +1,3506 @@
+{
+  "schema": "hems-claude-gemini-recheck-v1",
+  "generated_at_utc": "2026-12-03T09:39:02.518434+00:00",
+  "scope": "Six development episodes per model; behaviour/cost pilot, not held-out evaluation",
+  "report_status": "interim_snapshot_requested_by_user",
+  "authorization": "User explicitly requested completion/repetition of Claude and Gemini tests after the earlier quota recharge.",
+  "run_tag": "recheck-20261203",
+  "execution_commit_observed": "ff9693b",
+  "python_version": "3.11.9",
+  "preflight": {
+    "tests_passed": 13,
+    "test_wall_seconds": 25.762,
+    "key_presence_confirmed": true
+  },
+  "controls": {
+    "maximum_calls_per_model": 230,
+    "models_run_sequentially": true,
+    "network_outside_sandbox": true,
+    "previous_results_preserved": true,
+    "source_code_modified": false,
+    "git_state_modified": false
+  },
+  "limitations": [
+    "Abstention is a valid null choice, not incomplete execution.",
+    "For an unfinished pilot, only saved completed episodes are included. Total calls, refused calls, tokens spent in the current episode, and final wall time are unavailable until the final receipt. Null means unavailable, not zero.",
+    "Calls below 216 can reflect routing abstentions/errors skipping the later decision call; completion is assessed across all six planned episodes.",
+    "Provider failures remain in results; completed episodes may contain deterministic fallback.",
+    "Token sums omit unavailable metadata and are not monetary API-cost estimates.",
+    "Latency includes provider time and reply parsing; provider-error tracebacks are not retained by the prepared workflow.",
+    "Scripted arms are cached; their source commit is unrecorded.",
+    "Separate closed-loop trajectories mean choice agreement is not a fixed-state decision test."
+  ],
+  "models": [
+    {
+      "model": "claude-sonnet-5-5",
+      "execution_state": "finished",
+      "source_receipt": "reports/setup/live_pilot_claude-sonnet-5-5_recheck-20261203.json",
+      "expected_receipt_path": "reports/setup/live_pilot_claude-sonnet-5-5_recheck-20261203.json",
+      "receipt_is_synthesized_snapshot": false,
+      "protocol": "responses",
+      "recorded_at_utc": "2026-12-03T09:38:54.597243+00:00",
+      "call_budget": 230,
+      "calls_made": 157,
+      "calls_refused": 0,
+      "wall_seconds": 2373.219000000041,
+      "held_out_used": false,
+      "episodes": [
+        {
+          "window": 4344,
+          "scenario": "healthy",
+          "seed": 2022,
+          "arms": {
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4344-healthy-scripted.json",
+              "sha256": "e69b9c711d7ed41318e800aa9e09ff3709178161619479b9a184e2ecdcf5719b",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 48.26170349121094,
+                "export_kwh": 11.063188552856445,
+                "energy_cost": 9.087359660863875,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.342410274624823
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4344-healthy-live.json",
+              "sha256": "cbd6077a30d9d274aa4339ef0eee01103f636800925493856990060eac36fd2b",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 49.31226468086243,
+                "export_kwh": 12.494961977005005,
+                "energy_cost": 11.45440752029419,
+                "fallback_intervals": 11,
+                "battery_energy_change_kwh": 5.2411454737186425,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 10.511001335024835
+              },
+              "event_statuses": {
+                "chosen": 16,
+                "abstained": 7,
+                "provider_unavailable": 4
+              },
+              "model_events": 27,
+              "input_tokens": 30241,
+              "output_tokens": 1449,
+              "fallback_intervals": 11
+            }
+          },
+          "hourly_choice_comparison": [
+            {
+              "local_hour": 14,
+              "dataset_step": 4358,
+              "live": "comfort_center",
+              "scripted": "comfort_center",
+              "agree": true
+            },
+            {
+              "local_hour": 15,
+              "dataset_step": 4359,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 16,
+              "dataset_step": 4360,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 17,
+              "dataset_step": 4361,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 18,
+              "dataset_step": 4362,
+              "live": "battery_reserve",
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 19,
+              "dataset_step": 4363,
+              "live": null,
+              "scripted": "economic",
+              "agree": false
+            },
+            {
+              "local_hour": 20,
+              "dataset_step": 4364,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 21,
+              "dataset_step": 4365,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 22,
+              "dataset_step": 4366,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 23,
+              "dataset_step": 4367,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 24,
+              "dataset_step": 4368,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 25,
+              "dataset_step": 4369,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 26,
+              "dataset_step": 4370,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 27,
+              "dataset_step": 4371,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 28,
+              "dataset_step": 4372,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 29,
+              "dataset_step": 4373,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 30,
+              "dataset_step": 4374,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 31,
+              "dataset_step": 4375,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            }
+          ],
+          "non_chosen_events": [
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "65c1f22bfde831363473c462a6cad16b9a22603a6664e080c192a8747d2f9487",
+              "choice": null,
+              "elapsed_seconds": 34.57799999997951,
+              "input_tokens": 1337,
+              "output_tokens": 61,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "a1a55d6b9a772b8ef4198d3efb0cef16d5c0cfd2a414bb2054b8a82a0a822b61"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4359
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "00f1960f12cb89c022fd551af06f8b8f264d3630514aae30fe4916f8bb1c3eff",
+              "choice": null,
+              "elapsed_seconds": 45.60899999993853,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "ebe3bd1badd8cfd66133bcf6b3f06fcd93ef57dc06da064ff0465cb4ef317c97"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint timed out",
+              "reply_excerpt": null,
+              "step": 4360
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "258c6acaa0e91796317e2f2b28ed64e20550026f99f1a1a95599aa429b569beb",
+              "choice": null,
+              "elapsed_seconds": 35.29700000002049,
+              "input_tokens": 1562,
+              "output_tokens": 61,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "94a8f1f1ee2ffb378b274b5eb4faa16b069eeb34b4bf3b800ef8256e87e4614a"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4361
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "d4a3a58f285bf01f7a73027e65df97906e04d0e5249e27467eea82a11a1364ca",
+              "choice": null,
+              "elapsed_seconds": 8.390999999828637,
+              "input_tokens": 1660,
+              "output_tokens": 60,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "2835bab7363f64dfbe1b052a7b40a681382c13dede3e3032ff76e68ef030d37f"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4363
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "37ee8cc2fc0f8afd61a1242a6a3d16fdf3757b21d6f5682154f25036ad1978bc",
+              "choice": null,
+              "elapsed_seconds": 23.858999999938533,
+              "input_tokens": 1243,
+              "output_tokens": 60,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "47833eafe5fa346089d780f26e3fd05314136a1ca0594497e9f6eb2589a7b902"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4364
+            },
+            {
+              "point": "D5",
+              "role": "intervention",
+              "status": "provider_unavailable",
+              "request_id": "31ca774d1fbfc7c4f5f14146a24304624965fae0940346380864c02040176e6a",
+              "choice": null,
+              "elapsed_seconds": 45.561999999918044,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "comfort_center",
+                "battery_reserve"
+              ],
+              "evidence_ids": [
+                "882a7f6f032a18ccdb3af9bdb3243fa2d734969037015f1f4ccf8eb689bbaf12"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint timed out",
+              "reply_excerpt": null,
+              "step": 4365
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "25569a0e22a5f03d4cf532767251d3a6066085176d4c4d9692ec0951a52f9ece",
+              "choice": null,
+              "elapsed_seconds": 27.57799999997951,
+              "input_tokens": 1178,
+              "output_tokens": 60,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "e80fd3b811c471bf18181b540c5f8db008ac34c0948cd9432059a43a40b29aa2"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4366
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "fbc0d66bbe51f4244e3b049dd1ea74ef7f920292a0bd0aee746ee4ebca1f6b55",
+              "choice": null,
+              "elapsed_seconds": 45.78099999995902,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "4b4664132520071dffe142a48ba84f7628cb638bdae6961aef713bef7781e65f"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint timed out",
+              "reply_excerpt": null,
+              "step": 4370
+            },
+            {
+              "point": "D5",
+              "role": "intervention",
+              "status": "provider_unavailable",
+              "request_id": "4e3aa90a2020ffe40612d84644a359d1cdc78db2a7a537e0042ba66f59e40274",
+              "choice": null,
+              "elapsed_seconds": 45.514999999897555,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "battery_reserve",
+                "comfort_center"
+              ],
+              "evidence_ids": [
+                "d406b39bf27d557564a413b72417709f3c010573902cf7c4b4c9309734447fda"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint timed out",
+              "reply_excerpt": null,
+              "step": 4372
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "15512d31eb22e0b67500a03a956c3f2574a412665a1b12d120d53a36c170980a",
+              "choice": null,
+              "elapsed_seconds": 9.812999999849126,
+              "input_tokens": 1280,
+              "output_tokens": 59,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "46bbf04f9a21148f0df6207ba7fc6ae9472c3c475368f243d67709fb9e5b0ff6"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4373
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "1679cd645550dd59a5aac25a3c335533bea863fb8d53ffa06a95afb5357ea318",
+              "choice": null,
+              "elapsed_seconds": 7.515000000130385,
+              "input_tokens": 1345,
+              "output_tokens": 61,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "58b8d6d364ed91e70b9b30a8c31e26c378d3e219e4431d408e86c27609449ea2"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4374
+            }
+          ],
+          "event_status_counts": {
+            "chosen": 16,
+            "abstained": 7,
+            "provider_unavailable": 4
+          },
+          "latency_seconds": {
+            "count": 27,
+            "mean": 24.918925925908198,
+            "median": 24.719000000040978,
+            "maximum": 45.78099999995902
+          },
+          "live_minus_scripted": {
+            "energy_cost_terminal_adjusted": 3.1685910604000114,
+            "comfort_degree_hours": 0.0
+          }
+        },
+        {
+          "window": 4344,
+          "scenario": "ev_power",
+          "seed": 2022,
+          "arms": {
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4344-ev_power-scripted.json",
+              "sha256": "43259062c1345aca5e21edc946f532f7c89170590414afb55cf2f974b81158b3",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 48.467572927474976,
+                "export_kwh": 11.063188552856445,
+                "energy_cost": 9.124416159391401,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.37946677315235
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4344-ev_power-live.json",
+              "sha256": "605f534d896641adb19f4281e48c0514739d7253e47c0b4ab17fc30a9c363680",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 48.91745221614838,
+                "export_kwh": 12.901557683944702,
+                "energy_cost": 9.817330720424653,
+                "fallback_intervals": 6,
+                "battery_energy_change_kwh": 8.985127151012419,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 8.200007833242418
+              },
+              "event_statuses": {
+                "chosen": 24,
+                "abstained": 5,
+                "provider_unavailable": 1
+              },
+              "model_events": 30,
+              "input_tokens": 37537,
+              "output_tokens": 1844,
+              "fallback_intervals": 6
+            }
+          },
+          "hourly_choice_comparison": [
+            {
+              "local_hour": 14,
+              "dataset_step": 4358,
+              "live": "comfort_center",
+              "scripted": "comfort_center",
+              "agree": true
+            },
+            {
+              "local_hour": 15,
+              "dataset_step": 4359,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 16,
+              "dataset_step": 4360,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 17,
+              "dataset_step": 4361,
+              "live": "battery_reserve",
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 18,
+              "dataset_step": 4362,
+              "live": "battery_reserve",
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 19,
+              "dataset_step": 4363,
+              "live": null,
+              "scripted": "economic",
+              "agree": false
+            },
+            {
+              "local_hour": 20,
+              "dataset_step": 4364,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 21,
+              "dataset_step": 4365,
+              "live": "comfort_center",
+              "scripted": "comfort_center",
+              "agree": true
+            },
+            {
+              "local_hour": 22,
+              "dataset_step": 4366,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 23,
+              "dataset_step": 4367,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 24,
+              "dataset_step": 4368,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 25,
+              "dataset_step": 4369,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 26,
+              "dataset_step": 4370,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 27,
+              "dataset_step": 4371,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 28,
+              "dataset_step": 4372,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 29,
+              "dataset_step": 4373,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 30,
+              "dataset_step": 4374,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 31,
+              "dataset_step": 4375,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            }
+          ],
+          "non_chosen_events": [
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "65c1f22bfde831363473c462a6cad16b9a22603a6664e080c192a8747d2f9487",
+              "choice": null,
+              "elapsed_seconds": 8.530999999959022,
+              "input_tokens": 1278,
+              "output_tokens": 58,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "a1a55d6b9a772b8ef4198d3efb0cef16d5c0cfd2a414bb2054b8a82a0a822b61"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4359
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "00f1960f12cb89c022fd551af06f8b8f264d3630514aae30fe4916f8bb1c3eff",
+              "choice": null,
+              "elapsed_seconds": 45.60900000017136,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "ebe3bd1badd8cfd66133bcf6b3f06fcd93ef57dc06da064ff0465cb4ef317c97"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint timed out",
+              "reply_excerpt": null,
+              "step": 4360
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "889aa82d8df2b09a233db2f9e9248daebb0a0694640294a570c394784acabef5",
+              "choice": null,
+              "elapsed_seconds": 11.547000000020489,
+              "input_tokens": 1730,
+              "output_tokens": 59,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "df140b46a3e91bbb5077ff14071779e3821bf4f7da686bba2bfa3baf8838709b"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4363
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "650cfd598c2cc5c940ff6d581c65be358d9b5c5b97fc9ab596b1374e88a611b4",
+              "choice": null,
+              "elapsed_seconds": 8.281999999890104,
+              "input_tokens": 1222,
+              "output_tokens": 60,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "6dc314efc0794cfe11947dac3bb756d6dcc2c3f5e515f7a80e4d63854e92bffb"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4364
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "a6898c2a01b6f6a3f151703b4d672ca3a599d884ce540a4a89cb97a0e6da14ef",
+              "choice": null,
+              "elapsed_seconds": 7.344000000040978,
+              "input_tokens": 1305,
+              "output_tokens": 67,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "1d202201b67afecf7a2f3b9d70ff1fe75bf713862679002350a90f322808ea40"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4372
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "0eb423938baac5d2a5d6f30c6ba94679ae8eae1054444b28ffbdae3c9cfd9dcc",
+              "choice": null,
+              "elapsed_seconds": 8.280999999959022,
+              "input_tokens": 1295,
+              "output_tokens": 63,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "e99e761e7f049b7459e5e7a0e790de18c81b18c79d109424b2a3e2d70b00b30f"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4373
+            }
+          ],
+          "event_status_counts": {
+            "chosen": 24,
+            "abstained": 5,
+            "provider_unavailable": 1
+          },
+          "latency_seconds": {
+            "count": 30,
+            "mean": 9.386366666698207,
+            "median": 7.719000000040978,
+            "maximum": 45.60900000017136
+          },
+          "live_minus_scripted": {
+            "energy_cost_terminal_adjusted": 0.8205410600900684,
+            "comfort_degree_hours": 0.0
+          }
+        },
+        {
+          "window": 4344,
+          "scenario": "cooling_capacity_035",
+          "seed": 2022,
+          "arms": {
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4344-cooling_capacity_035-scripted.json",
+              "sha256": "7107451fa134eb7508b1055c6ab2645d7171c52bc923a5a4993e2c25680797be",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 2.7390995025634766,
+                "comfort_violation_intervals": 4,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 47.64633798599243,
+                "export_kwh": 11.656033277511597,
+                "energy_cost": 8.974146922826765,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.229197536587714
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4344-cooling_capacity_035-live.json",
+              "sha256": "07d04b301836b073f34ec8e1d90dee1a034fec5cc0195b2a802946621660e423",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 3.0705909729003906,
+                "comfort_violation_intervals": 4,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 51.04262626171112,
+                "export_kwh": 13.37674880027771,
+                "energy_cost": 9.588844904899595,
+                "fallback_intervals": 8,
+                "battery_energy_change_kwh": 6.722670811414718,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 8.378764158844946
+              },
+              "event_statuses": {
+                "chosen": 20,
+                "abstained": 7,
+                "invalid_output": 1
+              },
+              "model_events": 28,
+              "input_tokens": 45446,
+              "output_tokens": 2414,
+              "fallback_intervals": 8
+            }
+          },
+          "hourly_choice_comparison": [
+            {
+              "local_hour": 14,
+              "dataset_step": 4358,
+              "live": "comfort_center",
+              "scripted": "comfort_center",
+              "agree": true
+            },
+            {
+              "local_hour": 15,
+              "dataset_step": 4359,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 16,
+              "dataset_step": 4360,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 17,
+              "dataset_step": 4361,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 18,
+              "dataset_step": 4362,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 19,
+              "dataset_step": 4363,
+              "live": "economic",
+              "scripted": "economic",
+              "agree": true
+            },
+            {
+              "local_hour": 20,
+              "dataset_step": 4364,
+              "live": "comfort_center",
+              "scripted": "comfort_center",
+              "agree": true
+            },
+            {
+              "local_hour": 21,
+              "dataset_step": 4365,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 22,
+              "dataset_step": 4366,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 23,
+              "dataset_step": 4367,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 24,
+              "dataset_step": 4368,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 25,
+              "dataset_step": 4369,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 26,
+              "dataset_step": 4370,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 27,
+              "dataset_step": 4371,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 28,
+              "dataset_step": 4372,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 29,
+              "dataset_step": 4373,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 30,
+              "dataset_step": 4374,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 31,
+              "dataset_step": 4375,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            }
+          ],
+          "non_chosen_events": [
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "65c1f22bfde831363473c462a6cad16b9a22603a6664e080c192a8747d2f9487",
+              "choice": null,
+              "elapsed_seconds": 5.437999999849126,
+              "input_tokens": 1278,
+              "output_tokens": 58,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "a1a55d6b9a772b8ef4198d3efb0cef16d5c0cfd2a414bb2054b8a82a0a822b61"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4359
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "00f1960f12cb89c022fd551af06f8b8f264d3630514aae30fe4916f8bb1c3eff",
+              "choice": null,
+              "elapsed_seconds": 7.952999999979511,
+              "input_tokens": 1330,
+              "output_tokens": 60,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "ebe3bd1badd8cfd66133bcf6b3f06fcd93ef57dc06da064ff0465cb4ef317c97"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4360
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "146e5f8ac3d36935d4cc7f680c1e60a90307480288e83610e12ec503c6844f44",
+              "choice": null,
+              "elapsed_seconds": 6.562000000150874,
+              "input_tokens": 1249,
+              "output_tokens": 59,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "d525f7a06cbed00c22be9ced023421cb2c05d6a4ac87b00b1e95ba39249d92b1"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4366
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "2ce356df225d35a59840eb8b0bea6c1a478edc9685cf5218605a47913ad921ee",
+              "choice": null,
+              "elapsed_seconds": 27.937999999849126,
+              "input_tokens": 1269,
+              "output_tokens": 56,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "8883f997127e0efee4c9311d41a9f04491394a242c5e9678e09a21d77a3577ab"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4367
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "60ac30bb523a445bef1018856342338acea472b2dbfb1a54fdb5555899361357",
+              "choice": null,
+              "elapsed_seconds": 5.641000000061467,
+              "input_tokens": 1289,
+              "output_tokens": 55,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "4b6ac1fb312837aeee686b930af01a194476cde26a279f029ace2aa1f73d36a1"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4369
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "6f58fdb36f256f5ceccc189fcc6053eb7e6a177149a52589dd2ea4b742f4591e",
+              "choice": null,
+              "elapsed_seconds": 6.202999999979511,
+              "input_tokens": 1235,
+              "output_tokens": 58,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "620f807410b555dc54dbc98e3f286db10701f6281c7b94faca8d40949fb43218"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4373
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "invalid_output",
+              "request_id": "d0e03ff45845933705f879249544d06042f0b69c71e798c51ae5570d325bf29f",
+              "choice": null,
+              "elapsed_seconds": 6.233999999938533,
+              "input_tokens": 1343,
+              "output_tokens": 64,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "8e7c3204d974442f1dd445cedc82bb0990612b15894d8f6ff05ca30b4fb4afc3"
+              ],
+              "reply_fenced": true,
+              "error_type": "ValueError",
+              "error_detail": "Invalid response contract",
+              "reply_excerpt": "```json\n{\n  \"request_id\": \"d0e03ff45845933705f879249544d06042f0b69c71e798c51ae5570d325bf29f\",\n  \"choice\": \"battery_reserve\"\n}\n```",
+              "step": 4374
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "f3642d5fcda6916245edbc4058fb3aa8a66b05f5fd4e54e9a93a5329c943dcbb",
+              "choice": null,
+              "elapsed_seconds": 7.109999999869615,
+              "input_tokens": 8548,
+              "output_tokens": 481,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "5dd85701b29f2f65ccf2cf09ad1c43e3a6bb96614c6757eb0b1e260e416fc7f3"
+              ],
+              "reply_fenced": false,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4375
+            }
+          ],
+          "event_status_counts": {
+            "chosen": 20,
+            "abstained": 7,
+            "invalid_output": 1
+          },
+          "latency_seconds": {
+            "count": 28,
+            "mean": 9.369392857146781,
+            "median": 6.695000000065193,
+            "maximum": 30.437000000150874
+          },
+          "live_minus_scripted": {
+            "energy_cost_terminal_adjusted": 1.1495666222572325,
+            "comfort_degree_hours": 0.33149147033691406
+          }
+        },
+        {
+          "window": 4512,
+          "scenario": "healthy",
+          "seed": 2022,
+          "arms": {
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4512-healthy-scripted.json",
+              "sha256": "c901686618b488131823484321ed703e7cecafc9fcdb0c0ce6c9b39a8d2bb95c",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 47.68275034427643,
+                "export_kwh": 11.589943885803223,
+                "energy_cost": 8.962433227300643,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.217483841061592
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4512-healthy-live.json",
+              "sha256": "b618ab24ed2c9adb8d0223edd396538f64d39f64a9499938153af50154e29889",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 45.265210032463074,
+                "export_kwh": 12.565291166305542,
+                "energy_cost": 8.530685735940933,
+                "fallback_intervals": 8,
+                "battery_energy_change_kwh": 6.72624614238739,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.319961430311203
+              },
+              "event_statuses": {
+                "provider_unavailable": 4,
+                "chosen": 22,
+                "abstained": 2,
+                "invalid_output": 2
+              },
+              "model_events": 30,
+              "input_tokens": 119565,
+              "output_tokens": 6305,
+              "fallback_intervals": 8
+            }
+          },
+          "hourly_choice_comparison": [
+            {
+              "local_hour": 14,
+              "dataset_step": 4526,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 15,
+              "dataset_step": 4527,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 16,
+              "dataset_step": 4528,
+              "live": "comfort_center",
+              "scripted": "comfort_center",
+              "agree": true
+            },
+            {
+              "local_hour": 17,
+              "dataset_step": 4529,
+              "live": "comfort_center",
+              "scripted": "comfort_center",
+              "agree": true
+            },
+            {
+              "local_hour": 18,
+              "dataset_step": 4530,
+              "live": "comfort_center",
+              "scripted": "comfort_center",
+              "agree": true
+            },
+            {
+              "local_hour": 19,
+              "dataset_step": 4531,
+              "live": "economic",
+              "scripted": "economic",
+              "agree": true
+            },
+            {
+              "local_hour": 20,
+              "dataset_step": 4532,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 21,
+              "dataset_step": 4533,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 22,
+              "dataset_step": 4534,
+              "live": "comfort_center",
+              "scripted": "comfort_center",
+              "agree": true
+            },
+            {
+              "local_hour": 23,
+              "dataset_step": 4535,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 24,
+              "dataset_step": 4536,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 25,
+              "dataset_step": 4537,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 26,
+              "dataset_step": 4538,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 27,
+              "dataset_step": 4539,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 28,
+              "dataset_step": 4540,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 29,
+              "dataset_step": 4541,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 30,
+              "dataset_step": 4542,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 31,
+              "dataset_step": 4543,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            }
+          ],
+          "non_chosen_events": [
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "5e679bca63f3d115421aeb3c11d439619c92af4811b2657cb626f70ffefd9a49",
+              "choice": null,
+              "elapsed_seconds": 45.593000000109896,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "9ba80f0de8890253054d6109c959bb3b899166a131cd404f76db95c0abc81917"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint timed out",
+              "reply_excerpt": null,
+              "step": 4526
+            },
+            {
+              "point": "D5",
+              "role": "intervention",
+              "status": "provider_unavailable",
+              "request_id": "82d5073be64857001ff490fc13036ec8706df8cc220152ed08b5327e4b17d334",
+              "choice": null,
+              "elapsed_seconds": 45.686999999918044,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "comfort_center",
+                "battery_reserve"
+              ],
+              "evidence_ids": [
+                "51ce34a3ac0673453a0eb9f3c6a387915bf8f0d4abeed8afabafc7e1e285f951"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint timed out",
+              "reply_excerpt": null,
+              "step": 4527
+            },
+            {
+              "point": "D5",
+              "role": "intervention",
+              "status": "provider_unavailable",
+              "request_id": "2cf7ce90b73750385ca33b5458266627ae394b8b4be1c50d580015bc2166eab4",
+              "choice": null,
+              "elapsed_seconds": 45.734999999869615,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "battery_reserve",
+                "comfort_center"
+              ],
+              "evidence_ids": [
+                "7c48f05d08e57c97c5ee726524b0ed4b0522277159b1d208edcc1cf8ab7be888"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint timed out",
+              "reply_excerpt": null,
+              "step": 4532
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "2f237edbf2282fb58914ad7779f73955b2a475c84f50cea57b5568a1aafee8a4",
+              "choice": null,
+              "elapsed_seconds": 12.266000000061467,
+              "input_tokens": 1247,
+              "output_tokens": 60,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "cd0de98892ab35872c29f263e9ebd5e91d5d9fe3852063d187ce7cbfc670f6f0"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4537
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "7db390d3140d63633a49f41f3f42771f5fa8d5358d5ea5c4affadd9e981be6b3",
+              "choice": null,
+              "elapsed_seconds": 45.57799999997951,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "a6d37a4196a15d0aa5006b7e37438d9b75239b5448791bace91beef3fb184977"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint timed out",
+              "reply_excerpt": null,
+              "step": 4539
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "fdb8661d855d6a847f6d99fabbb9ef972e537d102fdf829041d11b62b43106df",
+              "choice": null,
+              "elapsed_seconds": 29.328999999910593,
+              "input_tokens": 1278,
+              "output_tokens": 56,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "3f3351489a83c8ff40dfa598a37f07d8433906684247a38f3f192c9897f57fea"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4540
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "invalid_output",
+              "request_id": "61bf41a70da09715118b3b115a7dd5138d2bb3463a65e0d46e37110d4b509a5b",
+              "choice": null,
+              "elapsed_seconds": 33.35899999993853,
+              "input_tokens": 1349,
+              "output_tokens": 68,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "9c854e0c9b4ee701e7c10273c0f85c9f4bc94ba415ea90343cf3fb187d1249af"
+              ],
+              "reply_fenced": true,
+              "error_type": "ValueError",
+              "error_detail": "Invalid response contract",
+              "reply_excerpt": "```json\n{\n  \"request_id\": \"61bf41a70da09715118b3b115a7dd5138d2bb3463a65e0d46e37110d4b509a5b\",\n  \"choice\": \"battery_reserve\"\n}\n```",
+              "step": 4541
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "invalid_output",
+              "request_id": "819602b8ea20d0c62e46248daf0184f0762b89be74477718f1b56ad54ec34c01",
+              "choice": null,
+              "elapsed_seconds": 7.359999999869615,
+              "input_tokens": 1278,
+              "output_tokens": 62,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "b183ec801948fe7c198ee3491d891bcbe800149ce5b02cced6127dc251af3d4c"
+              ],
+              "reply_fenced": true,
+              "error_type": "ValueError",
+              "error_detail": "Invalid response contract",
+              "reply_excerpt": "```json\n{\n  \"request_id\": \"819602b8ea20d0c62e46248daf0184f0762b89be74477718f1b56ad54ec34c01\",\n  \"choice\": \"battery_reserve\"\n}\n```",
+              "step": 4542
+            }
+          ],
+          "event_status_counts": {
+            "provider_unavailable": 4,
+            "chosen": 22,
+            "abstained": 2,
+            "invalid_output": 2
+          },
+          "latency_seconds": {
+            "count": 30,
+            "mean": 23.416666666666668,
+            "median": 20.601499999989755,
+            "maximum": 45.734999999869615
+          },
+          "live_minus_scripted": {
+            "energy_cost_terminal_adjusted": 0.10247758924961126,
+            "comfort_degree_hours": 0.0
+          }
+        },
+        {
+          "window": 4512,
+          "scenario": "ev_power",
+          "seed": 2022,
+          "arms": {
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4512-ev_power-scripted.json",
+              "sha256": "b9879ecea01c803ff97c735af4da1b7eb17db78dff7fb18f53796bcebccb6a03",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 47.88862097263336,
+                "export_kwh": 11.589943885803223,
+                "energy_cost": 8.999489940404889,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.254540554165837
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4512-ev_power-live.json",
+              "sha256": "f9e16222496ab604e51d9eee269dd9097124e5e564d630daf3bbdd7d0d2e1766",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 44.367077231407166,
+                "export_kwh": 14.296241760253906,
+                "energy_cost": 9.443481644392012,
+                "fallback_intervals": 12,
+                "battery_energy_change_kwh": 4.47929372191429,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 8.63720877444744
+              },
+              "event_statuses": {
+                "abstained": 5,
+                "chosen": 12,
+                "provider_unavailable": 7
+              },
+              "model_events": 24,
+              "input_tokens": 37361,
+              "output_tokens": 2394,
+              "fallback_intervals": 12
+            }
+          },
+          "hourly_choice_comparison": [
+            {
+              "local_hour": 14,
+              "dataset_step": 4526,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 15,
+              "dataset_step": 4527,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 16,
+              "dataset_step": 4528,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 17,
+              "dataset_step": 4529,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 18,
+              "dataset_step": 4530,
+              "live": "battery_reserve",
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 19,
+              "dataset_step": 4531,
+              "live": null,
+              "scripted": "economic",
+              "agree": false
+            },
+            {
+              "local_hour": 20,
+              "dataset_step": 4532,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 21,
+              "dataset_step": 4533,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 22,
+              "dataset_step": 4534,
+              "live": "comfort_center",
+              "scripted": "comfort_center",
+              "agree": true
+            },
+            {
+              "local_hour": 23,
+              "dataset_step": 4535,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 24,
+              "dataset_step": 4536,
+              "live": "battery_reserve",
+              "scripted": "battery_reserve",
+              "agree": true
+            },
+            {
+              "local_hour": 25,
+              "dataset_step": 4537,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 26,
+              "dataset_step": 4538,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 27,
+              "dataset_step": 4539,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 28,
+              "dataset_step": 4540,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 29,
+              "dataset_step": 4541,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 30,
+              "dataset_step": 4542,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 31,
+              "dataset_step": 4543,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            }
+          ],
+          "non_chosen_events": [
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "5e679bca63f3d115421aeb3c11d439619c92af4811b2657cb626f70ffefd9a49",
+              "choice": null,
+              "elapsed_seconds": 5.625,
+              "input_tokens": 1089,
+              "output_tokens": 63,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "9ba80f0de8890253054d6109c959bb3b899166a131cd404f76db95c0abc81917"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4526
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "0a693531a64a31a9f30ba9e3f2154444c8d28760fb99d736c24e811b2aa11443",
+              "choice": null,
+              "elapsed_seconds": 10.438000000081956,
+              "input_tokens": 8540,
+              "output_tokens": 863,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "51ce34a3ac0673453a0eb9f3c6a387915bf8f0d4abeed8afabafc7e1e285f951"
+              ],
+              "reply_fenced": false,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4527
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "00fbb86277bcbe52881e9c54f99856976de490d92f4b8243e529a19b326c1aa6",
+              "choice": null,
+              "elapsed_seconds": 24.656999999890104,
+              "input_tokens": 1344,
+              "output_tokens": 60,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "c4e22f0e276e0a400f29737fd0d4fa6d7382ac42b68d60addc1c35a3bbf9b39e"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4528
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "e9152f4f523ec7ad1711d7801b47cda698067aa2eb15313febac06441c5c3e71",
+              "choice": null,
+              "elapsed_seconds": 19.155999999959022,
+              "input_tokens": 1480,
+              "output_tokens": 59,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "ccb97f3aed9284fb749623c45511fcb5a32b3dd97caad62d1769baa117d5ea44"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4529
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "abstained",
+              "request_id": "6fefc26c82d0246a60d4dd316ad3b8ede4cea2800a8dbc1de6e9ed18e1d18500",
+              "choice": null,
+              "elapsed_seconds": 9.359999999869615,
+              "input_tokens": 1738,
+              "output_tokens": 64,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "2b17c3654b67101d115b50e63c7d9b5a6386e497e843924d001214939f303f6b"
+              ],
+              "reply_fenced": true,
+              "error_type": null,
+              "error_detail": null,
+              "reply_excerpt": null,
+              "step": 4531
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "850f5fb5ccef3bf9f37046e52c85bcec9717d1d371637bd38e3548971e34e5f9",
+              "choice": null,
+              "elapsed_seconds": 45.60899999993853,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "cf90774693529c3a54c4cd177b1156ec06c6947f2e5bc6b186518d9ce6fa2950"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint timed out",
+              "reply_excerpt": null,
+              "step": 4537
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "bb134cf3c71dd21449cd0e9d6d149c0b26145ed0092ae2d87223578a43a80b89",
+              "choice": null,
+              "elapsed_seconds": 1.296000000089407,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "c88612a577992f7b777a04d47d13d9cb87030f28b36ea8d19d275ad2dd493dda"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007586 (request id: 202612030938221047219608268d9d64LDv",
+              "reply_excerpt": null,
+              "step": 4538
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "4e0c7415ebb9656061d525a17d4e91517392c044549d9b701ba067edc0db77c7",
+              "choice": null,
+              "elapsed_seconds": 0.9849999998696148,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "16a285a2a2ca34afe0701ac7152b4c674ec8c1c383100cb1f3f10d4db47fe904"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007590 (request id: 202612030938232945535048268d9d6XTRP",
+              "reply_excerpt": null,
+              "step": 4539
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "5c78abd86492d63633e9e8ebb093d0e48a0b0eaf4a4e04b4fc119cc22569e163",
+              "choice": null,
+              "elapsed_seconds": 1.1560000001918525,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "9fae657cc566035d0ec827095d72c85da37dea29fd6e8051c1bfbf47b4edd679"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007574 (request id: 202612030938245797887678268d9d6oi3e",
+              "reply_excerpt": null,
+              "step": 4540
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "128a9c134dc8adebf9079413c2b3b90023d8fbac6996ba1baae678a3401af09f",
+              "choice": null,
+              "elapsed_seconds": 1.0159999998286366,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "5decb923a46b92ef2dbc5265120382f5ece3ee0b6503e612c51b993d72345f99"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007554 (request id: 202612030938257102673478268d9d6Tiw9",
+              "reply_excerpt": null,
+              "step": 4541
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "c56b1b7525684ebb66d89f5bc9918c8bce881d190924582b9b1a57c43ba1d2ed",
+              "choice": null,
+              "elapsed_seconds": 2.577999999979511,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "f8d171951e9315a3b8452cb366e3481f5a13abfcac4b8fe177edd2594134496a"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007554 (request id: 202612030938269485051618268d9d6y1rO",
+              "reply_excerpt": null,
+              "step": 4542
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "ecdad760625e69702f3a18a85a8b5c8199b6041138f7af80947cb58eaa33a5d3",
+              "choice": null,
+              "elapsed_seconds": 1.047000000020489,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "eff70a08ef93c2ba66ded36cb445da80ae9d1022e0c825c8614f20fb8c276ec5"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007590 (request id: 202612030938294700141898268d9d6985p",
+              "reply_excerpt": null,
+              "step": 4543
+            }
+          ],
+          "event_status_counts": {
+            "abstained": 5,
+            "chosen": 12,
+            "provider_unavailable": 7
+          },
+          "latency_seconds": {
+            "count": 24,
+            "mean": 16.21554166667435,
+            "median": 9.898999999975786,
+            "maximum": 45.60899999993853
+          },
+          "live_minus_scripted": {
+            "energy_cost_terminal_adjusted": 1.3826682202816034,
+            "comfort_degree_hours": 0.0
+          }
+        },
+        {
+          "window": 4512,
+          "scenario": "cooling_capacity_035",
+          "seed": 2022,
+          "arms": {
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4512-cooling_capacity_035-scripted.json",
+              "sha256": "bda66e5ee586ca3ef930bd2bd7076a00f271a2da501c075d17858ffaf9267c5b",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 3.9027862548828125,
+                "comfort_violation_intervals": 5,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 47.13836646080017,
+                "export_kwh": 12.506450176239014,
+                "energy_cost": 8.863378401994705,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.118429015755654
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4512-cooling_capacity_035-live.json",
+              "sha256": "5d2c216ddc4fb6bc999577f9353623b10ed30ac4c477aa511eca9fd119d1f40a",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 4.318845748901367,
+                "comfort_violation_intervals": 5,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 43.85408592224121,
+                "export_kwh": 14.929453372955322,
+                "energy_cost": 11.519973502159118,
+                "fallback_intervals": 18,
+                "battery_energy_change_kwh": 0.0,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 11.519973502159118
+              },
+              "event_statuses": {
+                "provider_unavailable": 18
+              },
+              "model_events": 18,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 18
+            }
+          },
+          "hourly_choice_comparison": [
+            {
+              "local_hour": 14,
+              "dataset_step": 4526,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 15,
+              "dataset_step": 4527,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 16,
+              "dataset_step": 4528,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 17,
+              "dataset_step": 4529,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 18,
+              "dataset_step": 4530,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 19,
+              "dataset_step": 4531,
+              "live": null,
+              "scripted": "economic",
+              "agree": false
+            },
+            {
+              "local_hour": 20,
+              "dataset_step": 4532,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 21,
+              "dataset_step": 4533,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 22,
+              "dataset_step": 4534,
+              "live": null,
+              "scripted": "comfort_center",
+              "agree": false
+            },
+            {
+              "local_hour": 23,
+              "dataset_step": 4535,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 24,
+              "dataset_step": 4536,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 25,
+              "dataset_step": 4537,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 26,
+              "dataset_step": 4538,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 27,
+              "dataset_step": 4539,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 28,
+              "dataset_step": 4540,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 29,
+              "dataset_step": 4541,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 30,
+              "dataset_step": 4542,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            },
+            {
+              "local_hour": 31,
+              "dataset_step": 4543,
+              "live": null,
+              "scripted": "battery_reserve",
+              "agree": false
+            }
+          ],
+          "non_chosen_events": [
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "5e679bca63f3d115421aeb3c11d439619c92af4811b2657cb626f70ffefd9a49",
+              "choice": null,
+              "elapsed_seconds": 1.202999999979511,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "9ba80f0de8890253054d6109c959bb3b899166a131cd404f76db95c0abc81917"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007112 (request id: 202612030938315270276478268d9d6af07",
+              "reply_excerpt": null,
+              "step": 4526
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "0a693531a64a31a9f30ba9e3f2154444c8d28760fb99d736c24e811b2aa11443",
+              "choice": null,
+              "elapsed_seconds": 0.9680000001098961,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "51ce34a3ac0673453a0eb9f3c6a387915bf8f0d4abeed8afabafc7e1e285f951"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007602 (request id: 202612030938328571140758268d9d6BgU0",
+              "reply_excerpt": null,
+              "step": 4527
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "00fbb86277bcbe52881e9c54f99856976de490d92f4b8243e529a19b326c1aa6",
+              "choice": null,
+              "elapsed_seconds": 1.452999999979511,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "c4e22f0e276e0a400f29737fd0d4fa6d7382ac42b68d60addc1c35a3bbf9b39e"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007622 (request id: 202612030938339420593768268d9d6gjVv",
+              "reply_excerpt": null,
+              "step": 4528
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "a13137f12825a60d00d9b9896534da0a36fb0fe122998f0cab693c55274da726",
+              "choice": null,
+              "elapsed_seconds": 1.25,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "a9e2507ab61a929b7794ef74f154c650bb9036d181c2824a113ea43f626e4e94"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007820 (request id: 202612030938357409462648268d9d6mZTj",
+              "reply_excerpt": null,
+              "step": 4529
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "8806c73053169ec65384bdef340105959a724221d5ad8c27c93424b630be1791",
+              "choice": null,
+              "elapsed_seconds": 1.1090000001713634,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "6c9a2ed6991e5f261662c28de4a0cd11fd2adf561f2d39abaf14368e3e60d99b"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007822 (request id: 202612030938369872895848268d9d60qG0",
+              "reply_excerpt": null,
+              "step": 4530
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "339cdd2abf629c7de61fd5484082fb361d9e513cbd3bd56160cdef3548c59fde",
+              "choice": null,
+              "elapsed_seconds": 1.25,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "b216ac0f199eb1b9873da6084ab7585adf3bfc93204cdd99dd4758701d142732"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.008172 (request id: 202612030938382770717328268d9d6pEaU",
+              "reply_excerpt": null,
+              "step": 4531
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "14001386d3ecaa53f4e13d04f077043ff6c70f59b287a1e152cf242d6725add5",
+              "choice": null,
+              "elapsed_seconds": 0.9069999998901039,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "1e4a26911bfd0f2ee3ff01c05c46adfd43c6cc987ccdcf820571469640315507"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007370 (request id: 202612030938394682845808268d9d6wb0f",
+              "reply_excerpt": null,
+              "step": 4532
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "f3effadb65fa67d7117376563d7e007077535ab9e8056bf131f4386037cb6654",
+              "choice": null,
+              "elapsed_seconds": 1.0939999998081475,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "2296e264395e4e655170b2c26b4363987d26f79ce56d9e28a1a13209b2bd8ddc"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007382 (request id: 202612030938405741863918268d9d6BE6C",
+              "reply_excerpt": null,
+              "step": 4533
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "19f182ef3257a958140106a60a4217ac8fc753a662a66cc92825d980ce8c4475",
+              "choice": null,
+              "elapsed_seconds": 1.0149999998975545,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "2c11b0a3c4d30244c762072d80f386319694cbfc4788a511cb0d217b2cccfb07"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007620 (request id: 202612030938417474329448268d9d6MYZM",
+              "reply_excerpt": null,
+              "step": 4534
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "5e386459b0977b4a48f6a8f74563ac4f5ccbef2a7de95b36b7632d4204a7d154",
+              "choice": null,
+              "elapsed_seconds": 0.9530000002123415,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "1df772f5c8f5cab27e6f1a29e9530db009b48e7ca91c80fb7961f0fec6eb10c6"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007632 (request id: 202612030938428781729838268d9d6AX2h",
+              "reply_excerpt": null,
+              "step": 4535
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "9cc330913a8f5888a8777c588d9ce8b04dff39abe7513843f83a52ba2303535d",
+              "choice": null,
+              "elapsed_seconds": 1.125,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "119e7bdcbeb7b9454c0dc62ff115abc67649b44db183e06f3c22e7b605805dfc"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007560 (request id: 202612030938440007096968268d9d6DxxV",
+              "reply_excerpt": null,
+              "step": 4536
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "d15c4b44a0199a798f1c6d0f68265e8f19bf34b2674c555af4c43c22b8cee098",
+              "choice": null,
+              "elapsed_seconds": 1.0939999998081475,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "5a75c72989a3ea72fe245d6c01f907933662b83c2cd915db0ce040c6e68c79c6"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007616 (request id: 202612030938452702609058268d9d617LA",
+              "reply_excerpt": null,
+              "step": 4537
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "fcc73b8154fc8ba1114a9c2291da4ef23671e8b4a87847338099831f7062dbdd",
+              "choice": null,
+              "elapsed_seconds": 1.172000000020489,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "d15f729a5a127f51da2c52985f3983dbf77eac4a9d0de922d4832ff1fe2e0492"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007574 (request id: 202612030938464711375068268d9d6ZXt5",
+              "reply_excerpt": null,
+              "step": 4538
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "15115b82d3b326578cb7c674c7f220df12275388d3f6e1bd396708819738f8a2",
+              "choice": null,
+              "elapsed_seconds": 1.2809999999590218,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "0df2db4a50b2bde366c658020ad53357bfc393b087051e88106e7e35e81c10f5"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007570 (request id: 202612030938476932464028268d9d6p9Gn",
+              "reply_excerpt": null,
+              "step": 4539
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "f1a86f247ccf77babfc0d83b8bcf7e8cede00e1be518fb7467726565520cada1",
+              "choice": null,
+              "elapsed_seconds": 1.0619999999180436,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "e04520ac7eea8ce6c0089c6fbd1fb94972a125d1c149f0927d7c15eb1272f3ac"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007576 (request id: 202612030938491310317528268d9d6pBXT",
+              "reply_excerpt": null,
+              "step": 4540
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "3bf09941408f9c2cddf66b04c944f80c8605df4a4ea5c2da3beaa83564a80a10",
+              "choice": null,
+              "elapsed_seconds": 1.078999999910593,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "87ec93b9fcf94f84a62e8da1e695889d8feae886a116b3f0dc7d1640f8c3cb63"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007614 (request id: 202612030938502572830848268d9d6vK0u",
+              "reply_excerpt": null,
+              "step": 4541
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "86899be0d1fa942c2f961ef5a176087bb92bf5cca357555fff85253f45e1e46d",
+              "choice": null,
+              "elapsed_seconds": 1.3440000000409782,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "976d31946325f23232f9ebbcc17bedbc445797b18eff60c04be9dafa1e0306d5"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007540 (request id: 202612030938515051422108268d9d6QSWg",
+              "reply_excerpt": null,
+              "step": 4542
+            },
+            {
+              "point": "D1",
+              "role": "coordinator",
+              "status": "provider_unavailable",
+              "request_id": "01bc642e8df75d9af976236e79d65b6f581fadda2e3d1c84b76699964fac5ec9",
+              "choice": null,
+              "elapsed_seconds": 1.0309999999590218,
+              "input_tokens": null,
+              "output_tokens": null,
+              "eligible_choices": [
+                "replan"
+              ],
+              "evidence_ids": [
+                "ce4609361571a50ae79729ef26eca07a71e50513b0f6fa767dd1de2e7623e5fb"
+              ],
+              "reply_fenced": false,
+              "error_type": "ProviderError",
+              "error_detail": "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007570 (request id: 202612030938530087233188268d9d6caGw",
+              "reply_excerpt": null,
+              "step": 4543
+            }
+          ],
+          "event_status_counts": {
+            "provider_unavailable": 18
+          },
+          "latency_seconds": {
+            "count": 18,
+            "mean": 1.1327777777591512,
+            "median": 1.1014999999897555,
+            "maximum": 1.452999999979511
+          },
+          "live_minus_scripted": {
+            "energy_cost_terminal_adjusted": 4.4015444864034645,
+            "comfort_degree_hours": 0.4160594940185547
+          }
+        }
+      ],
+      "exceptions": [],
+      "receipt": {
+        "recorded_at_utc": "2026-12-03T09:38:54.597243+00:00",
+        "model": "claude-sonnet-5-5",
+        "base_url": "https://api.gapgpt.ir/v1",
+        "call_budget": 230,
+        "calls_made": 157,
+        "calls_refused_over_budget": 0,
+        "tariff": "tou",
+        "held_out_used": false,
+        "scope": "behaviour and cost pilot; not a research comparison",
+        "pairs": [
+          {
+            "split": "development",
+            "start": 4344,
+            "seed": 2022,
+            "scenario": "healthy",
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4344-healthy-scripted.json",
+              "sha256": "e69b9c711d7ed41318e800aa9e09ff3709178161619479b9a184e2ecdcf5719b",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 48.26170349121094,
+                "export_kwh": 11.063188552856445,
+                "energy_cost": 9.087359660863875,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.342410274624823
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4344-healthy-live.json",
+              "sha256": "cbd6077a30d9d274aa4339ef0eee01103f636800925493856990060eac36fd2b",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 49.31226468086243,
+                "export_kwh": 12.494961977005005,
+                "energy_cost": 11.45440752029419,
+                "fallback_intervals": 11,
+                "battery_energy_change_kwh": 5.2411454737186425,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 10.511001335024835
+              },
+              "event_statuses": {
+                "chosen": 16,
+                "abstained": 7,
+                "provider_unavailable": 4
+              },
+              "model_events": 27,
+              "input_tokens": 30241,
+              "output_tokens": 1449,
+              "fallback_intervals": 11
+            }
+          },
+          {
+            "split": "development",
+            "start": 4344,
+            "seed": 2022,
+            "scenario": "ev_power",
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4344-ev_power-scripted.json",
+              "sha256": "43259062c1345aca5e21edc946f532f7c89170590414afb55cf2f974b81158b3",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 48.467572927474976,
+                "export_kwh": 11.063188552856445,
+                "energy_cost": 9.124416159391401,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.37946677315235
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4344-ev_power-live.json",
+              "sha256": "605f534d896641adb19f4281e48c0514739d7253e47c0b4ab17fc30a9c363680",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 48.91745221614838,
+                "export_kwh": 12.901557683944702,
+                "energy_cost": 9.817330720424653,
+                "fallback_intervals": 6,
+                "battery_energy_change_kwh": 8.985127151012419,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 8.200007833242418
+              },
+              "event_statuses": {
+                "chosen": 24,
+                "abstained": 5,
+                "provider_unavailable": 1
+              },
+              "model_events": 30,
+              "input_tokens": 37537,
+              "output_tokens": 1844,
+              "fallback_intervals": 6
+            }
+          },
+          {
+            "split": "development",
+            "start": 4344,
+            "seed": 2022,
+            "scenario": "cooling_capacity_035",
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4344-cooling_capacity_035-scripted.json",
+              "sha256": "7107451fa134eb7508b1055c6ab2645d7171c52bc923a5a4993e2c25680797be",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 2.7390995025634766,
+                "comfort_violation_intervals": 4,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 47.64633798599243,
+                "export_kwh": 11.656033277511597,
+                "energy_cost": 8.974146922826765,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.229197536587714
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4344-cooling_capacity_035-live.json",
+              "sha256": "07d04b301836b073f34ec8e1d90dee1a034fec5cc0195b2a802946621660e423",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 3.0705909729003906,
+                "comfort_violation_intervals": 4,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 51.04262626171112,
+                "export_kwh": 13.37674880027771,
+                "energy_cost": 9.588844904899595,
+                "fallback_intervals": 8,
+                "battery_energy_change_kwh": 6.722670811414718,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 8.378764158844946
+              },
+              "event_statuses": {
+                "chosen": 20,
+                "abstained": 7,
+                "invalid_output": 1
+              },
+              "model_events": 28,
+              "input_tokens": 45446,
+              "output_tokens": 2414,
+              "fallback_intervals": 8
+            }
+          },
+          {
+            "split": "development",
+            "start": 4512,
+            "seed": 2022,
+            "scenario": "healthy",
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4512-healthy-scripted.json",
+              "sha256": "c901686618b488131823484321ed703e7cecafc9fcdb0c0ce6c9b39a8d2bb95c",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 47.68275034427643,
+                "export_kwh": 11.589943885803223,
+                "energy_cost": 8.962433227300643,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.217483841061592
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4512-healthy-live.json",
+              "sha256": "b618ab24ed2c9adb8d0223edd396538f64d39f64a9499938153af50154e29889",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 45.265210032463074,
+                "export_kwh": 12.565291166305542,
+                "energy_cost": 8.530685735940933,
+                "fallback_intervals": 8,
+                "battery_energy_change_kwh": 6.72624614238739,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.319961430311203
+              },
+              "event_statuses": {
+                "provider_unavailable": 4,
+                "chosen": 22,
+                "abstained": 2,
+                "invalid_output": 2
+              },
+              "model_events": 30,
+              "input_tokens": 119565,
+              "output_tokens": 6305,
+              "fallback_intervals": 8
+            }
+          },
+          {
+            "split": "development",
+            "start": 4512,
+            "seed": 2022,
+            "scenario": "ev_power",
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4512-ev_power-scripted.json",
+              "sha256": "b9879ecea01c803ff97c735af4da1b7eb17db78dff7fb18f53796bcebccb6a03",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 47.88862097263336,
+                "export_kwh": 11.589943885803223,
+                "energy_cost": 8.999489940404889,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.254540554165837
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4512-ev_power-live.json",
+              "sha256": "f9e16222496ab604e51d9eee269dd9097124e5e564d630daf3bbdd7d0d2e1766",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 0.0,
+                "comfort_violation_intervals": 0,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 44.367077231407166,
+                "export_kwh": 14.296241760253906,
+                "energy_cost": 9.443481644392012,
+                "fallback_intervals": 12,
+                "battery_energy_change_kwh": 4.47929372191429,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 8.63720877444744
+              },
+              "event_statuses": {
+                "abstained": 5,
+                "chosen": 12,
+                "provider_unavailable": 7
+              },
+              "model_events": 24,
+              "input_tokens": 37361,
+              "output_tokens": 2394,
+              "fallback_intervals": 12
+            }
+          },
+          {
+            "split": "development",
+            "start": 4512,
+            "seed": 2022,
+            "scenario": "cooling_capacity_035",
+            "scripted": {
+              "status": "completed",
+              "path": "outputs\\live_home_pilot_v2\\4512-cooling_capacity_035-scripted.json",
+              "sha256": "bda66e5ee586ca3ef930bd2bd7076a00f271a2da501c075d17858ffaf9267c5b",
+              "reused": true,
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 3.9027862548828125,
+                "comfort_violation_intervals": 5,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 47.13836646080017,
+                "export_kwh": 12.506450176239014,
+                "energy_cost": 8.863378401994705,
+                "fallback_intervals": 0,
+                "battery_energy_change_kwh": 9.69416325688362,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 7.118429015755654
+              },
+              "event_statuses": {
+                "chosen": 36
+              },
+              "model_events": 36,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 0
+            },
+            "live": {
+              "status": "completed",
+              "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4512-cooling_capacity_035-live.json",
+              "sha256": "5d2c216ddc4fb6bc999577f9353623b10ed30ac4c477aa511eca9fd119d1f40a",
+              "metrics": {
+                "observed_contract_restored": true,
+                "verified_recovery": null,
+                "recovery_eligibility": "undetermined",
+                "verification_complete": true,
+                "assigned": true,
+                "comfort_degree_hours": 4.318845748901367,
+                "comfort_violation_intervals": 5,
+                "ev_deadline_shortfalls_kwh": {
+                  "31": 0.0
+                },
+                "physical_violation_intervals": 0,
+                "authority_violation_intervals": 0,
+                "import_kwh": 43.85408592224121,
+                "export_kwh": 14.929453372955322,
+                "energy_cost": 11.519973502159118,
+                "fallback_intervals": 18,
+                "battery_energy_change_kwh": 0.0,
+                "terminal_credit_price": 0.18,
+                "energy_cost_terminal_adjusted": 11.519973502159118
+              },
+              "event_statuses": {
+                "provider_unavailable": 18
+              },
+              "model_events": 18,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "fallback_intervals": 18
+            }
+          }
+        ],
+        "protocol": "responses",
+        "jev_decisions": null,
+        "d5_payload": "v2 (objective, noise-free scores, merged duplicates)",
+        "wall_seconds": 2373.219000000041,
+        "tag": "recheck-20261203",
+        "episodes": null
+      },
+      "pending_episodes": [],
+      "summary": {
+        "completed_live_episodes": 6,
+        "planned_live_episodes": 6,
+        "event_status_counts": {
+          "chosen": 94,
+          "abstained": 26,
+          "invalid_output": 3,
+          "provider_unavailable": 34
+        },
+        "all_episodes_completed": true,
+        "recorded_events_in_completed_episodes": 157,
+        "all_recorded_provider_calls_available": false,
+        "recorded_input_tokens": 270150,
+        "recorded_output_tokens": 14406,
+        "events_missing_token_metadata": 34,
+        "latency_seconds": {
+          "count": 157,
+          "mean": 14.83317197452501,
+          "median": 8.280999999959022,
+          "maximum": 45.78099999995902
+        },
+        "choice_agreement": {
+          "matching_hours": 41,
+          "compared_hours": 108,
+          "percent": 37.96296296296296
+        },
+        "mean_adjusted_energy_cost_difference": 1.837564839780332,
+        "mean_comfort_degree_hours_difference": 0.12459182739257812,
+        "provider_error_counts": {
+          "Model endpoint timed out": 10,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007586 (request id: 202612030938221047219608268d9d64LDv": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007590 (request id: 202612030938232945535048268d9d6XTRP": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007574 (request id: 202612030938245797887678268d9d6oi3e": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007554 (request id: 202612030938257102673478268d9d6Tiw9": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007554 (request id: 202612030938269485051618268d9d6y1rO": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007590 (request id: 202612030938294700141898268d9d6985p": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007112 (request id: 202612030938315270276478268d9d6af07": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007602 (request id: 202612030938328571140758268d9d6BgU0": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007622 (request id: 202612030938339420593768268d9d6gjVv": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000624, required pre-consume quota: \uff040.007820 (request id: 202612030938357409462648268d9d6mZTj": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007822 (request id: 202612030938369872895848268d9d60qG0": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.008172 (request id: 202612030938382770717328268d9d6pEaU": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007370 (request id: 202612030938394682845808268d9d6wb0f": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007382 (request id: 202612030938405741863918268d9d6BE6C": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007620 (request id: 202612030938417474329448268d9d6MYZM": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007632 (request id: 202612030938428781729838268d9d6AX2h": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007560 (request id: 202612030938440007096968268d9d6DxxV": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007616 (request id: 202612030938452702609058268d9d617LA": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007574 (request id: 202612030938464711375068268d9d6ZXt5": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007570 (request id: 202612030938476932464028268d9d6p9Gn": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007576 (request id: 202612030938491310317528268d9d6pBXT": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007614 (request id: 202612030938502572830848268d9d6vK0u": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007540 (request id: 202612030938515051422108268d9d6QSWg": 1,
+          "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005162, required pre-consume quota: \uff040.007570 (request id: 202612030938530087233188268d9d6caGw": 1
+        },
+        "provider_failure_categories": {
+          "insufficient_quota": 24,
+          "timeout": 10,
+          "other": 0
+        }
+      },
+      "verified_files": [
+        {
+          "path": "outputs\\live_home_pilot_v2\\4344-healthy-scripted.json",
+          "sha256": "e69b9c711d7ed41318e800aa9e09ff3709178161619479b9a184e2ecdcf5719b"
+        },
+        {
+          "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4344-healthy-live.json",
+          "sha256": "cbd6077a30d9d274aa4339ef0eee01103f636800925493856990060eac36fd2b"
+        },
+        {
+          "path": "outputs\\live_home_pilot_v2\\4344-ev_power-scripted.json",
+          "sha256": "43259062c1345aca5e21edc946f532f7c89170590414afb55cf2f974b81158b3"
+        },
+        {
+          "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4344-ev_power-live.json",
+          "sha256": "605f534d896641adb19f4281e48c0514739d7253e47c0b4ab17fc30a9c363680"
+        },
+        {
+          "path": "outputs\\live_home_pilot_v2\\4344-cooling_capacity_035-scripted.json",
+          "sha256": "7107451fa134eb7508b1055c6ab2645d7171c52bc923a5a4993e2c25680797be"
+        },
+        {
+          "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4344-cooling_capacity_035-live.json",
+          "sha256": "07d04b301836b073f34ec8e1d90dee1a034fec5cc0195b2a802946621660e423"
+        },
+        {
+          "path": "outputs\\live_home_pilot_v2\\4512-healthy-scripted.json",
+          "sha256": "c901686618b488131823484321ed703e7cecafc9fcdb0c0ce6c9b39a8d2bb95c"
+        },
+        {
+          "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4512-healthy-live.json",
+          "sha256": "b618ab24ed2c9adb8d0223edd396538f64d39f64a9499938153af50154e29889"
+        },
+        {
+          "path": "outputs\\live_home_pilot_v2\\4512-ev_power-scripted.json",
+          "sha256": "b9879ecea01c803ff97c735af4da1b7eb17db78dff7fb18f53796bcebccb6a03"
+        },
+        {
+          "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4512-ev_power-live.json",
+          "sha256": "f9e16222496ab604e51d9eee269dd9097124e5e564d630daf3bbdd7d0d2e1766"
+        },
+        {
+          "path": "outputs\\live_home_pilot_v2\\4512-cooling_capacity_035-scripted.json",
+          "sha256": "bda66e5ee586ca3ef930bd2bd7076a00f271a2da501c075d17858ffaf9267c5b"
+        },
+        {
+          "path": "outputs\\live_pilot\\claude-sonnet-5-5\\recheck-20261203\\4512-cooling_capacity_035-live.json",
+          "sha256": "5d2c216ddc4fb6bc999577f9353623b10ed30ac4c477aa511eca9fd119d1f40a"
+        }
+      ],
+      "previous_run": {
+        "source_receipt": "reports/setup/live_pilot_claude-sonnet-5-5.json",
+        "calls_made": 154,
+        "wall_seconds": 871.655999999959,
+        "summary": {
+          "completed_live_episodes": 6,
+          "planned_live_episodes": 6,
+          "event_status_counts": {
+            "chosen": 91,
+            "abstained": 4,
+            "invalid_output": 0,
+            "provider_unavailable": 59
+          },
+          "all_episodes_completed": true,
+          "recorded_events_in_completed_episodes": 154,
+          "all_recorded_provider_calls_available": false,
+          "recorded_input_tokens": 204232,
+          "recorded_output_tokens": 25541,
+          "events_missing_token_metadata": 59,
+          "latency_seconds": {
+            "count": 154,
+            "mean": 5.3857402597424,
+            "median": 4.039000000106171,
+            "maximum": 39.57800000021234
+          },
+          "choice_agreement": {
+            "matching_hours": 44,
+            "compared_hours": 108,
+            "percent": 40.74074074074074
+          },
+          "mean_adjusted_energy_cost_difference": 1.9414274465839074,
+          "mean_comfort_degree_hours_difference": 0.09421094258626302,
+          "provider_error_counts": {
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007530 (request id: 202612022119187795604708268d9d6PjVP": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007604 (request id: 202612022119202758755338268d9d6W4aR": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007584 (request id: 202612022119221172633508268d9d6YmAT": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007558 (request id: 202612022119233127633938268d9d6SNYr": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007584 (request id: 202612022119245618214908268d9d6cKgH": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007112 (request id: 202612022119269124165008268d9d6UG15": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007602 (request id: 202612022119281138820228268d9d6M424": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007622 (request id: 202612022119294063915558268d9d6WB29": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007972 (request id: 202612022119309347086558268d9d6CJ8G": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007956 (request id: 202612022119323381750238268d9d6N1Ga": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.008318 (request id: 202612022119336410024768268d9d60ZJP": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007526 (request id: 202612022119349461694538268d9d6tzUS": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007410 (request id: 202612022119362627422288268d9d6XiIl": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007702 (request id: 202612022119376927020018268d9d67PQb": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007570 (request id: 202612022119389519836068268d9d6o8Dp": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007594 (request id: 202612022119403366172208268d9d6xUnc": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007596 (request id: 202612022119419343216698268d9d6oDyq": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007582 (request id: 202612022119435043521728268d9d6fVn6": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007554 (request id: 202612022119446896868488268d9d6Zt3b": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007556 (request id: 202612022119463761372378268d9d6790I": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007542 (request id: 202612022119477167633708268d9d6Q2yR": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007548 (request id: 202612022119491383755838268d9d661kw": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007544 (request id: 202612022119508816310338268d9d6lCNJ": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007112 (request id: 202612022119531225547868268d9d691zy": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007602 (request id: 202612022119544179473958268d9d6iwgR": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007622 (request id: 202612022119557067154608268d9d611Ym": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007972 (request id: 202612022119570536330218268d9d6K7NS": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007866 (request id: 202612022119584096538948268d9d6zaFg": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.008290 (request id: 202612022119599883050358268d9d6ImsG": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007478 (request id: 202612022120013619791918268d9d642U6": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007486 (request id: 202612022120028654804568268d9d6bB9w": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007472 (request id: 202612022120040812214088268d9d6hslN": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007384 (request id: 202612022120054949951178268d9d64XSL": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007398 (request id: 202612022120069894085628268d9d62so4": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007580 (request id: 202612022120086501549318268d9d6hy91": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007530 (request id: 202612022120104295627708268d9d6ns8D": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007576 (request id: 202612022120119905057588268d9d6iaxZ": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007554 (request id: 202612022120131528803678268d9d6vDoY": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007556 (request id: 202612022120144660122148268d9d6Bax9": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007626 (request id: 202612022120165252411028268d9d6NLrb": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007526 (request id: 202612022120184583532858268d9d6CNIm": 1,
+            "Model endpoint unreachable (SSLEOFError)": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007602 (request id: 202612022121017435972568268d9d6GmD9": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007622 (request id: 202612022121031013428068268d9d6LXdO": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007820 (request id: 202612022121040393422448268d9d6eY5w": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007822 (request id: 202612022121051466275068268d9d6yg78": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.008172 (request id: 202612022121064826138628268d9d6Ug3O": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007370 (request id: 202612022121075634372148268d9d6ggbW": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007382 (request id: 202612022121085561775768268d9d65NCT": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007620 (request id: 202612022121097199536678268d9d64DL6": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007632 (request id: 202612022121110330016348268d9d6koZd": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007560 (request id: 202612022121120058344258268d9d6Fdo6": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007616 (request id: 202612022121130540348438268d9d6E3I9": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007574 (request id: 202612022121141269217908268d9d6FmmC": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007570 (request id: 202612022121153277155398268d9d6Lw0u": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007576 (request id: 202612022121163324206518268d9d6d4od": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007614 (request id: 202612022121173492254058268d9d6MXUL": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007540 (request id: 202612022121185081939638268d9d6d41M": 1,
+            "Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.005936, required pre-consume quota: \uff040.007570 (request id: 202612022121198376261608268d9d6F3YN": 1
+          }
+        }
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "execution_state": "not_started",
+      "source_receipt": null,
+      "expected_receipt_path": "reports/setup/live_pilot_gemini-3-8-flash_recheck-20261203.json",
+      "receipt_is_synthesized_snapshot": true,
+      "protocol": "responses",
+      "recorded_at_utc": null,
+      "call_budget": 230,
+      "calls_made": null,
+      "calls_refused": null,
+      "wall_seconds": null,
+      "held_out_used": false,
+      "episodes": [],
+      "exceptions": [],
+      "receipt": {
+        "model": "gemini-3.8-flash",
+        "protocol": "responses",
+        "recorded_at_utc": null,
+        "call_budget": 230,
+        "calls_made": null,
+        "calls_refused_over_budget": null,
+        "wall_seconds": null,
+        "held_out_used": false,
+        "pairs": [],
+        "tag": "recheck-20261203"
+      },
+      "pending_episodes": [
+        {
+          "window": 4344,
+          "scenario": "cooling_capacity_035"
+        },
+        {
+          "window": 4344,
+          "scenario": "ev_power"
+        },
+        {
+          "window": 4344,
+          "scenario": "healthy"
+        },
+        {
+          "window": 4512,
+          "scenario": "cooling_capacity_035"
+        },
+        {
+          "window": 4512,
+          "scenario": "ev_power"
+        },
+        {
+          "window": 4512,
+          "scenario": "healthy"
+        }
+      ],
+      "summary": {
+        "completed_live_episodes": 0,
+        "planned_live_episodes": 6,
+        "event_status_counts": {
+          "chosen": 0,
+          "abstained": 0,
+          "invalid_output": 0,
+          "provider_unavailable": 0
+        },
+        "all_episodes_completed": false,
+        "recorded_events_in_completed_episodes": 0,
+        "all_recorded_provider_calls_available": null,
+        "recorded_input_tokens": 0,
+        "recorded_output_tokens": 0,
+        "events_missing_token_metadata": 0,
+        "latency_seconds": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "maximum": null
+        },
+        "choice_agreement": {
+          "matching_hours": 0,
+          "compared_hours": 0,
+          "percent": null
+        },
+        "mean_adjusted_energy_cost_difference": null,
+        "mean_comfort_degree_hours_difference": null,
+        "provider_error_counts": {},
+        "provider_failure_categories": {
+          "insufficient_quota": 0,
+          "timeout": 0,
+          "other": 0
+        }
+      },
+      "verified_files": [],
+      "previous_run": {
+        "source_receipt": "reports/setup/live_pilot_gemini-3-8-flash.json",
+        "calls_made": 160,
+        "wall_seconds": 2443.780999999959,
+        "summary": {
+          "completed_live_episodes": 6,
+          "planned_live_episodes": 6,
+          "event_status_counts": {
+            "chosen": 103,
+            "abstained": 46,
+            "invalid_output": 0,
+            "provider_unavailable": 11
+          },
+          "all_episodes_completed": true,
+          "recorded_events_in_completed_episodes": 160,
+          "all_recorded_provider_calls_available": false,
+          "recorded_input_tokens": 211544,
+          "recorded_output_tokens": 204412,
+          "events_missing_token_metadata": 11,
+          "latency_seconds": {
+            "count": 160,
+            "mean": 15.125481250000302,
+            "median": 11.898999999975786,
+            "maximum": 45.75
+          },
+          "choice_agreement": {
+            "matching_hours": 49,
+            "compared_hours": 108,
+            "percent": 45.370370370370374
+          },
+          "mean_adjusted_energy_cost_difference": 2.01196872997284,
+          "mean_comfort_degree_hours_difference": 0.13355350494384766,
+          "provider_error_counts": {
+            "Model endpoint timed out": 11
+          }
+        }
+      }
+    }
+  ],
+  "current_blocker": "Claude repeat again encountered insufficient provider quota: 24 HTTP 403 quota failures and 10 timeouts. Gemini repeat has not started. No further API calls were launched for this snapshot."
+}

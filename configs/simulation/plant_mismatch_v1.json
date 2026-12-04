@@ -1,0 +1,44 @@
+{
+ "version": "plant_mismatch_v1",
+ "status": "development selection on fit windows; pending researcher review",
+ "target_rmse_c": 0.3,
+ "selected_bias": 0.01,
+ "candidates": {
+  "0.0": {
+   "rmse_c": 1.828785580831756e-06,
+   "mean_error_c": -1.927560986134422e-07,
+   "hours": 2880
+  },
+  "0.005": {
+   "rmse_c": 0.18847103361464826,
+   "mean_error_c": -0.18047590706784228,
+   "hours": 2880
+  },
+  "0.01": {
+   "rmse_c": 0.37694197838306814,
+   "mean_error_c": -0.3609517403654048,
+   "hours": 2880
+  },
+  "0.02": {
+   "rmse_c": 0.7538839937439548,
+   "mean_error_c": -0.7219035559726521,
+   "hours": 2880
+  },
+  "0.03": {
+   "rmse_c": 1.1308258176990797,
+   "mean_error_c": -1.0828551615052084,
+   "hours": 2880
+  },
+  "0.05": {
+   "rmse_c": 1.8847115180295313,
+   "mean_error_c": -1.804760319432866,
+   "hours": 2880
+  },
+  "0.08": {
+   "rmse_c": 3.0155372787781007,
+   "mean_error_c": -2.887615429275232,
+   "hours": 2880
+  }
+ },
+ "held_out_used": false
+}
