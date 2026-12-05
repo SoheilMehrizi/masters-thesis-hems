@@ -72,3 +72,14 @@ The hybrid remains a separate experimental variant.
 ~~~powershell
 .\.venv\Scripts\python.exe scripts/simulation/validate_upahem.py --diagnose-revised-band
 ~~~
+
+## Whole-home adapter fix (results audit, 2026-12-05)
+
+In campaign v3 the trained actors issue hourly HVAC and storage commands; the EV follows the shared v1
+charging rule. The actor's storage guard ignores the battery capacity-power curve and conversion losses, so
+near-full or near-empty requests were a saturating transfer the Twin could not predict. The independent
+physical gate then replaced the whole command (HVAC and EV included) by an idle hold in about 8.9 of 18
+controlled hours per run. This produced an artificial EV shortfall and inflated comfort violation. The adapter
+now drops only the saturating storage part (the paper's environment clips such requests), and all 1,920
+LA-UPAHEM runs were re-executed (commit c920cdf). Pre-fix runs are kept in
+`outputs/campaign/campaign_v3_la_upahem_pre_fix_20261205/`. Results: notebooks/HEMS_Final_Results.ipynb, IV.3.

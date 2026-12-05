@@ -104,8 +104,13 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 ## 5. Baselines, generalisation and other studies
 
 * **Paper baselines (adapted, 10 houses, clean)**: El Makroum verified recovery 0.090 vs full 1.000 (−0.910,
-  CI −0.969 to −0.847), comfort +21.7 °C·h, cost −1.16; LA-UPAHEM 0.044 (−0.899), comfort +82.0 °C·h, EV
-  shortfall +9.4 kWh, cost −5.96. LA-UPAHEM's actors were already poor on calibration windows; read with
+  CI −0.969 to −0.847), comfort +21.7 °C·h, cost −1.16; LA-UPAHEM 0.101 (−0.843, CI −0.912 to −0.769), comfort
+  +72.7 °C·h, EV shortfall 0, cost −1.95 (CI includes 0). *Audit fix 2026-12-05 (commit c920cdf):* the first
+  execution held LA-UPAHEM idle in ~49% of controlled hours (its saturating storage requests made the whole
+  command unpredictable to the gate), giving an artificial +9.4 kWh EV shortfall, +82.0 °C·h and −5.96 cost; the
+  adapter now drops only the saturating storage part and all 1,920 LA-UPAHEM runs were re-executed (pre-fix runs
+  kept in `outputs/campaign/campaign_v3_la_upahem_pre_fix_20261205/`). LA-UPAHEM's actors were already poor on
+  calibration windows; read with
   [LA_UPAHEM_ADAPTATION.md](../../docs/research/LA_UPAHEM_ADAPTATION.md) and [BASELINE_FIDELITY.md](../../docs/research/BASELINE_FIDELITY.md).
 * **Houses**: full workflow 0.96–1.00 in every house; diagnosis-free −0.257 overall (each climate −0.24 to −0.27).
 * **Adaptive model (H2c)**: −0.056 (clean), −0.223 (plant thermal mismatch), −0.028 (realistic) vs full; better
@@ -175,7 +180,8 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 * Scripted LLM stand-in for the campaign; the live replication uses one backbone on 40 episodes.
 * Reference-house contrasts rest on 5–8 physical windows; several CIs touch zero.
 * Simulation only (CityLearn 3.2.0, synthetic faults); plant–Twin mismatch is a calibrated thermal bias.
-* Adapted literature baselines are not the original papers' numbers.
+* Adapted literature baselines are not the original papers' numbers; LA-UPAHEM runs carry the post-audit code
+  version (c920cdf), the rest of the campaign b092e2b (the change touches only that controller's path).
 * No oracle labels for paper-baseline runs on the 9 non-reference houses under the realistic condition (the
   houses study is clean only); those realistic recovery contrasts use the reference house alone. The tariff study
   is compared on cost only.
@@ -189,8 +195,8 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 | P8.2, P8.3, P8.5, P8.8, P8.9, P8.10, P8.14, P8.15 | Development evidence in this report; final evaluation pending freeze + held-out |
 | P8.4 | Development evidence (null result) |
 | P8.6 | Open — topologies not compared in v3 |
-| P8.7 | Development evidence — live pilots, repeatability (6 backbones), live H1 replication |
-| P8.11 | Partial — repeatability for 6 backbones; held-out backbone comparison not run |
+| P8.7 | Open — direct LLM scheduling vs LLM-orchestrated optimisation not run (smoke receipts only); the live studies in Section 7 are workflow/backbone evidence (P8.11) |
+| P8.11 | Partial — repeatability for 6 backbones and live H1 with gpt-6-luna; Jev variants need frozen Jev gates (P7.9); held-out backbone comparison not run |
 | P8.12 | Implemented; used for every run |
 | P9.x | Open; this report and the notebook feed P9.5/P9.6 |
 
