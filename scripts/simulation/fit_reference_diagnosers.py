@@ -17,6 +17,8 @@ no-fault class).
 
     set WORKERS=8 && python scripts/simulation/fit_reference_diagnosers.py
 Writes configs/simulation/reference_diagnosers_v1.json and reports/setup/reference_diagnosers_fit.json.
+`--houses test` fits only the three held-out test houses (needs the protocol freeze; still fit and
+calibration windows only) and writes reference_diagnosers_v1_test.json / reference_diagnosers_fit_test.json.
 """
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
@@ -135,12 +137,14 @@ def fit_house(building, rows):
     return dict(dbn=dbn, eecl=eecl, afdd=afdd)
 
 
-def main():
+def main(role='development'):
     from hems_sim.simulation.buildings import REFERENCE_BUILDING
     split = json.loads((ROOT / 'configs/simulation/stratified_split_v2.json').read_text())
-    houses = [None] + [h['building'] for h in json.loads(
+    houses = [h['building'] for h in json.loads(
         (ROOT / 'configs/simulation/building_set_v1.json').read_text())['houses']
-        if h['role'] == 'development' and not h['building'].endswith('102040')]
+        if h['role'] == role and not h['building'].endswith('102040')]
+    if role == 'development':
+        houses = [None] + houses
     jobs = [(b, s, start, seed, scenario) for b in houses for s in ('fit', 'calibration')
             for start in split['physical_group_starts'][s] for seed in (2022, 2023) for scenario in SCENARIOS]
     with ProcessPoolExecutor(int(os.environ.get('WORKERS', '2'))) as pool:
@@ -157,12 +161,17 @@ def main():
                             eecl_epsilon=policies[key]['eecl']['epsilon'],
                             eecl_structure=policies[key]['eecl']['structure'])
         print(key, receipt[key], flush=True)
-    record = dict(version=VERSION, held_out_used=False, development_used=False, houses=policies)
-    (ROOT / f'configs/simulation/{VERSION}.json').write_text(json.dumps(record, indent=1, default=str) + '\n',
-                                                            encoding='utf-8')
-    (ROOT / 'reports/setup/reference_diagnosers_fit.json').write_text(json.dumps(receipt, indent=2) + '\n',
-                                                                      encoding='utf-8')
+    suffix = '_test' if role == 'test' else ''
+    record = dict(version=VERSION + suffix, held_out_used=False, development_used=False, houses=policies)
+    if role == 'test':
+        record['note'] = ('held-out test houses, fitted after protocol_freeze_v1 by the same rules on their own '
+                          'fit/calibration windows; supplements the frozen reference_diagnosers_v1.json')
+    (ROOT / f'configs/simulation/{VERSION}{suffix}.json').write_text(
+        json.dumps(record, indent=1, default=str) + '\n', encoding='utf-8')
+    (ROOT / f'reports/setup/reference_diagnosers_fit{suffix}.json').write_text(
+        json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    main('test' if sys.argv[1:3] == ['--houses', 'test'] else 'development')

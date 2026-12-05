@@ -136,6 +136,7 @@ UPAHEM_ACTORS_PATH = 'configs/simulation/la_upahem_actors_v1.json'
 # by scripts/simulation/fit_reference_diagnosers.py on fit (and calibration) windows.
 REFERENCE_DIAGNOSERS = {'dbn_diagnosis': 'dbn', 'eecl_diagnosis': 'eecl', 'agentic_fdd_diagnosis': 'afdd'}
 REFERENCE_POLICY_PATH = 'configs/simulation/reference_diagnosers_v1.json'
+REFERENCE_POLICY_TEST_PATH = 'configs/simulation/reference_diagnosers_v1_test.json'
 # 'shared_fallback' is an EVALUATOR-ONLY neutral prefix controller for the fixed-time
 # handover cohort (decision 2026-12-04): the deterministic best-effort fallback that every
 # method shares (comfort-first HVAC under the nominal model, EV charged while below
@@ -352,6 +353,11 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
         if not path.exists():
             raise ValueError(method + ' needs fitted policies; run scripts/simulation/fit_reference_diagnosers.py')
         policies = json.loads(path.read_text())['houses']
+        # Held-out test houses (fitted after the protocol freeze by the same rules on their own
+        # fit/calibration windows) live in a supplement so the frozen file stays unchanged.
+        supplement = ROOT / REFERENCE_POLICY_TEST_PATH
+        if house['building'] not in policies and house['role'] == 'test' and supplement.exists():
+            policies = json.loads(supplement.read_text())['houses']
         if house['building'] not in policies:
             raise ValueError(method + ' has no fitted policy for ' + house['building'])
         reference_policy = policies[house['building']][REFERENCE_DIAGNOSERS[method]]
