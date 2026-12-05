@@ -192,10 +192,10 @@ Deliverable: hierarchical core first, supplementary comparable topologies, and a
 
 ## P8 — Experiments
 
-- [ ] P8.1 Freeze scenario definitions, seeds, train/validation/test splits, and evaluation protocol.
+- [x] P8.1 Freeze scenario definitions, seeds, train/validation/test splits, and evaluation protocol. (Frozen and approved 2026-12-05: `configs/simulation/protocol_freeze_v1.json`, committed before held-out execution.)
 - [ ] P8.2 Evaluate diagnostic performance, uncertainty calibration, and abstention.
 - [ ] P8.3 Evaluate single, simultaneous, and cascading causes.
-- [ ] P8.4 Compare passive diagnosis with selective active diagnosis.
+- [x] P8.4 Compare passive diagnosis with selective active diagnosis. (Held-out H4 on the probe-eligible cohort, 2026-12-06: null result.)
 - [ ] P8.5 Measure observed recovery, safety, cost, comfort, and unnecessary interventions.
 - [ ] P8.6 Compare the three agent topologies under matched conditions.
 - [ ] P8.7 Compare direct LLM scheduling and LLM-orchestrated optimization.

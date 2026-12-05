@@ -1,0 +1,271 @@
+{
+ "cohort_counts": {
+  "handover_realistic_reference": {
+   "reactive, recoverable": 141,
+   "reactive, infeasible": 83,
+   "unknown cause": 48
+  },
+  "onset_realistic_reference": {
+   "reactive, recoverable": 191,
+   "reactive, infeasible": 65,
+   "unknown cause": 48,
+   "delivery failure (controller-independent)": 32,
+   "preference change": 32,
+   "healthy": 16
+  }
+ },
+ "failures": {
+  "assigned": 78720,
+  "not_completed": 2,
+  "unassessed": 0
+ },
+ "H1": {
+  "n": 141,
+  "windows": 8,
+  "houses": 1,
+  "estimate": 0.2553191489361702,
+  "ci_low": 0.15475759144237405,
+  "ci_high": 0.35106382978723405,
+  "p_one_sided": 0.0,
+  "better": 43,
+  "worse": 7,
+  "supported": true
+ },
+ "secondary_family": [
+  {
+   "n": 141,
+   "windows": 8,
+   "houses": 1,
+   "estimate": 0.2553191489361702,
+   "ci_low": 0.15475759144237405,
+   "ci_high": 0.35106382978723405,
+   "p_one_sided": 0.0,
+   "better": 43,
+   "worse": 7,
+   "hypothesis": "H2a",
+   "contrast": "full - rule_diagnosis",
+   "p_holm": 0.0,
+   "supported": true
+  },
+  {
+   "n": 141,
+   "windows": 8,
+   "houses": 1,
+   "estimate": 0.03546099290780142,
+   "ci_low": -0.09090909090909091,
+   "ci_high": 0.19672131147540983,
+   "p_one_sided": 0.3879,
+   "better": 13,
+   "worse": 8,
+   "hypothesis": "H2b",
+   "contrast": "full - bayesian_diagnosis",
+   "p_holm": 0.7758,
+   "supported": false
+  },
+  {
+   "n": 141,
+   "windows": 8,
+   "houses": 1,
+   "estimate": 0.2978723404255319,
+   "ci_low": 0.0703125,
+   "ci_high": 0.5125,
+   "p_one_sided": 0.0043,
+   "better": 50,
+   "worse": 8,
+   "hypothesis": "H2c",
+   "contrast": "full - adaptive_model",
+   "p_holm": 0.0172,
+   "supported": true
+  },
+  {
+   "n": 141,
+   "windows": 8,
+   "houses": 1,
+   "estimate": 0.03546099290780142,
+   "ci_low": 0.0,
+   "ci_high": 0.08956062384705672,
+   "p_one_sided": 0.0981,
+   "better": 5,
+   "worse": 0,
+   "hypothesis": "H3",
+   "contrast": "full - no_twin_ranking",
+   "p_holm": 0.2943,
+   "supported": false
+  },
+  {
+   "n": 141,
+   "windows": 8,
+   "houses": 1,
+   "estimate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "p_one_sided": 1.0,
+   "better": 0,
+   "worse": 0,
+   "hypothesis": "H4",
+   "contrast": "full_active - full (probe-eligible)",
+   "p_holm": 1.0,
+   "supported": false
+  }
+ ],
+ "H1_onset_co_primary": {
+  "n": 191,
+  "windows": 8,
+  "houses": 1,
+  "estimate": 0.2356020942408377,
+  "ci_low": 0.19196428571428573,
+  "ci_high": 0.28654970760233917,
+  "p_one_sided": 0.0,
+  "better": 49,
+  "worse": 4,
+  "supported": true
+ },
+ "generalisation": {
+  "all_houses_realistic": {
+   "n": 488,
+   "windows": 8,
+   "houses": 4,
+   "estimate": 0.19262295081967212,
+   "ci_low": 0.09965498829424571,
+   "ci_high": 0.2719903937620708,
+   "p_one_sided": 0.0,
+   "better": 103,
+   "worse": 9
+  },
+  "all_houses_clean": {
+   "n": 890,
+   "windows": 8,
+   "houses": 4,
+   "estimate": 0.26741573033707866,
+   "ci_low": 0.22879464285714285,
+   "ci_high": 0.30580357142857145,
+   "p_one_sided": 0.0,
+   "better": 238,
+   "worse": 0
+  },
+  "reference_clean": {
+   "n": 218,
+   "windows": 8,
+   "houses": 1,
+   "estimate": 0.3073394495412844,
+   "ci_low": 0.24757281553398058,
+   "ci_high": 0.3482142857142857,
+   "p_one_sided": 0.0,
+   "better": 67,
+   "worse": 0
+  },
+  "onset_all_houses_realistic": {
+   "n": 691,
+   "windows": 8,
+   "houses": 4,
+   "estimate": 0.17800289435600578,
+   "ci_low": 0.10810810810810811,
+   "ci_high": 0.2514742910739224,
+   "p_one_sided": 0.0,
+   "better": 131,
+   "worse": 8
+  },
+  "per_house_realistic": {
+   "resstock-amy2018-2021-release-1-102040": {
+    "n": 141,
+    "windows": 8,
+    "houses": 1,
+    "estimate": 0.2553191489361702,
+    "ci_low": 0.15475759144237405,
+    "ci_high": 0.35106382978723405,
+    "p_one_sided": 0.0,
+    "better": 43,
+    "worse": 7
+   },
+   "resstock-amy2018-2021-release-1-355180": {
+    "n": 112,
+    "windows": 5,
+    "houses": 1,
+    "estimate": 0.26785714285714285,
+    "ci_low": 0.21428571428571427,
+    "ci_high": 0.30357142857142855,
+    "p_one_sided": 0.0,
+    "better": 32,
+    "worse": 2
+   },
+   "resstock-amy2018-2021-release-1-43404": {
+    "n": 168,
+    "windows": 7,
+    "houses": 1,
+    "estimate": 0.13690476190476192,
+    "ci_low": 0.04081632653061224,
+    "ci_high": 0.24675324675324675,
+    "p_one_sided": 0.003,
+    "better": 23,
+    "worse": 0
+   },
+   "resstock-amy2018-2021-release-1-523457": {
+    "n": 67,
+    "windows": 3,
+    "houses": 1,
+    "estimate": 0.07462686567164178,
+    "ci_low": 0.0,
+    "ci_high": 0.2,
+    "p_one_sided": 0.2957,
+    "better": 5,
+    "worse": 0
+   }
+  }
+ },
+ "secondary_endpoints": {
+  "comfort_dh": {
+   "n": 272,
+   "windows": 8,
+   "houses": 1,
+   "estimate": 3.4830679963616764,
+   "ci_low": 2.471363095676198,
+   "ci_high": 4.598773865138783,
+   "p_one_sided": 0.0,
+   "better": 161,
+   "worse": 61
+  },
+  "cost": {
+   "n": 272,
+   "windows": 8,
+   "houses": 1,
+   "estimate": -0.4637420849219406,
+   "ci_low": -0.6502914858311415,
+   "ci_high": -0.3004628923571896,
+   "p_one_sided": 1.0,
+   "better": 55,
+   "worse": 179
+  },
+  "ev_deadline_met": {
+   "n": 272,
+   "windows": 8,
+   "houses": 1,
+   "estimate": 0.025735294117647058,
+   "ci_low": 0.0,
+   "ci_high": 0.06985294117647059,
+   "p_one_sided": 0.0944,
+   "better": 7,
+   "worse": 0
+  }
+ },
+ "recovery_by_method": {
+  "adaptive_model": 0.6453900709219859,
+  "agentic_fdd_diagnosis": 0.6879432624113475,
+  "bayesian_diagnosis": 0.9078014184397163,
+  "dbn_diagnosis": 0.6879432624113475,
+  "diagnosis_free": 0.6879432624113475,
+  "eecl_diagnosis": 0.574468085106383,
+  "full": 0.9432624113475178,
+  "full_active": 0.9432624113475178,
+  "full_causal": 0.9148936170212766,
+  "full_robust": 0.9929078014184397,
+  "no_twin_ranking": 0.9078014184397163,
+  "optimizer_only": 0.6879432624113475,
+  "oracle_witness": 1.0,
+  "rule_based": 0.15602836879432624,
+  "rule_diagnosis": 0.6879432624113475
+ },
+ "split": "test",
+ "resamples": 10000,
+ "bootstrap_seed": 20261205,
+ "alpha": 0.05
+}

@@ -1,11 +1,67 @@
 # Development campaign v3 — results report
 
-*Recorded 2026-12-05. Development evidence only: the three test houses and held-out windows were never run, the
-P8 protocol is not frozen, and no P8 task is marked complete. The campaign uses the scripted LLM stand-in;
-live models appear only in Section 7.*
+*Recorded 2026-12-05; held-out section added 2026-12-06. Sections 1–7 are development evidence from campaign v3
+(development windows only). **Section 0 is the confirmatory result**: the pre-registered test on the 8 held-out test
+windows and three held-out test houses, run after the P8 protocol was frozen and committed (`protocol_freeze_v1`).
+Both campaigns use the scripted LLM stand-in; live models appear only in Section 7.*
 
 Full analysis, tables and figures: [notebooks/HEMS_Final_Results.ipynb](../../notebooks/HEMS_Final_Results.ipynb)
 (executed, 0 errors). Figures: [figures/](figures/).
+
+## 0. Held-out confirmatory test (protocol_freeze_v1)
+
+**Order of events.** These steps are provable from Git history:
+1. The frozen analysis script was written and dry-run on development data: fc195a4.
+2. The protocol freeze was approved by the researcher on 2026-12-05 and committed before any test-window run: d4465ab.
+   It hash-locks 32 files, and the runtime refuses held-out runs if any of them changes.
+3. The test-house calibrations and the held-out handover cohort were committed: 1d93ec0.
+4. Campaign `heldout_v1` then ran 78,720 runs: 15 methods, 4 houses, 8 test windows and 2 seeds. It covered the handover
+   cohort (clean and realistic) and the onset cohort (realistic and clean).
+
+Two runs did not complete: supplementary DBN/EECL reruns that hit a transient file-read error. Both are infeasible episodes,
+outside every recovery denominator. No episode is unassessed.
+
+Results: [heldout_v1_confirmatory.md](heldout_v1_confirmatory.md) and notebook Part VII.
+
+| Hypothesis (realistic handover cohort, reference house, 141 recoverable episodes) | Held-out estimate (95% CI) | p | Frozen verdict |
+|---|---|---|---|
+| **H1** full − diagnosis-free | **+0.255 (+0.155 to +0.351)** | one-sided < 0.0001 | **supported** |
+| H2a full − rule diagnosis | +0.255 (+0.155 to +0.351) | Holm < 0.0001 | supported |
+| H2b full − Bayesian diagnosis | +0.035 (−0.091 to +0.197) | Holm 0.78 | not supported |
+| H2c full − adaptive model | +0.298 (+0.070 to +0.512) | Holm 0.017 | supported |
+| H3 full − no Twin ranking | +0.035 (0.000 to +0.090) | Holm 0.29 | not supported |
+| H4 active − passive (probe-eligible) | 0.000 | Holm 1.00 | not supported |
+| H1 onset cohort (co-primary, 191 episodes) | **+0.236 (+0.192 to +0.287)** | one-sided < 0.0001 | **supported** |
+
+**Estimation only:**
+* All four houses, realistic (two-stage bootstrap): +0.193 (+0.100 to +0.272).
+* Per house: VT +0.268, CA test house +0.137, TX +0.075 (TX interval touches 0; 3 windows).
+* Clean condition: +0.267.
+* Full vs diagnosis-free on all fault episodes: comfort −3.48 °C·h, cost +0.46 per episode.
+* Safety: 0 physical and 0 authority violations.
+
+**Recovery by method (primary cohort):**
+
+| Method | Verified recovery |
+|---|---|
+| Robust when uncertain | 99.3% |
+| Full workflow | 94.3% |
+| Bayesian diagnoser | 90.8% |
+| Diagnosis-free | 68.8% |
+| Adaptive model | 64.5% |
+| Rule-based HEMS | 15.6% |
+
+**Changes from development:**
+* The onset co-primary and H2c became significant.
+* Every hypothesis supported in development was confirmed.
+
+**Disclosed deviation.** The per-house fit of the three reference-paper diagnosers (DBN, EECL, Agentic FDD) had not been run
+for the test houses, so their 11,808 test-house runs stopped at start-up.
+* The fit was made by the same rules on the test houses' fit and calibration windows. It is stored in
+  `reference_diagnosers_v1_test.json`; the frozen file is unchanged (a1b522c).
+* The runs were rerun under the frozen rerun rule, logged in [heldout_v1_reruns.json](heldout_v1_reruns.json), with the
+  originals kept.
+* These diagnosers are not in the confirmatory family.
 
 ## 1. What was run
 
@@ -176,7 +232,10 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 
 ## 8. Limitations
 
-* Development windows only; held-out locked; P8 protocol not frozen.
+* Sections 1–7 use development windows only and are optimistic for that reason. Section 0 removes the bias for the frozen
+  hypotheses; ablations, robustness conditions and literature comparisons remain development evidence.
+* The primary held-out test uses the reference house, which was a development house; only its windows are new. H2b, H3 and H4 are
+  underpowered at 8 windows (decision 2026-12-01).
 * Scripted LLM stand-in for the campaign; the live replication uses one backbone on 40 episodes.
 * Reference-house contrasts rest on 5–8 physical windows; several CIs touch zero.
 * Simulation only (CityLearn 3.2.0, synthetic faults); plant–Twin mismatch is a calibrated thermal bias.
@@ -186,14 +245,16 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
   houses study is clean only); those realistic recovery contrasts use the reference house alone. The tariff study
   is compared on cost only.
 
-## 9. Task status (nothing ticked complete)
+## 9. Task status
 
-| Task | Status after v3 |
+| Task | Status after v3 and the held-out test |
 |---|---|
 | P7.9, P7.19, P7.20 | Open (not addressed by this campaign) |
-| P8.1, P8.13 | Open — freeze needs researcher approval |
-| P8.2, P8.3, P8.5, P8.8, P8.9, P8.10, P8.14, P8.15 | Development evidence in this report; final evaluation pending freeze + held-out |
-| P8.4 | Development evidence (null result) |
+| P8.1 | **Done** — protocol frozen, approved and committed before held-out execution (Section 0) |
+| P8.4 | **Done** (null result) — H4 on the probe-eligible cohort under the frozen policy, held-out |
+| P8.10, P8.13 | Done for the H1–H4 family (frozen and executed); Jev contrasts wait for P7.9 |
+| P8.2, P8.5 | Confirmatory recovery family in Section 0; diagnostic metrics and replay-based avoidability remain development evidence |
+| P8.3, P8.8, P8.9, P8.14, P8.15 | Development evidence in this report |
 | P8.6 | Open — topologies not compared in v3 |
 | P8.7 | Open — direct LLM scheduling vs LLM-orchestrated optimisation not run (smoke receipts only); the live studies in Section 7 are workflow/backbone evidence (P8.11) |
 | P8.11 | Partial — repeatability for 6 backbones and live H1 with gpt-6-luna; Jev variants need frozen Jev gates (P7.9); held-out backbone comparison not run |
@@ -207,6 +268,14 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 .venv\Scripts\python.exe scripts\simulation\summarize_campaign.py outputs\campaign\campaign_v3 reports\experiments\campaign_v3
 .venv\Scripts\python.exe scripts\simulation\replay_counterfactual.py --horizon 3
 .venv\Scripts\python.exe scripts\simulation\summarize_live_h1.py outputs\live_h1\gpt-6-luna\d1-explicit-routes-v2\handover_cohort_v3\hierarchical --model gpt-6-luna
+```
+Held-out (requires the committed protocol freeze):
+```
+.venv\Scripts\python.exe scripts\simulation\build_handover_cohort_v3.py --split test
+.venv\Scripts\python.exe scripts\simulation\run_campaign.py --plan heldout --campaign heldout_v1 --workers 14
+.venv\Scripts\python.exe scripts\simulation\rerun_heldout_failed.py heldout_v1 --workers 14
+.venv\Scripts\python.exe scripts\simulation\summarize_campaign.py outputs\campaign\heldout_v1 reports\experiments\heldout_v1
+.venv\Scripts\python.exe scripts\simulation\analyze_heldout.py reports\experiments\heldout_v1_runs.csv.gz reports\experiments\heldout_v1_confirmatory --split test
 ```
 The notebook needs matplotlib (not in `.venv`); it was executed with the system Python 3.14 and reads only the
 committed tables in `reports/experiments/`.
