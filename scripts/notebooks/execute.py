@@ -15,7 +15,7 @@ from jupyter_client.kernelspec import KernelSpecManager
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('notebook', nargs='?', default='notebooks/HEMS_Research_Workflow.ipynb')
+    parser.add_argument('notebook', nargs='?', default='notebooks/HEMS_Final_Results.ipynb')
     parser.add_argument('--timeout', type=int, default=7200)
     args = parser.parse_args()
     path = (ROOT / args.notebook).resolve()

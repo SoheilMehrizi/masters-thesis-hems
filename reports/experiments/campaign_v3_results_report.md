@@ -4,8 +4,8 @@
 P8 protocol is not frozen, and no P8 task is marked complete. The campaign uses the scripted LLM stand-in;
 live models appear only in Section 7.*
 
-Full analysis, tables and figures: [notebooks/HEMS_Experiment_Results_v3.ipynb](../../notebooks/HEMS_Experiment_Results_v3.ipynb)
-(executed, 0 errors). Figures: [figures_v3/](figures_v3/).
+Full analysis, tables and figures: [notebooks/HEMS_Final_Results.ipynb](../../notebooks/HEMS_Final_Results.ipynb)
+(executed, 0 errors). Figures: [figures/](figures/).
 
 ## 1. What was run
 
@@ -27,7 +27,7 @@ Compact tables committed with this report (the raw 170k run files stay in `outpu
 
 ## 2. Primary endpoint — H1 on the neutral handover cohort v3
 
-![Primary recovery](figures_v3/04_primary_handover_recovery.png)
+![Primary recovery](figures/04_primary_handover_recovery.png)
 
 Reference house, recoverable episodes (oracle witness), verified recovery by the cutoff (P8.12 scorer):
 
@@ -50,7 +50,7 @@ Holm preview of the confirmatory family (realistic, handover cohort):
 | H3 | full − no Twin ranking | 0.000 | 0 to 0 | 1.0 | **no effect** |
 | H4 | active − passive | 0.000 | 0 to 0 | 1.0 | **no effect** |
 
-![Primary contrasts](figures_v3/05_primary_contrasts_realistic.png)
+![Primary contrasts](figures/05_primary_contrasts_realistic.png)
 
 **Co-primary onset cohort** (time zero = fault onset, realistic): full 0.831, diagnosis-free 0.746 — the recovery
 difference is not significant (−0.085, CI −0.286 to 0.216), while comfort still favours the full workflow by
@@ -76,7 +76,7 @@ Bayesian and robust 1.00). On the out-of-catalogue temperature-sensor bias, EECL
 
 ## 4. Ablations (P8.8) and robustness (P8.9)
 
-![Ablations](figures_v3/11_ablations_realistic.png)
+![Ablations](figures/11_ablations_realistic.png)
 
 | Ablation (realistic) | Δ verified recovery | 95% CI | Δ comfort °C·h | Δ cost |
 |---|---|---|---|---|
@@ -119,7 +119,7 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
   avoidable; weakest scenario heating_capacity_065 (68.3% zero regret, 30.1% avoidable).
 * **Overhead**: 127 ms per controlled hour for the full workflow (scripted model), 576 ms with 3-h look-ahead.
 
-![Houses](figures_v3/14_houses_h1.png)
+![Houses](figures/14_houses_h1.png)
 
 ## 6. Deductions
 

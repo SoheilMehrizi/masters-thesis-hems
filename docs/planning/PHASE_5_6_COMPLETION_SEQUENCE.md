@@ -68,5 +68,5 @@ claims.
   preconditions, plan expiry, and a simulator episode behind `HEMS_SLOW_TESTS=1`).
 - H-S1 study (1,088 runs): no service benefit from commitment at equal look-ahead, +0.51
   terminal-adjusted cost; committed steps in 29% of clean hours and 2% under high noise.
-  See `notebooks/HEMS_Experiment_Results.ipynb` section 13b.
+  Campaign v2 analysis (notebook since removed; history in git). Campaign v3 rerun: `notebooks/HEMS_Final_Results.ipynb` section III.6.
 - Researcher sign-off 2026-12-01: H-S1 recorded as a negative supplementary result; gate 5 and M5 closed.
