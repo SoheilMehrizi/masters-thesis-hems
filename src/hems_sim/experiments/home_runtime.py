@@ -634,8 +634,20 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     action = HomeAction(hvac if 'hvac' in allowed_actions else 0.,
                                         storage if 'battery' in allowed_actions else 0.,
                                         rule[CHARGER] if 'ev' in allowed_actions else 0.)
+                    # Adapter fix (audit 2026-12-05): the actor's storage guard ignores the
+                    # capacity-power curve and conversion losses, so near-full or near-empty
+                    # requests are a saturating transfer the Twin cannot predict. The
+                    # paper's environment clips such requests; previously the physical
+                    # gate replaced the WHOLE command by an idle hold (HVAC and EV off).
+                    # Only the saturating storage part is dropped; HVAC and EV are kept.
+                    battery_clipped = False
+                    if action.battery:
+                        check = twin.predict(opening, action, HomeHypothesis(), pv_kwh=pv, load_kwh=load)
+                        if not check.supported and twin.predict(opening, replace(action, battery=0.), HomeHypothesis(),
+                                                                pv_kwh=pv, load_kwh=load).supported:
+                            action, battery_clipped = replace(action, battery=0.), True
                     paper_trace.append(dict(local=local, actor=name, actor_band=list(policy.band),
-                                            band_matched=tuple(policy.band) == band))
+                                            band_matched=tuple(policy.band) == band, battery_clipped=battery_clipped))
                 selection = method
             elif scored and method == 'shared_fallback':
                 options = thermal_actions(twin, opening, contract, HomeHypothesis()) if 'hvac' in allowed_actions else {}
