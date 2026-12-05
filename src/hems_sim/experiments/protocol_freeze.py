@@ -17,10 +17,12 @@ import json
 from ..paths import ROOT
 
 FREEZE_PATH = ROOT / 'configs/simulation/protocol_freeze_v1.json'
+CRLF, LF = bytes((13, 10)), bytes((10,))
 
 
 def file_digest(relative):
-    return sha256((ROOT / relative).read_bytes()).hexdigest()
+    """SHA-256 of the file with CRLF normalised to LF (a Git checkout may convert line endings)."""
+    return sha256((ROOT / relative).read_bytes().replace(CRLF, LF)).hexdigest()
 
 
 def load_freeze(path=None):

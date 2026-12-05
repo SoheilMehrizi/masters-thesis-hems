@@ -1,0 +1,87 @@
+{
+ "freeze_id": "protocol_freeze_v1",
+ "status": "frozen",
+ "approval": {
+  "reviewer": "researcher",
+  "date": "2026-12-05",
+  "instruction": "Freeze and run held-out",
+  "scope": "P8.1/P8.13 protocol, endpoint parameters, cohorts, statistical plan; test-window execution"
+ },
+ "code_commit": "fc195a4819f9b07711cb4f0f9e5589ea0934d81a",
+ "protocol": "docs/research/P8_PROTOCOL_DRAFT.md (sections 7-8)",
+ "held_out": {
+  "split": "stratified_split_v2",
+  "windows": [
+   1224,
+   1896,
+   2016,
+   4104,
+   4224,
+   6744,
+   6912,
+   8016
+  ],
+  "seeds": [
+   2022,
+   2023
+  ],
+  "houses": [
+   "resstock-amy2018-2021-release-1-102040 (reference)",
+   "resstock-amy2018-2021-release-1-43404",
+   "resstock-amy2018-2021-release-1-523457",
+   "resstock-amy2018-2021-release-1-355180"
+  ]
+ },
+ "analysis_plan": {
+  "script": "scripts/simulation/analyze_heldout.py",
+  "primary": "H1 full - diagnosis_free verified recovery, realistic handover_cohort_v3, reference house, one-sided alpha 0.05",
+  "secondary_family_holm": [
+   "H2a",
+   "H2b",
+   "H2c",
+   "H3",
+   "H4 (probe-eligible)"
+  ],
+  "co_primary": "H1 on the realistic onset cohort, reference house",
+  "estimator": "paired window-cluster bootstrap, seeds nested, 10000 resamples, seed 20261205; two-stage (houses, then windows) for multi-house estimates"
+ },
+ "campaign": {
+  "name": "heldout_v1",
+  "command": "python scripts/simulation/run_campaign.py --plan heldout --campaign heldout_v1"
+ },
+ "digest_note": "SHA-256 of each file with CRLF normalised to LF",
+ "frozen_files": {
+  "configs/simulation/stratified_split_v2.json": "1a265ee7263d4d41cad48d8b2b6feb5acc1c6924370366bd9c2e62f055daaa1f",
+  "configs/simulation/building_set_v1.json": "606920433c14eb0271185a9a4442be1681deffd2254a37797078f69135180e08",
+  "configs/simulation/simulator.json": "19cf8d2f9ddec35d310094bb59f9f9d862e4e31ac581f77015a4e0531aa26159",
+  "configs/simulation/reference_twin_v1.json": "6dddbecd481fce9a1317827e437d86d3bc56179e524a7bff061d4eb73613c395",
+  "configs/simulation/causal_intervention_v3.json": "5f496d48a75aa9b74f480a0a3695ed925caced5f0acdb1e0be230ccea7611466",
+  "configs/simulation/causal_graph_structure_v1.json": "546bb6a7c956f5c66e5e416136fcfa880a44f862b7598ec381ca7320d8153e9a",
+  "configs/simulation/declared_tariff_v1.json": "cd83cf6ff1303e212255729e1b69fa8234a3c5d0d4162e53c38f2fea78c7a7d1",
+  "configs/simulation/plant_mismatch_v1.json": "410df564b8d7344c456ccdd2ae78305f18b24bf7aa22353e87a25c0c5217ae34",
+  "configs/simulation/probe_policy_v2.json": "c7f06437e16a49005b8744417fd3f457dfed87d4edf3ade83ce5f51fb8cf721c",
+  "configs/simulation/home_bayes_baseline_v1.json": "93675c0ab26123ffd16d9048c282c77b693355a9c800611725a017ae88affd4f",
+  "configs/simulation/reference_diagnosers_v1.json": "318609a8b7776039f81c257dab1ff4f5396fc9a5d39bb002234c714587ce4bc9",
+  "configs/simulation/rule_baseline_v2.json": "4a00b5a55f59c413b9e080f9a571ac7a229cce975ef439a8c2323d046d9aa139",
+  "configs/simulation/scm_policy_noise_low.json": "d29f079a8bd9c52107a48e594d89768a0e47a9aa243459274bfb9a9d77ef27e0",
+  "configs/simulation/scm_policy_noise_high.json": "6fb4305fd190774f461ccd3c60f6d14e6a210303fd1ba589fe1d35b84f9c87f5",
+  "configs/simulation/home_response_calibration_v1.json": "ba3954b2af89d29043237dcdfbcb95348988ae739d26b494d305f89efacf9532",
+  "configs/simulation/healthy_reference_v1.json": "6b43c52dc65b60f14cc433288f4dbdec332e39d22ead33378af19b5ea47e611a",
+  "configs/simulation/forecast_error_v1.json": "67f9a7c9052f8955dc1fd9f6b9d1f3ad3630617f6f16dc91a8699ed3acfacd17",
+  "configs/simulation/preference_drift_v1.json": "30270d2ece925ab3f7ae40f5291301cc876add274ab4c1275baa818de23fcc76",
+  "configs/simulation/home_ontology_v1.json": "132b50bf8c26fdf1a244e11b35a541e814bd051031fb06e837c3239d2c7a6d24",
+  "configs/simulation/conditional_plan_candidate_v1.json": "361ce353bb383ae4498066485b14bbe611cf5e5ef7f81460b7f584665b30ef6c",
+  "configs/simulation/handover_cohort_v3.json": "a5acf91bce79713a8a24ecac530eadb0d3fc40e747a26ecb77f91c08b06239ff",
+  "configs/simulation/buildings/resstock-amy2018-2021-release-1-43404.json": "015c2eb0262d03da031b5574c376d8e2a4d4cc77258a7ebc0ecda369dbd19b56",
+  "configs/simulation/buildings/resstock-amy2018-2021-release-1-523457.json": "2c00b9214393a06f7e807886d466c6d5c34e5ba3a5bf5002aec5e463075c1315",
+  "configs/simulation/buildings/resstock-amy2018-2021-release-1-355180.json": "7bb6f5be0b71043a65500a9df19cc0d433d6bef68379a3db4e8e6d3868613268",
+  "docs/research/P8_PROTOCOL_DRAFT.md": "a3bc3d09eb171884a69e0184c90996fd3c475bb9d2b81728ff14f70b9fb15467",
+  "docs/research/METRICS_PROTOCOL.md": "6935f475491c60f124f35b26d37f9517caf68c00c711bbf5040088507994ae77",
+  "scripts/simulation/analyze_heldout.py": "476fdaf4a5d4a5962fa7561416d3ce84698a1114fc08a98c6f7e222957b6e2dc",
+  "scripts/simulation/build_handover_cohort_v3.py": "ca656412a15c966cbebc5461cf1a310276fe0d005c9c2135ec31857536f708dd",
+  "scripts/simulation/run_campaign.py": "03e16d822f457b6460e768ef7380edac84fe177a497fdbcc64f34867da48db34",
+  "scripts/simulation/summarize_campaign.py": "326969c36fd3e66a1f0986c7ce0b6a22184634cb6ade7c189ec9568e4a3b8538",
+  "scripts/simulation/calibrate_house.py": "3534e21e066b9884b8eca4f793e1d2f18a41f67c19c7778d4642b511f082ff76",
+  "src/hems_sim/evaluation/scorer.py": "4363f63ede2f8c7b2d724aa1ca3b3bec699fc3569dd61ab715533e6d445cd3f5"
+ }
+}
