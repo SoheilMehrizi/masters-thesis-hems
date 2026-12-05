@@ -1,1 +1,2 @@
 Live receipts recorded after the GapGPT balance ran out on 2026-12-05 (~01:55 local): every call from then on returned HTTP 403 insufficient_user_quota and the controller ran on fallback. Kept for the audit trail; not live-model evidence. Rerun these repeats after a top-up.
+Rerun after the second recharge on 2026-12-05 (11:06-12:49); the valid receipts are in reports/setup/live_pilot_*_rep*.json. The live H1 runs quarantined in outputs/live_h1_quota_exhausted_20261205/ were rerun the same morning.

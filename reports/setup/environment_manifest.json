@@ -6,7 +6,7 @@
   "import_path": "A:\\projects\\masters-thesis-hems\\vendor\\CityLearn\\citylearn\\__init__.py",
   "python_executable": "A:\\projects\\masters-thesis-hems\\.venv\\Scripts\\python.exe",
   "python_version": "3.11.9",
-  "platform": "Windows-10-10.0.26200-SP0",
+  "platform": "Windows-10-10.0.26300-SP0",
   "packages": {
     "altair": "6.3.0",
     "anyio": "4.16.0",
@@ -84,6 +84,6 @@
   },
   "schema_sha256": "8745722212ec54232ca2c09f5f3f848e83b9ac621dfcd9de95dee43f336fcb4f",
   "requirements_sha256": "55cb43358e371d707b3a3eec441047604e6d00968eb571eebe309cc4d0fa98da",
-  "recorded_at_utc": "2026-12-04T22:43:50.155251+00:00",
+  "recorded_at_utc": "2026-12-05T09:26:09.850742+00:00",
   "source_acquisition": "Official GitHub clone of v3.2.0; upstream tag checked with git ls-remote."
 }

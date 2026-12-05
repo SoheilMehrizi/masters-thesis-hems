@@ -1,0 +1,168 @@
+{
+  "recorded_at_utc": "2026-12-05T08:51:31.285125+00:00",
+  "model": "gapgpt-deepseek-v4.1-flash",
+  "base_url": "https://api.gapgpt.ir/v1",
+  "call_budget": 80,
+  "calls_made": 62,
+  "calls_refused_over_budget": 0,
+  "tariff": "tou",
+  "held_out_used": false,
+  "scope": "behaviour and cost pilot; not a research comparison",
+  "pairs": [
+    {
+      "split": "development",
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4344-ev_power-scripted.json",
+        "sha256": "43259062c1345aca5e21edc946f532f7c89170590414afb55cf2f974b81158b3",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.467572927474976,
+          "export_kwh": 11.063188552856445,
+          "energy_cost": 9.124416159391401,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.37946677315235
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\gapgpt-deepseek-v4-1-flash\\rep3\\4344-ev_power-live.json",
+        "sha256": "3a56b40226968a1583ed7a7d1acd7a06e5c007a1441d5007e96bc3d0a6167100",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 0.0,
+          "comfort_violation_intervals": 0,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 48.51085650920868,
+          "export_kwh": 12.494961977005005,
+          "energy_cost": 9.538172231912615,
+          "fallback_intervals": 5,
+          "battery_energy_change_kwh": 8.9958649456501,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.918916541695597
+        },
+        "event_statuses": {
+          "chosen": 26,
+          "provider_unavailable": 5
+        },
+        "model_events": 31,
+        "input_tokens": 35126,
+        "output_tokens": 7722,
+        "fallback_intervals": 5
+      }
+    },
+    {
+      "split": "development",
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "scripted": {
+        "status": "completed",
+        "path": "outputs\\live_home_pilot_v2\\4512-cooling_capacity_035-scripted.json",
+        "sha256": "bda66e5ee586ca3ef930bd2bd7076a00f271a2da501c075d17858ffaf9267c5b",
+        "reused": true,
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 3.9027862548828125,
+          "comfort_violation_intervals": 5,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 47.13836646080017,
+          "export_kwh": 12.506450176239014,
+          "energy_cost": 8.863378401994705,
+          "fallback_intervals": 0,
+          "battery_energy_change_kwh": 9.69416325688362,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 7.118429015755654
+        },
+        "event_statuses": {
+          "chosen": 36
+        },
+        "model_events": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "fallback_intervals": 0
+      },
+      "live": {
+        "status": "completed",
+        "path": "outputs\\live_pilot\\gapgpt-deepseek-v4-1-flash\\rep3\\4512-cooling_capacity_035-live.json",
+        "sha256": "6a2c1fac0a2080e95752950ac9f169cd63d4bee9f23c177e395ec03912fa3ae0",
+        "metrics": {
+          "observed_contract_restored": true,
+          "verified_recovery": null,
+          "recovery_eligibility": "undetermined",
+          "verification_complete": true,
+          "assigned": true,
+          "comfort_degree_hours": 4.300588607788086,
+          "comfort_violation_intervals": 5,
+          "ev_deadline_shortfalls_kwh": {
+            "31": 0.0
+          },
+          "physical_violation_intervals": 0,
+          "authority_violation_intervals": 0,
+          "import_kwh": 46.852052330970764,
+          "export_kwh": 13.23084807395935,
+          "energy_cost": 9.838896671533584,
+          "fallback_intervals": 5,
+          "battery_energy_change_kwh": 9.007895028591154,
+          "terminal_credit_price": 0.18,
+          "energy_cost_terminal_adjusted": 8.217475566387177
+        },
+        "event_statuses": {
+          "chosen": 26,
+          "provider_unavailable": 5
+        },
+        "model_events": 31,
+        "input_tokens": 35459,
+        "output_tokens": 7449,
+        "fallback_intervals": 5
+      }
+    }
+  ],
+  "protocol": "responses",
+  "jev_decisions": null,
+  "d5_payload": "v2 (objective, noise-free scores, merged duplicates)",
+  "workflow_prompt_version": "d1-explicit-routes-v2",
+  "wall_seconds": 1288.578,
+  "tag": "rep3",
+  "episodes": "4344:ev_power,4512:cooling_capacity_035"
+}

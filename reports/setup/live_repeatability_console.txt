@@ -105,3 +105,31 @@ gpt-6-luna [d1-single-route           216            6        1.000        0.000
 gpt-6-luna                            214            6        0.986        0.014        0.000        0.963       -0.001        0.000            0    50046.833        3.016        0.889
 typesafe/jev-1.14 [d1-singl           216            6        1.000        0.000        0.000        0.880        0.009       -0.130            0    35580.500        2.062            -
 typesafe/jev-1.14                     210            6        1.000        0.000        0.000        0.796        0.157       -0.194            0    35955.667        1.344        0.944
+=== rerun claude-sonnet-5-5 rep3 11:06:54
+4344 ev_power {'scripted': {'chosen': 36}, 'live': {'chosen': 26, 'provider_unavailable': 6}} calls=32
+4512 cooling_capacity_035 {'scripted': {'chosen': 36}, 'live': {'chosen': 35, 'provider_unavailable': 1}} calls=68
+calls made: 68 refused: 0
+=== rerun gapgpt-deepseek-v4.1-flash rep1 11:21:57
+4344 ev_power {'scripted': {'chosen': 36}, 'live': {'chosen': 28, 'provider_unavailable': 4}} calls=32
+4512 cooling_capacity_035 {'scripted': {'chosen': 36}, 'live': {'chosen': 35}} calls=67
+calls made: 67 refused: 0
+=== rerun gapgpt-deepseek-v4.1-flash rep2 11:40:05
+4344 ev_power {'scripted': {'chosen': 36}, 'live': {'chosen': 30, 'provider_unavailable': 2}} calls=32
+4512 cooling_capacity_035 {'scripted': {'chosen': 36}, 'live': {'provider_unavailable': 4, 'chosen': 28}} calls=64
+calls made: 64 refused: 0
+=== rerun gapgpt-deepseek-v4.1-flash rep3 11:59:56
+4344 ev_power {'scripted': {'chosen': 36}, 'live': {'chosen': 26, 'provider_unavailable': 5}} calls=31
+4512 cooling_capacity_035 {'scripted': {'chosen': 36}, 'live': {'chosen': 26, 'provider_unavailable': 5}} calls=62
+calls made: 62 refused: 0
+=== rerun gemini-3.8-flash rep1 12:21:33
+4344 ev_power {'scripted': {'chosen': 36}, 'live': {'chosen': 34, 'provider_unavailable': 1}} calls=35
+4512 cooling_capacity_035 {'scripted': {'chosen': 36}, 'live': {'chosen': 36}} calls=71
+calls made: 71 refused: 0
+=== rerun gemini-3.8-flash rep2 12:30:42
+4344 ev_power {'scripted': {'chosen': 36}, 'live': {'chosen': 36}} calls=36
+4512 cooling_capacity_035 {'scripted': {'chosen': 36}, 'live': {'chosen': 36}} calls=72
+calls made: 72 refused: 0
+=== rerun gemini-3.8-flash rep3 12:39:30
+4344 ev_power {'scripted': {'chosen': 36}, 'live': {'chosen': 36}} calls=36
+4512 cooling_capacity_035 {'scripted': {'chosen': 36}, 'live': {'chosen': 36}} calls=72
+calls made: 72 refused: 0

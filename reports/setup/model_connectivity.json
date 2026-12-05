@@ -1,97 +1,82 @@
 {
-  "recorded_at_utc": "2026-12-04T22:33:07.887831+00:00",
+  "recorded_at_utc": "2026-12-05T07:36:36.637898+00:00",
   "base_url": "https://api.gapgpt.ir/v1",
   "models": [
     {
       "model": "gapgpt-qwen-3.6",
-      "usable_protocol": null,
+      "usable_protocol": "responses",
       "attempts": [
         {
           "protocol": "responses",
-          "ok": false,
-          "seconds": 0.83,
-          "error": "ProviderError: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"insufficient user quota, remaining quota: \uff04-0.040256 (request id: 202612042232586750654968268d9d6Yi6MCXE3)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
-        },
-        {
-          "protocol": "chat",
-          "ok": false,
-          "seconds": 0.95,
-          "error": "ProviderError: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"insufficient user quota, remaining quota: \uff04-0.040256 (request id: 202612042232595829226868268d9d6jtf0FWQ4)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+          "ok": true,
+          "seconds": 6.45,
+          "valid_choice": true,
+          "input_tokens": 70,
+          "output_tokens": 15,
+          "reply_excerpt": "{\"request_id\": \"probe-1\", \"choice\": \"alpha\"}"
         }
       ]
     },
     {
       "model": "gpt-6-luna",
-      "usable_protocol": null,
+      "usable_protocol": "responses",
       "attempts": [
         {
           "protocol": "responses",
-          "ok": false,
-          "seconds": 0.91,
-          "error": "ProviderError: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"insufficient user quota, remaining quota: \uff04-0.040256 (request id: 202612042233005286461388268d9d6GOjoizhq)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
-        },
-        {
-          "protocol": "chat",
-          "ok": false,
-          "seconds": 0.97,
-          "error": "ProviderError: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"insufficient user quota, remaining quota: \uff04-0.040256 (request id: 202612042233014477893468268d9d6EArOkUAv)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+          "ok": true,
+          "seconds": 3.92,
+          "valid_choice": true,
+          "input_tokens": 63,
+          "output_tokens": 37,
+          "reply_excerpt": "{\"request_id\":\"probe-1\",\"choice\":\"alpha\"}"
         }
       ]
     },
     {
       "model": "claude-sonnet-5-5",
-      "usable_protocol": null,
+      "usable_protocol": "responses",
       "attempts": [
         {
           "protocol": "responses",
-          "ok": false,
-          "seconds": 0.94,
-          "error": "ProviderError: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"insufficient user quota, remaining quota: \uff04-0.040256 (request id: 202612042233023677047358268d9d63wpBwcUi)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
-        },
-        {
-          "protocol": "chat",
-          "ok": false,
-          "seconds": 0.94,
-          "error": "ProviderError: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"insufficient user quota, remaining quota: \uff04-0.040256 (request id: 202612042233033772518808268d9d6frmyTAUT)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+          "ok": true,
+          "seconds": 8.22,
+          "valid_choice": true,
+          "input_tokens": 112,
+          "output_tokens": 23,
+          "reply_excerpt": "```json\n{\"request_id\": \"probe-1\", \"choice\": \"alpha\"}\n```"
         }
       ]
     },
     {
       "model": "gapgpt-deepseek-v4.1-flash",
-      "usable_protocol": null,
+      "usable_protocol": "responses",
       "attempts": [
         {
           "protocol": "responses",
-          "ok": false,
-          "seconds": 0.89,
-          "error": "ProviderError: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"insufficient user quota, remaining quota: \uff04-0.040256 (request id: 202612042233042678347458268d9d6X2eBi9zK)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
-        },
-        {
-          "protocol": "chat",
-          "ok": false,
-          "seconds": 0.84,
-          "error": "ProviderError: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"insufficient user quota, remaining quota: \uff04-0.040256 (request id: 202612042233051274462018268d9d6YXr22E71)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+          "ok": true,
+          "seconds": 3.28,
+          "valid_choice": true,
+          "input_tokens": 85,
+          "output_tokens": 39,
+          "reply_excerpt": "{\"request_id\": \"probe-1\", \"choice\": \"alpha\"}"
         }
       ]
     },
     {
       "model": "gemini-3.8-flash",
-      "usable_protocol": null,
+      "usable_protocol": "responses",
       "attempts": [
         {
           "protocol": "responses",
-          "ok": false,
-          "seconds": 0.84,
-          "error": "ProviderError: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"insufficient user quota, remaining quota: \uff04-0.040256 (request id: 202612042233059734576208268d9d69dh5L667)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
-        },
-        {
-          "protocol": "chat",
-          "ok": false,
-          "seconds": 0.91,
-          "error": "ProviderError: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"insufficient user quota, remaining quota: \uff04-0.040256 (request id: 202612042233067950330178268d9d64dN8qBKk)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+          "ok": true,
+          "seconds": 3.67,
+          "valid_choice": true,
+          "input_tokens": 56,
+          "output_tokens": 129,
+          "reply_excerpt": "{\"request_id\": \"probe-1\", \"choice\": \"alpha\"}"
         }
       ]
     }
   ],
-  "calls": 10
+  "calls": 5
 }

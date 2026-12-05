@@ -18,7 +18,7 @@ Full analysis, tables and figures: [notebooks/HEMS_Experiment_Results_v3.ipynb](
 | Data | 10 development houses (3 climates), development windows, seeds 2022/2023 |
 | Inference | paired differences, 95% window-cluster bootstrap (4,000 resamples; two-stage houses → windows across houses); Holm preview over H2a–H4 |
 | Counterfactual replay | P8.14, 3-h horizon, 64 episodes, 856 decision hours |
-| Live models | repeatability (4 valid backbones), live H1 replication with gpt-6-luna (incomplete; Section 7) |
+| Live models | repeatability for 6 backbones; live H1 replication with gpt-6-luna, 80/80 runs (Section 7) |
 
 Compact tables committed with this report (the raw 170k run files stay in `outputs/`, git-ignored):
 `campaign_v3_runs.csv.gz` (one row per run), `campaign_v3_diagnosis.csv.gz` (one row per diagnosed hour),
@@ -136,27 +136,43 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
    handling and conditional plans add nothing or hurt.** These negative results should be reported.
 6. **The SCM is best calibrated on clean data but collapses under sensor noise** — the main technical weakness.
 7. **The safety layer is never breached**; the blocking gate matters only for the weak rule-based controller.
+8. **The live LLM reproduces H1**: gpt-6-luna in both arms gives +0.250 verified recovery (CI 0.129 to 0.341), the same as the scripted stand-in.
 
 ## 7. Live-model evidence
 
-* **Connectivity**: all five GapGPT models answered after the recharge (2026-12-05 ~00:55). The balance ran out
-  again at ~01:55; every model now returns HTTP 403 `insufficient_user_quota` (balance ≈ −$0.04).
-* **Repeatability** (2 pilot episodes × 3 repeats, current prompt): decision agreement across repeats —
-  typesafe/jev-1.14 0.94, gpt-6-luna 0.89, gapgpt-qwen-3.6 0.83, claude-sonnet-5-5 0.83 (2 valid repeats).
-  Live comfort stays within 0.3 °C·h and cost within 0.75 of the scripted stand-in; 0 safety violations.
-  Summary: [live_models_summary.json](../setup/live_models_summary.json).
-* **Quarantined** (ran on fallback after the balance ran out, *not* live evidence): claude-sonnet-5-5 rep3,
-  all DeepSeek and Gemini repeats → [reports/setup/live_quota_exhausted_20261205/](../setup/live_quota_exhausted_20261205/).
-* **Live H1 (gpt-6-luna, hierarchical)**: 39 valid runs of 80 planned (20 episodes). The valid runs are battery
-  and cooling scenarios where both arms recover every episode; live and scripted verified recovery agree in
-  100% of runs; live full costs +0.107 more than live diagnosis-free (CI 0.004 to 0.320). **Incomplete — does not
-  yet test H1.** The 26 quota-affected runs are in `outputs/live_h1_quota_exhausted_20261205/`;
-  `scripts\simulation\run_live_h1.bat gpt-6-luna 40` resumes exactly the missing runs after a top-up.
+* **Connectivity**: all five GapGPT models answered after the first recharge (2026-12-05 ~00:55); the balance ran
+  out at ~01:55 and was recharged again before 11:06, after which the remaining live work was completed.
+* **Live H1 replication (gpt-6-luna in both arms, hierarchical, handover cohort v3, reference house, clean)**:
+  80 of 80 runs (40 episodes × 2 arms), 1,956 model events, 0 calls refused.
+
+  | Contrast (full − diagnosis-free) | Pairs | Live | 95% CI | Scripted, same episodes |
+  |---|---|---|---|---|
+  | Verified recovery (recoverable) | 32 | **+0.250** | 0.129 to 0.341 | +0.250 |
+  | Comfort °C·h | 40 | −2.51 | −3.76 to −1.21 | −2.37 |
+  | Cost | 40 | +0.31 | 0.20 to 0.43 | +0.26 |
+
+  Live and scripted verified recovery agree in all 80 runs. **The live model reproduces the H1 result** on this
+  development sample (one backbone, one house, 40 episodes). Two runs each had one provider-unavailable call
+  (0.1% of calls), handled by the fallback. Table: [live_h1_gpt-6-luna_hierarchical.csv](live_h1_gpt-6-luna_hierarchical.csv).
+* **Repeatability** (2 pilot episodes × 3 repeats, current prompt; all six backbones complete):
+
+  | Model | Decision agreement across repeats | Provider-unavailable share |
+  |---|---|---|
+  | gemini-3.8-flash | 0.97 | 0.5% |
+  | typesafe/jev-1.14 | 0.94 | 0% |
+  | gpt-6-luna | 0.89 | 0% |
+  | gapgpt-qwen-3.6 | 0.83 | 0% |
+  | claude-sonnet-5-5 | 0.69 | 3.9% |
+  | gapgpt-deepseek-v4.1-flash | 0.64 | 10.4% |
+
+  No live run caused a safety violation. Summary: [live_models_summary.json](../setup/live_models_summary.json).
+  Repeats first recorded after the balance ran out (fallback only) are kept for the audit trail in
+  [reports/setup/live_quota_exhausted_20261205/](../setup/live_quota_exhausted_20261205/) and were replaced by reruns.
 
 ## 8. Limitations
 
 * Development windows only; held-out locked; P8 protocol not frozen.
-* Scripted LLM stand-in for the campaign; small live samples.
+* Scripted LLM stand-in for the campaign; the live replication uses one backbone on 40 episodes.
 * Reference-house contrasts rest on 5–8 physical windows; several CIs touch zero.
 * Simulation only (CityLearn 3.2.0, synthetic faults); plant–Twin mismatch is a calibrated thermal bias.
 * Adapted literature baselines are not the original papers' numbers.
@@ -173,7 +189,8 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 | P8.2, P8.3, P8.5, P8.8, P8.9, P8.10, P8.14, P8.15 | Development evidence in this report; final evaluation pending freeze + held-out |
 | P8.4 | Development evidence (null result) |
 | P8.6 | Open — topologies not compared in v3 |
-| P8.7, P8.11 | Partial — live pilots/repeatability; live H1 and DeepSeek/Gemini repeats need a top-up |
+| P8.7 | Development evidence — live pilots, repeatability (6 backbones), live H1 replication |
+| P8.11 | Partial — repeatability for 6 backbones; held-out backbone comparison not run |
 | P8.12 | Implemented; used for every run |
 | P9.x | Open; this report and the notebook feed P9.5/P9.6 |
 

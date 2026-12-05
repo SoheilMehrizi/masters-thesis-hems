@@ -258,34 +258,36 @@
   "claude-sonnet-5-5": {
     "receipts": [
       "live_pilot_claude-sonnet-5-5_rep1.json",
-      "live_pilot_claude-sonnet-5-5_rep2.json"
+      "live_pilot_claude-sonnet-5-5_rep2.json",
+      "live_pilot_claude-sonnet-5-5_rep3.json"
     ],
-    "calls": 138,
-    "episodes": 4,
+    "calls": 206,
+    "episodes": 6,
     "failed_pairs": [],
-    "chosen": 0.9927536231884058,
+    "chosen": 0.9611650485436893,
     "abstained": 0.0,
     "invalid": 0.0,
-    "provider_unavailable": 0.007246376811594203,
-    "agreement": 0.9027777777777778,
-    "mean_cost_diff": 0.2788422101736081,
-    "mean_comfort_diff": 0.03187704086303711,
+    "provider_unavailable": 0.038834951456310676,
+    "agreement": 0.8611111111111112,
+    "mean_cost_diff": 0.3510078751444829,
+    "mean_comfort_diff": 0.021251360575358074,
     "violations": 0,
-    "gate_fallbacks": 6,
-    "calls_per_episode": 34.5,
-    "tokens_per_episode": 91997.5,
-    "input_tokens": 267781,
-    "output_tokens": 100209,
-    "latency_median_s": 6.648499999995693,
-    "latency_mean_s": 9.585449275362011,
-    "latency_max_s": 45.40600000000268,
+    "gate_fallbacks": 14,
+    "calls_per_episode": 34.333333333333336,
+    "tokens_per_episode": 76227.16666666667,
+    "input_tokens": 350654,
+    "output_tokens": 106709,
+    "latency_median_s": 7.000000000002956,
+    "latency_mean_s": 10.662140776698818,
+    "latency_max_s": 45.73400000000004,
     "jev_confidence_agree": null,
     "jev_confidence_disagree": null,
     "events_by_point": {
-      "D1:chosen:keep_current_schedule": 5,
-      "D1:chosen:replan": 66,
-      "D1:provider_unavailable:None": 1,
-      "D5:chosen": 66
+      "D1:chosen:keep_current_schedule": 6,
+      "D1:chosen:replan": 98,
+      "D1:provider_unavailable:None": 4,
+      "D5:chosen": 94,
+      "D5:provider_unavailable": 4
     },
     "non_chosen_examples": [
       {
@@ -295,9 +297,65 @@
         "error_detail": "Model endpoint timed out",
         "reply_fenced": false,
         "reply_excerpt": null
+      },
+      {
+        "point": "D5",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D5",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D5",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D5",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
       }
     ],
-    "repeat_consistency": 0.8333333333333334,
+    "repeat_consistency": 0.6944444444444444,
     "repeated_episodes": 2
   },
   "gapgpt-deepseek-v4.1-flash [d1-single-route-v1]": {
@@ -453,6 +511,204 @@
         "reply_excerpt": null
       }
     ]
+  },
+  "gapgpt-deepseek-v4.1-flash": {
+    "receipts": [
+      "live_pilot_gapgpt-deepseek-v4-1-flash_rep1.json",
+      "live_pilot_gapgpt-deepseek-v4-1-flash_rep2.json",
+      "live_pilot_gapgpt-deepseek-v4-1-flash_rep3.json"
+    ],
+    "calls": 193,
+    "episodes": 6,
+    "failed_pairs": [],
+    "chosen": 0.8963730569948186,
+    "abstained": 0.0,
+    "invalid": 0.0,
+    "provider_unavailable": 0.10362694300518134,
+    "agreement": 0.7592592592592593,
+    "mean_cost_diff": 0.6541554828484872,
+    "mean_comfort_diff": 0.17984771728515625,
+    "violations": 0,
+    "gate_fallbacks": 23,
+    "calls_per_episode": 32.166666666666664,
+    "tokens_per_episode": 47908.166666666664,
+    "input_tokens": 235622,
+    "output_tokens": 51827,
+    "latency_median_s": 13.063000000000102,
+    "latency_mean_s": 18.12655958549223,
+    "latency_max_s": 46.672000000000025,
+    "jev_confidence_agree": null,
+    "jev_confidence_disagree": null,
+    "events_by_point": {
+      "D1:chosen:keep_current_schedule": 3,
+      "D1:chosen:replan": 85,
+      "D1:provider_unavailable:None": 20,
+      "D5:chosen": 85
+    },
+    "non_chosen_examples": [
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      },
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint timed out",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      }
+    ],
+    "repeat_consistency": 0.6388888888888888,
+    "repeated_episodes": 2
   },
   "gapgpt-qwen-3.6": {
     "receipts": [
@@ -711,6 +967,51 @@
         "reply_excerpt": null
       }
     ]
+  },
+  "gemini-3.8-flash": {
+    "receipts": [
+      "live_pilot_gemini-3-8-flash_rep1.json",
+      "live_pilot_gemini-3-8-flash_rep2.json",
+      "live_pilot_gemini-3-8-flash_rep3.json"
+    ],
+    "calls": 215,
+    "episodes": 6,
+    "failed_pairs": [],
+    "chosen": 0.9953488372093023,
+    "abstained": 0.0,
+    "invalid": 0.0,
+    "provider_unavailable": 0.004651162790697674,
+    "agreement": 0.9907407407407407,
+    "mean_cost_diff": -0.0002877659797668741,
+    "mean_comfort_diff": 0.0,
+    "violations": 0,
+    "gate_fallbacks": 1,
+    "calls_per_episode": 35.833333333333336,
+    "tokens_per_episode": 65041.166666666664,
+    "input_tokens": 315044,
+    "output_tokens": 75203,
+    "latency_median_s": 6.219000000000051,
+    "latency_mean_s": 7.055669767441848,
+    "latency_max_s": 30.75,
+    "jev_confidence_agree": null,
+    "jev_confidence_disagree": null,
+    "events_by_point": {
+      "D1:chosen:replan": 107,
+      "D1:provider_unavailable:None": 1,
+      "D5:chosen": 107
+    },
+    "non_chosen_examples": [
+      {
+        "point": "D1",
+        "status": "provider_unavailable",
+        "error_type": "ProviderError",
+        "error_detail": "Model endpoint returned HTTP 504: <!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width\"><link href=\"/cdn-cgi/assets/css/static-pages-2.6.0.css\" ",
+        "reply_fenced": false,
+        "reply_excerpt": null
+      }
+    ],
+    "repeat_consistency": 0.9722222222222222,
+    "repeated_episodes": 2
   },
   "gpt-6-luna [d1-single-route-v1]": {
     "receipts": [
