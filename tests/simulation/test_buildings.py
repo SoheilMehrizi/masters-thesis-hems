@@ -24,9 +24,12 @@ class BuildingContextTest(unittest.TestCase):
         tests = [h for h in houses if h['role'] == 'test']
         self.assertEqual(sorted(h['climate'] for h in tests),
                          ['cooling-dominated (TX)', 'heating-dominated (VT)', 'mild (CA)'])
-        for house in tests:
-            with self.assertRaises(ValueError):
-                building_context(house['building'])
+        from unittest import mock
+        from hems_sim.paths import ROOT as _root
+        with mock.patch('hems_sim.experiments.protocol_freeze.FREEZE_PATH', _root / 'no-freeze.json'):
+            for house in tests:  # locked without a valid protocol freeze
+                with self.assertRaises(ValueError):
+                    building_context(house['building'])
 
     def test_unknown_house_refused(self):
         with self.assertRaises(ValueError):

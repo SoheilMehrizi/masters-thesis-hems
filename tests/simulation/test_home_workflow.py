@@ -76,8 +76,11 @@ class HomeWorkflowTests(unittest.TestCase):
             HomeDecisionSnapshot(20, 1, ((TEMPERATURE, 23.),), ('public',), json.dumps({'fault_label': 'secret'}))
 
     def test_held_out_and_invalid_ablation_are_not_executed(self):
-        with self.assertRaises(ValueError):
-            _development_window('test', 6744, 32, 2022)
+        from unittest import mock
+        from hems_sim.paths import ROOT as _root
+        with mock.patch('hems_sim.experiments.protocol_freeze.FREEZE_PATH', _root / 'no-freeze.json'):
+            with self.assertRaises(ValueError):  # held-out locked without a protocol freeze
+                _development_window('test', 6744, 32, 2022)
         with self.assertRaises(ValueError):
             run_home(method='single_action')
         with self.assertRaises(ValueError):

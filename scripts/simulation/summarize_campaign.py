@@ -270,9 +270,10 @@ def main():
     parser.add_argument('source', help='campaign folder or packed .jsonl.gz')
     parser.add_argument('prefix', help='output prefix, e.g. reports/experiments/campaign_v3')
     args = parser.parse_args()
-    cohort_path = ROOT / 'configs/simulation/handover_cohort_v3.json'
-    cohort_v3 = ({(e['condition'], e['building'], e['start'], e['seed'], e['scenario']): e
-                  for e in json.loads(cohort_path.read_text())['entries']} if cohort_path.exists() else {})
+    cohort_v3 = {(e['condition'], e['building'], e['start'], e['seed'], e['scenario']): e
+                 for name in ('handover_cohort_v3.json', 'handover_cohort_v3_test.json')
+                 if (ROOT / 'configs/simulation' / name).exists()
+                 for e in json.loads((ROOT / 'configs/simulation' / name).read_text())['entries']}
     records, diagnosis = [], []
     actions = {}  # main-study scored actions per (method, window, seed, scenario)
     plan_stops = defaultdict(Counter)

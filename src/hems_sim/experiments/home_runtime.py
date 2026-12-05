@@ -218,8 +218,28 @@ def biased(observation, delta_c):
     return replace(observation, temperature_c=observation.temperature_c + delta_c, meters=meters)
 
 
+def _held_out_window(start, transitions, seed, expansion):
+    """Test-split access, allowed only under a valid protocol freeze (P8.1)."""
+    from hems_sim.experiments import protocol_freeze
+    freeze = protocol_freeze.load_freeze()
+    if (freeze is None or type(transitions) is not int or not 18 <= transitions <= expansion['transitions']
+            or type(start) is not int or type(seed) is not int or seed not in expansion['seeds']
+            or start not in expansion['physical_group_starts']['test']):
+        raise ValueError('Run does not match an approved non-test assignment')
+    access_start = start - expansion['lookback_rows']
+    access_end = start + expansion['transitions'] + expansion['forecast_lead_rows'] + 1
+    for step in range(start, start + transitions + 1):
+        if not access_start <= step < access_end:
+            raise ValueError('Evidence request falls outside its assigned split or window')
+    return sha256(json.dumps(dict(split=expansion, freeze=freeze['freeze_id']), sort_keys=True).encode()).hexdigest()
+
+
 def _development_window(split, start, transitions, seed):
     expansion = json.loads((ROOT / SPLIT_CONFIG).read_text())
+    if split == 'test' and expansion['test_access_enabled'] is False:
+        # The approved split file stays immutable (test_access_enabled False); held-out
+        # access is granted only by the separate, hash-checked protocol freeze.
+        return _held_out_window(start, transitions, seed, expansion)
     if (split not in ('fit', 'calibration', 'development') or type(transitions) is not int
             or not 18 <= transitions <= expansion['transitions'] or type(start) is not int
             or type(seed) is not int or seed not in expansion['seeds']
@@ -1078,7 +1098,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     coordination={'events': [event | {'step': decision['step']} for decision in decisions
                                               for event in decision['model_events']]},
                     scope='one-step multi-device development; not final calibrated recovery evaluation',
-                    held_out_used=False, diagnostic_calibration='online_candidate' if response_policy else 'provisional',
+                    held_out_used=split == 'test', diagnostic_calibration='online_candidate' if response_policy else 'provisional',
                     building=house['building'], building_role=house['role'], climate=house['climate'],
                     ev_capacity_kwh=nominal['ev_battery']['capacity'], ev_tolerance_kwh=EV_TOLERANCE_KWH,
                     evaluator={'scenario': scenario, 'injection_status': injection_status, 'onset_step': onset_step,

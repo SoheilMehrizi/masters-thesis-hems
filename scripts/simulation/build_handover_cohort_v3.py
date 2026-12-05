@@ -17,7 +17,10 @@ oracle witness later labels recoverability from that state. Whether the true sta
 already outside the comfort band at the handover is recorded per entry
 ('violating_at_handover') for a secondary "already violating" subgroup.
 
-Development windows only; the test split stays locked.
+Development windows by default. `--split test` builds the identical construction on the
+held-out test windows for the reference house and the three held-out test houses; it runs
+only under a valid protocol freeze (experiments.protocol_freeze) and writes
+configs/simulation/handover_cohort_v3_test.json.
 Built for the clean condition and, when configs/simulation/plant_mismatch_v1.json exists
 (run calibrate_thermal_mismatch.py first), for the confirmatory 'realistic' condition.
 Writes configs/simulation/handover_cohort_v3.json (v1 and v2 are kept).
@@ -58,8 +61,8 @@ def conditions():
 
 def build(job):
     from hems_sim.experiments.home_runtime import run_home, state_digest
-    condition, building, start, seed, scenario = job
-    options = dict(BASE, start=start, seed=seed, scenario=scenario, method=PREFIX_CONTROLLER,
+    condition, building, start, seed, scenario, split = job
+    options = dict(BASE, split=split, start=start, seed=seed, scenario=scenario, method=PREFIX_CONTROLLER,
                    **conditions()[condition])
     if building:
         options['building'] = building
@@ -78,25 +81,31 @@ def build(job):
                 state_digest=state_digest(state), actions=[r['action'] for r in rows if r['local_step'] < step])
 
 
-def main():
+def main(split_name='development'):
     split = json.loads((ROOT / 'configs/simulation/stratified_split_v2.json').read_text())
-    windows = split['physical_group_starts']['development']
+    windows = split['physical_group_starts'][split_name]
     houses = [None] + [h['building'] for h in json.loads(
         (ROOT / 'configs/simulation/building_set_v1.json').read_text())['houses']
-        if h['role'] == 'development' and not h['building'].endswith('102040')]
-    jobs = list(product(sorted(conditions()), houses, windows, (2022, 2023), FAULTS))
+        if h['role'] == split_name and not h['building'].endswith('102040')]
+    if split_name == 'test':
+        from hems_sim.experiments.protocol_freeze import load_freeze
+        if load_freeze() is None:
+            raise SystemExit('The held-out test cohort needs a valid protocol freeze')
+    jobs = [(*job, split_name) for job in product(sorted(conditions()), houses, windows, (2022, 2023), FAULTS)]
     with ProcessPoolExecutor(int(os.environ.get('WORKERS', '2'))) as pool:
         entries = list(pool.map(build, jobs, chunksize=2))
-    cohort = dict(version=VERSION, status='approved construction (researcher, 2026-12-04)',
+    cohort = dict(version=VERSION, split=split_name, status='approved construction (researcher, 2026-12-04)',
                   construction=' '.join(__doc__.split('\n\n')[1:4]).replace('\n', ' '),
-                  prefix_controller=PREFIX_CONTROLLER, handover_delay_h=HANDOVER_DELAY_H, base=BASE,
+                  prefix_controller=PREFIX_CONTROLLER, handover_delay_h=HANDOVER_DELAY_H,
+                  base=dict(BASE, split=split_name),
                   entries=entries,
                   counts=dict(entries=len(entries),
                               violating_at_handover=sum(e['violating_at_handover'] for e in entries)))
-    path = ROOT / f'configs/simulation/{VERSION}.json'
+    path = ROOT / f"configs/simulation/{VERSION}{'_test' if split_name == 'test' else ''}.json"
     path.write_text(json.dumps(cohort, indent=1) + '\n', encoding='utf-8')
     print(cohort['counts'])
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    main('test' if '--split' in sys.argv and sys.argv[sys.argv.index('--split') + 1] == 'test' else 'development')

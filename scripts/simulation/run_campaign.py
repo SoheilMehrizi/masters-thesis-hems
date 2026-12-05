@@ -201,8 +201,11 @@ def plan_v2():
     # Neutral fixed-time handover cohort v3 (decision 2026-12-04): reference house and
     # the 9 development houses, every fault episode, prefix by the evaluator-only
     # shared fallback controller, handover at onset + 3 h.
+    development_starts = {start for _, start in development}
     for key, entry in sorted(HANDOVER_V3.items(), key=lambda item: tuple(str(v) for v in item[0])):
         condition, building, start, seed, scenario = key
+        if start not in development_starts:  # held-out entries belong to plan_heldout only
+            continue
         for method in V2_METHODS + ('adaptive_model',):
             job = dict(base, study='handover_v3', condition=condition, start=start, seed=seed, scenario=scenario,
                        method=method)
@@ -216,6 +219,47 @@ def plan_v2():
             jobs.append(dict(base, study='adaptive', start=start, seed=seed, scenario=scenario,
                              method='adaptive_model'))
         # (noise conditions for the adaptive model now run in the 'robustness' study)
+    for job in jobs:
+        job['id'] = sha256(json.dumps(job, sort_keys=True).encode()).hexdigest()[:20]
+    return jobs
+
+
+HELDOUT_METHODS = V2_METHODS + ('adaptive_model',)
+
+
+def plan_heldout():
+    """P8 held-out confirmatory campaign (protocol_freeze_v1): the frozen development design on the
+    8 test windows, both seeds, the reference house and the 3 held-out test houses.
+
+    * handover_v3 — the primary handover cohort (handover_cohort_v3_test.json), clean and realistic;
+    * realistic   — the onset cohort (co-primary), realistic condition, every scenario;
+    * main        — the onset cohort, clean condition (development reference condition).
+    Same methods, code path and options as the development studies of the same name.
+    """
+    from hems_sim.experiments.protocol_freeze import load_freeze
+    if load_freeze() is None:
+        raise SystemExit('The held-out plan needs a valid protocol freeze (configs/simulation/protocol_freeze_v1.json)')
+    split = json.loads((ROOT / 'configs/simulation/stratified_split_v2.json').read_text())
+    starts = split['physical_group_starts']['test']
+    houses = [None] + [h['building'] for h in json.loads(
+        (ROOT / 'configs/simulation/building_set_v1.json').read_text())['houses'] if h['role'] == 'test']
+    base = dict(split='test', tariff='tou', onset_step=16, ev_profile='varied', condition='clean')
+    jobs = []
+    for building, start, seed in product(houses, starts, (2022, 2023)):
+        extra = dict(building=building) if building else {}
+        for condition, study in (('clean', 'main'), ('realistic', 'realistic')):
+            for scenario in ALL_SCENARIOS:
+                for method in HELDOUT_METHODS:
+                    jobs.append(dict(base, study=study, condition=condition, start=start, seed=seed,
+                                     scenario=scenario, method=method, **extra))
+    for key in sorted((k for k in HANDOVER_V3 if k[2] in starts), key=lambda k: tuple(str(v) for v in k)):
+        condition, building, start, seed, scenario = key
+        for method in HELDOUT_METHODS:
+            job = dict(base, study='handover_v3', condition=condition, start=start, seed=seed, scenario=scenario,
+                       method=method)
+            if building:
+                job['building'] = building
+            jobs.append(job)
     for job in jobs:
         job['id'] = sha256(json.dumps(job, sort_keys=True).encode()).hexdigest()[:20]
     return jobs
@@ -268,9 +312,11 @@ HANDOVER_V2 = ({(e['start'], e['seed'], e['scenario']): e
 # Neutral fixed-time handover cohort (approved 2026-12-04); keyed by building too.
 HANDOVER_V3_PATH = ROOT / 'configs/simulation/handover_cohort_v3.json'
 HANDOVER_V3_VERSION = 'handover_cohort_v3'
-HANDOVER_V3 = ({(e['condition'], e['building'], e['start'], e['seed'], e['scenario']): e
-                for e in json.loads(HANDOVER_V3_PATH.read_text())['entries']}
-               if HANDOVER_V3_PATH.exists() else {})
+HANDOVER_V3 = {(e['condition'], e['building'], e['start'], e['seed'], e['scenario']): e
+               for path in (HANDOVER_V3_PATH, ROOT / 'configs/simulation/handover_cohort_v3_test.json')
+               if path.exists() for e in json.loads(path.read_text())['entries']}
+# (test-window entries come from the held-out cohort, built only under the protocol freeze;
+# its window starts never coincide with development starts, so the keys cannot collide)
 
 
 def compact(run):
@@ -387,7 +433,7 @@ def main():
     parser.add_argument('--workers', type=int, default=2)
     parser.add_argument('--campaign', default='campaign_v2')
     parser.add_argument('--studies', default='main,seed,onset,tariff')
-    parser.add_argument('--plan', choices=('v1', 'v2'), default='v2')
+    parser.add_argument('--plan', choices=('v1', 'v2', 'heldout'), default='v2')
     parser.add_argument('--allow-code-change', action='store_true',
                         help='resume a campaign whose recorded code differs (mixes code versions)')
     parser.add_argument('--calibrated-only', action='store_true',
@@ -411,7 +457,10 @@ def main():
     studies = set(args.studies.split(','))
     if args.plan == 'v2' and args.studies == 'main,seed,onset,tariff':
         studies = {'main', 'robustness', 'onset', 'tariff', 'sensor_aware'}
-    jobs = [job for job in (plan_v2() if args.plan == 'v2' else plan()) if job['study'] in studies and not (output / f"{job['id']}.json").exists()]
+    if args.plan == 'heldout' and args.studies == 'main,seed,onset,tariff':
+        studies = {'handover_v3', 'realistic', 'main'}
+    planned = {'v1': plan, 'v2': plan_v2, 'heldout': plan_heldout}[args.plan]()
+    jobs = [job for job in planned if job['study'] in studies and not (output / f"{job['id']}.json").exists()]
     if args.calibrated_only:
         jobs = [job for job in jobs if not job.get('building') or
                 (ROOT / 'configs/simulation/buildings' / f"{job['building']}.calibration.json").exists()]

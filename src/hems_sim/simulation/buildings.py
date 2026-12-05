@@ -19,7 +19,12 @@ from ..paths import ROOT
 
 REFERENCE_BUILDING = 'resstock-amy2018-2021-release-1-102040'
 BUILDING_SET = ROOT / 'configs/simulation/building_set_v1.json'
-TEST_ACCESS_ENABLED = False
+
+
+def test_access_enabled():
+    """Held-out houses unlock only under a valid protocol freeze (experiments.protocol_freeze)."""
+    from ..experiments import protocol_freeze
+    return protocol_freeze.test_access_enabled()
 
 
 @lru_cache(maxsize=None)
@@ -48,7 +53,7 @@ def building_context(building=None):
         return dict(building=REFERENCE_BUILDING, role='development', climate='mild (CA)', config_overrides={},
                     twin_manifest=None, calibration=None)
     entry = house(building)
-    if entry['role'] == 'test' and not TEST_ACCESS_ENABLED:
+    if entry['role'] == 'test' and not test_access_enabled():
         raise ValueError('Held-out test house is locked until the protocol freeze')
     twin_manifest = ROOT / 'configs/simulation/buildings' / f'{building}.json'
     reference = json.loads(twin_manifest.read_text(encoding='utf-8'))

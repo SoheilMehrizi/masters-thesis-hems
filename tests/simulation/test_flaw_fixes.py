@@ -70,9 +70,11 @@ class RunConfigurationTest(unittest.TestCase):
         for split in ('fit', 'calibration', 'development'):
             for start in approved['physical_group_starts'][split]:
                 self.assertTrue(_development_window(split, start, 32, 2022))
-        for start in approved['physical_group_starts']['test']:
-            with self.assertRaises(ValueError):
-                _development_window('test', start, 32, 2022)
+        from unittest import mock
+        with mock.patch('hems_sim.experiments.protocol_freeze.FREEZE_PATH', ROOT / 'no-freeze.json'):
+            for start in approved['physical_group_starts']['test']:  # locked without a freeze
+                with self.assertRaises(ValueError):
+                    _development_window('test', start, 32, 2022)
         with self.assertRaises(ValueError):  # dropped from the approved split
             _development_window('development', 4680, 32, 2022)
 

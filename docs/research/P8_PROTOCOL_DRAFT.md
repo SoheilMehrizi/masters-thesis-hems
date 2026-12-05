@@ -1,9 +1,12 @@
-# P8.1 / P8.13 — Protocol and analysis-plan freeze (DRAFT for researcher approval)
+# P8.1 / P8.13 — Protocol and analysis-plan freeze
 
-Status: **draft, not approved.** Nothing below is frozen until the researcher approves
-it; held-out (test) windows stay locked until then. Values marked *proposed* come from
-development evidence (campaign v2, `reports/experiments/campaign_v2_runs.jsonl.gz`) and
-the calibration receipts; they are proposals, not decisions.
+Status: **approved and frozen, 2026-12-05** (researcher instruction "Freeze and run held-out").
+The frozen protocol is `configs/simulation/protocol_freeze_v1.json`: it records the SHA-256 of
+this document, the configurations, the cohort rules and the confirmatory analysis script
+(`scripts/simulation/analyze_heldout.py`). The runtime unlocks the held-out test windows and test
+houses only while every recorded digest still matches (`hems_sim.experiments.protocol_freeze`).
+Sections 1–6 keep their development history; where they say *proposed*, the frozen value is the
+one stated in section 8.
 
 ## 1. Study identity
 
@@ -117,11 +120,11 @@ Implications:
 
 | Item | Status |
 | --- | --- |
-| Cohort construction (section 2) | pending |
-| Endpoint parameters (section 3) | pending |
-| Statistical plan (section 4) | pending |
+| Cohort construction (section 2) | **approved 2026-12-05**: handover_cohort_v3 (decision 2026-12-04) primary, onset co-primary |
+| Endpoint parameters (section 3) | **approved 2026-12-05** as tabled (W = 3 h, cutoff H − W, H = 18 h, ε_E = 0.01 kWh) |
+| Statistical plan (section 4) | **approved 2026-12-05** as frozen in section 8 (10,000 resamples) |
 | Sample size (section 6) | **approved 2026-12-01: option (a)** — 8 test windows; H1 confirmatory; H2a/H2b, H3, H4, H-S1 and robustness contrasts estimation-only with window-cluster CIs |
-| Test-window execution | locked until all of the above are approved |
+| Test-window execution | **unlocked 2026-12-05** by `protocol_freeze_v1.json` (committed before any test-window run) |
 
 ### Researcher decisions, 2026-12-01
 
@@ -218,3 +221,30 @@ Implications:
 * **New ablations:** no abstention/unknown, no confounded status (each on `full_robust` and `full`+D2),
   open-loop (unsynchronized) Twin, model payload without the diagnosis (live only), blocking gate (on
   `full`, diagnosis-free and rule-based HEMS).
+
+## 8. Frozen confirmatory plan (2026-12-05)
+
+* **Held-out data:** the 8 test windows of `stratified_split_v2`, seeds 2022 and 2023, on the
+  reference house and the three held-out test houses of `building_set_v1` (one per climate). Test
+  houses are calibrated by the frozen per-house rules (`calibrate_house.py`) on their own fit and
+  calibration windows only.
+* **Design:** the development design unchanged (same code path, methods and options):
+  `handover_v3` (held-out cohort built by `build_handover_cohort_v3.py --split test`, clean and
+  realistic), the onset cohort in the realistic condition (`realistic`) and in the clean condition
+  (`main`); 15 methods (the 14 development methods plus the adaptive model). Campaign
+  `outputs/campaign/heldout_v1`, `run_campaign.py --plan heldout`.
+* **Primary (H1):** full − diagnosis-free verified recovery on the reactive, recoverable episodes
+  of the realistic handover cohort, reference house; paired window-cluster bootstrap (seeds nested),
+  10,000 resamples, seed 20261205; supported if the one-sided bootstrap p < 0.05.
+* **Secondary family (Holm, familywise α = 0.05):** H2a (rule diagnosis), H2b (Bayesian), H2c
+  (adaptive model), H3 (no Twin ranking), H4 (active − passive on the probe-eligible cohort), same
+  cohort and estimator. Per option (a), H2b, H3 and H4 are expected to be underpowered and are read
+  mainly as estimates.
+* **Onset co-primary:** the H1 contrast on the realistic onset cohort, reference house, reported beside
+  the handover result and never pooled with it.
+* **Estimation only:** H1 across the four houses (two-stage bootstrap), per house, in the clean condition;
+  comfort degree-hours, cost and EV deadline for full vs diagnosis-free on all fault episodes.
+* **Failures:** method failures stay in the denominator (recovery 0); only infrastructure-invalid runs
+  may be rerun, under one rule for all methods, and every rerun is logged.
+* **Dry run:** the analysis script was run on development data before the freeze and reproduces the
+  development preview (H1 +0.228, CI 0.114 to 0.304; ten houses +0.140).
