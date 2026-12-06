@@ -1,0 +1,51 @@
+{
+ "freeze_id": "jev_freeze_v1",
+ "margin_points": -5.0,
+ "episodes": 64,
+ "missing_runs": 0,
+ "arms": {
+  "jev_D1": {
+   "runs": 64,
+   "failed": 0,
+   "recoverable": 53,
+   "verified_recovery": 0.9811320754716981,
+   "comfort_dh": 1.5838924944400787,
+   "cost": 15.299909258206842,
+   "llm_calls": 12.1875,
+   "llm_tokens": 15542.625,
+   "jev_calls": 12.1875,
+   "jev_tokens": 11849.234375,
+   "provider_seconds": 61.04584374999848
+  },
+  "llm_only": {
+   "runs": 64,
+   "failed": 0,
+   "recoverable": 53,
+   "verified_recovery": 0.9811320754716981,
+   "comfort_dh": 1.5838924944400787,
+   "cost": 15.369913639079314,
+   "llm_calls": 23.90625,
+   "llm_tokens": 32674.5,
+   "jev_calls": 0.0,
+   "jev_tokens": 0.0,
+   "provider_seconds": 96.33342187500205
+  }
+ },
+ "h5": {
+  "pairs": 53,
+  "windows": 8,
+  "estimate": 0.0,
+  "ci95_window_cluster": [
+   0.0,
+   0.0
+  ],
+  "ci95_episode": [
+   0.0,
+   0.0
+  ],
+  "non_inferior_recovery": true,
+  "llm_tokens_saved_per_episode": 17131.875,
+  "lower_llm_cost": true,
+  "verdict": "supported"
+ }
+}

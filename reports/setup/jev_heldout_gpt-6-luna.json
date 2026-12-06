@@ -1,0 +1,1300 @@
+{
+  "recorded_at_utc": "2026-12-06T18:42:43.822916+00:00",
+  "freeze_id": "jev_freeze_v1",
+  "llm": "gpt-6-luna",
+  "jev": "typesafe/jev-1.14",
+  "arms": [
+    "llm_only",
+    "jev_D1"
+  ],
+  "episodes": 64,
+  "call_budget": 5120,
+  "calls_made": 104,
+  "calls_refused_over_budget": 0,
+  "stopped": null,
+  "held_out_used": true,
+  "workflow_prompt_version": "d1-explicit-routes-v2",
+  "runs": [
+    {
+      "start": 2016,
+      "seed": 2024,
+      "scenario": "battery_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\2016-2024-battery_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "8f3130198753c95005cf19ecafdc1feddc591073b4614fd59e536344b70f67d7"
+    },
+    {
+      "start": 2016,
+      "seed": 2024,
+      "scenario": "battery_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\2016-2024-battery_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "69179d46d43014bddb40f44fe25eceff617d030b8ecb63957e8fcd19af07030c"
+    },
+    {
+      "start": 4224,
+      "seed": 2024,
+      "scenario": "battery_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4224-2024-battery_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "7f02953fad5b2f28852288ccece12d83cf58d74149772c9edf1fe98cc0ed6ddf"
+    },
+    {
+      "start": 4224,
+      "seed": 2024,
+      "scenario": "battery_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4224-2024-battery_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "25aea56716e812bc16e846763f65785a9ecd167ea113814a5b193bfc14b22f86"
+    },
+    {
+      "start": 6912,
+      "seed": 2024,
+      "scenario": "battery_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6912-2024-battery_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "c4b4332219cc50aa900998d1b6b07c7df14e75a0ddf41ac75249a932d4f77426"
+    },
+    {
+      "start": 6912,
+      "seed": 2024,
+      "scenario": "battery_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6912-2024-battery_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "4946d4a8824f61ac48768df64cae7a8b197bfc25dbf6cc0808f18685a9e0aa76"
+    },
+    {
+      "start": 8016,
+      "seed": 2025,
+      "scenario": "battery_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\8016-2025-battery_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "dcab1595baaeb86ffb7ef33488595141dd7714f9f50023da7274a707de85b13c"
+    },
+    {
+      "start": 8016,
+      "seed": 2025,
+      "scenario": "battery_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\8016-2025-battery_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "8a8852617e57cf571ba45a73356ce354ff3e06559cf869ca95c6272bfdfdf4d0"
+    },
+    {
+      "start": 1224,
+      "seed": 2025,
+      "scenario": "battery_discharge",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1224-2025-battery_discharge.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "b5849060d83c93f49495ffdd259c9f21ed8a6265cae708a37b1a362aba56b71b"
+    },
+    {
+      "start": 1224,
+      "seed": 2025,
+      "scenario": "battery_discharge",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1224-2025-battery_discharge.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "fc79a03bf8af53efe12108797f2d494f8c26fa8a0df42e55f49822339399ba05"
+    },
+    {
+      "start": 4104,
+      "seed": 2025,
+      "scenario": "battery_discharge",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4104-2025-battery_discharge.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "7e0ee25c2800b0318f8aeb26264eefa978dd8fac344639bfad35f7bbed211680"
+    },
+    {
+      "start": 4104,
+      "seed": 2025,
+      "scenario": "battery_discharge",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4104-2025-battery_discharge.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "1a9292cf0c6fc6be53d17a7e08fa39e418a03a7c87476cff1e7177359e811453"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "battery_discharge",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\8016-2024-battery_discharge.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "326a5c29b3b90e273c0d809aa795f53058e8817dad881b476584565eb63b01c9"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "battery_discharge",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\8016-2024-battery_discharge.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "027589defde9894ea9b76b8cb2e0712b429a466aded608b2e4638d560f92608f"
+    },
+    {
+      "start": 8016,
+      "seed": 2025,
+      "scenario": "battery_discharge",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\8016-2025-battery_discharge.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "4164c7feb551f13f2a527da3e204153b8a5c25c34d5601d850eeabd335d49c7c"
+    },
+    {
+      "start": 8016,
+      "seed": 2025,
+      "scenario": "battery_discharge",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\8016-2025-battery_discharge.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "1ffc7e95baea00b6fcc6ad53baa7f573018dab555e949301fe4e092f4f8fc5f3"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "battery_discharge_040",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4104-2024-battery_discharge_040.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "f1330e9d19a6ff244a05b26e81bcd1d61ecc66229efb2e8016c250f0edc35771"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "battery_discharge_040",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4104-2024-battery_discharge_040.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "f6b2bef64b0a2161ca07bd834601e2c7082e26e00ac1472751ef3e9c420ab0b5"
+    },
+    {
+      "start": 6744,
+      "seed": 2024,
+      "scenario": "battery_discharge_040",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6744-2024-battery_discharge_040.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "81e647685c0c580dc75a08dfa8ce70aac1ae75fc3701f3a1ca72da3b22df7ef4"
+    },
+    {
+      "start": 6744,
+      "seed": 2024,
+      "scenario": "battery_discharge_040",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6744-2024-battery_discharge_040.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "8ff9dd1acb1768f79ee1d3d221a8819338db2d3e9985099dbe4eaaaed19aea8e"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "battery_discharge_040",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\8016-2024-battery_discharge_040.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "04e964faa62bb61819b3773a1bd74708049bab39fcf6f6ed6f33a29c2b0bb807"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "battery_discharge_040",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\8016-2024-battery_discharge_040.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "1fb94e26f09cc8b8cd5e39e2ff00902cdae52886aa3c5a2b8b5ade109f389664"
+    },
+    {
+      "start": 8016,
+      "seed": 2025,
+      "scenario": "battery_discharge_040",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\8016-2025-battery_discharge_040.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "b75ec5b2934e1708678090a4be023e7d7e1de51fba88d457eac6b91924b1c0f7"
+    },
+    {
+      "start": 8016,
+      "seed": 2025,
+      "scenario": "battery_discharge_040",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\8016-2025-battery_discharge_040.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "d17b56420e5b8bd9761d1c1d8b72bbdcf0f9c1525c8accfc6b8d08b79c8673c1"
+    },
+    {
+      "start": 6744,
+      "seed": 2025,
+      "scenario": "battery_efficiency",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6744-2025-battery_efficiency.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "2776d4ef1e23875ed3fe3961bbc9d6fcc8fe7f66593e2c3e95eb77c075a5c934"
+    },
+    {
+      "start": 6744,
+      "seed": 2025,
+      "scenario": "battery_efficiency",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6744-2025-battery_efficiency.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "2df89ef2bceb0c4fdd67c3a8e2a7362761346e18ed031635b4fa897c3b992150"
+    },
+    {
+      "start": 6912,
+      "seed": 2024,
+      "scenario": "battery_efficiency",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6912-2024-battery_efficiency.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "be0c1b5a16a2522da918c9e8140e5d0cf3dcd5726b45aea8959a7fddb2c14d4b"
+    },
+    {
+      "start": 6912,
+      "seed": 2024,
+      "scenario": "battery_efficiency",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6912-2024-battery_efficiency.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "9e268ba3ecb6b8f66be6b4800644a70798c03f5208b57d1dd30c9f82b470d8f8"
+    },
+    {
+      "start": 6912,
+      "seed": 2025,
+      "scenario": "battery_efficiency",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6912-2025-battery_efficiency.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "df7f9c1ddc196f78286c48d1c1012930f676da68af8d9c5f608df099f613a382"
+    },
+    {
+      "start": 6912,
+      "seed": 2025,
+      "scenario": "battery_efficiency",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6912-2025-battery_efficiency.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "81457e2eb84eda6e0b8f85a16aded712f46185bf54a49c6f2f5926a2a13a6b2a"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "battery_efficiency",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\8016-2024-battery_efficiency.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "e9382941700fd635564acefd5dbda97751570af7ff6c7673e66f09cf333daf6a"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "battery_efficiency",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\8016-2024-battery_efficiency.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "ef86ad6ca62876bdb0f55bf9cd39cc9185b6a7eaa865c2eb6c87d82114573ee5"
+    },
+    {
+      "start": 1224,
+      "seed": 2024,
+      "scenario": "battery_efficiency_090",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1224-2024-battery_efficiency_090.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "41b7fbc99c60b5ade81b26c6d7a102dfce8572100d7fcf10f3fb5e014f070b99"
+    },
+    {
+      "start": 1224,
+      "seed": 2024,
+      "scenario": "battery_efficiency_090",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1224-2024-battery_efficiency_090.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "d887fb67b72fe4b86cbf4e4db73ac2913e146a17a58a2c66f908d2fac96cb777"
+    },
+    {
+      "start": 1896,
+      "seed": 2025,
+      "scenario": "battery_efficiency_090",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1896-2025-battery_efficiency_090.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "e442bf1fffa6f5fb7223d07a3d9aac15578f7fa624bf8f400a581938833ea166"
+    },
+    {
+      "start": 1896,
+      "seed": 2025,
+      "scenario": "battery_efficiency_090",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1896-2025-battery_efficiency_090.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "d6bce82394e187ee9b8e75182afa689d795e60278a555efc099595874db5c0d1"
+    },
+    {
+      "start": 2016,
+      "seed": 2025,
+      "scenario": "battery_efficiency_090",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\2016-2025-battery_efficiency_090.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "6c4f7c885cbec6536326824f016b8ff498527347e62dbace13994bf9fdea7ed0"
+    },
+    {
+      "start": 2016,
+      "seed": 2025,
+      "scenario": "battery_efficiency_090",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\2016-2025-battery_efficiency_090.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "c125573b1b53a833a51adc69422983f40a7dda8a16e7d31e99bd57bd0b926f4f"
+    },
+    {
+      "start": 8016,
+      "seed": 2025,
+      "scenario": "battery_efficiency_090",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\8016-2025-battery_efficiency_090.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "d1a007c8bab29f4de8215592b8b016a32bce1cf009c74d40e20747590a093e9d"
+    },
+    {
+      "start": 8016,
+      "seed": 2025,
+      "scenario": "battery_efficiency_090",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\8016-2025-battery_efficiency_090.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "63415edd7c6ac8670f308ac83e06998462f050daf167e2a8ab3988ce1947f37d"
+    },
+    {
+      "start": 1896,
+      "seed": 2025,
+      "scenario": "cooling_and_battery",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1896-2025-cooling_and_battery.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "f1f1675025ef01d4439e107fec0dbbb9870f58cff1326c6b0dfe7e070c4387f8"
+    },
+    {
+      "start": 1896,
+      "seed": 2025,
+      "scenario": "cooling_and_battery",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1896-2025-cooling_and_battery.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "ff4d571605b3b2cfa0ad5e247f24d0c23d1ba8bdf2bfaacde9428c156acd6711"
+    },
+    {
+      "start": 2016,
+      "seed": 2025,
+      "scenario": "cooling_and_battery",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\2016-2025-cooling_and_battery.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "fbfff6d929dd76dcb10b7f79237c56f0f8c9b9c2e0b95288afd96d77ab37bf09"
+    },
+    {
+      "start": 2016,
+      "seed": 2025,
+      "scenario": "cooling_and_battery",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\2016-2025-cooling_and_battery.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "e5684470d0001d720ebb3180453c816224487c21aa169fb41d7fbb9e6743b239"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "cooling_and_battery",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4104-2024-cooling_and_battery.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "00caa1aeb9867c15410226a7ee7cf72bc506f0b1692e6e9773c4674e35d2269a"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "cooling_and_battery",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4104-2024-cooling_and_battery.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "ae23c2a70301e96c1dd2aaf48694dbac51f2cf2e1ea94e4ed7bb8c99fb880a13"
+    },
+    {
+      "start": 4224,
+      "seed": 2024,
+      "scenario": "cooling_and_battery",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4224-2024-cooling_and_battery.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "1e51fc7ea4f47ee8efd05b8bf3b12b1df85adf28796a97314d20c313a2dd8ee7"
+    },
+    {
+      "start": 4224,
+      "seed": 2024,
+      "scenario": "cooling_and_battery",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4224-2024-cooling_and_battery.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "997a5ddeaebb37d9ba3117f714e8ce562d731bc37f7073bcecb9af99835305a1"
+    },
+    {
+      "start": 2016,
+      "seed": 2025,
+      "scenario": "cooling_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\2016-2025-cooling_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "ce00992db16749ed2a09a2ab7760d5ba38c1b61f54c6b8be16e07233e5b1adb5"
+    },
+    {
+      "start": 2016,
+      "seed": 2025,
+      "scenario": "cooling_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\2016-2025-cooling_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "0ac9689c5e8d3a974031c2e2a91c3c2c54ea8d0eda8f740a10dc934ad2631421"
+    },
+    {
+      "start": 4224,
+      "seed": 2024,
+      "scenario": "cooling_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4224-2024-cooling_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "dcf9a919fd1863bdad12d2cfe78718e7430edb031ab4801ee0fa9b0f0ec323d0"
+    },
+    {
+      "start": 4224,
+      "seed": 2024,
+      "scenario": "cooling_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4224-2024-cooling_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "4a6f6116ab47504e2569c775248f21cc2468d59b4818e3c2c28a64c9c9afab99"
+    },
+    {
+      "start": 6744,
+      "seed": 2024,
+      "scenario": "cooling_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6744-2024-cooling_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "20249a5567364e1c473f9e23111ac3f418da631d81861e7ba8cef2b20d261fb1"
+    },
+    {
+      "start": 6744,
+      "seed": 2024,
+      "scenario": "cooling_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6744-2024-cooling_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "4923a80702c550e9ee9239ac4f92fdfe32083c85f03b4af71c0446473952f10b"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "cooling_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\8016-2024-cooling_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "4f51afc487cfe94fe042b17ffecfa8a12a2f0ac44ae33275e0ce3950fe825b6e"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "cooling_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\8016-2024-cooling_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "60d6f7f0cbfb778c43adf165aaa72367a2bc4e1c4243e30783fb0f46f219733c"
+    },
+    {
+      "start": 1224,
+      "seed": 2025,
+      "scenario": "cooling_capacity_035",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1224-2025-cooling_capacity_035.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "080d0f73efbbe26b9a42f8870f32d36c6ca8460dd5472669fde71b9478258c3e"
+    },
+    {
+      "start": 1224,
+      "seed": 2025,
+      "scenario": "cooling_capacity_035",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1224-2025-cooling_capacity_035.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "fffbfd73db1551b2de20ce46ddd47961b618d8e3b9e259a50f00a5d5f8ef8ce3"
+    },
+    {
+      "start": 1896,
+      "seed": 2025,
+      "scenario": "cooling_capacity_035",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1896-2025-cooling_capacity_035.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "e95a89c6db9fe87ccfa48a9751e399fd69838cdbd89a723448b5c7e3c4d638c5"
+    },
+    {
+      "start": 1896,
+      "seed": 2025,
+      "scenario": "cooling_capacity_035",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1896-2025-cooling_capacity_035.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "2e20ade44fea2702d1fd85372eba2a18cb6febd4539eef41140b08630bbd5b6a"
+    },
+    {
+      "start": 2016,
+      "seed": 2024,
+      "scenario": "cooling_capacity_035",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\2016-2024-cooling_capacity_035.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "991c140d1b7adce23448867d4e59f465d31d1ae3a8b9d6cacdb44294eeebdca7"
+    },
+    {
+      "start": 2016,
+      "seed": 2024,
+      "scenario": "cooling_capacity_035",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\2016-2024-cooling_capacity_035.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "7b75bc5742c7239fff7b51d9f4b0ef7dfedd0dfbea99a3b66c736a160a043e4a"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "cooling_capacity_035",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4104-2024-cooling_capacity_035.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "dfae7e5f8cfcca789aeaa7a9b75f2b9ff9a9d8ae1d2d2281d2e0fe7af7c05617"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "cooling_capacity_035",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4104-2024-cooling_capacity_035.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "4b45520fb8168a28b020c2cf7340eed211fd0b0be1c5abbaf3e94e49fe0e25a4"
+    },
+    {
+      "start": 1224,
+      "seed": 2024,
+      "scenario": "ev_power",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1224-2024-ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "f8ffe8a5babb93c54d0f951a8343fd67f07bde6caf4d271c4e5d4e0927705da8"
+    },
+    {
+      "start": 1224,
+      "seed": 2024,
+      "scenario": "ev_power",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1224-2024-ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "abdd9cb4660c6aa726908759caeb16cae4c97bcbed76384fc6b20cb2c5793fcc"
+    },
+    {
+      "start": 1896,
+      "seed": 2024,
+      "scenario": "ev_power",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1896-2024-ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "a41c92993043e009fe4924decd6de1622bf24a25f8f0299f6d9486e90b71b4df"
+    },
+    {
+      "start": 1896,
+      "seed": 2024,
+      "scenario": "ev_power",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1896-2024-ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "d88ebbf6541b95801086949b3388c527c9c2bec2eba69feab3ddbc17fcf3b485"
+    },
+    {
+      "start": 6744,
+      "seed": 2024,
+      "scenario": "ev_power",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6744-2024-ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "abc290e5a685ca54e6fc0d1dc065a774326c6c1923169e7de09a34b850f4a291"
+    },
+    {
+      "start": 6744,
+      "seed": 2024,
+      "scenario": "ev_power",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6744-2024-ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "eb9be88e8e97fdfc20eb8abd968b562c7f7fa56cc922114c675c27aeab59aa08"
+    },
+    {
+      "start": 6744,
+      "seed": 2025,
+      "scenario": "ev_power",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6744-2025-ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "89f85c0dddcbc760267fe05c12aee846fa5af9f117f2b160b81158eff162149a"
+    },
+    {
+      "start": 6744,
+      "seed": 2025,
+      "scenario": "ev_power",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6744-2025-ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "35f7ef3cd21a36d9559884e02a87b085d1ac7265721d84922c1878d259b0d5d2"
+    },
+    {
+      "start": 1224,
+      "seed": 2024,
+      "scenario": "heating_and_ev",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1224-2024-heating_and_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "f09701de39240d58981db6097a687254cebd58e0816927beb9c55c278dca89f4"
+    },
+    {
+      "start": 1224,
+      "seed": 2024,
+      "scenario": "heating_and_ev",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1224-2024-heating_and_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "6701eaf352aa7b26975c28ea48f0a94fa842b19a66414b42ae4360a2b66f82c0"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "heating_and_ev",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4104-2024-heating_and_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "162d35d888bd81234e9bf6d36f860d6dffdd468d8771320abfd7f47ca772ae01"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "heating_and_ev",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4104-2024-heating_and_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "9fc8808cd19fa074e75c1dda9cd3f6a00ebc4726452250c582a74e1d09eb47ea"
+    },
+    {
+      "start": 6912,
+      "seed": 2024,
+      "scenario": "heating_and_ev",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6912-2024-heating_and_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "f2e62f7045f7cd364387f8323aa70218da11608a42251bc6f99ef8e6cda94f75"
+    },
+    {
+      "start": 6912,
+      "seed": 2024,
+      "scenario": "heating_and_ev",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6912-2024-heating_and_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "cca6f4aefd57fce6e7aa4717d3c31382640d03be1eed65f86279d7cabfbe9431"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "heating_and_ev",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\8016-2024-heating_and_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "ac11231ccaf4868d38a14c2951a587ab55d65f0e8c0758476d02a34b25966248"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "heating_and_ev",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\8016-2024-heating_and_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "22eba35fd323f876ba6963aea87afdd2596735e33eaeb5d3c3a581be1eceeebf"
+    },
+    {
+      "start": 2016,
+      "seed": 2024,
+      "scenario": "heating_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\2016-2024-heating_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "39e5a9e4e97f61cd6a374aface084a8d4d3dffd52caa981c15c356c2ea249d64"
+    },
+    {
+      "start": 2016,
+      "seed": 2024,
+      "scenario": "heating_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\2016-2024-heating_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "006f9fd391a17d3de30bd288eba923d583d0d9a3625d10c7a257731824503f4c"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "heating_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4104-2024-heating_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "4c14a6c8d9c0862288872fff1005229a31bedb63c7a0b8a6383bbe96230e000d"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "heating_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4104-2024-heating_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "89f029de1fd1fb18fb2b5d7233ec6e973aa5b57c27225d10329cfe533216dac9"
+    },
+    {
+      "start": 4224,
+      "seed": 2024,
+      "scenario": "heating_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4224-2024-heating_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "31e05481a807cfe0bd6df16b7a1625df5407c988bbae38f9a57771cc73d14741"
+    },
+    {
+      "start": 4224,
+      "seed": 2024,
+      "scenario": "heating_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4224-2024-heating_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "0e215693b8dc84b5d07fb522d9469e9b272523c96ba6dce4181d47c5c07bf31f"
+    },
+    {
+      "start": 4224,
+      "seed": 2025,
+      "scenario": "heating_capacity",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4224-2025-heating_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "cbc7491155ff7432269f171e5471c79f163be58410d5378215a77f47811f889b"
+    },
+    {
+      "start": 4224,
+      "seed": 2025,
+      "scenario": "heating_capacity",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4224-2025-heating_capacity.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "876499f4947af37aab3316cd9fa950de26cf4f62c9703d7a825112fe68da9bbf"
+    },
+    {
+      "start": 1896,
+      "seed": 2025,
+      "scenario": "heating_capacity_065",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1896-2025-heating_capacity_065.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "eb1d80ac88822cede51b3f657f41b014dc381d718893ae9319ba80be0690b030"
+    },
+    {
+      "start": 1896,
+      "seed": 2025,
+      "scenario": "heating_capacity_065",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1896-2025-heating_capacity_065.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "9ba963c9ac2ee104a41748df347086856c443017a46df7c7ba3e3a5968812f6c"
+    },
+    {
+      "start": 2016,
+      "seed": 2025,
+      "scenario": "heating_capacity_065",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\2016-2025-heating_capacity_065.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "73d4b993f8e59e8b856055ec1a8c8ba6ec0c10affd54d517006aa7de8155acac"
+    },
+    {
+      "start": 2016,
+      "seed": 2025,
+      "scenario": "heating_capacity_065",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\2016-2025-heating_capacity_065.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "22b44ba9864ff2534eea08f495a903d2c5f8edd3b45955b12c0610614a9c92ca"
+    },
+    {
+      "start": 4104,
+      "seed": 2025,
+      "scenario": "heating_capacity_065",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4104-2025-heating_capacity_065.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "7dc290eacb02dc757c0367b6007e6e65dd1cc018a72032a603dde045a9e58bb5"
+    },
+    {
+      "start": 4104,
+      "seed": 2025,
+      "scenario": "heating_capacity_065",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4104-2025-heating_capacity_065.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "320fc0256a7c7078c4c488fb47fd54ce22701a399b182bb8c388671e3c00cabc"
+    },
+    {
+      "start": 6912,
+      "seed": 2025,
+      "scenario": "heating_capacity_065",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6912-2025-heating_capacity_065.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "8712ac2c90b31787e310ea1d46e401fbf8e9c6db1df6479d9e2e73dff2f79858"
+    },
+    {
+      "start": 6912,
+      "seed": 2025,
+      "scenario": "heating_capacity_065",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6912-2025-heating_capacity_065.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "7f8264742d044fe617df6e1bae7b69409e3d887fbbb4bef78645f9e5ee04d9e5"
+    },
+    {
+      "start": 1224,
+      "seed": 2025,
+      "scenario": "intermittent_ev_power",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1224-2025-intermittent_ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "e03108bc73844d43f738e76f9868d0a0c72ade22507254d37fe370fb798917d0"
+    },
+    {
+      "start": 1224,
+      "seed": 2025,
+      "scenario": "intermittent_ev_power",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1224-2025-intermittent_ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "3f41d735fb50dab5a69cd3c248218cd00e0b82f066011a09c3d757dd7f427854"
+    },
+    {
+      "start": 1896,
+      "seed": 2025,
+      "scenario": "intermittent_ev_power",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1896-2025-intermittent_ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "6048396766133206208e2a576a3c0003717a35a2ab5ad6c1213466fcced5e52f"
+    },
+    {
+      "start": 1896,
+      "seed": 2025,
+      "scenario": "intermittent_ev_power",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1896-2025-intermittent_ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "057a11102b8bb30c237aa56e11d8898606cc77c8816e07af8ab40d19d672b6dd"
+    },
+    {
+      "start": 2016,
+      "seed": 2024,
+      "scenario": "intermittent_ev_power",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\2016-2024-intermittent_ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "32c7e7b9151193a553c34ac7382ac9a26bc81e258862a84ad3b7ce26ee7b2663"
+    },
+    {
+      "start": 2016,
+      "seed": 2024,
+      "scenario": "intermittent_ev_power",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\2016-2024-intermittent_ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "7d9f57458c3738cad199eab463b4cfb53d98fb9cd4579231116e1fc3c4934154"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "intermittent_ev_power",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\8016-2024-intermittent_ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "84a020c190acd3db03beb304e12f59fbdbc9d5d12750abccdb7ca19891eb715b"
+    },
+    {
+      "start": 8016,
+      "seed": 2024,
+      "scenario": "intermittent_ev_power",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\8016-2024-intermittent_ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "0aff5621b121de7c16f2d1984ea020b16241219027009302700f186d3226cd29"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "pv_output",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4104-2024-pv_output.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "d114a9795647a96e18d69cafbfb7cee25762f83a67ecab2e97ccbd8ec5ebe715"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "pv_output",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4104-2024-pv_output.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "f734ccd507343284bbb04624a789ff7c3580362e704c3d3839a2c61fa5b96a68"
+    },
+    {
+      "start": 6744,
+      "seed": 2025,
+      "scenario": "pv_output",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6744-2025-pv_output.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "e6febdeb2c9da5227ef61649c03a4d85eead9c994af3d3e9ba9ff5b90c58a078"
+    },
+    {
+      "start": 6744,
+      "seed": 2025,
+      "scenario": "pv_output",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6744-2025-pv_output.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "785d2b40d095a14ea59f4a2b1a53501b4c311a45e203d58f3b985653ddc631de"
+    },
+    {
+      "start": 6912,
+      "seed": 2025,
+      "scenario": "pv_output",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6912-2025-pv_output.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "b5edcbb8a8b065a4d5aa0d65ce201aa362ee1b0a7a4a3f1f224d05eed99b3821"
+    },
+    {
+      "start": 6912,
+      "seed": 2025,
+      "scenario": "pv_output",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6912-2025-pv_output.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "aec8ccba3b34b520fb8e42ff497ad402da04062c0f37d5d4fb9816d66a51cdd7"
+    },
+    {
+      "start": 1896,
+      "seed": 2024,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1896-2024-sequential_heating_then_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "c3b37d33e1267800d05a7e5bda63f7444bfc59c16cc37000101b0a347a513b9c"
+    },
+    {
+      "start": 1896,
+      "seed": 2024,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1896-2024-sequential_heating_then_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "a56eb5fc0f90a7fc94eaeacb72b2cfb9209d09653fb73aca1ee7a5fd10711502"
+    },
+    {
+      "start": 2016,
+      "seed": 2025,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\2016-2025-sequential_heating_then_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "6be498c105f0633e48afa9d9c129c81ed8b5239e2afc4c5b01218b77228079ea"
+    },
+    {
+      "start": 2016,
+      "seed": 2025,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\2016-2025-sequential_heating_then_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "d83b7f1b59523dc8481eb3fef300470b11255e959158e6ad880f482e7e408fb8"
+    },
+    {
+      "start": 4104,
+      "seed": 2025,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4104-2025-sequential_heating_then_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "64d836332e96de39eeb2e1080eaaa3591d76399cd98a2eb5bce4a4eb73ef84b9"
+    },
+    {
+      "start": 4104,
+      "seed": 2025,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4104-2025-sequential_heating_then_ev.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "1dd275296adc9b45b83013e1b8de44621ec8ed6db22a21dd619762381844ed99"
+    },
+    {
+      "start": 1224,
+      "seed": 2024,
+      "scenario": "temperature_sensor_bias",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1224-2024-temperature_sensor_bias.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "194736186c4edf0fcc952018c85dc7532e18a71ca28fc5bf5577b3aceea44120"
+    },
+    {
+      "start": 1224,
+      "seed": 2024,
+      "scenario": "temperature_sensor_bias",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1224-2024-temperature_sensor_bias.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "26084a9302cb01b0b4fbface3fa7a7e2601f07a0b4bae4b366b772d338b6f748"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "temperature_sensor_bias",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4104-2024-temperature_sensor_bias.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "b517cf1a49dfdffb21ade65eb863c173fe2aa09a4d6be67daa7d9ca9d6bcef8e"
+    },
+    {
+      "start": 4104,
+      "seed": 2024,
+      "scenario": "temperature_sensor_bias",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4104-2024-temperature_sensor_bias.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "58c0624abf8ccfcabb680009a9fc0588243ea534ae0577d238216c42020d038f"
+    },
+    {
+      "start": 6912,
+      "seed": 2025,
+      "scenario": "temperature_sensor_bias",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6912-2025-temperature_sensor_bias.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "bd4f2e21dc818b8ab79500f14ee1ee6a57dd8827a945a9297777692a9bf744fb"
+    },
+    {
+      "start": 6912,
+      "seed": 2025,
+      "scenario": "temperature_sensor_bias",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6912-2025-temperature_sensor_bias.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "e6095c5e3acb6ca37bdf1bd1f5580d04846554234afa6abb639f6e5933b6de42"
+    },
+    {
+      "start": 1224,
+      "seed": 2025,
+      "scenario": "unmodeled_ev_power",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\1224-2025-unmodeled_ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "4373975f408db4235d707fb588d6fdcf82f897985a320daf8c93122e73c67876"
+    },
+    {
+      "start": 1224,
+      "seed": 2025,
+      "scenario": "unmodeled_ev_power",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\1224-2025-unmodeled_ev_power.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "4959f4f623d45fe357d2931c7b15fff48e5be701cf431c2eb229bd86c27c48b9"
+    },
+    {
+      "start": 4224,
+      "seed": 2024,
+      "scenario": "unmodeled_ev_power",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\4224-2024-unmodeled_ev_power.json",
+      "status": "completed",
+      "sha256": "67871045f3f21c9a0b3c73d69508b4aa69ec2701da7627eae5e6e0c4bcd5ff85",
+      "calls": 26
+    },
+    {
+      "start": 4224,
+      "seed": 2024,
+      "scenario": "unmodeled_ev_power",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\4224-2024-unmodeled_ev_power.json",
+      "status": "completed",
+      "sha256": "8ed65d693654aa5d4be41ad0f3c760b06fb643e0f84799c15d4b420843561fca",
+      "calls": 26
+    },
+    {
+      "start": 6744,
+      "seed": 2024,
+      "scenario": "unmodeled_ev_power",
+      "arm": "llm_only",
+      "path": "outputs\\jev_heldout\\llm_only\\6744-2024-unmodeled_ev_power.json",
+      "status": "completed",
+      "sha256": "51c00435c7d557538b1bbf4b0a79866e5490c234a97e2f266c3f7398c698b812",
+      "calls": 26
+    },
+    {
+      "start": 6744,
+      "seed": 2024,
+      "scenario": "unmodeled_ev_power",
+      "arm": "jev_D1",
+      "path": "outputs\\jev_heldout\\jev_D1\\6744-2024-unmodeled_ev_power.json",
+      "status": "completed",
+      "sha256": "af1707ec6824cf76e30a327d55487f83c53da21e0f616734c6215e19002dd8e7",
+      "calls": 26
+    }
+  ],
+  "wall_seconds": 322.8439999999973
+}

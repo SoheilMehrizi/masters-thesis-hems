@@ -251,11 +251,11 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 
 | Task | Status after v3 and the held-out test |
 |---|---|
-| P7.9 | Gates frozen and development comparison done (Section 10.5); fresh-seed test pending |
+| P7.9 | **Done** — gates frozen, development comparison and fresh-seed held-out test (Section 10.5) |
 | P7.19, P7.20 | Open (platform work, excluded for now) |
 | P8.1 | **Done** — protocol frozen, approved and committed before held-out execution (Section 0) |
 | P8.4 | **Done** (null result) — H4 on the probe-eligible cohort under the frozen policy, held-out |
-| P8.10, P8.13 | Done for the H1–H4 family (frozen and executed); Jev development non-inferiority done, held-out step pending |
+| P8.10, P8.13 | **Done** — H1–H4 family and H5 (Jev) frozen before and executed on held-out data |
 | P8.2, P8.5 | Confirmatory recovery family in Section 0; diagnostic metrics and replay-based avoidability remain development evidence |
 | P8.3, P8.8, P8.9, P8.14, P8.15 | Development evidence in this report |
 | P8.6 | **Done** (live, development) — Section 10.4 |
@@ -312,8 +312,19 @@ confidence 0 (Jev correct in 93% vs 91% for the Twin's top rank; accepted error 
 no gate (54% and 59% correct; confidence uninformative). Live development comparison on the 40 live H1 episodes:
 Jev at D5 or at D1 keeps recovery at 1.00 (difference 0, CI 0 to 0; non-inferior at −5 points), halves LLM calls and
 saves 15–18k LLM tokens per episode while adding 12–13k Jev tokens (`summarize_live_jev.py`). All arms are at the
-ceiling, so no loss is shown but a small one cannot be excluded. The fresh-seed test (seeds 2024/2025 on the test
-windows, after a separate Jev freeze) is pending.
+ceiling, so no loss is shown but a small one cannot be excluded.
+
+*Held-out test (frozen `configs/simulation/jev_freeze_v1.json`, researcher decision "Freeze Jev at D1").* Jev Replace at
+D1 with gpt-6-luna at D5 against gpt-6-luna at both points; 64 scenario-stratified handover episodes on the 8 test
+windows with fresh seeds 2024/2025 (windows used once by the confirmatory test; new EV contracts and noise draws),
+clean condition, reference house; 128 live runs, none failed (`run_jev_heldout.py`, `analyze_jev_heldout.py`). On the
+53 oracle-recoverable episodes both arms restore 0.981 (52 of 53; the same episode fails in both): paired difference
+0.000, 95% CI 0.000 to 0.000 by window-cluster bootstrap over 8 windows (and by episode bootstrap). LLM tokens fall from
+32,675 to 15,543 per episode (−17,132; LLM calls 23.9 → 12.2) while Jev adds 11,849 tokens and 12.2 calls; comfort is
+identical (1.58 °C·h) and cost 15.30 vs 15.37. **H5 is supported** by the frozen rule (lower bound above −5 points and
+lower LLM tokens). The run stopped once on an exhausted provider quota at call 3,006; the interrupted episode was
+discarded and both of the remaining episodes were run after the recharge. The test is again at the recovery ceiling:
+it excludes a loss larger than the margin on these episodes, not every small loss.
 
 ## 11. Reproduce
 
@@ -346,6 +357,9 @@ Follow-up studies (Section 10; the live steps call the GapGPT API):
 .venv\Scripts\python.exe scripts\simulationun_live_jev.py --confirm-live --jev-point D5
 .venv\Scripts\python.exe scripts\simulationun_live_jev.py --confirm-live --jev-point D1
 .venv\Scripts\python.exe scripts\simulation\summarize_live_jev.py
+.venv\Scripts\python.exe scripts\simulationun_jev_heldout.py --stage prepare
+.venv\Scripts\python.exe scripts\simulationun_jev_heldout.py --stage live --confirm-live
+.venv\Scripts\python.exe scripts\simulationnalyze_jev_heldout.py
 ```
 The notebook needs matplotlib (not in `.venv`); it was executed with the system Python 3.14 and reads only the
 committed tables in `reports/experiments/`.

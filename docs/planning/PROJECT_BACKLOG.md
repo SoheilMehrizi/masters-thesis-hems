@@ -18,7 +18,7 @@ The [interactive literature library](../site/literature/index.html) now contains
 
 Current work: P5/P6 online diagnostic and probe integration, then meaningful whole-home ablations, before P8.
 
-P7.9 is complete for development (Jev gates frozen 2026-12-06; the held-out Jev test is tracked under P8.10/P8.13). Earlier P5/P6 checkmarks retain their development scope and do not close the broader integration gates in the sequential register.
+P7.9 is complete (Jev gates frozen 2026-12-06; Jev at D1 frozen as jev_freeze_v1 and its fresh-seed held-out test run the same day, H5 supported). Earlier P5/P6 checkmarks retain their development scope and do not close the broader integration gates in the sequential register.
 
 P1.4 completed on 2026-11-21: original annual sizing reproduced with 22/22 exact comparisons and 9/9 seasonal/reset rating checks. See [sizing validation](../../reports/setup/annual_sizing_validation.md). P1.5 completed on 2026-11-21: 11/11 checks passed, covering all annual input rows and nine simulator policy/window runs. See [EV/tariff validation](../../reports/setup/ev_tariff_validation.md). Dataset-label boundaries are verified; civil-clock mapping and full-year closed-loop feasibility are not claimed.
 
@@ -201,10 +201,10 @@ Deliverable: hierarchical core first, supplementary comparable topologies, and a
 - [x] P8.7 Compare direct LLM scheduling and LLM-orchestrated optimization.
 - [x] P8.8 Run agreed ablations that test the contribution claims.
 - [ ] P8.9 Run robustness, model-mismatch, missing-data, and out-of-distribution tests.
-- [ ] P8.10 Complete statistical analysis, confidence intervals, and failure/negative-result analysis.
+- [x] P8.10 Complete statistical analysis, confidence intervals, and failure/negative-result analysis.
 - [ ] P8.11 Compare fixed-workflow LLM backbones and selected Jev D1/D2/D5 substitutions; test each Replace/Cascade condition separately and a development-selected combination on fresh held-out episodes.
 - [ ] P8.12 Implement the formula-based scorer with hand-calculated fixtures for recovery, deadline misses, failures, negotiation, safety violations, empty denominators and incomplete verification windows.
-- [ ] P8.13 Freeze RQ1–RQ5 contrasts, Jev non-inferiority margin, inference-cost accounting, paired cluster inference, multiplicity families and pilot-based sample size before final evaluation.
+- [x] P8.13 Freeze RQ1–RQ5 contrasts, Jev non-inferiority margin, inference-cost accounting, paired cluster inference, multiplicity families and pilot-based sample size before final evaluation.
 - [ ] P8.14 Validate common-state finite-candidate intervention replay and omission-based avoidability labels; freeze continuation policies, outcome normalization and assessability reporting.
 - [ ] P8.15 Produce separate end-to-end language-interface, reactive recovery, prevention, infeasibility, healthy-control and unknown-cause results with all assigned controller failures retained.
 
