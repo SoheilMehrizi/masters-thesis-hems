@@ -294,7 +294,8 @@ realistic condition (1.00 clean); on the handover cohort and held-out the drop i
 endpoint (ε_T = 0): a 0.01 °C status tolerance raises it to 0.91 (`tolerance_sensitivity.py`, disclosed post-hoc;
 H1 keeps its sign and size at every tolerance). The rest is the planner aiming at the band edge under noise and model
 bias. `full_robust` reaches 1.00 there but drops to 0.75 under high noise. A noise-aware comfort handler (opt-in,
-`run_home(comfort_handler=...)`) is in development and not part of any reported method.
+`run_home(comfort_handler=...)`, off by default) was evaluated on development data and is reported as a comfort
+improvement, not as a recovery fix; it is not part of any reported method.
 
 *Comfort-handler development sweep* (`tune_comfort_handler.py`, `summarize_comfort_handler.py`; 1,306 recoverable
 reference-house development episodes per setting, 95% window-cluster intervals). The handler plans against a band
@@ -305,8 +306,11 @@ and +0.16 [0.00, +0.45] in the realistic robustness cohort, but −0.06 [−0.22
 gain is smaller (+0.09) and the noise results are roughly neutral. No recovery change is clearly different from zero:
 each comes from one or two window-seed pairs in which every scenario flips together (the same winter window, 984 /
 2022, is gained under the realistic condition and lost under low noise), because a 3-hour run with no excursion is
-close to chance in windows with large hour-to-hour swings. Comfort, by contrast, improves in every condition for
-every setting (e.g. −0.89 °C·h [−1.32, −0.58] realistic, −1.09 [−1.39, −0.85] low noise, margin only).
+close to chance in windows with large hour-to-hour swings. Comfort, by contrast, is lower on average in every
+condition for every setting, clearly so (interval below zero) under the realistic condition, low noise and Twin
+mismatch (e.g. −0.89 °C·h [−1.32, −0.58] realistic, −1.09 [−1.39, −0.85] low noise, margin only); on clean episodes
+the change is negligible (within ±0.05 °C·h). The
+realistic-condition recovery gap therefore remains open.
 
 **10.3 Direct LLM scheduling vs the orchestrated workflow (P8.7).** Same live model (gpt-6-luna), same 40 handover
 episodes, clean condition: verified recovery 0.72 (LLM chooses the commands) vs 1.00 (LLM chooses among Twin-ranked
