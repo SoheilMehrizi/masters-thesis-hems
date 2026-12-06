@@ -1,0 +1,119 @@
+{
+ "freeze_id": "handler_freeze_v1",
+ "runs": 4608,
+ "failed": 0,
+ "conditions": {
+  "clean": {
+   "recoverable_pairs": 256,
+   "windows": 8,
+   "recovery_full": 1.0,
+   "recovery_handler": 1.0,
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_below_margin": 0.0,
+   "p_not_above_zero": 1.0,
+   "comfort_dh_difference": -0.05108850200970968,
+   "comfort_ci95": [
+    -0.11100960858166217,
+    -0.000834810485442481
+   ],
+   "changed_window_seeds": {}
+  },
+  "noise_high": {
+   "recoverable_pairs": 150,
+   "windows": 8,
+   "recovery_full": 0.7533333333333333,
+   "recovery_handler": 0.84,
+   "difference": 0.08666666666666667,
+   "ci95": [
+    -0.03825136612021858,
+    0.28261244377811084
+   ],
+   "p_below_margin": 0.0132,
+   "p_not_above_zero": 0.1253,
+   "comfort_dh_difference": -0.8453493267297745,
+   "comfort_ci95": [
+    -1.2198814377809564,
+    -0.4513719145829479
+   ],
+   "changed_window_seeds": {
+    "1896/2024": 10,
+    "4224/2025": 1,
+    "6744/2024": -3,
+    "8016/2024": 5
+   }
+  },
+  "noise_low": {
+   "recoverable_pairs": 180,
+   "windows": 8,
+   "recovery_full": 0.85,
+   "recovery_handler": 0.9833333333333333,
+   "difference": 0.13333333333333333,
+   "ci95": [
+    0.013157894736842105,
+    0.25790341237709646
+   ],
+   "p_below_margin": 0.0,
+   "p_not_above_zero": 0.0052,
+   "comfort_dh_difference": -0.7835573007663091,
+   "comfort_ci95": [
+    -0.9767606906592846,
+    -0.5937844974299273
+   ],
+   "changed_window_seeds": {
+    "1896/2025": 1,
+    "2016/2024": 1,
+    "4224/2024": 1,
+    "6912/2024": 10,
+    "8016/2024": 8,
+    "8016/2025": 3
+   }
+  },
+  "realistic": {
+   "recoverable_pairs": 202,
+   "windows": 8,
+   "recovery_full": 0.9207920792079208,
+   "recovery_handler": 0.8960396039603961,
+   "difference": -0.024752475247524754,
+   "ci95": [
+    -0.13023255813953488,
+    0.038217430649820736
+   ],
+   "p_below_margin": 0.2576,
+   "p_not_above_zero": 0.6592,
+   "comfort_dh_difference": -0.8853582094113032,
+   "comfort_ci95": [
+    -1.2368353478610514,
+    -0.6119382981210948
+   ],
+   "changed_window_seeds": {
+    "1896/2025": 1,
+    "2016/2024": -4,
+    "2016/2025": -4,
+    "6912/2024": 2
+   }
+  }
+ },
+ "primary": {
+  "condition": "realistic",
+  "closes_gap": false
+ },
+ "secondary": {
+  "clean": {
+   "holm_threshold": 0.016666666666666666,
+   "non_inferior": true
+  },
+  "noise_low": {
+   "holm_threshold": 0.025,
+   "non_inferior": true
+  },
+  "noise_high": {
+   "holm_threshold": 0.05,
+   "non_inferior": true
+  }
+ },
+ "verdict": "not adopt-ready"
+}
