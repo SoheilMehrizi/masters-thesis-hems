@@ -26,6 +26,25 @@ computational overhead"). The causal core and its confirmatory test (protocol_fr
 - `scripts/simulation/calibrate_jev_gates_v2.py`: the v1 acceptance rule on stratified_split_v2; a point
   that fails gets no gate instead of aborting.
 
+## Jev freeze (researcher decision 2026-12-06: "Freeze Jev at D1")
+
+`configs/simulation/jev_freeze_v1.json` fixes the combination and the test before any held-out Jev run:
+
+- **Combination:** Jev Replace at D1 (D1 has no gate), gpt-6-luna at D5; full workflow, hierarchical,
+  decision points D1 + D5, clean condition, reference house. Comparator: the same LLM at D1 and D5.
+  Chosen because both delegation modes kept recovery at 1.00 in development and Jev at D1 saved the
+  most LLM tokens.
+- **Episodes:** neutral fixed-time handover construction (unchanged `build_handover_cohort_v3.build`) on
+  the 8 test windows x fresh seeds 2024/2025 x the 17 handover faults; a seeded (2024), scenario-stratified
+  sample of 64 episodes. Recoverability from the evaluator-only oracle witness.
+- **Test:** H5 is supported iff the 2.5 % quantile of the paired recovery difference (Jev at D1 minus
+  LLM-only, window-cluster bootstrap with episodes nested, 10,000 resamples, seed 20261206) is above
+  -5 points **and** mean LLM tokens per episode are lower with Jev. Failed runs count as not restored.
+- **Unlock:** seeds 2024/2025 run only on the test windows and only while both `protocol_freeze_v1` and
+  `jev_freeze_v1` are valid (`hems_sim.experiments.jev_freeze`); any change to a frozen file relocks them.
+- **Commands:** `run_jev_heldout.py --stage prepare` (offline), `run_jev_heldout.py --stage live
+  --confirm-live`, then `analyze_jev_heldout.py`.
+
 ## Order of work
 
 1. Collect live Jev decision traces (with confidence and probabilities) on fit and calibration episodes.

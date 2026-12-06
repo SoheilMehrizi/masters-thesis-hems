@@ -224,8 +224,12 @@ def _held_out_window(start, transitions, seed, expansion):
     """Test-split access, allowed only under a valid protocol freeze (P8.1)."""
     from hems_sim.experiments import protocol_freeze
     freeze = protocol_freeze.load_freeze()
+    seeds = list(expansion['seeds'])
+    if type(seed) is int and seed not in seeds:  # fresh Jev test seeds (P7.9/H5), only under a valid Jev freeze
+        from hems_sim.experiments.jev_freeze import jev_test_seeds
+        seeds += jev_test_seeds()
     if (freeze is None or type(transitions) is not int or not 18 <= transitions <= expansion['transitions']
-            or type(start) is not int or type(seed) is not int or seed not in expansion['seeds']
+            or type(start) is not int or type(seed) is not int or seed not in seeds
             or start not in expansion['physical_group_starts']['test']):
         raise ValueError('Run does not match an approved non-test assignment')
     access_start = start - expansion['lookback_rows']
