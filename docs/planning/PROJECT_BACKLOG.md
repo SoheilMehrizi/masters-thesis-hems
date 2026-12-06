@@ -200,7 +200,7 @@ Deliverable: hierarchical core first, supplementary comparable topologies, and a
 - [x] P8.6 Compare the three agent topologies under matched conditions.
 - [x] P8.7 Compare direct LLM scheduling and LLM-orchestrated optimization.
 - [x] P8.8 Run agreed ablations that test the contribution claims.
-- [ ] P8.9 Run robustness, model-mismatch, missing-data, and out-of-distribution tests.
+- [x] P8.9 Run robustness, model-mismatch, missing-data, and out-of-distribution tests.
 - [x] P8.10 Complete statistical analysis, confidence intervals, and failure/negative-result analysis.
 - [ ] P8.11 Compare fixed-workflow LLM backbones and selected Jev D1/D2/D5 substitutions; test each Replace/Cascade condition separately and a development-selected combination on fresh held-out episodes.
 - [ ] P8.12 Implement the formula-based scorer with hand-calculated fixtures for recovery, deadline misses, failures, negotiation, safety violations, empty denominators and incomplete verification windows.

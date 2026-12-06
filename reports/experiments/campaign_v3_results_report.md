@@ -257,7 +257,8 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 | P8.4 | **Done** (null result) — H4 on the probe-eligible cohort under the frozen policy, held-out |
 | P8.10, P8.13 | **Done** — H1–H4 family and H5 (Jev) frozen before and executed on held-out data |
 | P8.2, P8.5 | Confirmatory recovery family in Section 0; diagnostic metrics and replay-based avoidability remain development evidence |
-| P8.3, P8.8, P8.9, P8.14, P8.15 | Development evidence in this report |
+| P8.9 | **Done** — development drop explained (two window-seed pairs + strict endpoint); comfort handler tested on fresh held-out seeds (recovery not improved, comfort improved; Section 10.2) |
+| P8.3, P8.8, P8.14, P8.15 | Development evidence in this report |
 | P8.6 | **Done** (live, development) — Section 10.4 |
 | P8.7 | **Done** (live, development) — Section 10.3 |
 | P8.11 | Partial — repeatability for 6 backbones and live H1 with gpt-6-luna; Jev variants need frozen Jev gates (P7.9); held-out backbone comparison not run |
@@ -286,7 +287,14 @@ Verified recovery on recoverable episodes:
 | rule-based HEMS → with blocking gate | 0.029 → 0.733 | 0.120 → 0.761 | 0.226 → 0.762 | 0.000 → 0.893 | 0.242 → 0.848 |
 
 Twin state synchronisation is the most important single component. D2 routing sends abstaining hours to the fallback
-and is costly under noise and device mismatch; removing abstention recovers most of that loss. The blocking gate changes
+and is costly under noise and device mismatch; removing abstention recovers most of that loss. *Fix (2026-12-07,
+opt-in `run_home(d2_abstention='replan')`):* an unusable diagnosis (D2 answers abstain, or the queried diagnosis
+abstains or reports an unknown cause) now replans from candidates ranked without relying on it, instead of sending the
+hour to the fallback. On the 1,184 recoverable D2 ablation episodes it restores the D2 workflow to the level of `full`
+without D2 in every condition (Twin mismatch 0.071 → 1.000, high noise 0.536 → 0.905, low noise 0.857 → 0.909,
+realistic 0.782 → 0.831; difference from `full` 0.000 everywhere, +0.01 on the handover cohorts;
+`tune_d2_policy.py`, `d2_policy_dev.json`). The default stays `'fallback'`, so the frozen Jev traces and labels, which
+use the original routing, remain reproducible. This is development evidence; D2 is not part of the confirmatory method. The blocking gate changes
 nothing for `full` but lifts the rule-based HEMS from near zero to the fallback's level.
 
 **10.2 Realistic-condition drop (P8.9).** `full` recovers 0.83 of recoverable development onset episodes under the
@@ -309,8 +317,35 @@ each comes from one or two window-seed pairs in which every scenario flips toget
 close to chance in windows with large hour-to-hour swings. Comfort, by contrast, is lower on average in every
 condition for every setting, clearly so (interval below zero) under the realistic condition, low noise and Twin
 mismatch (e.g. −0.89 °C·h [−1.32, −0.58] realistic, −1.09 [−1.39, −0.85] low noise, margin only); on clean episodes
-the change is negligible (within ±0.05 °C·h). The
-realistic-condition recovery gap therefore remains open.
+the change is negligible (within ±0.05 °C·h).
+
+*Where the gap comes from.* The whole development gap of `full` under the realistic condition (0.83) comes from two
+window-seed pairs: winter window 984 / seed 2022 (recovery 0.07; under-heating of up to 2.6 °C, the plant moves about
+3 °C per unit of HVAC command in one hour) and spring window 1776 / 2022 (0.33; small excursions on both sides). All
+other development pairs recover 1.00. A margin cap of 0.2 °C (instead of 0.3) kept the realistic gain (+0.14) and
+removed the low-noise loss, because the narrower 0.4 °C target band had made the one-step planner oscillate between the
+band edges (`k1_nobias_cap02`).
+
+*Held-out test (frozen `configs/simulation/handler_freeze_v1.json`).* That setting was frozen with a decision rule and
+compared with `full` on the onset cohort of the 8 test windows with fresh seeds 2024/2025, 24 scenarios, four
+conditions (4,608 offline runs, none failed; `run_handler_heldout.py`, `analyze_handler_heldout.py`):
+
+| Condition | `full` | + handler | Difference [95% CI] | Comfort °C·h [95% CI] |
+|---|---|---|---|---|
+| **realistic (primary)** | 0.921 | 0.896 | −0.025 [−0.13, +0.04] | −0.89 [−1.24, −0.61] |
+| low noise | 0.850 | 0.983 | +0.133 [+0.01, +0.26] | −0.78 [−0.98, −0.59] |
+| high noise | 0.753 | 0.840 | +0.087 [−0.04, +0.28] | −0.85 [−1.22, −0.45] |
+| clean | 1.000 | 1.000 | 0.000 [0.00, 0.00] | −0.05 [−0.11, 0.00] |
+
+The primary hypothesis is **not supported**: the handler does not raise realistic-condition recovery on fresh data,
+so under the frozen rule it is not adopted. It is non-inferior in the three other conditions and lowers comfort
+violations in all four. Its recovery effects change sign between development and held-out data (largest under the
+realistic condition in development, under noise here), which confirms that they are driven by a few windows. On fresh
+data the gap itself is also smaller than in development: `full` recovers 0.921 under the realistic condition (0.963 on
+the original held-out seeds, Section 0) against 0.831 on the development windows. **Conclusion for P8.9:** the
+development realistic-condition gap was mostly two difficult window-seed pairs plus the strict endpoint (Section 10.2,
+tolerance analysis); the remaining held-out loss (about 8 points) is real, and the comfort handler is a comfort
+improvement, not a recovery fix.
 
 **10.3 Direct LLM scheduling vs the orchestrated workflow (P8.7).** Same live model (gpt-6-luna), same 40 handover
 episodes, clean condition: verified recovery 0.72 (LLM chooses the commands) vs 1.00 (LLM chooses among Twin-ranked
@@ -342,6 +377,13 @@ lower LLM tokens). The run stopped once on an exhausted provider quota at call 3
 discarded and both of the remaining episodes were run after the recharge. The test is again at the recovery ceiling:
 it excludes a loss larger than the margin on these episodes, not every small loss.
 
+*What Jev actually decides at D1.* In the live workflow D1 offers two routes (replan, keep the current schedule), and
+every model always replans: gpt-6-luna chose replan in 750 of 780 held-out D1 consultations (the other 30 failed and
+fell back) and 482 of 488 in development; Jev chose replan in 780 of 780 held-out and 487 of 488 development
+consultations. Jev at D1 therefore behaves as the constant rule "always replan", and the H5 saving is the saving from
+not consulting a model at D1 at all. H5 is supported as frozen, but it shows that D1 delegation is harmless and cheap,
+not that Jev routes well; a rule at D1 would save the same LLM tokens without the 11.8k Jev tokens.
+
 ## 11. Reproduce
 
 ```
@@ -360,22 +402,27 @@ Held-out (requires the committed protocol freeze):
 ```
 Follow-up studies (Section 10; the live steps call the GapGPT API):
 ```
-.venv\Scripts\python.exe scripts\simulationun_ablation_v2.py --workers 14
-.venv\Scripts\python.exe scripts\simulationun_ablation_v2.py --summarize
-.venv\Scripts\python.exe scripts\simulation	olerance_sensitivity.py
-.venv\Scripts\python.exe scripts\simulationun_live_p87.py --confirm-live --model gpt-6-luna --episodes 40
+.venv\Scripts\python.exe scripts\simulation\run_ablation_v2.py --workers 14
+.venv\Scripts\python.exe scripts\simulation\run_ablation_v2.py --summarize
+.venv\Scripts\python.exe scripts\simulation\tolerance_sensitivity.py
+.venv\Scripts\python.exe scripts\simulation\run_live_p87.py --confirm-live --model gpt-6-luna --episodes 40
 .venv\Scripts\python.exe scripts\simulation\summarize_live_p87.py --model gpt-6-luna
-.venv\Scripts\python.exe scripts\simulationun_live_h1.py --confirm-live --model gpt-6-luna --episodes 40 --topology centralized
-.venv\Scripts\python.exe scripts\simulationun_live_h1.py --confirm-live --model gpt-6-luna --episodes 40 --topology decentralized
+.venv\Scripts\python.exe scripts\simulation\run_live_h1.py --confirm-live --model gpt-6-luna --episodes 40 --topology centralized
+.venv\Scripts\python.exe scripts\simulation\run_live_h1.py --confirm-live --model gpt-6-luna --episodes 40 --topology decentralized
 .venv\Scripts\python.exe scripts\simulation\collect_jev_traces.py --confirm-live
 .venv\Scripts\python.exe scripts\simulation\label_jev_traces.py --workers 6
 .venv\Scripts\python.exe scripts\simulation\calibrate_jev_gates_v2.py reports\experiments\jev_traces_labeled.json configs\simulation\jev_gates_v1.json --model typesafe/jev-1.14 --max-error 0.10 --min-accepted 30
-.venv\Scripts\python.exe scripts\simulationun_live_jev.py --confirm-live --jev-point D5
-.venv\Scripts\python.exe scripts\simulationun_live_jev.py --confirm-live --jev-point D1
+.venv\Scripts\python.exe scripts\simulation\run_live_jev.py --confirm-live --jev-point D5
+.venv\Scripts\python.exe scripts\simulation\run_live_jev.py --confirm-live --jev-point D1
 .venv\Scripts\python.exe scripts\simulation\summarize_live_jev.py
-.venv\Scripts\python.exe scripts\simulationun_jev_heldout.py --stage prepare
-.venv\Scripts\python.exe scripts\simulationun_jev_heldout.py --stage live --confirm-live
-.venv\Scripts\python.exe scripts\simulationnalyze_jev_heldout.py
+.venv\Scripts\python.exe scripts\simulation\run_jev_heldout.py --stage prepare
+.venv\Scripts\python.exe scripts\simulation\run_jev_heldout.py --stage live --confirm-live
+.venv\Scripts\python.exe scripts\simulation\analyze_jev_heldout.py
+.venv\Scripts\python.exe scripts\simulation\tune_comfort_handler.py --config k1_nobias_cap02 --workers 12
+.venv\Scripts\python.exe scripts\simulation\summarize_comfort_handler.py
+set WORKERS=12 && .venv\Scripts\python.exe scripts\simulation\run_handler_heldout.py
+.venv\Scripts\python.exe scripts\simulation\analyze_handler_heldout.py
+.venv\Scripts\python.exe scripts\simulation\tune_d2_policy.py --workers 8
 ```
 The notebook needs matplotlib (not in `.venv`); it was executed with the system Python 3.14 and reads only the
 committed tables in `reports/experiments/`.
