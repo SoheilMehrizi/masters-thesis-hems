@@ -1,0 +1,532 @@
+{
+ "k05": {
+  "handover_v3/clean": {
+   "episodes": 210,
+   "windows": 8,
+   "recovery_full": 0.9857142857142858,
+   "recovery_handler": 0.9809523809523809,
+   "recovery_diff": -0.004761904761904762,
+   "recovery_ci95": [
+    -0.022935779816513763,
+    0.0
+   ],
+   "comfort_diff_dh": -0.007910392397925963,
+   "comfort_ci95": [
+    -0.04954712078684854,
+    0.029069605472656173
+   ],
+   "changed_window_seeds": {
+    "1104/2023": -1
+   }
+  },
+  "handover_v3/realistic": {
+   "episodes": 92,
+   "windows": 5,
+   "recovery_full": 0.9891304347826086,
+   "recovery_handler": 1.0,
+   "recovery_diff": 0.010869565217391304,
+   "recovery_ci95": [
+    0.0,
+    0.043478260869565216
+   ],
+   "comfort_diff_dh": -0.10759337052055025,
+   "comfort_ci95": [
+    -0.3665429406191306,
+    0.1545784229010868
+   ],
+   "changed_window_seeds": {
+    "6432/2023": 1
+   }
+  },
+  "main/clean": {
+   "episodes": 250,
+   "windows": 8,
+   "recovery_full": 1.0,
+   "recovery_handler": 0.992,
+   "recovery_diff": -0.008,
+   "recovery_ci95": [
+    -0.032,
+    0.0
+   ],
+   "comfort_diff_dh": -0.035353210449218665,
+   "comfort_ci95": [
+    -0.07453908329010005,
+    0.008874685647057814
+   ],
+   "changed_window_seeds": {
+    "984/2022": -1,
+    "984/2023": -1
+   }
+  },
+  "realistic/realistic": {
+   "episodes": 142,
+   "windows": 8,
+   "recovery_full": 0.8309859154929577,
+   "recovery_handler": 0.9154929577464789,
+   "recovery_diff": 0.08450704225352113,
+   "recovery_ci95": [
+    -0.03508771929824561,
+    0.33597656250000013
+   ],
+   "comfort_diff_dh": -0.5198276277998803,
+   "comfort_ci95": [
+    -1.1622411584854122,
+    -0.11270619163234737
+   ],
+   "changed_window_seeds": {
+    "984/2022": 14,
+    "1656/2023": -1,
+    "6432/2023": -1
+   }
+  },
+  "robustness/noise_high": {
+   "episodes": 84,
+   "windows": 4,
+   "recovery_full": 0.9047619047619048,
+   "recovery_handler": 0.9523809523809523,
+   "recovery_diff": 0.047619047619047616,
+   "recovery_ci95": [
+    -0.16071428571428573,
+    0.30357142857142855
+   ],
+   "comfort_diff_dh": -0.5172131629217238,
+   "comfort_ci95": [
+    -1.8088190754822322,
+    0.23884498374802735
+   ],
+   "changed_window_seeds": {
+    "1104/2022": -4,
+    "1656/2023": 7,
+    "4512/2022": 1
+   }
+  },
+  "robustness/noise_low": {
+   "episodes": 154,
+   "windows": 8,
+   "recovery_full": 0.9090909090909091,
+   "recovery_handler": 0.8766233766233766,
+   "recovery_diff": -0.032467532467532464,
+   "recovery_ci95": [
+    -0.21428571428571427,
+    0.1
+   ],
+   "comfort_diff_dh": -0.7792239127221046,
+   "comfort_ci95": [
+    -1.0128285606186112,
+    -0.5486726804858161
+   ],
+   "changed_window_seeds": {
+    "984/2022": -10,
+    "1776/2023": 5
+   }
+  },
+  "robustness/realistic": {
+   "episodes": 122,
+   "windows": 7,
+   "recovery_full": 0.8114754098360656,
+   "recovery_handler": 0.9016393442622951,
+   "recovery_diff": 0.09016393442622951,
+   "recovery_ci95": [
+    -0.03759398496240601,
+    0.3669818386070025
+   ],
+   "comfort_diff_dh": -0.5049255402361761,
+   "comfort_ci95": [
+    -1.149579167214651,
+    -0.08197965536607572
+   ],
+   "changed_window_seeds": {
+    "984/2022": 13,
+    "1656/2023": -1,
+    "6432/2023": -1
+   }
+  },
+  "robustness/thermal_mismatch_plant": {
+   "episodes": 224,
+   "windows": 8,
+   "recovery_full": 1.0,
+   "recovery_handler": 1.0,
+   "recovery_diff": 0.0,
+   "recovery_ci95": [
+    0.0,
+    0.0
+   ],
+   "comfort_diff_dh": -0.19645496777125768,
+   "comfort_ci95": [
+    -0.3895748266151973,
+    -0.001955025962420815
+   ],
+   "changed_window_seeds": {}
+  },
+  "robustness/twin_mismatch": {
+   "episodes": 28,
+   "windows": 1,
+   "recovery_full": 1.0,
+   "recovery_handler": 1.0,
+   "recovery_diff": 0.0,
+   "recovery_ci95": [
+    0.0,
+    0.0
+   ],
+   "comfort_diff_dh": -2.104110990251814,
+   "comfort_ci95": [
+    -2.32280547278268,
+    -1.815469605582101
+   ],
+   "changed_window_seeds": {}
+  }
+ },
+ "k1": {
+  "handover_v3/clean": {
+   "episodes": 210,
+   "windows": 8,
+   "recovery_full": 0.9857142857142858,
+   "recovery_handler": 0.9809523809523809,
+   "recovery_diff": -0.004761904761904762,
+   "recovery_ci95": [
+    -0.02040816326530612,
+    0.0
+   ],
+   "comfort_diff_dh": -0.021244975498744417,
+   "comfort_ci95": [
+    -0.0707420125740384,
+    0.019345320584031045
+   ],
+   "changed_window_seeds": {
+    "1104/2023": -1
+   }
+  },
+  "handover_v3/realistic": {
+   "episodes": 92,
+   "windows": 5,
+   "recovery_full": 0.9891304347826086,
+   "recovery_handler": 1.0,
+   "recovery_diff": 0.010869565217391304,
+   "recovery_ci95": [
+    0.0,
+    0.043478260869565216
+   ],
+   "comfort_diff_dh": -0.5556686650151792,
+   "comfort_ci95": [
+    -0.6976174224977908,
+    -0.38347129422493403
+   ],
+   "changed_window_seeds": {
+    "6432/2023": 1
+   }
+  },
+  "main/clean": {
+   "episodes": 250,
+   "windows": 8,
+   "recovery_full": 1.0,
+   "recovery_handler": 0.992,
+   "recovery_diff": -0.008,
+   "recovery_ci95": [
+    -0.03125,
+    0.0
+   ],
+   "comfort_diff_dh": -0.04495857238769523,
+   "comfort_ci95": [
+    -0.0918803756684065,
+    0.008578176229508214
+   ],
+   "changed_window_seeds": {
+    "984/2022": -1,
+    "984/2023": -1
+   }
+  },
+  "realistic/realistic": {
+   "episodes": 142,
+   "windows": 8,
+   "recovery_full": 0.8309859154929577,
+   "recovery_handler": 0.9225352112676056,
+   "recovery_diff": 0.09154929577464789,
+   "recovery_ci95": [
+    -0.023255813953488372,
+    0.3359442349137931
+   ],
+   "comfort_diff_dh": -0.7554422163627517,
+   "comfort_ci95": [
+    -1.336068978451266,
+    -0.37480253905385147
+   ],
+   "changed_window_seeds": {
+    "984/2022": 14,
+    "6432/2023": -1
+   }
+  },
+  "robustness/noise_high": {
+   "episodes": 84,
+   "windows": 4,
+   "recovery_full": 0.9047619047619048,
+   "recovery_handler": 0.9166666666666666,
+   "recovery_diff": 0.011904761904761904,
+   "recovery_ci95": [
+    -0.2,
+    0.3
+   ],
+   "comfort_diff_dh": -0.36011352993193124,
+   "comfort_ci95": [
+    -1.9007553943565914,
+    0.8373391715847717
+   ],
+   "changed_window_seeds": {
+    "1104/2022": -4,
+    "1656/2023": 7,
+    "4512/2022": 1,
+    "6432/2022": -3
+   }
+  },
+  "robustness/noise_low": {
+   "episodes": 154,
+   "windows": 8,
+   "recovery_full": 0.9090909090909091,
+   "recovery_handler": 0.8831168831168831,
+   "recovery_diff": -0.025974025974025976,
+   "recovery_ci95": [
+    -0.21428571428571427,
+    0.13690476190476192
+   ],
+   "comfort_diff_dh": -1.1085438666405616,
+   "comfort_ci95": [
+    -1.3637429776367964,
+    -0.870160494797305
+   ],
+   "changed_window_seeds": {
+    "984/2022": -10,
+    "1104/2022": -1,
+    "1776/2023": 7
+   }
+  },
+  "robustness/realistic": {
+   "episodes": 122,
+   "windows": 7,
+   "recovery_full": 0.8114754098360656,
+   "recovery_handler": 0.9098360655737705,
+   "recovery_diff": 0.09836065573770492,
+   "recovery_ci95": [
+    -0.02702702702702703,
+    0.3578622200181836
+   ],
+   "comfort_diff_dh": -0.750648639241203,
+   "comfort_ci95": [
+    -1.3195088382324531,
+    -0.3843686258414589
+   ],
+   "changed_window_seeds": {
+    "984/2022": 13,
+    "6432/2023": -1
+   }
+  },
+  "robustness/thermal_mismatch_plant": {
+   "episodes": 224,
+   "windows": 8,
+   "recovery_full": 1.0,
+   "recovery_handler": 1.0,
+   "recovery_diff": 0.0,
+   "recovery_ci95": [
+    0.0,
+    0.0
+   ],
+   "comfort_diff_dh": -0.18550901753561838,
+   "comfort_ci95": [
+    -0.37425432290349686,
+    0.006154863749231627
+   ],
+   "changed_window_seeds": {}
+  },
+  "robustness/twin_mismatch": {
+   "episodes": 28,
+   "windows": 1,
+   "recovery_full": 1.0,
+   "recovery_handler": 1.0,
+   "recovery_diff": 0.0,
+   "recovery_ci95": [
+    0.0,
+    0.0
+   ],
+   "comfort_diff_dh": -2.01146970476423,
+   "comfort_ci95": [
+    -2.2155535561697826,
+    -1.7530615670340401
+   ],
+   "changed_window_seeds": {}
+  }
+ },
+ "k1_nobias": {
+  "handover_v3/clean": {
+   "episodes": 210,
+   "windows": 8,
+   "recovery_full": 0.9857142857142858,
+   "recovery_handler": 0.9809523809523809,
+   "recovery_diff": -0.004761904761904762,
+   "recovery_ci95": [
+    -0.019801980198019802,
+    0.0
+   ],
+   "comfort_diff_dh": -0.00952973138718378,
+   "comfort_ci95": [
+    -0.08494094632290031,
+    0.0891895929972331
+   ],
+   "changed_window_seeds": {
+    "1104/2023": -1
+   }
+  },
+  "handover_v3/realistic": {
+   "episodes": 92,
+   "windows": 5,
+   "recovery_full": 0.9891304347826086,
+   "recovery_handler": 1.0,
+   "recovery_diff": 0.010869565217391304,
+   "recovery_ci95": [
+    0.0,
+    0.043478260869565216
+   ],
+   "comfort_diff_dh": -0.6627666639245074,
+   "comfort_ci95": [
+    -0.8276424107344253,
+    -0.47361344609941747
+   ],
+   "changed_window_seeds": {
+    "6432/2023": 1
+   }
+  },
+  "main/clean": {
+   "episodes": 250,
+   "windows": 8,
+   "recovery_full": 1.0,
+   "recovery_handler": 0.984,
+   "recovery_diff": -0.016,
+   "recovery_ci95": [
+    -0.046218487394957986,
+    0.0
+   ],
+   "comfort_diff_dh": -0.028486694335937417,
+   "comfort_ci95": [
+    -0.1005976382642982,
+    0.06565425931495943
+   ],
+   "changed_window_seeds": {
+    "984/2022": -1,
+    "984/2023": -1,
+    "1776/2022": -1,
+    "1776/2023": -1
+   }
+  },
+  "realistic/realistic": {
+   "episodes": 142,
+   "windows": 8,
+   "recovery_full": 0.8309859154929577,
+   "recovery_handler": 0.9788732394366197,
+   "recovery_diff": 0.14788732394366197,
+   "recovery_ci95": [
+    0.0,
+    0.4051916182997611
+   ],
+   "comfort_diff_dh": -0.8871298642225669,
+   "comfort_ci95": [
+    -1.3163223459009539,
+    -0.5803452070380136
+   ],
+   "changed_window_seeds": {
+    "984/2022": 11,
+    "1776/2022": 10
+   }
+  },
+  "robustness/noise_high": {
+   "episodes": 84,
+   "windows": 4,
+   "recovery_full": 0.9047619047619048,
+   "recovery_handler": 0.8452380952380952,
+   "recovery_diff": -0.05952380952380952,
+   "recovery_ci95": [
+    -0.4142857142857143,
+    0.2
+   ],
+   "comfort_diff_dh": -1.001840318952288,
+   "comfort_ci95": [
+    -1.8290728563921792,
+    -0.4910328044575086
+   ],
+   "changed_window_seeds": {
+    "1104/2022": -9,
+    "1656/2023": 5,
+    "6432/2023": -1
+   }
+  },
+  "robustness/noise_low": {
+   "episodes": 154,
+   "windows": 8,
+   "recovery_full": 0.9090909090909091,
+   "recovery_handler": 0.8441558441558441,
+   "recovery_diff": -0.06493506493506493,
+   "recovery_ci95": [
+    -0.2222222222222222,
+    0.0
+   ],
+   "comfort_diff_dh": -1.0940336376041562,
+   "comfort_ci95": [
+    -1.3859149044984347,
+    -0.8493890122933822
+   ],
+   "changed_window_seeds": {
+    "984/2022": -10
+   }
+  },
+  "robustness/realistic": {
+   "episodes": 122,
+   "windows": 7,
+   "recovery_full": 0.8114754098360656,
+   "recovery_handler": 0.9754098360655737,
+   "recovery_diff": 0.16393442622950818,
+   "recovery_ci95": [
+    0.0,
+    0.4468362145390072
+   ],
+   "comfort_diff_dh": -0.889168676782827,
+   "comfort_ci95": [
+    -1.2730505067048614,
+    -0.5968383496260841
+   ],
+   "changed_window_seeds": {
+    "984/2022": 10,
+    "1776/2022": 10
+   }
+  },
+  "robustness/thermal_mismatch_plant": {
+   "episodes": 224,
+   "windows": 8,
+   "recovery_full": 1.0,
+   "recovery_handler": 1.0,
+   "recovery_diff": 0.0,
+   "recovery_ci95": [
+    0.0,
+    0.0
+   ],
+   "comfort_diff_dh": -0.07868246521268571,
+   "comfort_ci95": [
+    -0.1454834984881537,
+    -0.01761571211474281
+   ],
+   "changed_window_seeds": {}
+  },
+  "robustness/twin_mismatch": {
+   "episodes": 28,
+   "windows": 1,
+   "recovery_full": 1.0,
+   "recovery_handler": 1.0,
+   "recovery_diff": 0.0,
+   "recovery_ci95": [
+    0.0,
+    0.0
+   ],
+   "comfort_diff_dh": -1.0377112797328405,
+   "comfort_ci95": [
+    -1.130378586905343,
+    -0.9138396637780324
+   ],
+   "changed_window_seeds": {}
+  }
+ }
+}

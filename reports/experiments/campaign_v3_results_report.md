@@ -296,6 +296,18 @@ H1 keeps its sign and size at every tolerance). The rest is the planner aiming a
 bias. `full_robust` reaches 1.00 there but drops to 0.75 under high noise. A noise-aware comfort handler (opt-in,
 `run_home(comfort_handler=...)`) is in development and not part of any reported method.
 
+*Comfort-handler development sweep* (`tune_comfort_handler.py`, `summarize_comfort_handler.py`; 1,306 recoverable
+reference-house development episodes per setting, 95% window-cluster intervals). The handler plans against a band
+narrowed by k times the spread of recent measured-minus-predicted temperatures (cap 0.3 °C), optionally shifted by
+their mean. Margin only (k = 1, no shift): recovery +0.15 [0.00, +0.41] on the realistic onset cohort (0.83 → 0.98)
+and +0.16 [0.00, +0.45] in the realistic robustness cohort, but −0.06 [−0.22, 0.00] under low noise and −0.06
+[−0.41, +0.20] under high noise, and −0.02 on clean. With the shift (k = 1) or a half margin (k = 0.5) the realistic
+gain is smaller (+0.09) and the noise results are roughly neutral. No recovery change is clearly different from zero:
+each comes from one or two window-seed pairs in which every scenario flips together (the same winter window, 984 /
+2022, is gained under the realistic condition and lost under low noise), because a 3-hour run with no excursion is
+close to chance in windows with large hour-to-hour swings. Comfort, by contrast, improves in every condition for
+every setting (e.g. −0.89 °C·h [−1.32, −0.58] realistic, −1.09 [−1.39, −0.85] low noise, margin only).
+
 **10.3 Direct LLM scheduling vs the orchestrated workflow (P8.7).** Same live model (gpt-6-luna), same 40 handover
 episodes, clean condition: verified recovery 0.72 (LLM chooses the commands) vs 1.00 (LLM chooses among Twin-ranked
 candidates), difference +0.28 (95% CI +0.13 to +0.44, 32 paired episodes); comfort violation 3.6 vs 2.0 °C·h; 13 vs 24
