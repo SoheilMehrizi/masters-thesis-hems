@@ -1,0 +1,74 @@
+{
+ "freeze_id": "handler_freeze_v1",
+ "status": "frozen",
+ "approval": {
+  "reviewer": "researcher",
+  "date": "2026-12-07",
+  "instruction": "fix the issues, and complete these still open tasks: 2, 3 (2 = the realistic-condition recovery gap)",
+  "scope": "held-out test of the development-selected comfort handler against the frozen full workflow"
+ },
+ "code_commit": "16ec8b847e13ad6db9875cf357a5dbefb84ff6d3",
+ "design": {
+  "handler": {
+   "k": 1.0,
+   "bias": false,
+   "margin_cap_c": 0.2,
+   "window": 6,
+   "min_samples": 3
+  },
+  "handler_name": "k1_nobias_cap02 (margin only, k = 1, cap 0.2 C)",
+  "selection_rule": "Among the five development settings (k05, k1, k1_nobias, k1_nobias_cap02, k1_nobias_cap015): the largest realistic-condition gain with no low-noise loss (comfort_handler_effects.json). Its development high-noise result (-0.11, one window) is disclosed.",
+  "comparator": "full (frozen workflow, scripted model stand-in, no handler)",
+  "execution": "run_campaign.execute with the campaign job construction; the handler arm differs only by run_home(comfort_handler=...)"
+ },
+ "held_out": {
+  "split": "test",
+  "windows": [
+   1224,
+   1896,
+   2016,
+   4104,
+   4224,
+   6744,
+   6912,
+   8016
+  ],
+  "seeds": [
+   2024,
+   2025
+  ],
+  "conditions": [
+   "realistic",
+   "clean",
+   "noise_low",
+   "noise_high"
+  ],
+  "cohort": "onset (onset 16, 32 transitions), 24 campaign scenarios, reference house",
+  "disclosure": "Seeds 2024/2025 were used on these windows by the Jev and backbone tests (clean handover cohort, live models); the onset episodes and the noisy conditions here are new."
+ },
+ "analysis_plan": {
+  "script": "scripts/simulation/analyze_handler_heldout.py",
+  "primary": "realistic: handler - full verified recovery on oracle-recoverable episodes; window-cluster bootstrap (episodes nested, 10000, seed 20261207); gap closed iff 2.5% quantile > 0",
+  "secondary": "clean, noise_low, noise_high: non-inferiority at -5 points, Holm at 0.05; a condition with no recoverable pairs counts as not shown",
+  "descriptive": "comfort degree-hours difference per condition",
+  "adoption": "adopt-ready iff primary and all secondary hold"
+ },
+ "commands": [
+  "set WORKERS=12 && python scripts/simulation/run_handler_heldout.py",
+  "python scripts/simulation/analyze_handler_heldout.py"
+ ],
+ "digest_note": "SHA-256 of each file with CRLF normalised to LF",
+ "frozen_files": {
+  "scripts/simulation/run_handler_heldout.py": "270d07d2f396ac03f7ef88879d6b2b3e76956105ddd0f3f46a2d1e8fe565b9d1",
+  "scripts/simulation/analyze_handler_heldout.py": "dcf00ca2fc0609302d5376e3c535b1121575cf0147452c7f32e268d77ef11ae3",
+  "scripts/simulation/analyze_jev_heldout.py": "c41da8f788f57b5b133887a2e679bfbc5ed876585ad2dc6a4aee57628be89c6c",
+  "scripts/simulation/run_campaign.py": "03e16d822f457b6460e768ef7380edac84fe177a497fdbcc64f34867da48db34",
+  "scripts/simulation/summarize_campaign.py": "326969c36fd3e66a1f0986c7ce0b6a22184634cb6ade7c189ec9568e4a3b8538",
+  "src/hems_sim/experiments/home_runtime.py": "660032aad0b8b8597443897ce560d67d1308c69c1dac992a64f0049f27c3df9c",
+  "scripts/simulation/tune_comfort_handler.py": "d2d37fd38e6ed9bd9ab482d23b15d051cdc3cc6019cac06e3cfdfd60a328d29b",
+  "reports/experiments/comfort_handler_effects.json": "40962952d29991c920ed4e3be5b4c94751e8bf887b65520a7e562397d0f8d057",
+  "configs/simulation/jev_freeze_v1.json": "c92dbc3c389b33873ee1dd910f0f43a93619b35a95acfd0b08f35be527cb8537",
+  "configs/simulation/causal_intervention_v3.json": "5f496d48a75aa9b74f480a0a3695ed925caced5f0acdb1e0be230ccea7611466",
+  "configs/simulation/plant_mismatch_v1.json": "410df564b8d7344c456ccdd2ae78305f18b24bf7aa22353e87a25c0c5217ae34"
+ }
+}
