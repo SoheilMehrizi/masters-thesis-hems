@@ -1,0 +1,73 @@
+{
+ "llm": "gpt-6-luna",
+ "jev": "typesafe/jev-1.14",
+ "margin_points": -5.0,
+ "arms": {
+  "jev_D1": {
+   "episodes": 40,
+   "recoverable": 32,
+   "verified_recovery": 1.0,
+   "comfort_dh": 2.0166046619415283,
+   "cost": 14.227919602159409,
+   "fallback_intervals": 0.95,
+   "llm_calls": 12.175,
+   "llm_tokens": 15531.2,
+   "jev_calls": 12.2,
+   "jev_tokens": 11847.3,
+   "provider_seconds": 67.06352500000075,
+   "invalid_replies": 6
+  },
+  "jev_D5": {
+   "episodes": 40,
+   "recoverable": 32,
+   "verified_recovery": 1.0,
+   "comfort_dh": 2.0166046619415283,
+   "cost": 14.213382059814034,
+   "fallback_intervals": 0.975,
+   "llm_calls": 12.2,
+   "llm_tokens": 18142.075,
+   "jev_calls": 12.05,
+   "jev_tokens": 13082.15,
+   "provider_seconds": 84.74554999999978,
+   "invalid_replies": 7
+  },
+  "llm_only": {
+   "episodes": 40,
+   "recoverable": 32,
+   "verified_recovery": 1.0,
+   "comfort_dh": 2.0166046619415283,
+   "cost": 14.243356266310064,
+   "fallback_intervals": 1.025,
+   "llm_calls": 24.25,
+   "llm_tokens": 33506.725,
+   "jev_calls": 0.0,
+   "jev_tokens": 0.0,
+   "provider_seconds": 96.529175000002,
+   "invalid_replies": 9
+  }
+ },
+ "contrasts": {
+  "jev_D5_minus_llm_only": {
+   "pairs": 32,
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "non_inferior_recovery": true,
+   "llm_tokens_saved_per_episode": 15364.649999999998,
+   "lower_llm_cost": true
+  },
+  "jev_D1_minus_llm_only": {
+   "pairs": 32,
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "non_inferior_recovery": true,
+   "llm_tokens_saved_per_episode": 17975.524999999998,
+   "lower_llm_cost": true
+  }
+ }
+}

@@ -1,0 +1,591 @@
+{
+  "recorded_at_utc": "2026-12-06T12:50:31.155090+00:00",
+  "llm": "gpt-6-luna",
+  "jev": "typesafe/jev-1.14",
+  "jev_point": "D5",
+  "minimum_confidence": 0.0,
+  "gate_version": "e284a3ad39cfd99e20a763096373bbc40353eeec562a4ab86cefe020ada6d818",
+  "cohort": "handover_cohort_v3",
+  "topology": "hierarchical",
+  "decision_points": [
+    "D1",
+    "D5"
+  ],
+  "episodes": 40,
+  "call_budget": 1600,
+  "calls_made": 970,
+  "calls_refused_over_budget": 0,
+  "stopped": null,
+  "held_out_used": false,
+  "llm_only_arm": "outputs/live_h1/gpt-6-luna/d1-explicit-routes-v2/handover_cohort_v3/hierarchical",
+  "workflow_prompt_version": "d1-explicit-routes-v2",
+  "runs": [
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "battery_capacity",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\984-2023-battery_capacity-full.json",
+      "status": "completed",
+      "sha256": "7a28f1d3f5dd0835e2c2fc526e019f5465bf4a82e1c36fc1f48aaddd79dcda9a",
+      "calls": 24,
+      "event_statuses": {
+        "chosen": 24
+      }
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "battery_capacity",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4512-2023-battery_capacity-full.json",
+      "status": "completed",
+      "sha256": "3def7c992f1d3ca668283c4dd455c93004ca32b66937ed48a07209039489cb49",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 6432,
+      "seed": 2022,
+      "scenario": "battery_capacity",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\6432-2022-battery_capacity-full.json",
+      "status": "completed",
+      "sha256": "f910e8f5efe664bf79dd5c6ee624b755fd5df24043da568055150337f0ae5674",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1104-2022-battery_discharge-full.json",
+      "status": "completed",
+      "sha256": "3d5513585a7fd753449e246354f049e12a14f7cfa1a3442f59d07be2d791bb1a",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 1776,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1776-2022-battery_discharge-full.json",
+      "status": "completed",
+      "sha256": "cbc094cc28aad079d98f9075d3516290c1e4badbc497eadcc5435658c33cc60b",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      }
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4512-2022-battery_discharge-full.json",
+      "status": "completed",
+      "sha256": "669996183cbec2544d7180d002c7aed1925649c67ffe14c38812f3f2c7b4429a",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 1104,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1104-2023-battery_discharge_040-full.json",
+      "status": "completed",
+      "sha256": "fe11dfe0a38e94c5661985634375ff59dd5f007ac9f5ad3328d84ab2a3d14247",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 1656,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1656-2023-battery_discharge_040-full.json",
+      "status": "completed",
+      "sha256": "2c8d6836a247b52552fc9f63d660956378600dd619176c0677b8831c6e3f6d17",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\6312-2023-battery_discharge_040-full.json",
+      "status": "completed",
+      "sha256": "7d04aa1feb486425bb16b0b519df0b0a55a4a708b43c4323a8cb0895fa08bde7",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 1656,
+      "seed": 2022,
+      "scenario": "battery_efficiency",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1656-2022-battery_efficiency-full.json",
+      "status": "completed",
+      "sha256": "eb1b96c553be2188d52581700c9e224f7e3f771f23bf2a098bd40fe95c582f8d",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "battery_efficiency",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4344-2022-battery_efficiency-full.json",
+      "status": "completed",
+      "sha256": "0d35fe4bccd57e5996ec11072dec4ff2d36e52f5f5e81f4e403310a99272fbf4",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "battery_efficiency",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\6312-2023-battery_efficiency-full.json",
+      "status": "completed",
+      "sha256": "13d306bf187444092c71fab04b7df8ed307df653bde883edd649290a17170f84",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "battery_efficiency_090",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4344-2023-battery_efficiency_090-full.json",
+      "status": "completed",
+      "sha256": "e5bf9e9877027c2a844c1db31ea667ef185c9ed8a5d968128295ad16753586d7",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "battery_efficiency_090",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4512-2023-battery_efficiency_090-full.json",
+      "status": "completed",
+      "sha256": "eafef80226afffcdf311959f99b2400cf968edb444521cb246511cbcd81c5fbb",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 6432,
+      "seed": 2022,
+      "scenario": "battery_efficiency_090",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\6432-2022-battery_efficiency_090-full.json",
+      "status": "completed",
+      "sha256": "863afb78e79ad0af03df521dba4037508faf0dfc69fec4a10ee71256b1823696",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "cooling_and_battery",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\984-2023-cooling_and_battery-full.json",
+      "status": "completed",
+      "sha256": "e561e8da6321b2c8634eceed950d558cac9f93abf1567364dabfad6f6c790aa3",
+      "calls": 24,
+      "event_statuses": {
+        "chosen": 24
+      }
+    },
+    {
+      "start": 1776,
+      "seed": 2023,
+      "scenario": "cooling_and_battery",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1776-2023-cooling_and_battery-full.json",
+      "status": "completed",
+      "sha256": "9ea8eb31da0a3a7269769261a21b854f76194b1692b7b5d73a31dcca95954441",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 6312,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\6312-2022-cooling_and_battery-full.json",
+      "status": "completed",
+      "sha256": "0e4a2298cc24202339989804f20338ee51b7de83af6dd59e132bf612dc27e046",
+      "calls": 26,
+      "event_statuses": {
+        "provider_unavailable": 1,
+        "chosen": 25
+      }
+    },
+    {
+      "start": 984,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\984-2022-cooling_capacity-full.json",
+      "status": "completed",
+      "sha256": "510af8f3a7e40307c33ab6ae5d639cc213d40c62a8386d9d57900f399c059458",
+      "calls": 24,
+      "event_statuses": {
+        "chosen": 24
+      }
+    },
+    {
+      "start": 1104,
+      "seed": 2023,
+      "scenario": "cooling_capacity",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1104-2023-cooling_capacity-full.json",
+      "status": "completed",
+      "sha256": "48fde61f12af0b4d7e50fb72459c4a704e16962b472254bbdf0965ef0e31b196",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1104-2022-cooling_capacity_035-full.json",
+      "status": "completed",
+      "sha256": "99a2259578864567999f3d17a7bddeabddfd470f09e2bc5b88e636c6ef9e32bb",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 6312,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\6312-2022-cooling_capacity_035-full.json",
+      "status": "completed",
+      "sha256": "3c165124e52cc40c39ebf240998f3ced2a1df4937cc5b8cb26540b13e53a572e",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1104-2022-ev_power-full.json",
+      "status": "completed",
+      "sha256": "568e6b6dacd18d3b54c6d43c101867a8fbfbcdb8de61903f18447a028ca6addb",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4344-2022-ev_power-full.json",
+      "status": "completed",
+      "sha256": "1cd246ee38a4d474f6646fb1274be989520e533cc6203df19ceda1d7418cd115",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "heating_and_ev",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1104-2022-heating_and_ev-full.json",
+      "status": "completed",
+      "sha256": "0c2e51e697e7a8a63cac275b48b7992c6fec318ee714191f264c1023a2d91cbc",
+      "calls": 7,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 6
+      }
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "heating_and_ev",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4512-2023-heating_and_ev-full.json",
+      "status": "completed",
+      "sha256": "b33f1ceb540fccbab01b6063f8236d97cd86c9a869c5c9b8cca887d67f6a8a93",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "heating_capacity",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\984-2023-heating_capacity-full.json",
+      "status": "completed",
+      "sha256": "13b655212f3909a841ef373a9fb255cfdd4779e48b7b9cec123e14ff05aca3b8",
+      "calls": 3,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 2
+      }
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1104-2022-heating_capacity-full.json",
+      "status": "completed",
+      "sha256": "8481d29e23636a0a8e546e6b623c8d5f8f6399aa50a9af8c75f6f147703534db",
+      "calls": 8,
+      "event_statuses": {
+        "chosen": 8
+      }
+    },
+    {
+      "start": 1656,
+      "seed": 2023,
+      "scenario": "heating_capacity_065",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1656-2023-heating_capacity_065-full.json",
+      "status": "completed",
+      "sha256": "1a25735b9c49c6e79d60e4378281326dd91abb6baa6533001e5709204420db02",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "heating_capacity_065",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4344-2022-heating_capacity_065-full.json",
+      "status": "completed",
+      "sha256": "2cfdfbe6bbc0e426ae1032eff2d2b4e8b901fd2a7ac769c0c52d21033edb4401",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      }
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "intermittent_ev_power",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4344-2022-intermittent_ev_power-full.json",
+      "status": "completed",
+      "sha256": "60bc0c32a29600d3e25677f5bcee6a57048269395be5c82d9d4a2356a2e63abf",
+      "calls": 24,
+      "event_statuses": {
+        "invalid_output": 2,
+        "chosen": 22
+      }
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "intermittent_ev_power",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4512-2022-intermittent_ev_power-full.json",
+      "status": "completed",
+      "sha256": "6d2f9983bef490bf9b4e6c29f1aa46c244c4d0ae2707a6fbd9bba6789c51687b",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "pv_output",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4344-2022-pv_output-full.json",
+      "status": "completed",
+      "sha256": "0c9be07a3c6f2c72a7f7ec3d216ff822a58e7b61db85e0e5ef65ab865da592bf",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "pv_output",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4344-2023-pv_output-full.json",
+      "status": "completed",
+      "sha256": "4959bd8d635e029e597cbf48a2cf971f45c2eab935380d36a1be2b6a64895268",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4512-2023-sequential_heating_then_ev-full.json",
+      "status": "completed",
+      "sha256": "acf352bbfc929db6ffcadf8e2879282845631f7b2bedb4a0294fa083efc1832c",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\6312-2023-sequential_heating_then_ev-full.json",
+      "status": "completed",
+      "sha256": "607e8db8a9c3338c20892a43431dbd87d2a8e1329d798a08ef5ffef34f1933da",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 1776,
+      "seed": 2022,
+      "scenario": "temperature_sensor_bias",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\1776-2022-temperature_sensor_bias-full.json",
+      "status": "completed",
+      "sha256": "b343bfc2246842b9803a561c4127083bfeafd3d1eb6ec572dd97691bfca155a2",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "temperature_sensor_bias",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4344-2023-temperature_sensor_bias-full.json",
+      "status": "completed",
+      "sha256": "7cdb0883ba70221d8c2f2658c4a50c195a57f906b98ac64b96c3f7ce25c0a496",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "unmodeled_ev_power",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4344-2022-unmodeled_ev_power-full.json",
+      "status": "completed",
+      "sha256": "57275a5bd420bdb2fafeaf402c16076d3abca245b055480b8a3f2a3756f77864",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "unmodeled_ev_power",
+      "arm": "full",
+      "variant": "jev-D5",
+      "path": "outputs\\live_jev\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\jev-D5\\4512-2022-unmodeled_ev_power-full.json",
+      "status": "completed",
+      "sha256": "da02d38c489e0bbd10027d87fb75f431c45828d0acff2c41cda52ed5fa7cbdb2",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      }
+    }
+  ],
+  "wall_seconds": 3572.030999999999
+}
