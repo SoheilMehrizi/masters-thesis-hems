@@ -340,7 +340,7 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
              ev_profile='fixed', probe_magnitudes=None, handover=None, building=None,
              allow_uncalibrated=False, plant_thermal_bias=None, decision_points=('D1', 'D5'),
              diagnosis_ablations=(), twin_sync=True, payload_ablation=None, gate_mode='flag', afdd_agent=None,
-             comfort_handler=None):
+             comfort_handler=None, d2_abstention=None):
     """workflow: optional overrides of configs/simulation/causal_intervention_v1.json keys
     (support_mass, support_max, ranking_tolerances, scm_policy) for calibration sweeps.
     plant_thermal_bias: plant-Twin structural mismatch (decision 2026-12-04). A constant
@@ -357,6 +357,11 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
                     payload_ablation=payload_ablation, gate_mode=gate_mode)
     if comfort_handler is not None:
         ablation['comfort_handler'] = validate_comfort_handler(comfort_handler)
+    if d2_abstention is not None:  # opt-in D2 policy (fix 2026-12-06; agent_workflow.D2_ABSTENTION_POLICIES)
+        from hems_sim.controllers.agent_workflow import D2_ABSTENTION_POLICIES
+        if d2_abstention not in D2_ABSTENTION_POLICIES:
+            raise ValueError('Invalid D2 abstention policy')
+        ablation['d2_abstention'] = d2_abstention
     decision_points = tuple(decision_points)
     if decision_points not in (('D1', 'D5'), ('D1', 'D2', 'D5')):
         raise ValueError('decision_points must be (D1, D5) or (D1, D2, D5)')
@@ -926,7 +931,8 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                         tools = ('query_belief', 'abstain') if use_d2 else ()
                         result = coordinate(topology, snapshot, CandidateSet(routes, tools, tuple(offered)),
                                             {role: provider for role in ('coordinator', 'diagnosis', 'intervention')},
-                                            call_budget=6, diagnostic_tool=diagnostic_tool if use_d2 else None)
+                                            call_budget=6, diagnostic_tool=diagnostic_tool if use_d2 else None,
+                                            d2_abstention=ablation.get('d2_abstention') or 'fallback')
                         decision['model_events'] = [asdict(event) for event in result.events]
                         selection = result.proposal_id
                         if selection is None:
