@@ -1,0 +1,60 @@
+{
+ "model": "gpt-6-luna",
+ "episodes": 40,
+ "recoverable_episodes": 32,
+ "arms": {
+  "diagnosis_free": {
+   "episodes": 40,
+   "verified_recovery": 0.75,
+   "comfort_dh": 4.521993827819824,
+   "cost": 13.932015781566502,
+   "ev_shortfall_kwh": 0.002892434597015492,
+   "fallback_intervals": 0.875,
+   "model_calls": 24.65,
+   "accepted_share": 0.986815415821501,
+   "invalid": 11,
+   "abstained": 0,
+   "provider_failures": 0,
+   "tokens": 28475.8,
+   "provider_seconds": 103.38207500000063
+  },
+  "direct_llm": {
+   "episodes": 40,
+   "verified_recovery": 0.71875,
+   "comfort_dh": 3.5585511684417725,
+   "cost": 14.468735460738467,
+   "ev_shortfall_kwh": 0.015226423740387074,
+   "fallback_intervals": 2.525,
+   "model_calls": 13.0,
+   "accepted_share": 0.9980769230769231,
+   "invalid": 1,
+   "abstained": 0,
+   "provider_failures": 0,
+   "tokens": 14776.125,
+   "provider_seconds": 83.49982499999993
+  },
+  "full": {
+   "episodes": 40,
+   "verified_recovery": 1.0,
+   "comfort_dh": 2.0166046619415283,
+   "cost": 14.243356266310064,
+   "ev_shortfall_kwh": 0.0,
+   "fallback_intervals": 1.025,
+   "model_calls": 24.25,
+   "accepted_share": 0.9907216494845361,
+   "invalid": 9,
+   "abstained": 0,
+   "provider_failures": 0,
+   "tokens": 33506.725,
+   "provider_seconds": 96.529175000002
+  }
+ },
+ "full_minus_direct": {
+  "pairs": 32,
+  "estimate": 0.28125,
+  "ci95": [
+   0.125,
+   0.4375
+  ]
+ }
+}

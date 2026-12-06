@@ -1,0 +1,614 @@
+{
+  "recorded_at_utc": "2026-12-06T09:04:17.692292+00:00",
+  "model": "gpt-6-luna",
+  "protocol": "responses",
+  "prompt_version": "direct-home-v1",
+  "cohort": "handover_cohort_v3",
+  "condition": "clean",
+  "episodes": 40,
+  "call_budget": 640,
+  "calls_made": 507,
+  "calls_refused_over_budget": 0,
+  "stopped_for_quota": null,
+  "held_out_used": false,
+  "orchestrated_arm": "outputs/live_h1/gpt-6-luna/d1-explicit-routes-v2/handover_cohort_v3/hierarchical",
+  "runs": [
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "battery_capacity",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\984-2023-battery_capacity-direct_llm.json",
+      "status": "completed",
+      "resumed": true,
+      "sha256": "acb54917caf73757407dc8d098213e2ca2045002c2d0420bcf3727e0c2f1cfcc"
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "battery_capacity",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4512-2023-battery_capacity-direct_llm.json",
+      "status": "completed",
+      "sha256": "eebd3131d8cd5345879a3495f0c7058d30ee2806ec9b9620caec4df60c9234cf",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.27729458928108
+    },
+    {
+      "start": 6432,
+      "seed": 2022,
+      "scenario": "battery_capacity",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\6432-2022-battery_capacity-direct_llm.json",
+      "status": "completed",
+      "sha256": "fa468096ab921bef37ec52a6d320a6ef7f8373a6eb1c17116e9b20008b98688a",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.0059356689453125,
+      "energy_cost": 12.46384425163269
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1104-2022-battery_discharge-direct_llm.json",
+      "status": "completed",
+      "sha256": "0d6ece922747932e694bb679eb0f293a47b67bdb74fcf367ace6f864620a5302",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 21.757431683540343
+    },
+    {
+      "start": 1776,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1776-2022-battery_discharge-direct_llm.json",
+      "status": "completed",
+      "sha256": "949615534a154a19469aaf2cdfd3fb923720d9e50a5ee2aa49cb7dbec939ba62",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.4893226623535156,
+      "energy_cost": 19.540189640522005
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4512-2022-battery_discharge-direct_llm.json",
+      "status": "completed",
+      "sha256": "8d5a7df287ce91261347bedcd2ec9673f18e83eb578033f09fbeda111d38ca1b",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.15137863159179688,
+      "energy_cost": 10.750430375933647
+    },
+    {
+      "start": 1104,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1104-2023-battery_discharge_040-direct_llm.json",
+      "status": "completed",
+      "sha256": "7bc0e2815aa2fc58b7fdd302f0a2189b20af1ff3c120e7baec368a1a1862c9f3",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.051849365234375,
+      "energy_cost": 22.49126997232437
+    },
+    {
+      "start": 1656,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1656-2023-battery_discharge_040-direct_llm.json",
+      "status": "completed",
+      "sha256": "f47126a1fadd8b079ae07946b0b6b9df7c9394c61177ae1072aed4c40fa4f809",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 17.50385722398758
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\6312-2023-battery_discharge_040-direct_llm.json",
+      "status": "completed",
+      "sha256": "af8e1b18df97c96f5205b8176fe3b4e14200c5fc63544562de66f56ac0d7679c",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.012767791748046875,
+      "energy_cost": 11.73172926425934
+    },
+    {
+      "start": 1656,
+      "seed": 2022,
+      "scenario": "battery_efficiency",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1656-2022-battery_efficiency-direct_llm.json",
+      "status": "completed",
+      "sha256": "2121d335e5e43ea4ab437ace22f18ae5ec2fbd24991fc3d7584e4c2d97bd4be2",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 19.17834550380707
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "battery_efficiency",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4344-2022-battery_efficiency-direct_llm.json",
+      "status": "completed",
+      "sha256": "82e8c3731a475c15fbe258db9fa26ad6940d03923831eae8648c8c85b3ebcc1a",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.242269356250763
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "battery_efficiency",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\6312-2023-battery_efficiency-direct_llm.json",
+      "status": "completed",
+      "sha256": "8d27eec37fef15ff3952f1f5a1010bae971c18634577cfce4f3b04c3734ccf44",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.04714393615722656,
+      "energy_cost": 11.404944067001344
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "battery_efficiency_090",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4344-2023-battery_efficiency_090-direct_llm.json",
+      "status": "completed",
+      "sha256": "397350fc3a4339ebdb4b7564c15ca60d9e94e8927aee28f458f8b0f59690d742",
+      "calls": 13,
+      "event_statuses": {
+        "invalid_output": 1,
+        "accepted": 12
+      },
+      "comfort_degree_hours": 0.037509918212890625,
+      "energy_cost": 10.813486646413802
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "battery_efficiency_090",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4512-2023-battery_efficiency_090-direct_llm.json",
+      "status": "completed",
+      "sha256": "38bac3ddb1ed43d06fd299b9e34d2501cd57f331071edea5d443245d907ee55d",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.10266685485839844,
+      "energy_cost": 11.034455897808074
+    },
+    {
+      "start": 6432,
+      "seed": 2022,
+      "scenario": "battery_efficiency_090",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\6432-2022-battery_efficiency_090-direct_llm.json",
+      "status": "completed",
+      "sha256": "9ebf704ff59e63a9c9a0b36cc8917f6956a510a2b5f21feab432c1e9564225a4",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.86607011795044
+    },
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "cooling_and_battery",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\984-2023-cooling_and_battery-direct_llm.json",
+      "status": "completed",
+      "sha256": "bdbcaa10083a4f1a1a29d3be7fbed763a46203e6c8ace42f0a8000fce361fe2d",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.5998973846435547,
+      "energy_cost": 25.599125499725346
+    },
+    {
+      "start": 1776,
+      "seed": 2023,
+      "scenario": "cooling_and_battery",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1776-2023-cooling_and_battery-direct_llm.json",
+      "status": "completed",
+      "sha256": "c53a9277f3ad8a9c7b08d526c8035d29fd6c0f7b502cd8953ba853ec0a2bef1e",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.23420143127441406,
+      "energy_cost": 19.77077791452408
+    },
+    {
+      "start": 6312,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\6312-2022-cooling_and_battery-direct_llm.json",
+      "status": "completed",
+      "sha256": "d9c3cee1d8452a4e7d55fd292d06198c6132888170e9e50d639db86a3710b2ad",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 2.0691070556640625,
+      "energy_cost": 11.162134020328521
+    },
+    {
+      "start": 984,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\984-2022-cooling_capacity-direct_llm.json",
+      "status": "completed",
+      "sha256": "d4d6e668bd778ce373edf55af8f27cb9821d0e5d4dae2abe2c6964244aee92bd",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.5580425262451172,
+      "energy_cost": 25.009475760459896
+    },
+    {
+      "start": 1104,
+      "seed": 2023,
+      "scenario": "cooling_capacity",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1104-2023-cooling_capacity-direct_llm.json",
+      "status": "completed",
+      "sha256": "65941391663d092283776411378e6920e2928612bf320e43200fc871ca0eb361",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.04034996032714844,
+      "energy_cost": 23.107300682067873
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1104-2022-cooling_capacity_035-direct_llm.json",
+      "status": "completed",
+      "sha256": "76ec35f35f11a63ba5f77a58394625733c85e45ad912b5040f98e4caa92efa30",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.11324119567871094,
+      "energy_cost": 21.853662807941433
+    },
+    {
+      "start": 6312,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\6312-2022-cooling_capacity_035-direct_llm.json",
+      "status": "completed",
+      "sha256": "4788d4495c91dd296f15bbabb8f10f0f653a1f87c6ac647fc20eac60bc692c3b",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 2.695354461669922,
+      "energy_cost": 11.83838232278824
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1104-2022-ev_power-direct_llm.json",
+      "status": "completed",
+      "sha256": "e989615dea8e94ca5cdd1ef10536f20a2e7cfb42161f1da884026f3674f5081d",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.018276214599609375,
+      "energy_cost": 22.966658596992488
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4344-2022-ev_power-direct_llm.json",
+      "status": "completed",
+      "sha256": "f59ccddf0b0cffcb5a4ff0be3bb65518585803e22edad39563b7b5eddeecf743",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 7.8512115478515625,
+      "energy_cost": 8.820874781608582
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "heating_and_ev",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1104-2022-heating_and_ev-direct_llm.json",
+      "status": "completed",
+      "sha256": "8c27362f9126407b4c1829b932b9a3684155ee7c2aae9f2daf0290b0a0a90715",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 19.825481414794922,
+      "energy_cost": 17.779702296257017
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "heating_and_ev",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4512-2023-heating_and_ev-direct_llm.json",
+      "status": "completed",
+      "sha256": "ea66a7d8fea08413a89da60794b007ba160cf1df84ca67b5339d37c42300fca7",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 11.56192398071289,
+      "energy_cost": 8.976252197027204
+    },
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "heating_capacity",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\984-2023-heating_capacity-direct_llm.json",
+      "status": "completed",
+      "sha256": "a7dc0662908d629fbf2eeaf5a3aceaaa5105f500fe863280153eaa5613a22210",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 21.238845825195312,
+      "energy_cost": 18.650802555084226
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1104-2022-heating_capacity-direct_llm.json",
+      "status": "completed",
+      "sha256": "dedc04a8432bb0d5b99e17674baffdbecea2a3e683f1ef84ba6eaa1fdf21e0e2",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 19.0459041595459,
+      "energy_cost": 19.186920218467712
+    },
+    {
+      "start": 1656,
+      "seed": 2023,
+      "scenario": "heating_capacity_065",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1656-2023-heating_capacity_065-direct_llm.json",
+      "status": "completed",
+      "sha256": "760dabda244734e613f0f825c4cf4864c7f1504621ee552cf9c599941bbe3f21",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 8.57398796081543,
+      "energy_cost": 16.505599353313446
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "heating_capacity_065",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4344-2022-heating_capacity_065-direct_llm.json",
+      "status": "completed",
+      "sha256": "0a0ca16c23495d757954d61dc0112c44676659947a8ca28ed6f292bbd93e28f8",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 5.736167907714844,
+      "energy_cost": 10.799243537187579
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "intermittent_ev_power",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4344-2022-intermittent_ev_power-direct_llm.json",
+      "status": "completed",
+      "sha256": "b6305f09e581c4e1bbee2f1f0f3c8c95456bbe38d26095f0560b71742027155d",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.05570793151855469,
+      "energy_cost": 11.205843003988264
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "intermittent_ev_power",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4512-2022-intermittent_ev_power-direct_llm.json",
+      "status": "completed",
+      "sha256": "ed0e57edc0bfc12f5f2e28710d0da2856a4e5aef718ae42a760f0e8212183fdf",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.13504409790039062,
+      "energy_cost": 10.615012804865838
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "pv_output",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4344-2022-pv_output-direct_llm.json",
+      "status": "completed",
+      "sha256": "fc0eb02633fa85ba5c5fce7a57436eae814fc2d73a164fa6181aa293523facfc",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.041473388671875,
+      "energy_cost": 12.184006054401397
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "pv_output",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4344-2023-pv_output-direct_llm.json",
+      "status": "completed",
+      "sha256": "71df0dec4203774b4068c3cf64236665d24d4f43a9f36bd790cfa84a3a8d4310",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.04267120361328125,
+      "energy_cost": 10.941538243293763
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4512-2023-sequential_heating_then_ev-direct_llm.json",
+      "status": "completed",
+      "sha256": "df6bd08fd94b51b5dfd9bce4a49a237884f5a500e616f8ae1004f91306186c62",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 17.348684310913086,
+      "energy_cost": 9.43950729548931
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\6312-2023-sequential_heating_then_ev-direct_llm.json",
+      "status": "completed",
+      "sha256": "d0370d544b5037f1d965226df51d7aa627cb205322f6456e50ac87a82af20ff9",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 8.391075134277344,
+      "energy_cost": 11.455814328193666
+    },
+    {
+      "start": 1776,
+      "seed": 2022,
+      "scenario": "temperature_sensor_bias",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\1776-2022-temperature_sensor_bias-direct_llm.json",
+      "status": "completed",
+      "sha256": "8b32642acc38cfc5834c17bcf2107ce345cc2396379deb09232e7a4a5892cf00",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 5.976118087768555,
+      "energy_cost": 17.825845620632172
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "temperature_sensor_bias",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4344-2023-temperature_sensor_bias-direct_llm.json",
+      "status": "completed",
+      "sha256": "79acfed2254e7581f7541cddd0658224f4b6133d999c3953773e2be137b775ff",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 3.3347835540771484,
+      "energy_cost": 10.296284207105638
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "unmodeled_ev_power",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4344-2022-unmodeled_ev_power-direct_llm.json",
+      "status": "completed",
+      "sha256": "a71f9c88fe28297695f7ed3726a4c4623336747d7df2205ddea8d6237a09c585",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 5.812414169311523,
+      "energy_cost": 9.52739874124527
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "unmodeled_ev_power",
+      "arm": "direct_llm",
+      "path": "outputs\\live_p87\\gpt-6-luna\\direct-home-v1\\handover_cohort_v3\\4512-2022-unmodeled_ev_power-direct_llm.json",
+      "status": "completed",
+      "sha256": "aef99fd31b4eb54c95ca645f77fbfa67349dcf9d4da8e0e426c84cf7a07dead7",
+      "calls": 13,
+      "event_statuses": {
+        "accepted": 13
+      },
+      "comfort_degree_hours": 0.057468414306640625,
+      "energy_cost": 10.115767652988435
+    }
+  ],
+  "wall_seconds": 3388.109
+}

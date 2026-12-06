@@ -8,7 +8,7 @@ from dataclasses import asdict, replace
 from math import isfinite
 from hashlib import sha256
 import json
-from collections import Counter
+from collections import Counter, deque
 from time import monotonic
 from uuid import uuid4
 
@@ -236,6 +236,53 @@ def _held_out_window(start, transitions, seed, expansion):
     return sha256(json.dumps(dict(split=expansion, freeze=freeze['freeze_id']), sort_keys=True).encode()).hexdigest()
 
 
+COMFORT_HANDLER_KEYS = ('k', 'window', 'min_samples', 'margin_cap_c', 'bias', 'bias_cap_c')
+
+
+def validate_comfort_handler(handler):
+    """Noise-aware comfort handler (researcher approval 2026-12-06), opt-in.
+
+    The planner otherwise picks the least HVAC effort whose PREDICTED temperature just
+    reaches the comfort band edge, so any sensor noise or model bias tips the plant out.
+    The handler plans against a band that is shifted by the mean one-step prediction
+    error (bias) and shrunk by k times its spread (margin), both estimated online from the
+    controller's own measured-minus-predicted temperatures. Evaluation and the safety gate
+    keep the confirmed contract band.
+    """
+    defaults = dict(k=1., window=6, min_samples=3, margin_cap_c=.3, bias=True, bias_cap_c=.3)
+    if not isinstance(handler, dict) or set(handler) - set(COMFORT_HANDLER_KEYS):
+        raise ValueError('Invalid comfort handler')
+    handler = dict(defaults, **handler)
+    if (type(handler['k']) not in (int, float) or not 0 <= handler['k'] <= 5
+            or type(handler['window']) is not int or not 2 <= handler['window'] <= 48
+            or type(handler['min_samples']) is not int or not 1 <= handler['min_samples'] <= handler['window']
+            or type(handler['margin_cap_c']) not in (int, float) or not 0 <= handler['margin_cap_c'] <= .4
+            or type(handler['bias']) is not bool
+            or type(handler['bias_cap_c']) not in (int, float) or not 0 <= handler['bias_cap_c'] <= .5):
+        raise ValueError('Invalid comfort handler')
+    return handler
+
+
+def planning_contract(contract, residuals, handler):
+    """Band the planner aims at; returns (contract, record). Identity without a handler."""
+    if handler is None:
+        return contract, None
+    values = list(residuals)
+    record = dict(samples=len(values), bias_c=0., margin_c=0.)
+    if len(values) < handler['min_samples']:
+        return contract, record
+    mean = float(np.mean(values))
+    spread = float(np.std(values))
+    bias = float(np.clip(mean, -handler['bias_cap_c'], handler['bias_cap_c'])) if handler['bias'] else 0.
+    margin = min(handler['k'] * spread, handler['margin_cap_c'])
+    low, high = contract.comfort_low_c - bias + margin, contract.comfort_high_c - bias - margin
+    if high - low < .1:  # keep a usable band; centre it on the shifted band
+        centre = (contract.comfort_low_c + contract.comfort_high_c) / 2 - bias
+        low, high = centre - .05, centre + .05
+    record.update(bias_c=bias, margin_c=margin, low_c=low, high_c=high)
+    return replace(contract, comfort_low_c=low, comfort_high_c=high), record
+
+
 def _development_window(split, start, transitions, seed):
     expansion = json.loads((ROOT / SPLIT_CONFIG).read_text())
     if split == 'test' and expansion['test_access_enabled'] is False:
@@ -288,7 +335,8 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
              candidate_generation=None, workflow=None, observation_noise=None, twin_mismatch=None,
              ev_profile='fixed', probe_magnitudes=None, handover=None, building=None,
              allow_uncalibrated=False, plant_thermal_bias=None, decision_points=('D1', 'D5'),
-             diagnosis_ablations=(), twin_sync=True, payload_ablation=None, gate_mode='flag', afdd_agent=None):
+             diagnosis_ablations=(), twin_sync=True, payload_ablation=None, gate_mode='flag', afdd_agent=None,
+             comfort_handler=None):
     """workflow: optional overrides of configs/simulation/causal_intervention_v1.json keys
     (support_mass, support_max, ranking_tolerances, scm_policy) for calibration sweeps.
     plant_thermal_bias: plant-Twin structural mismatch (decision 2026-12-04). A constant
@@ -303,6 +351,8 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
         raise ValueError('Invalid ablation switch')
     ablation = dict(diagnosis_ablations=tuple(diagnosis_ablations), twin_sync=twin_sync,
                     payload_ablation=payload_ablation, gate_mode=gate_mode)
+    if comfort_handler is not None:
+        ablation['comfort_handler'] = validate_comfort_handler(comfort_handler)
     decision_points = tuple(decision_points)
     if decision_points not in (('D1', 'D5'), ('D1', 'D2', 'D5')):
         raise ValueError('decision_points must be (D1, D5) or (D1, D2, D5)')
@@ -473,6 +523,8 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                 probe_policy['maximum_normalized_command_change'], **probe_magnitudes))
         candidates = ()
         injection_status = 'not_requested'
+        comfort_handler = ablation.get('comfort_handler')
+        residuals = deque(maxlen=comfort_handler['window']) if comfort_handler else None
         nominal_charger_power = None
         for local in range(transitions):
             began = monotonic()
@@ -540,6 +592,9 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
             # dispatched unchanged as best effort; scenario = injected delivery fault.
             gate = []
             candidates = ()
+            checked = None
+            # Noise-aware planning band (identity unless a comfort handler is enabled).
+            plan_contract, handler_record = planning_contract(contract, residuals or (), comfort_handler)
             action = HomeAction()
             selected_hypothesis = HomeHypothesis()
             decision = dict(step=opening.step, local_step=local, preference_version=contract.version,
@@ -733,9 +788,19 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                     selected_hypothesis = oracle_hypothesis(scenario, local, onset_step)
                     rank_hypotheses, probabilities = (selected_hypothesis,), (1.,)
                     decision['diagnosis'] = {'status': 'evaluator_truth'}
-                candidates, solver = schedule_candidates(twin, opening, contract, local_step=local,
+                candidates, solver = schedule_candidates(twin, opening, plan_contract, local_step=local,
                     hypothesis=selected_hypothesis, pv_kwh=pv, load_kwh=load, import_price=price,
                     allowed_actions=allowed_actions, hour_prices=hour_prices)
+                if handler_record is not None:
+                    decision['comfort_handler'] = dict(handler_record)
+                    if not candidates and plan_contract is not contract:
+                        # Graceful degradation: nothing meets the tightened band, so plan
+                        # against the confirmed band as without the handler.
+                        plan_contract = contract
+                        decision['comfort_handler']['relaxed'] = True
+                        candidates, solver = schedule_candidates(twin, opening, contract, local_step=local,
+                            hypothesis=selected_hypothesis, pv_kwh=pv, load_kwh=load, import_price=price,
+                            allowed_actions=allowed_actions, hour_prices=hour_prices)
                 generators = {candidate.candidate_id: selected_hypothesis.name for candidate in candidates}
                 if candidate_generation == 'posterior_support' and not free:
                     # Plans that would be right IF each supported cause were true,
@@ -778,7 +843,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                         # known-cause belief; rank by worst case instead.
                         uncertain = (not free and uncertainty_policy == 'robust_when_uncertain'
                                      and (diagnosis.latest or {}).get('status') in ('abstain', 'unknown', 'confounded'))
-                        ranking, scores = rank_home_candidates(twin, opening, candidates, contract, rank_hypotheses,
+                        ranking, scores = rank_home_candidates(twin, opening, candidates, plan_contract, rank_hypotheses,
                             probabilities, pv_kwh=pv, load_kwh=load, price=price,
                             ev_minimum_kwh=solver['ev_minimum_kwh'], robust=uncertain,
                             tolerances=intervention.get('ranking_tolerances'),
@@ -789,7 +854,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                             # admitted first-hour candidate, under the belief.
                             steps = min(plan_settings['steps'], transitions - local)
                             horizon_prices = (hour_prices or [price] * 24)[:steps]
-                            horizon = rank_sequences(twin, opening, candidates, contract, rank_hypotheses,
+                            horizon = rank_sequences(twin, opening, candidates, plan_contract, rank_hypotheses,
                                 probabilities, steps=steps, local_step=local, pv_kwh=pv, load_kwh=load,
                                 prices=horizon_prices, ev_minimum_kwh=solver['ev_minimum_kwh'], robust=uncertain,
                                 battery_value=solver.get('battery_value', 0.),
@@ -814,6 +879,15 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                                 seen.add(command)
                                 offered.append(name)
                         decision['offered'] = offered
+                        # Recorded only (P7.9 replay labels, 2026-12-06): the deterministic fallback
+                        # this hour dispatches if a route keeps the schedule or abstains. Same rule as
+                        # the fallback below; it does not change any dispatch.
+                        keep = thermal_actions(twin, opening, plan_contract, selected_hypothesis) \
+                            if 'hvac' in allowed_actions else {}
+                        decision['fallback_action'] = asdict(HomeAction(
+                            min(keep, key=lambda a: (plan_contract.comfort_loss(keep[a]), abs(a))) if keep else 0., 0.,
+                            1. if 'ev' in allowed_actions and opening.ev_connected
+                            and opening.ev_soc < contract.ev_target_soc else 0.))
                         snapshot = HomeDecisionSnapshot(opening.step, contract.version,
                             ((TEMPERATURE, opening.temperature_c), ('electrical_storage_soc', opening.battery_soc),
                              (EV_SOC, opening.ev_soc), (CONNECTED, float(opening.ev_connected))), (evidence,),
@@ -871,8 +945,8 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                 if fallback:
                     # Explicit best-effort deterministic fallback. It is NOT a
                     # feasible schedule and does not relax the confirmed band.
-                    options = thermal_actions(twin, opening, contract, selected_hypothesis) if 'hvac' in allowed_actions else {}
-                    hvac = min(options, key=lambda a: (contract.comfort_loss(options[a]), abs(a))) if options else 0.
+                    options = thermal_actions(twin, opening, plan_contract, selected_hypothesis) if 'hvac' in allowed_actions else {}
+                    hvac = min(options, key=lambda a: (plan_contract.comfort_loss(options[a]), abs(a))) if options else 0.
                     ev = (1. if 'ev' in allowed_actions and opening.ev_connected and opening.ev_soc < contract.ev_target_soc else 0.)
                     action = HomeAction(hvac, 0., ev)
                     decision['requires_clarification'] = True
@@ -1033,6 +1107,9 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
             if truncated or done:
                 raise RuntimeError('Unexpected episode termination')
             measured = dict(settled_true.meters)  # scoring uses true meters
+            if residuals is not None and checked is not None and checked.temperature_c is not None                     and settled.temperature_c is not None:
+                # Controller-side one-step error (what it can measure, noise included).
+                residuals.append(float(settled.temperature_c - checked.temperature_c))
             if scored and method not in NO_DIAGNOSIS:
                 mode = ('rule' if method == 'rule_diagnosis' else 'bayes' if method == 'bayesian_diagnosis'
                         else REFERENCE_DIAGNOSERS.get(method, 'scm'))
