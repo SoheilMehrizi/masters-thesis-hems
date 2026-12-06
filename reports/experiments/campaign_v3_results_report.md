@@ -239,6 +239,8 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 * Scripted LLM stand-in for the campaign; the live replication uses one backbone on 40 episodes.
 * Reference-house contrasts rest on 5–8 physical windows; several CIs touch zero.
 * Simulation only (CityLearn 3.2.0, synthetic faults); plant–Twin mismatch is a calibrated thermal bias.
+* Strict comfort endpoint: about half of the realistic-condition loss on the development onset cohort is sub-0.01 °C excursions (Section 10.2).
+* Part IX / Section 11 live studies use one model, one house, the clean condition and development windows.
 * Adapted literature baselines are not the original papers' numbers; LA-UPAHEM runs carry the post-audit code
   version (c920cdf), the rest of the campaign b092e2b (the change touches only that controller's path).
 * No oracle labels for paper-baseline runs on the 9 non-reference houses under the realistic condition (the
@@ -249,19 +251,71 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 
 | Task | Status after v3 and the held-out test |
 |---|---|
-| P7.9, P7.19, P7.20 | Open (not addressed by this campaign) |
+| P7.9 | Gates frozen and development comparison done (Section 10.5); fresh-seed test pending |
+| P7.19, P7.20 | Open (platform work, excluded for now) |
 | P8.1 | **Done** — protocol frozen, approved and committed before held-out execution (Section 0) |
 | P8.4 | **Done** (null result) — H4 on the probe-eligible cohort under the frozen policy, held-out |
-| P8.10, P8.13 | Done for the H1–H4 family (frozen and executed); Jev contrasts wait for P7.9 |
+| P8.10, P8.13 | Done for the H1–H4 family (frozen and executed); Jev development non-inferiority done, held-out step pending |
 | P8.2, P8.5 | Confirmatory recovery family in Section 0; diagnostic metrics and replay-based avoidability remain development evidence |
 | P8.3, P8.8, P8.9, P8.14, P8.15 | Development evidence in this report |
-| P8.6 | Open — topologies not compared in v3 |
-| P8.7 | Open — direct LLM scheduling vs LLM-orchestrated optimisation not run (smoke receipts only); the live studies in Section 7 are workflow/backbone evidence (P8.11) |
+| P8.6 | **Done** (live, development) — Section 10.4 |
+| P8.7 | **Done** (live, development) — Section 10.3 |
 | P8.11 | Partial — repeatability for 6 backbones and live H1 with gpt-6-luna; Jev variants need frozen Jev gates (P7.9); held-out backbone comparison not run |
 | P8.12 | Implemented; used for every run |
 | P9.x | Open; this report and the notebook feed P9.5/P9.6 |
 
-## 10. Reproduce
+## 10. Follow-up studies after the confirmatory test (development data, added 2026-12-06)
+
+These studies ran after the held-out test and change no confirmatory verdict. They use development, fit or calibration
+windows only. Notebook Part IX has the tables and figures 22–25.
+
+**10.1 Completed ablation study (P8.8).** `run_ablation_v2.py` ran every ablation arm on the primary handover cohort
+(clean and realistic), the five robustness conditions and the nine development houses: 45,968 runs, 0 failures.
+Verified recovery on recoverable episodes:
+
+| Arm | Handover clean (210) | Handover realistic (92) | Noise high (84) | Twin mismatch (28) | 9 houses realistic (825) |
+|---|---|---|---|---|---|
+| full (reference) | 0.986 | 0.989 | 0.905 | 1.000 | 0.990 |
+| unsynchronised Twin | 0.848 | 0.728 | 0.571 | 0.857 | 0.686 |
+| full + D2 routing | 0.981 | 0.989 | 0.536 | 0.071 | 0.978 |
+| full + D2, no abstention | 1.000 | 0.989 | 0.869 | 0.786 | 0.989 |
+| full robust (reference) | 0.981 | 1.000 | 0.750 | 1.000 | 0.990 |
+| full robust, no abstention | 1.000 | 0.989 | 0.905 | 1.000 | 0.989 |
+| conditional plan | 1.000 | 0.989 | 0.881 | 1.000 | 0.976 |
+| diagnosis-free (reference) | 0.733 | 0.761 | 0.774 | 0.786 | 0.861 |
+| rule-based HEMS → with blocking gate | 0.029 → 0.733 | 0.120 → 0.761 | 0.226 → 0.762 | 0.000 → 0.893 | 0.242 → 0.848 |
+
+Twin state synchronisation is the most important single component. D2 routing sends abstaining hours to the fallback
+and is costly under noise and device mismatch; removing abstention recovers most of that loss. The blocking gate changes
+nothing for `full` but lifts the rule-based HEMS from near zero to the fallback's level.
+
+**10.2 Realistic-condition drop (P8.9).** `full` recovers 0.83 of recoverable development onset episodes under the
+realistic condition (1.00 clean); on the handover cohort and held-out the drop is small (0.99, 0.98). About half is the strict
+endpoint (ε_T = 0): a 0.01 °C status tolerance raises it to 0.91 (`tolerance_sensitivity.py`, disclosed post-hoc;
+H1 keeps its sign and size at every tolerance). The rest is the planner aiming at the band edge under noise and model
+bias. `full_robust` reaches 1.00 there but drops to 0.75 under high noise. A noise-aware comfort handler (opt-in,
+`run_home(comfort_handler=...)`) is in development and not part of any reported method.
+
+**10.3 Direct LLM scheduling vs the orchestrated workflow (P8.7).** Same live model (gpt-6-luna), same 40 handover
+episodes, clean condition: verified recovery 0.72 (LLM chooses the commands) vs 1.00 (LLM chooses among Twin-ranked
+candidates), difference +0.28 (95% CI +0.13 to +0.44, 32 paired episodes); comfort violation 3.6 vs 2.0 °C·h; 13 vs 24
+calls and 15k vs 34k tokens per episode. Diagnosis-free replanning recovers 0.75. (`summarize_live_p87.py`)
+
+**10.4 Live agent topologies (P8.6).** Same model and episodes, both arms: `full` 1.00 and diagnosis-free 0.75 under the
+centralised, hierarchical and decentralised topologies alike; 24, 23 and 36 calls per episode. The hierarchical default
+is kept.
+
+**10.5 Jev delegation (P7.9, H5).** 96 live Jev episodes on fit and calibration windows, 3,870 decisions labelled by
+replay (zero lexicographic regret over 3 h; D5 against the best offered candidate). Frozen gates
+(`configs/simulation/jev_gates_v1.json`; ≤10% accepted error, ≥30 accepted, fit then calibration): **D5** gate at
+confidence 0 (Jev correct in 93% vs 91% for the Twin's top rank; accepted error 6.9% fit, 6.6% calibration); **D1, D2**
+no gate (54% and 59% correct; confidence uninformative). Live development comparison on the 40 live H1 episodes:
+Jev at D5 or at D1 keeps recovery at 1.00 (difference 0, CI 0 to 0; non-inferior at −5 points), halves LLM calls and
+saves 15–18k LLM tokens per episode while adding 12–13k Jev tokens (`summarize_live_jev.py`). All arms are at the
+ceiling, so no loss is shown but a small one cannot be excluded. The fresh-seed test (seeds 2024/2025 on the test
+windows, after a separate Jev freeze) is pending.
+
+## 11. Reproduce
 
 ```
 .venv\Scripts\python.exe scripts\simulation\run_campaign.py --plan v2 --campaign campaign_v3 --studies main,robustness,sensor_aware,onset,tariff,hs1,h4,adaptive,ablation,realistic,paper_baselines,handover_v3,houses --workers 14
@@ -276,6 +330,22 @@ Held-out (requires the committed protocol freeze):
 .venv\Scripts\python.exe scripts\simulation\rerun_heldout_failed.py heldout_v1 --workers 14
 .venv\Scripts\python.exe scripts\simulation\summarize_campaign.py outputs\campaign\heldout_v1 reports\experiments\heldout_v1
 .venv\Scripts\python.exe scripts\simulation\analyze_heldout.py reports\experiments\heldout_v1_runs.csv.gz reports\experiments\heldout_v1_confirmatory --split test
+```
+Follow-up studies (Section 10; the live steps call the GapGPT API):
+```
+.venv\Scripts\python.exe scripts\simulationun_ablation_v2.py --workers 14
+.venv\Scripts\python.exe scripts\simulationun_ablation_v2.py --summarize
+.venv\Scripts\python.exe scripts\simulation	olerance_sensitivity.py
+.venv\Scripts\python.exe scripts\simulationun_live_p87.py --confirm-live --model gpt-6-luna --episodes 40
+.venv\Scripts\python.exe scripts\simulation\summarize_live_p87.py --model gpt-6-luna
+.venv\Scripts\python.exe scripts\simulationun_live_h1.py --confirm-live --model gpt-6-luna --episodes 40 --topology centralized
+.venv\Scripts\python.exe scripts\simulationun_live_h1.py --confirm-live --model gpt-6-luna --episodes 40 --topology decentralized
+.venv\Scripts\python.exe scripts\simulation\collect_jev_traces.py --confirm-live
+.venv\Scripts\python.exe scripts\simulation\label_jev_traces.py --workers 6
+.venv\Scripts\python.exe scripts\simulation\calibrate_jev_gates_v2.py reports\experiments\jev_traces_labeled.json configs\simulation\jev_gates_v1.json --model typesafe/jev-1.14 --max-error 0.10 --min-accepted 30
+.venv\Scripts\python.exe scripts\simulationun_live_jev.py --confirm-live --jev-point D5
+.venv\Scripts\python.exe scripts\simulationun_live_jev.py --confirm-live --jev-point D1
+.venv\Scripts\python.exe scripts\simulation\summarize_live_jev.py
 ```
 The notebook needs matplotlib (not in `.venv`); it was executed with the system Python 3.14 and reads only the
 committed tables in `reports/experiments/`.

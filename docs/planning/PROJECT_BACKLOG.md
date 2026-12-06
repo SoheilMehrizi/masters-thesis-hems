@@ -18,7 +18,7 @@ The [interactive literature library](../site/literature/index.html) now contains
 
 Current work: P5/P6 online diagnostic and probe integration, then meaningful whole-home ablations, before P8.
 
-P7.9 remains the first unchecked original backlog item. Earlier P5/P6 checkmarks retain their development scope and do not close the broader integration gates in the sequential register.
+P7.9 is complete for development (Jev gates frozen 2026-12-06; the held-out Jev test is tracked under P8.10/P8.13). Earlier P5/P6 checkmarks retain their development scope and do not close the broader integration gates in the sequential register.
 
 P1.4 completed on 2026-11-21: original annual sizing reproduced with 22/22 exact comparisons and 9/9 seasonal/reset rating checks. See [sizing validation](../../reports/setup/annual_sizing_validation.md). P1.5 completed on 2026-11-21: 11/11 checks passed, covering all annual input rows and nine simulator policy/window runs. See [EV/tariff validation](../../reports/setup/ev_tariff_validation.md). Dataset-label boundaries are verified; civil-clock mapping and full-year closed-loop feasibility are not claimed.
 
@@ -173,7 +173,7 @@ Deliverable: safe intervention workflow covering structural, safety, sandbox, an
 - [x] P7.6 Test failure handling, fallback, and authority boundaries.
 - [x] P7.7 Instrument matched computational budgets, tokens, latency, and cost.
 - [x] P7.8 Implement typed D1/D2/D5 strategy adapters for LLM-only, Jev Replace and Cascade; record candidate sets, invalid outputs, abstention and fallback without bypassing validation.
-- [ ] P7.9 Collect development decision traces including error-recovery states; calibrate gates separately by point, freeze thresholds and audit training/test isolation before Jev evaluation.
+- [x] P7.9 Collect development decision traces including error-recovery states; calibrate gates separately by point, freeze thresholds and audit training/test isolation before Jev evaluation.
 - [x] P7.10 Establish FastAPI domain services, repository interfaces and PostgreSQL migrations; test runtime/evaluator access separation and immutable manifests.
 - [x] P7.11 Implement LangGraph workflow state, checkpoints, bounded loops and approval pauses with LangChain model/tool adapters; verify retry/idempotency and worker restart behavior.
 - [x] P7.12 Dockerize React, API, experiment worker and PostgreSQL with health checks, persistent volumes, dependency pins and backend secret injection; validate clean startup and documented reproduction.
@@ -197,9 +197,9 @@ Deliverable: hierarchical core first, supplementary comparable topologies, and a
 - [ ] P8.3 Evaluate single, simultaneous, and cascading causes.
 - [x] P8.4 Compare passive diagnosis with selective active diagnosis. (Held-out H4 on the probe-eligible cohort, 2026-12-06: null result.)
 - [ ] P8.5 Measure observed recovery, safety, cost, comfort, and unnecessary interventions.
-- [ ] P8.6 Compare the three agent topologies under matched conditions.
-- [ ] P8.7 Compare direct LLM scheduling and LLM-orchestrated optimization.
-- [ ] P8.8 Run agreed ablations that test the contribution claims.
+- [x] P8.6 Compare the three agent topologies under matched conditions.
+- [x] P8.7 Compare direct LLM scheduling and LLM-orchestrated optimization.
+- [x] P8.8 Run agreed ablations that test the contribution claims.
 - [ ] P8.9 Run robustness, model-mismatch, missing-data, and out-of-distribution tests.
 - [ ] P8.10 Complete statistical analysis, confidence intervals, and failure/negative-result analysis.
 - [ ] P8.11 Compare fixed-workflow LLM backbones and selected Jev D1/D2/D5 substitutions; test each Replace/Cascade condition separately and a development-selected combination on fresh held-out episodes.
