@@ -1,0 +1,1325 @@
+{
+  "recorded_at_utc": "2026-12-06T11:19:29.780617+00:00",
+  "model": "gpt-6-luna",
+  "protocol": "responses",
+  "cohort": "handover_cohort_v3",
+  "topology": "centralized",
+  "with_d2": false,
+  "episodes": 40,
+  "arms": [
+    "full",
+    "diagnosis_free"
+  ],
+  "call_budget": 3200,
+  "calls_made": 1954,
+  "calls_refused_over_budget": 0,
+  "jev_decisions": null,
+  "held_out_used": false,
+  "runs": [
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "battery_capacity",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\984-2023-battery_capacity-full.json",
+      "status": "completed",
+      "sha256": "036c5adb8f5517cdf91895d85db9b2aa4c7339579fa6eb7fc6ade20073ddc76d",
+      "calls": 24,
+      "event_statuses": {
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.1862316131591797,
+      "energy_cost": 23.096947662830352
+    },
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "battery_capacity",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\984-2023-battery_capacity-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "0f3dcd79c9e802dd57b91023567195be72f264d17f7803d5650a21b5527f8286",
+      "calls": 23,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 22
+      },
+      "comfort_degree_hours": 0.1862316131591797,
+      "energy_cost": 23.096273806095123
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "battery_capacity",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2023-battery_capacity-full.json",
+      "status": "completed",
+      "sha256": "3924f7d79ee302451d0f94e34d29ad7750f18e2a77181b6cf6f0796a676482a8",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.392936260700226
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "battery_capacity",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2023-battery_capacity-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "36e79f6cb2b5466895302c6664b018b97b98d284d0cb72b88d3ac25ff83232f0",
+      "calls": 24,
+      "event_statuses": {
+        "invalid_output": 2,
+        "chosen": 22
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.373110187053678
+    },
+    {
+      "start": 6432,
+      "seed": 2022,
+      "scenario": "battery_capacity",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6432-2022-battery_capacity-full.json",
+      "status": "completed",
+      "sha256": "41537a07aad0191c77376dbd2115fefefdc304b5fe896e0b4d73e399ec6861cd",
+      "calls": 26,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 25
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.818184876441952
+    },
+    {
+      "start": 6432,
+      "seed": 2022,
+      "scenario": "battery_capacity",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6432-2022-battery_capacity-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "b51c4e7227e24c51b0750b11fbf62a960517883e7d23ac36caeb8eb1bbaf7d0e",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.796666822433469
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2022-battery_discharge-full.json",
+      "status": "completed",
+      "sha256": "35752a17508088c37207bce55bb4544419461862abbe14ec8528dbbbbf302bb9",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 21.62688791751861
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2022-battery_discharge-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "ce57d2a502e11791d2a1d448e6c67463dfb599397197f41419bf4c0606d63b4b",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 21.771787886619563
+    },
+    {
+      "start": 1776,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1776-2022-battery_discharge-full.json",
+      "status": "completed",
+      "sha256": "f60ac5600b48167dbf34346e5deecbc2c9b1d964e17d7d6b22b505cad6c67feb",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 19.54744824409485
+    },
+    {
+      "start": 1776,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1776-2022-battery_discharge-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "48537947eb13d9b47973001b7da31203ddad3bd6d609a0d07b831274adad2599",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 19.54744824409485
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2022-battery_discharge-full.json",
+      "status": "completed",
+      "sha256": "90227672312158d3b5500ab404743f61bf97ae4b5d724f6e76e93d0442f2c1c6",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.001115400791166
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2022-battery_discharge-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "4ddbcebc48deab945b1bb335ca216db8a66f451f4c35a28236dc3c839de02c1f",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.836836235523222
+    },
+    {
+      "start": 1104,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2023-battery_discharge_040-full.json",
+      "status": "completed",
+      "sha256": "4e4876593b991bd3c0b0c5ddc9f2886ed27e0cf256c30da278b212b1bb4709ab",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 22.645730714797974
+    },
+    {
+      "start": 1104,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2023-battery_discharge_040-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "421f45bb993f38766e82038493a65903c0d9b6c65fa333e25de76f35da04428b",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 22.645730714797974
+    },
+    {
+      "start": 1656,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1656-2023-battery_discharge_040-full.json",
+      "status": "completed",
+      "sha256": "cdabf78635974524f557d871079df05f50ce038222ed3fa1c4b846ac27aa93be",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 18.79730983257294
+    },
+    {
+      "start": 1656,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1656-2023-battery_discharge_040-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "c9070bf8f4b0a8942f97e7486fb888052ae21dc5a708ec58957bc78e76b6d69e",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 18.79730983257294
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6312-2023-battery_discharge_040-full.json",
+      "status": "completed",
+      "sha256": "46f4f20f42b8f4cd863896c634c4f48a94058de8601099ee7a9272bd2d3226a9",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.465730910301206
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "battery_discharge_040",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6312-2023-battery_discharge_040-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "e6a42dc6ac7d777959ed426cabe0f57b730874a3684f0b1693d382afafc9e704",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.29916452884674
+    },
+    {
+      "start": 1656,
+      "seed": 2022,
+      "scenario": "battery_efficiency",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1656-2022-battery_efficiency-full.json",
+      "status": "completed",
+      "sha256": "5fd22f255d1d805035ed36b08898c516adb6aa96eee7bbdbf53bf7ca09311821",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 19.617484979629516
+    },
+    {
+      "start": 1656,
+      "seed": 2022,
+      "scenario": "battery_efficiency",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1656-2022-battery_efficiency-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "b11c1e2e8ed2b6d3a962c75a5ffbb9f5dc36711689d57c2112f6817e0f2d3977",
+      "calls": 25,
+      "event_statuses": {
+        "provider_unavailable": 1,
+        "invalid_output": 1,
+        "chosen": 23
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 19.4092990398407
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "battery_efficiency",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-battery_efficiency-full.json",
+      "status": "completed",
+      "sha256": "18398221600d9da41b06e911e51f05122dfc341b47f4c5da99032b35da857139",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.124728845357893
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "battery_efficiency",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-battery_efficiency-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "56fead2e3236442a45b9317231b934a96c49036edd84d4874503a8cbe640f6de",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.107064889669418
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "battery_efficiency",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6312-2023-battery_efficiency-full.json",
+      "status": "completed",
+      "sha256": "442eeaa4062c18181584616608ad087484bb17d0dd5874756c29d41a227c7c3e",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.465730910301206
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "battery_efficiency",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6312-2023-battery_efficiency-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "f6c0f58a7ce578f5b397f0c69d1fd011f30dea76c8edf0b1341d3e94607140f7",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.444064540863037
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "battery_efficiency_090",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2023-battery_efficiency_090-full.json",
+      "status": "completed",
+      "sha256": "a3781e8fdde7e9d3019f3befbe811a9ce26f1cce079950128fd45ca69be643b3",
+      "calls": 26,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 25
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.502884058952333
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "battery_efficiency_090",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2023-battery_efficiency_090-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "2af13927b7bf69ac0faad36970a80b3fad5f653d8fdc3acbebf5acc3e9e4f738",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.141989907026293
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "battery_efficiency_090",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2023-battery_efficiency_090-full.json",
+      "status": "completed",
+      "sha256": "371a967c8b3b797aa37e31cd71afc061ae94ef67a7a0348857a41823dc9f8234",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.88309918642044
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "battery_efficiency_090",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2023-battery_efficiency_090-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "95cbd47f76f1f577bd34acd63ceeed0037d03f2fa1e8f60e746bbcee07617a4b",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.008620045185088
+    },
+    {
+      "start": 6432,
+      "seed": 2022,
+      "scenario": "battery_efficiency_090",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6432-2022-battery_efficiency_090-full.json",
+      "status": "completed",
+      "sha256": "7d72fdee959c560fb14cee6c3c618c63d34f9a8f48f91f3c26f7402ffbe3b77d",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 13.596776251792903
+    },
+    {
+      "start": 6432,
+      "seed": 2022,
+      "scenario": "battery_efficiency_090",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6432-2022-battery_efficiency_090-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "d6087b984f7daf12e73e39ee807f0f2a105b7461e001ea64386f4c83dd49f1aa",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 13.575044779777523
+    },
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "cooling_and_battery",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\984-2023-cooling_and_battery-full.json",
+      "status": "completed",
+      "sha256": "5b2d3718358b5277c0fc93ab01cc0e8d2337555ad28b22c87b72818b67822bf5",
+      "calls": 24,
+      "event_statuses": {
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.39636993408203125,
+      "energy_cost": 23.713946545124053
+    },
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "cooling_and_battery",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\984-2023-cooling_and_battery-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "6143a5b360cdc148e8ae057e633052b5b08f477c682310f6a2ff8012e8bde59b",
+      "calls": 24,
+      "event_statuses": {
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.39636993408203125,
+      "energy_cost": 23.713946545124053
+    },
+    {
+      "start": 1776,
+      "seed": 2023,
+      "scenario": "cooling_and_battery",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1776-2023-cooling_and_battery-full.json",
+      "status": "completed",
+      "sha256": "8a5a1f95ac6a5d323c7b209d296b1f8ceac7f3c997b97683f0f3a835c5335cb1",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 19.72434426307678
+    },
+    {
+      "start": 1776,
+      "seed": 2023,
+      "scenario": "cooling_and_battery",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1776-2023-cooling_and_battery-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "5fde9b4f6072701bbe5cea5189b81153795477eab952809e874398a108442007",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 19.72434426307678
+    },
+    {
+      "start": 6312,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "arm": "full",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6312-2022-cooling_and_battery-full.json",
+      "status": "completed",
+      "sha256": "7de26810bfdd5d8e3370c6d526e31b1ebdbaba3a726330ef99f9223126ea1b23",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 2.0691070556640625,
+      "energy_cost": 12.311719813346862
+    },
+    {
+      "start": 6312,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "arm": "diagnosis_free",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6312-2022-cooling_and_battery-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "24edb455efa6c007378798fd61c966c26a4ece4e721669eb7f10709db4704e11",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 2.0691070556640625,
+      "energy_cost": 12.311719813346862
+    },
+    {
+      "start": 984,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\984-2022-cooling_capacity-full.json",
+      "status": "completed",
+      "sha256": "54d0e32f4ffe8eb0371c82b75a5b7f497422d0b6f15c2466492ba847e6f2fe51",
+      "calls": 24,
+      "event_statuses": {
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.39636993408203125,
+      "energy_cost": 23.68195016145706
+    },
+    {
+      "start": 984,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\984-2022-cooling_capacity-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "4273789f31c695c212c21cf1826e7ea3905a8dea6537e0357e738df576b1f5f5",
+      "calls": 24,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 23
+      },
+      "comfort_degree_hours": 0.39636993408203125,
+      "energy_cost": 23.53705019235611
+    },
+    {
+      "start": 1104,
+      "seed": 2023,
+      "scenario": "cooling_capacity",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2023-cooling_capacity-full.json",
+      "status": "completed",
+      "sha256": "3a2f6f20ec9710d69f41410379434deb6062aaf4f8596f0296ec520575627845",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 22.645730714797974
+    },
+    {
+      "start": 1104,
+      "seed": 2023,
+      "scenario": "cooling_capacity",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2023-cooling_capacity-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "1139864a3a3f9f717ca6062ec270f4797d2ad722e3a219e9033277b3e7e5a317",
+      "calls": 24,
+      "event_statuses": {
+        "invalid_output": 2,
+        "chosen": 22
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 22.622948246002196
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2022-cooling_capacity_035-full.json",
+      "status": "completed",
+      "sha256": "18390caca4345566c21b9ed1597a8c1d7cfe0098351a8472e6ff068323bc4a5c",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 21.771787886619563
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2022-cooling_capacity_035-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "990e26034be5a0413dfc59a9753cbc8437662cb40b1c960ca34de7bd00df24f4",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 21.771787886619563
+    },
+    {
+      "start": 6312,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "arm": "full",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6312-2022-cooling_capacity_035-full.json",
+      "status": "completed",
+      "sha256": "0ce97a9e3782db5060e58ea597699ab9babd288cdc1cef9787a5eeb7b6604656",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      },
+      "comfort_degree_hours": 2.695354461669922,
+      "energy_cost": 12.159506535530092
+    },
+    {
+      "start": 6312,
+      "seed": 2022,
+      "scenario": "cooling_capacity_035",
+      "arm": "diagnosis_free",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6312-2022-cooling_capacity_035-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "e41fd0ab6188c1ee521dc1251a98c897e42417b6b286dc96fb8c4645acb1778a",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 2.695354461669922,
+      "energy_cost": 12.286403088569639
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2022-ev_power-full.json",
+      "status": "completed",
+      "sha256": "2f939f854df42263abdc0b2d751909d708188f8e8856678ec1151bc3261c7b3f",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 20.64886303424835
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2022-ev_power-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "88d25d202344ee10e74eba3d9db90261b843ed4799def04e7bb6c2912997e55b",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 20.662777733802795
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-ev_power-full.json",
+      "status": "completed",
+      "sha256": "6918841e2f1ef7b6ffa0b8ca28aa6e70a5ba5d659e159d5cbc86bfb5002ffbfe",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 10.96865253567696
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-ev_power-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "542ef6f92d417871b55de4ed914e3d41c6529e1c4708902d1dcfbc58cf74f6e5",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 10.94749372601509
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "heating_and_ev",
+      "arm": "full",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2022-heating_and_ev-full.json",
+      "status": "completed",
+      "sha256": "5560d7680fffff61fde2457f1e685c658cf073b3c616d840a9043aebbf8ba1c0",
+      "calls": 8,
+      "event_statuses": {
+        "chosen": 8
+      },
+      "comfort_degree_hours": 17.62174415588379,
+      "energy_cost": 17.690261080265042
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "heating_and_ev",
+      "arm": "diagnosis_free",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2022-heating_and_ev-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "4ea3e5ac28b1f7d749e5d7b8860776647b073ad39807ba21157b7537e500f893",
+      "calls": 15,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 14
+      },
+      "comfort_degree_hours": 35.69874572753906,
+      "energy_cost": 17.02269552707672
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "heating_and_ev",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2023-heating_and_ev-full.json",
+      "status": "completed",
+      "sha256": "49fc88718fbd6d0f63410ad370977d637fafe9a9fca62a6400905bf25855bdf3",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 10.810933496952057
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "heating_and_ev",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2023-heating_and_ev-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "65df6b36ef97ac879c4a4bbb64bfd5cb963cbc5da409a9f038868be34eaccd8e",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 9.80864143371582,
+      "energy_cost": 10.161074120998382
+    },
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "heating_capacity",
+      "arm": "full",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\984-2023-heating_capacity-full.json",
+      "status": "completed",
+      "sha256": "dfd80fc8ce3087d12b44af782ea0828d114e0525a968d3eee8ab71421eb07935",
+      "calls": 3,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 2
+      },
+      "comfort_degree_hours": 21.616432189941406,
+      "energy_cost": 18.12403502225876
+    },
+    {
+      "start": 984,
+      "seed": 2023,
+      "scenario": "heating_capacity",
+      "arm": "diagnosis_free",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\984-2023-heating_capacity-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "b791ee673f2ff95fa76ea079a2e81b25349c06c54f53e3871a9eec24ec1da1be",
+      "calls": 8,
+      "event_statuses": {
+        "chosen": 8
+      },
+      "comfort_degree_hours": 33.348602294921875,
+      "energy_cost": 16.615413098335267
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "arm": "full",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2022-heating_capacity-full.json",
+      "status": "completed",
+      "sha256": "b9d4b7d6c48a92096c653048ecfbcc70ceb7b0c5862376601338d39e00fdad8b",
+      "calls": 8,
+      "event_statuses": {
+        "chosen": 8
+      },
+      "comfort_degree_hours": 17.62174415588379,
+      "energy_cost": 18.282948138713834
+    },
+    {
+      "start": 1104,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "arm": "diagnosis_free",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1104-2022-heating_capacity-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "7edc5172dfc17f2ede2f2f3d3285270e262d5c39dc126c7bdf207372453d7e04",
+      "calls": 16,
+      "event_statuses": {
+        "chosen": 16
+      },
+      "comfort_degree_hours": 35.69874572753906,
+      "energy_cost": 16.89175687789917
+    },
+    {
+      "start": 1656,
+      "seed": 2023,
+      "scenario": "heating_capacity_065",
+      "arm": "full",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1656-2023-heating_capacity_065-full.json",
+      "status": "completed",
+      "sha256": "d9b58b86234c02706255a50d906f97c2445f17c3b7f67a14d234e2c4c7a0d961",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 3.903301239013672,
+      "energy_cost": 18.559459295272823
+    },
+    {
+      "start": 1656,
+      "seed": 2023,
+      "scenario": "heating_capacity_065",
+      "arm": "diagnosis_free",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1656-2023-heating_capacity_065-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "a9663b8b0bc612ebf0ad91811845f68530d4fe158debe95b1659d5126e510bd5",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 8.902257919311523,
+      "energy_cost": 17.89237688302994
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "heating_capacity_065",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-heating_capacity_065-full.json",
+      "status": "completed",
+      "sha256": "4d681093c95a9ba3e0632edd6cbec59358dd2053ac5a5fcc8314178694438415",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.3720701444149
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "heating_capacity_065",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-heating_capacity_065-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "6e7f75b2ee71dc20f5e3af5e834a2621f277a44ef52b180db68dd07ffc782286",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 6.326772689819336,
+      "energy_cost": 11.690984534025189
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "intermittent_ev_power",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-intermittent_ev_power-full.json",
+      "status": "completed",
+      "sha256": "e1b24cbf2a1d6c986da28db669afecb39adf8116b0585c60fedbbc3c1f131839",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.790372985601426
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "intermittent_ev_power",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-intermittent_ev_power-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "aabf258b2723d0ec7dc3c92115e4bcb68e7fe90134f3e5fb19c73ea2c74fd63b",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.521871889829637
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "intermittent_ev_power",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2022-intermittent_ev_power-full.json",
+      "status": "completed",
+      "sha256": "e7802be50a74354b51bf75d6595ab83087c8bde2761dd885dda67659c0e5d303",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.80655567884445
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "intermittent_ev_power",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2022-intermittent_ev_power-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "d6b4a9b0b86ba8b3df138378fd0551aa07d85cf3b2f3fbb14d53bd06ebab15a3",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.396543123722074
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "pv_output",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-pv_output-full.json",
+      "status": "completed",
+      "sha256": "5e56b931ae85448a8f4534c146b5b7cc019ef0d42122c8eba905d76790f79ef5",
+      "calls": 26,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 25
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.706384725570677
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "pv_output",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-pv_output-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "0784007eb6bf0a92b5e545a1990fb3142967029f74981f6f455d1507b20cc53a",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.828517096042633
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "pv_output",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2023-pv_output-full.json",
+      "status": "completed",
+      "sha256": "5f3e35c4d91dc09278bef3ac9f01c8ede988b807c767a1292d0ec7373b9e750c",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.03110962152481
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "pv_output",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2023-pv_output-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "e71e5630760698689ef77298cbcc67bbbd5ec7f11c138ad92dab4b2030067237",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.008341958522797
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2023-sequential_heating_then_ev-full.json",
+      "status": "completed",
+      "sha256": "586cfd8e23761ab810cc7668a61cae5e75e7a02dc4db3926ecd3134a71051af4",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.985726511478425
+    },
+    {
+      "start": 4512,
+      "seed": 2023,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2023-sequential_heating_then_ev-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "4fb3d0578c944f6af8a075b3678f59df097f0cbab203eff3f790a529b01c6db2",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 9.80864143371582,
+      "energy_cost": 11.340880033969878
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6312-2023-sequential_heating_then_ev-full.json",
+      "status": "completed",
+      "sha256": "19fba8c152af46c21317c872e3d6800ad60349773f941b73829fe5227654d0c1",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 12.438862085342405
+    },
+    {
+      "start": 6312,
+      "seed": 2023,
+      "scenario": "sequential_heating_then_ev",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\6312-2023-sequential_heating_then_ev-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "fd4b0ebc04a3d2393b445462572c2d9d526b552467a5656c9e8fbbc2b496310f",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 15.325761795043945,
+      "energy_cost": 11.2784122300148
+    },
+    {
+      "start": 1776,
+      "seed": 2022,
+      "scenario": "temperature_sensor_bias",
+      "arm": "full",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1776-2022-temperature_sensor_bias-full.json",
+      "status": "completed",
+      "sha256": "23fadd19f59c7564e36ce04f7503452d46433fedff8db014387eb9bf344d3745",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 8.508588790893555,
+      "energy_cost": 18.378987290859225
+    },
+    {
+      "start": 1776,
+      "seed": 2022,
+      "scenario": "temperature_sensor_bias",
+      "arm": "diagnosis_free",
+      "violating_at_handover": true,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\1776-2022-temperature_sensor_bias-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "0e1ea6fd7f7b5c273a8c8401ea13cbc17b2bf8d444d5c6f31a509ae9fe4401d9",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 8.508588790893555,
+      "energy_cost": 18.378987290859225
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "temperature_sensor_bias",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2023-temperature_sensor_bias-full.json",
+      "status": "completed",
+      "sha256": "5fc7e10a6da92d8a9207b0a14eb612471fac128b262a543657613712f526700f",
+      "calls": 26,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 25
+      },
+      "comfort_degree_hours": 5.648942947387695,
+      "energy_cost": 10.879813090562822
+    },
+    {
+      "start": 4344,
+      "seed": 2023,
+      "scenario": "temperature_sensor_bias",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2023-temperature_sensor_bias-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "9635f67e8ea25a31a3ac5bd5e1b28457e976f861a7dd18d56ae7813dec6a160c",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 6.14259147644043,
+      "energy_cost": 11.004726246595382
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "unmodeled_ev_power",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-unmodeled_ev_power-full.json",
+      "status": "completed",
+      "sha256": "daf717d3161aa1a169346cf7ffba84889e92c44f49940c09156ba340d32e0a92",
+      "calls": 25,
+      "event_statuses": {
+        "invalid_output": 1,
+        "chosen": 24
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.291432851552964
+    },
+    {
+      "start": 4344,
+      "seed": 2022,
+      "scenario": "unmodeled_ev_power",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4344-2022-unmodeled_ev_power-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "40a240ea1577289a600d87125cc62315ec1527091cb37f2b5e1823bf17875e1e",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.34861003756523
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "unmodeled_ev_power",
+      "arm": "full",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2022-unmodeled_ev_power-full.json",
+      "status": "completed",
+      "sha256": "d2c50aac7778e3113ebf46f85f1cff0769849c2689c22b7a2c63e6c983c186b4",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.307615625858306
+    },
+    {
+      "start": 4512,
+      "seed": 2022,
+      "scenario": "unmodeled_ev_power",
+      "arm": "diagnosis_free",
+      "violating_at_handover": false,
+      "path": "outputs\\live_h1\\gpt-6-luna\\d1-explicit-routes-v2\\handover_cohort_v3\\centralized\\4512-2022-unmodeled_ev_power-diagnosis_free.json",
+      "status": "completed",
+      "sha256": "6e7ebb63b26970532b8088b52e645637b73725b6142b43316bd3e0a47c8face1",
+      "calls": 26,
+      "event_statuses": {
+        "chosen": 26
+      },
+      "comfort_degree_hours": 0.0,
+      "energy_cost": 11.223281309604644
+    }
+  ],
+  "stopped_for_quota": null,
+  "workflow_prompt_version": "d1-explicit-routes-v2",
+  "wall_seconds": 8070.656000000001
+}

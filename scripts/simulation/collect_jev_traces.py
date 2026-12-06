@@ -74,12 +74,16 @@ def main():
             record.update(status='completed', resumed=True)
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            calls_before, jev_before = provider.calls, len(endpoint.records)
+            calls_before, jev_before, refused_before = provider.calls, len(endpoint.records), provider.refused
             try:
                 run = run_home(split=split, start=start, seed=SEED, scenario=scenario, model_provider=provider, **BASE)
                 if guard.exhausted:
                     stopped = guard.exhausted
                     record.update(status='stopped_quota', detail=stopped)
+                elif provider.refused > refused_before:
+                    # Fix 2026-12-06: an episode that hit the call cap ran on fallbacks; discard it and stop.
+                    stopped = 'call budget exhausted'
+                    record.update(status='stopped_budget')
                 else:
                     jev = endpoint.records[jev_before:]
                     path.write_text(json.dumps(dict(run=run, jev=jev, model=args.model), allow_nan=False) + '\n',
@@ -95,7 +99,7 @@ def main():
         records.append(record)
         print(split, start, scenario, record['status'], f'calls={provider.calls}', flush=True)
         if stopped:
-            print('STOPPED: provider reports an exhausted quota:', stopped, flush=True)
+            print('STOPPED:', stopped, flush=True)
             break
     receipt = dict(recorded_at_utc=datetime.now(timezone.utc).isoformat(), model=args.model,
                    endpoint='/v1/systemone', splits=list(SPLITS), seed=SEED, scenarios=list(SCENARIOS),

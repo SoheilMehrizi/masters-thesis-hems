@@ -1,0 +1,1384 @@
+{
+  "recorded_at_utc": "2026-12-06T10:30:03.242603+00:00",
+  "model": "typesafe/jev-1.14",
+  "endpoint": "/v1/systemone",
+  "splits": [
+    "fit",
+    "calibration"
+  ],
+  "seed": 2022,
+  "scenarios": [
+    "healthy",
+    "heating_capacity",
+    "cooling_capacity",
+    "ev_power",
+    "battery_discharge",
+    "cooling_and_battery"
+  ],
+  "settings": {
+    "transitions": 32,
+    "tariff": "tou",
+    "onset_step": 16,
+    "method": "full",
+    "decision_points": [
+      "D1",
+      "D2",
+      "D5"
+    ]
+  },
+  "workflow_prompt_version": "d1-explicit-routes-v2",
+  "call_budget": 3000,
+  "calls_made": 3000,
+  "calls_refused_over_budget": 501,
+  "stopped_for_quota": null,
+  "held_out_used": false,
+  "runs": [
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\240-2022-healthy.json",
+      "status": "completed",
+      "sha256": "5c3304acaee04f4b72eaf24d00c128043081799dd72fd3a58dc15f86f919004e",
+      "calls": 36,
+      "jev_answers": 36,
+      "event_statuses": {
+        "chosen": 36
+      }
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\240-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "0c06e50606be0da1d018cd70a3a35fc90cc39d70d5ca1705b7c7b4467fa16853",
+      "calls": 10,
+      "jev_answers": 10,
+      "event_statuses": {
+        "chosen": 10
+      }
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\240-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "955d3823ac2ee1d21afb0038c0f077f4e5cdeeda8379a354d8c923fe6248ee04",
+      "calls": 35,
+      "jev_answers": 35,
+      "event_statuses": {
+        "chosen": 35
+      }
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\240-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "023d2f415571db8ee1e7e0090e011e9e712ae632a371c5aacf631db57b40b7a9",
+      "calls": 41,
+      "jev_answers": 41,
+      "event_statuses": {
+        "chosen": 41
+      }
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\240-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "14a4837a98040f160442de2c52de66c36b87c297d8dcb5a6af3514e1d1503c06",
+      "calls": 36,
+      "jev_answers": 36,
+      "event_statuses": {
+        "chosen": 36
+      }
+    },
+    {
+      "split": "fit",
+      "start": 240,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\240-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "db9e06aa43ab3be4a1b20fb7a4ef1c5751c31f90fd0784ca4e6d80050a798ad1",
+      "calls": 32,
+      "jev_answers": 32,
+      "event_statuses": {
+        "chosen": 32
+      }
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\408-2022-healthy.json",
+      "status": "completed",
+      "sha256": "11c4dadc43e88fb538066be57b7014197d43ba2b2e1b9004c218108e6a0c4568",
+      "calls": 30,
+      "jev_answers": 30,
+      "event_statuses": {
+        "chosen": 30
+      }
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\408-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "971ad63cac872b08b4a942ba87dda55efb2090c046e7811add73d58d8932f662",
+      "calls": 8,
+      "jev_answers": 8,
+      "event_statuses": {
+        "chosen": 8
+      }
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\408-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "0bbc3dd0553cf8e586377cacc0ee7747453421b39e66f81124041cfaf971b23d",
+      "calls": 30,
+      "jev_answers": 30,
+      "event_statuses": {
+        "chosen": 30
+      }
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\408-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "536ad841e5bfc2289095c595f9b334332c55967d8a550a72dd51b38a6ec38963",
+      "calls": 34,
+      "jev_answers": 34,
+      "event_statuses": {
+        "chosen": 34
+      }
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\408-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "2eb0b97ea992a87afbe3544d6780f880cfec84b5867f3e8f41e2398cf0e55713",
+      "calls": 30,
+      "jev_answers": 30,
+      "event_statuses": {
+        "chosen": 30
+      }
+    },
+    {
+      "split": "fit",
+      "start": 408,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\408-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "413bb42771de96744821e16b0f05523add6df71c62b57a11cb67746ca3c93f53",
+      "calls": 28,
+      "jev_answers": 27,
+      "event_statuses": {
+        "chosen": 27,
+        "provider_unavailable": 1
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1416,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1416-2022-healthy.json",
+      "status": "completed",
+      "sha256": "c08089e67c5c94bccff49785f0600b6c30991b74b320281086c4be1e609996d7",
+      "calls": 52,
+      "jev_answers": 52,
+      "event_statuses": {
+        "chosen": 52
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1416,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1416-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "1ad5d30e12da06a7651f6969470392337354f27f80b8176704ed673a9709ba03",
+      "calls": 14,
+      "jev_answers": 14,
+      "event_statuses": {
+        "chosen": 14
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1416,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1416-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "e227837306c820d132cf0b55360697469d33c292c28ab1545fcd79d03d66102b",
+      "calls": 53,
+      "jev_answers": 53,
+      "event_statuses": {
+        "chosen": 53
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1416,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1416-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "c1c94e6c878002ecfbc23ec47969bbdc33dda78fdc42b08bac3b001c1f21c191",
+      "calls": 46,
+      "jev_answers": 46,
+      "event_statuses": {
+        "chosen": 46
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1416,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1416-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "a2fd64b1b39f50796908b3a6659e1beccf293913d15df8a3a496990c8f5d879b",
+      "calls": 51,
+      "jev_answers": 51,
+      "event_statuses": {
+        "chosen": 51
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1416,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1416-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "9a6e3fd0d068075d6750bb24ce45cb1855aa44d2c23c39f7d7540a98420d26f1",
+      "calls": 38,
+      "jev_answers": 38,
+      "event_statuses": {
+        "chosen": 38
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1536,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1536-2022-healthy.json",
+      "status": "completed",
+      "sha256": "c0a095de34a55acf1c13fc0436ddb4e8490a734c3976a4a74c198f0b9f60d3f4",
+      "calls": 53,
+      "jev_answers": 53,
+      "event_statuses": {
+        "chosen": 53
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1536,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1536-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "53dd9d71c0f074b65e136c7db5935c0f8ca24d73282c82cfcd7c268e8ab8a33f",
+      "calls": 22,
+      "jev_answers": 22,
+      "event_statuses": {
+        "chosen": 22
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1536,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1536-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "16e3adac84593c8bb85810aa74cdd33ed0e2a112bfa47bdf9c6cee1434a6223e",
+      "calls": 53,
+      "jev_answers": 53,
+      "event_statuses": {
+        "chosen": 53
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1536,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1536-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "1f5484955aa56d694ed944bf2aae4cb431da47cad29dbe99ebe55fd3888a029e",
+      "calls": 46,
+      "jev_answers": 46,
+      "event_statuses": {
+        "chosen": 46
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1536,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1536-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "ae61bc1a5aba349cb3ecf437d3c6155a44c14fe0e34260e72eb88a8cfe0a6b58",
+      "calls": 41,
+      "jev_answers": 41,
+      "event_statuses": {
+        "chosen": 41
+      }
+    },
+    {
+      "split": "fit",
+      "start": 1536,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\1536-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "f25c8bafdc5c157148450a2ceb2825fa4ecf33497afb93ae4ae45effd38e9c4c",
+      "calls": 38,
+      "jev_answers": 38,
+      "event_statuses": {
+        "chosen": 38
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3624,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3624-2022-healthy.json",
+      "status": "completed",
+      "sha256": "6f4afd7b15e6daa36c69eb3373564176bf7515aeb0f5ed2d0ff2eb0eb9566a1a",
+      "calls": 52,
+      "jev_answers": 52,
+      "event_statuses": {
+        "chosen": 52
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3624,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3624-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "08b7f4fcc1070f85e397527c69c9ac58f07064a82524977557f544ae90192309",
+      "calls": 48,
+      "jev_answers": 48,
+      "event_statuses": {
+        "chosen": 48
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3624,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3624-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "1660d94c33f9d55acf6c958fe2513957e3714cc2d5a1ab5d095299488f537687",
+      "calls": 52,
+      "jev_answers": 52,
+      "event_statuses": {
+        "chosen": 52
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3624,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3624-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "f4aa9421a2478aef47b2fa3ce81abe8a5e83ad4113f7b005fdd5f340e1eaf88a",
+      "calls": 46,
+      "jev_answers": 46,
+      "event_statuses": {
+        "chosen": 46
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3624,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3624-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "752e2997d2020f95528a869b65ceaee92d9f52317b53330d5aa613d1e8d3f734",
+      "calls": 52,
+      "jev_answers": 52,
+      "event_statuses": {
+        "chosen": 52
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3624,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3624-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "6845718e97b34550a84ed49f0457c0f3ea97e8fd5eea64f6c5777d47bdbfe432",
+      "calls": 52,
+      "jev_answers": 52,
+      "event_statuses": {
+        "chosen": 52
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3744,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3744-2022-healthy.json",
+      "status": "completed",
+      "sha256": "c336705735538e02fdcda04404081a56920e06bacc28988e28357d15321aee86",
+      "calls": 53,
+      "jev_answers": 53,
+      "event_statuses": {
+        "chosen": 53
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3744,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3744-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "f040a5af3c3070feca530c3a8dc93b5db0442b94b600263a8c07e53bc0fc4d1a",
+      "calls": 50,
+      "jev_answers": 50,
+      "event_statuses": {
+        "chosen": 50
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3744,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3744-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "47f94d94892c5cc0ca7b83c2fe7ad96e380d1e01695ddf0d966b5e11afa4864b",
+      "calls": 42,
+      "jev_answers": 42,
+      "event_statuses": {
+        "chosen": 42
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3744,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3744-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "e30182aa9b92e07ef53201ee1efe6cc8e0cceea033f0d7d6ad017348ba892616",
+      "calls": 45,
+      "jev_answers": 45,
+      "event_statuses": {
+        "chosen": 45
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3744,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3744-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "0e4a54a73fbfeb9255a400545634748f9a47bb83a833b53629472eb1f69da42a",
+      "calls": 50,
+      "jev_answers": 50,
+      "event_statuses": {
+        "chosen": 50
+      }
+    },
+    {
+      "split": "fit",
+      "start": 3744,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\3744-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "3a358b21a574ab6a4278592762d7ecc4107f5b32532a8a44d345177af56bc814",
+      "calls": 51,
+      "jev_answers": 51,
+      "event_statuses": {
+        "chosen": 51
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5832,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5832-2022-healthy.json",
+      "status": "completed",
+      "sha256": "e58ce45f2e53cc3a67ba9aa26d1d453862e9743c162d7828d364e2dda7b7f256",
+      "calls": 53,
+      "jev_answers": 53,
+      "event_statuses": {
+        "chosen": 53
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5832,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5832-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "76c73d0b0456fe1ce2d12d2138c8d54bf424beb38d8fa7ec46ccc336a52c33cd",
+      "calls": 51,
+      "jev_answers": 51,
+      "event_statuses": {
+        "chosen": 51
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5832,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5832-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "cffbf411e0d70b7f4229919361a045cb304f1b54d88a371cd16584a2f69d52f6",
+      "calls": 50,
+      "jev_answers": 50,
+      "event_statuses": {
+        "chosen": 50
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5832,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5832-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "f5e881875ede68c50a1f1869a12fce19020a43ee88237fd6724f48e1a247cc44",
+      "calls": 48,
+      "jev_answers": 48,
+      "event_statuses": {
+        "chosen": 48
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5832,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5832-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "0ff1a9df67c77444ba0bc38e073b180d40fabb3384fc87eedccafd7748a0c19e",
+      "calls": 52,
+      "jev_answers": 52,
+      "event_statuses": {
+        "chosen": 52
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5832,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5832-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "640f3889115c47f240f2568d9694ea41f914db65841e17a098478eac891e0972",
+      "calls": 52,
+      "jev_answers": 52,
+      "event_statuses": {
+        "chosen": 52
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5952,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5952-2022-healthy.json",
+      "status": "completed",
+      "sha256": "585ebb6f2078d8a32974da062496a77d75115710d4e7779a66475fe3db122820",
+      "calls": 53,
+      "jev_answers": 53,
+      "event_statuses": {
+        "chosen": 53
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5952,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5952-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "89f87d3fcf3f3efaa4c2e26c04ca8ca576ceabb351e6330a1de2bb80952394ff",
+      "calls": 51,
+      "jev_answers": 51,
+      "event_statuses": {
+        "chosen": 51
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5952,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5952-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "acc02da1a954cd22689503dc9d3ec48ce2bc9a9eac66f498ca8b7b6dc3f4e0ec",
+      "calls": 51,
+      "jev_answers": 51,
+      "event_statuses": {
+        "chosen": 51
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5952,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5952-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "805c51cfe489dd9ef9e26fad817c4fe2a4da8b20877535e5e531d6461ad47273",
+      "calls": 46,
+      "jev_answers": 46,
+      "event_statuses": {
+        "chosen": 46
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5952,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5952-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "c1f64bbe7721e35790475cd8b7e4f44e8ff1afa64a5aea099895bbf118760176",
+      "calls": 50,
+      "jev_answers": 50,
+      "event_statuses": {
+        "chosen": 50
+      }
+    },
+    {
+      "split": "fit",
+      "start": 5952,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\fit\\5952-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "abc0cec1f22bef04647209051e83499e4a4b2829fd77f03e71ec300af97ff052",
+      "calls": 51,
+      "jev_answers": 51,
+      "event_statuses": {
+        "chosen": 51
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 120,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\120-2022-healthy.json",
+      "status": "completed",
+      "sha256": "ad605d75da4c061d93ce4618e897b0e3502b64c3f3136820a9eec1b23fe61626",
+      "calls": 50,
+      "jev_answers": 50,
+      "event_statuses": {
+        "chosen": 50
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 120,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\120-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "cbd161f026fe4e45a3252f1f53aac9a0cbfb44bf91c82ecabf6936c79f117584",
+      "calls": 20,
+      "jev_answers": 20,
+      "event_statuses": {
+        "chosen": 20
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 120,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\120-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "ff5b05f1c6dd1963ee6a658acfcc62d6c03b64f3d00ced7eabdb79d03ba8d015",
+      "calls": 50,
+      "jev_answers": 50,
+      "event_statuses": {
+        "chosen": 50
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 120,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\120-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "b09b80703e79ff880b8a7f352a82eab95c6056210e040e567fa73a8b922433bd",
+      "calls": 46,
+      "jev_answers": 46,
+      "event_statuses": {
+        "chosen": 46
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 120,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\120-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "c2bc10f734bbef8f44c9c0f3e0b3f5490b9f5a3d2d08f04532d998d756e5924b",
+      "calls": 50,
+      "jev_answers": 50,
+      "event_statuses": {
+        "chosen": 50
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 120,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\120-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "04f70692e1f358437234e832cc9407feb0569b2b829cfec42f317dab4df1103f",
+      "calls": 38,
+      "jev_answers": 38,
+      "event_statuses": {
+        "chosen": 38
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 864,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\864-2022-healthy.json",
+      "status": "completed",
+      "sha256": "de446ac31687944e736883bd3d27294ed16ea7c8e2b1bd6c896002a1677b1938",
+      "calls": 53,
+      "jev_answers": 53,
+      "event_statuses": {
+        "chosen": 53
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 864,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\864-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "227c33353c23e2a647a08d71b565118ce2b77a285acdf30809956c758024b9b4",
+      "calls": 49,
+      "jev_answers": 49,
+      "event_statuses": {
+        "chosen": 49
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 864,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\864-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "4353726ce1a361f0b30b25fb61a26fdce1bea6eb18e22af0cddb3df866f1de29",
+      "calls": 52,
+      "jev_answers": 52,
+      "event_statuses": {
+        "chosen": 52
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 864,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\864-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "538f19469412a4ce219dcbfdcc92cc596fc6d8590ad13dc0ad0bab6fef7b18d6",
+      "calls": 46,
+      "jev_answers": 46,
+      "event_statuses": {
+        "chosen": 46
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 864,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\864-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "216b1e238a603855874096297536a1867db062fb50ab514ee9103a89b0e618d4",
+      "calls": 50,
+      "jev_answers": 50,
+      "event_statuses": {
+        "chosen": 50
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 864,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\864-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "63fb038856c9d621af8952f12c1329c33dc26703166799ab12c40b245a65cf89",
+      "calls": 52,
+      "jev_answers": 52,
+      "event_statuses": {
+        "chosen": 52
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2568-2022-healthy.json",
+      "status": "completed",
+      "sha256": "1d8da09cd372662043badc30e789227cef14822162e59573118a6a7ad1e3d226",
+      "calls": 53,
+      "jev_answers": 53,
+      "event_statuses": {
+        "chosen": 53
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2568-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "7cb1cb861a7fbad76b0da7582be60354ad273fbeb245b29d9eec8ffc113fdcc4",
+      "calls": 27,
+      "jev_answers": 27,
+      "event_statuses": {
+        "chosen": 27
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2568-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "0b04d99a339bb764078f1c0cdc72b11f2d122403d5b4b40ea24cde7f5a02c408",
+      "calls": 53,
+      "jev_answers": 53,
+      "event_statuses": {
+        "chosen": 53
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2568-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "fc2e3c384bcae65d6bac9d640946c1c474dc219d64a8d8176c6b6917a4419c90",
+      "calls": 46,
+      "jev_answers": 46,
+      "event_statuses": {
+        "chosen": 46
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2568-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "c31c7d706f3b7c301db275ba965566bf802a7eced5244e9c6e4b914fc4771de9",
+      "calls": 52,
+      "jev_answers": 52,
+      "event_statuses": {
+        "chosen": 52
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2568,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2568-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "1966841ee81f035ec4420506f74bd417b6e4e90dbea2bf8d64b6bbefb3621c59",
+      "calls": 53,
+      "jev_answers": 53,
+      "event_statuses": {
+        "chosen": 53
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2736,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2736-2022-healthy.json",
+      "status": "completed",
+      "sha256": "91d80b47fb01c2fa94bb7b43f8a208f1a174b37592fbf66f75625bc38fcc0ac6",
+      "calls": 53,
+      "jev_answers": 53,
+      "event_statuses": {
+        "chosen": 53
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2736,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2736-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "9e0a905f3eef83e99a728d0b6d6daea7938ac21cdd3a4774d8f1aa146827673c",
+      "calls": 39,
+      "jev_answers": 39,
+      "event_statuses": {
+        "chosen": 39
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2736,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2736-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "d0d19ae822200deb4e54bf417a28d6509318bed66b56fdc5d76b0ab87596b110",
+      "calls": 10,
+      "jev_answers": 10,
+      "event_statuses": {
+        "chosen": 10,
+        "provider_unavailable": 15
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2736,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2736-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "671a1fe1d46dab525fb38f4e00f301997402cd63d20da15a5c7fbb1f18c5b173",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2736,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2736-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "63d5feba247488f2dc835a30120bbdacff6beba0f1262adba81745a0e2da8b28",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 2736,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\2736-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "31663ef4bfdc6b0532cf7e774af8c82a1f54de44f62b08e8531e18e664cc60fd",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3864,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3864-2022-healthy.json",
+      "status": "completed",
+      "sha256": "4e3554a990ab8645caf78f79c233474f216b1d7c2d111d4cd9fd2a7f4ac4717c",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3864,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3864-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "7f13434486e2e4d40cd557cab01980f350a5fd9bac8170d76bfa9f65b7661577",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3864,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3864-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "0d67f55edc66ba5f7743eb7adcbcabfae223b087f5e5b2f2f717550b743a2326",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3864,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3864-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "b0b3d556a0d4f0e206ddb391763b4711b4f22102faa9ae9f79196bc113c6abba",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3864,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3864-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "089cc94122cbc77d00712914a5b7d8f70162b4a49f49d77a5a2fe5eefd7e7ca9",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3864,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3864-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "d4988b79dc2f94bd490c855eb1d1e7095dfe0a5c263d6c85486ff5a510be21fd",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3984,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3984-2022-healthy.json",
+      "status": "completed",
+      "sha256": "6d35673528b75c730fddbd9fc1c68267dbb64154503f0de07e9039b0f4cff0e3",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3984,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3984-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "d3e310c52abc5b36aa6686ff8df779aeaf4934553345b445102e0a9c50e117cd",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3984,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3984-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "be7e310a73624b433eb34e639389e58b15a2802975abd70287f9e1f4624b0766",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3984,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3984-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "956ca0928215868eb98a18c781496224a5c75b668c3c42c073d1cf07d1949f32",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3984,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3984-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "78d6fe25d0626900a62b2f13db2c012f55352d1359f17a545abaf5d606373305",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 3984,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\3984-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "031857b021e4044b29679cd8821e1c469f9284fff03a39654dd832f78a32e1a2",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6072,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6072-2022-healthy.json",
+      "status": "completed",
+      "sha256": "78a9fad38175f12a82f43aa0fb416553ad9a99b07e885f917e30d4d77dc1dd15",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6072,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6072-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "4c580a1e477722c290b085a32e9da857eaff9d10c51a9e1c4f1b0b9a1391df75",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6072,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6072-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "4312ada9ef26641e5a02122917cf793dcf0dc64ab4be97d05338bdf3fe7239ff",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6072,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6072-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "20e11d39475259aff4cec0d963a7683c1bbc55c252b58f53675bf269618172c5",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6072,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6072-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "8ac55afe70f803fe31a0b5b1fcfbf4dd594b994206a40878a3306c2cc23b1af9",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6072,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6072-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "73ff21f6f2ffc2cb41aebeee869155316a54ed678d0f670b7102068eaabefbea",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6192,
+      "seed": 2022,
+      "scenario": "healthy",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6192-2022-healthy.json",
+      "status": "completed",
+      "sha256": "7b2a68ab6a82e93bdcfa846c29bbc47e7cbd1bb088f28442100b2435e7a6d8ef",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6192,
+      "seed": 2022,
+      "scenario": "heating_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6192-2022-heating_capacity.json",
+      "status": "completed",
+      "sha256": "6fe2d1aa4e29b242ecf4465e43ea92667f284bc46de4987679e323706d0e156e",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6192,
+      "seed": 2022,
+      "scenario": "cooling_capacity",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6192-2022-cooling_capacity.json",
+      "status": "completed",
+      "sha256": "e236b9a9163aeab3de2adc9052b8075dbf3c5c64e96b161d8ad629d2913023b7",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6192,
+      "seed": 2022,
+      "scenario": "ev_power",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6192-2022-ev_power.json",
+      "status": "completed",
+      "sha256": "6b7122f3bb96c36008959d4f749cec3ff874f618e00b7caf09d9dda9670fdf6a",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6192,
+      "seed": 2022,
+      "scenario": "battery_discharge",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6192-2022-battery_discharge.json",
+      "status": "completed",
+      "sha256": "bef1fb1aafad0ec3d1a5230b06b82c7d4114ead00215c7ea2b9449026ad72c60",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    },
+    {
+      "split": "calibration",
+      "start": 6192,
+      "seed": 2022,
+      "scenario": "cooling_and_battery",
+      "path": "outputs\\jev_traces\\typesafe-jev-1-14\\d1-explicit-routes-v2\\calibration\\6192-2022-cooling_and_battery.json",
+      "status": "completed",
+      "sha256": "0651558e6669c473014b72699631b5c2d724608a0a7c31c2a759db53fa83a6c8",
+      "calls": 0,
+      "jev_answers": 0,
+      "event_statuses": {
+        "provider_unavailable": 18
+      }
+    }
+  ],
+  "wall_seconds": 7789.8910000000005
+}

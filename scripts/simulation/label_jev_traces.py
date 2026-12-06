@@ -9,7 +9,8 @@ P8.14 horizon H = 3 h (counterfactual.replay_branch; finite candidates, not glob
 An outcome is correct if its lexicographic loss (EV shortfall, comfort, cost) has zero regret
 against the best replayed outcome (tolerance 1e-9 per component, lexicographic_regret).
 Choice labels follow the workflow's own routing (agent_workflow.coordinate):
-  D5  candidate c          -> correct iff c is zero-regret;
+  D5  candidate c          -> correct iff c has zero regret against the best OFFERED candidate
+                              (the fallback is not a D5 option; fix 2026-12-06, as the study plan states);
   D1  keep_current_schedule-> fallback zero-regret;  replan -> some offered candidate zero-regret;
       diagnose             -> as replan if the SCM disposition is 'hypothesis', else as keep;
   D2  abstain              -> as keep;  query_belief -> as diagnose.
@@ -76,11 +77,15 @@ def label_episode(path):
         best = min(supported)
         zero = {name for name, b in losses.items() if b.supported and lexicographic_regret(b.loss, best)[0] is None}
         keep_ok, replan_ok = 'fallback' in zero, any(name in zero for name in decision['offered'])
+        offered_losses = [losses[n].loss for n in decision['offered'] if losses[n].supported]
+        best_offered = min(offered_losses) if offered_losses else None
+        zero_offered = {n for n in decision['offered'] if losses[n].supported
+                        and lexicographic_regret(losses[n].loss, best_offered)[0] is None}
         status = (decision.get('diagnosis') or {}).get('status')
         diagnose_ok = replan_ok if status == 'hypothesis' else keep_ok
         correct = {'D1': {KEEP: keep_ok, 'replan': replan_ok, 'diagnose': diagnose_ok},
                    'D2': {'abstain': keep_ok, 'query_belief': diagnose_ok},
-                   'D5': {name: name in zero for name in decision['offered']}}
+                   'D5': {name: name in zero_offered for name in decision['offered']}}
         case = ('routine' if scenario == 'healthy' or k < onset else
                 'error_recovery' if status == 'hypothesis' else 'ambiguous')
         for event in events:
@@ -98,7 +103,7 @@ def label_episode(path):
                              probabilities=answer.get('probabilities'), candidates=choices,
                              accepted_choices=accepted, model=model,
                              trace_id=sha256(raw).hexdigest()[:16] + ':' + event['request_id'][:16],
-                             label_id=sha256(json.dumps(label, sort_keys=True).encode()).hexdigest()[:24],
+                             label_id=sha256(json.dumps(dict(label, episode=episode_id, row=start + k), sort_keys=True).encode()).hexdigest()[:24],
                              losses=label['losses']))
     return dict(episode_id=episode_id, rows=rows, skipped=skipped)
 

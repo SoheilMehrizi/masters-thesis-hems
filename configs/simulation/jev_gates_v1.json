@@ -1,0 +1,156 @@
+{
+  "gates": {
+    "D1": {
+      "case_coverage": {
+        "calibration": [
+          "ambiguous",
+          "error_recovery",
+          "routine"
+        ],
+        "fit": [
+          "ambiguous",
+          "error_recovery",
+          "routine"
+        ]
+      },
+      "reason": "no fit threshold meets the limits",
+      "status": "no_gate",
+      "unconditional": {
+        "calibration": {
+          "accepted": 752,
+          "accepted_error": 0.4773936170212766,
+          "coverage": 1.0,
+          "errors": 359,
+          "samples": 752
+        },
+        "fit": {
+          "accepted": 685,
+          "accepted_error": 0.44233576642335765,
+          "coverage": 1.0,
+          "errors": 303,
+          "samples": 685
+        }
+      }
+    },
+    "D2": {
+      "case_coverage": {
+        "calibration": [
+          "ambiguous",
+          "error_recovery",
+          "routine"
+        ],
+        "fit": [
+          "ambiguous",
+          "error_recovery",
+          "routine"
+        ]
+      },
+      "reason": "no fit threshold meets the limits",
+      "status": "no_gate",
+      "unconditional": {
+        "calibration": {
+          "accepted": 752,
+          "accepted_error": 0.44148936170212766,
+          "coverage": 1.0,
+          "errors": 332,
+          "samples": 752
+        },
+        "fit": {
+          "accepted": 685,
+          "accepted_error": 0.3854014598540146,
+          "coverage": 1.0,
+          "errors": 264,
+          "samples": 685
+        }
+      }
+    },
+    "D5": {
+      "by_case": {
+        "calibration": {
+          "error_recovery": {
+            "accepted": 389,
+            "accepted_error": 0.06426735218508997,
+            "coverage": 1.0,
+            "errors": 25,
+            "samples": 389
+          },
+          "routine": {
+            "accepted": 157,
+            "accepted_error": 0.07006369426751592,
+            "coverage": 1.0,
+            "errors": 11,
+            "samples": 157
+          }
+        },
+        "fit": {
+          "error_recovery": {
+            "accepted": 317,
+            "accepted_error": 0.07255520504731862,
+            "coverage": 1.0,
+            "errors": 23,
+            "samples": 317
+          },
+          "routine": {
+            "accepted": 133,
+            "accepted_error": 0.06015037593984962,
+            "coverage": 1.0,
+            "errors": 8,
+            "samples": 133
+          }
+        }
+      },
+      "calibration": {
+        "accepted": 546,
+        "accepted_error": 0.06593406593406594,
+        "coverage": 1.0,
+        "errors": 36,
+        "samples": 546
+      },
+      "candidate_threshold": 0.0,
+      "case_coverage": {
+        "calibration": [
+          "error_recovery",
+          "routine"
+        ],
+        "fit": [
+          "error_recovery",
+          "routine"
+        ]
+      },
+      "fit": {
+        "accepted": 450,
+        "accepted_error": 0.06888888888888889,
+        "coverage": 1.0,
+        "errors": 31,
+        "samples": 450
+      },
+      "minimum_confidence": 0.0,
+      "reason": null,
+      "status": "gate",
+      "unconditional": {
+        "calibration": {
+          "accepted": 546,
+          "accepted_error": 0.06593406593406594,
+          "coverage": 1.0,
+          "errors": 36,
+          "samples": 546
+        },
+        "fit": {
+          "accepted": 450,
+          "accepted_error": 0.06888888888888889,
+          "coverage": 1.0,
+          "errors": 31,
+          "samples": 450
+        }
+      }
+    }
+  },
+  "labels": "replay, zero lexicographic regret, H = 3 h",
+  "max_error": 0.1,
+  "min_accepted": 30,
+  "model": "typesafe/jev-1.14",
+  "schema": "hems-jev-gate-v2",
+  "split_sha256": "1a265ee7263d4d41cad48d8b2b6feb5acc1c6924370366bd9c2e62f055daaa1f",
+  "trace_sha256": "e814566773b09f07ffacc5d26496de2989316f2d7f3a2d7771126e29ea748a1c",
+  "version": "e284a3ad39cfd99e20a763096373bbc40353eeec562a4ab86cefe020ada6d818"
+}
