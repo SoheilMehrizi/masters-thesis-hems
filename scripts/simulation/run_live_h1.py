@@ -46,6 +46,29 @@ class BudgetedProvider:
         return self.provider(system_prompt, user_message)
 
 
+QUOTA_MARKERS = ('quota', 'insufficient', 'balance', 'credit', ' 402', ' 403', ' 429')
+
+
+class QuotaGuard:
+    """Remembers a provider error that looks like an exhausted balance (added 2026-12-06).
+
+    The run in which it happens is discarded and the study stops, so no episode is scored on
+    fallbacks caused by an empty account (the 2026-12-05 incident)."""
+
+    def __init__(self, provider):
+        self.provider, self.exhausted = provider, None
+
+    def __call__(self, system_prompt, user_message):
+        from hems_sim.controllers.model_protocol import ProviderError
+        try:
+            return self.provider(system_prompt, user_message)
+        except ProviderError as error:
+            text = ' ' + str(error).lower()
+            if any(marker in text for marker in QUOTA_MARKERS) and 'budget exhausted' not in text:
+                self.exhausted = self.exhausted or str(error)[:300]
+            raise
+
+
 def sample(entries, count, seed=2022):
     """Seeded, scenario-stratified sample (round-robin over scenarios)."""
     rng = np.random.default_rng(seed)
@@ -92,7 +115,8 @@ def main():
     else:
         protocol = known.get(args.model) or settings.protocol
         endpoint = ChatEndpoint(settings.base_url, args.model, api_key=key, protocol=protocol)
-    provider = BudgetedProvider(endpoint, args.budget or 40 * 2 * args.episodes)
+    guard = QuotaGuard(endpoint)
+    provider = BudgetedProvider(guard, args.budget or 40 * 2 * args.episodes)
     slug = ''.join(c if c.isalnum() else '-' for c in args.model)
     # Runs from an earlier workflow prompt are never resumed into a new study.
     variant = args.topology + ('-d2' if args.with_d2 else '') + ('-nodiag' if args.no_diagnosis_in_payload else '')
@@ -100,8 +124,10 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     cohort = [e for e in json.loads(COHORT.read_text())['entries']
               if e.get('building') is None and e['condition'] == 'clean']
-    records = []
+    records, stopped = [], None
     for item in sample(cohort, args.episodes):
+        if stopped:
+            break
         handover = dict(step=item['step'], actions=item['actions'], state_digest=item['state_digest'],
                         source='handover_cohort_v3')
         for arm in ARMS:
@@ -118,6 +144,12 @@ def main():
                                    handover=handover, model_provider=provider, topology=args.topology,
                                    decision_points=('D1', 'D2', 'D5') if args.with_d2 else ('D1', 'D5'),
                                    payload_ablation='no_diagnosis' if args.no_diagnosis_in_payload else None, **BASE)
+                    if guard.exhausted:
+                        stopped = guard.exhausted
+                        record.update(status='stopped_quota', detail=stopped)
+                        records.append(record)
+                        print('STOPPED: provider reports an exhausted quota:', stopped, flush=True)
+                        break
                     path.write_text(json.dumps(run, allow_nan=False) + '\n', encoding='utf-8')
                     events = run['coordination']['events']
                     record.update(status='completed', sha256=sha256(path.read_bytes()).hexdigest(),
@@ -137,6 +169,7 @@ def main():
                    cohort='handover_cohort_v3', topology=args.topology, with_d2=args.with_d2, episodes=args.episodes, arms=list(ARMS),
                    call_budget=provider.budget, calls_made=provider.calls, calls_refused_over_budget=provider.refused,
                    jev_decisions=getattr(endpoint, 'records', None), held_out_used=False, runs=records,
+                   stopped_for_quota=stopped,
                    workflow_prompt_version=WORKFLOW_PROMPT_VERSION,
                    wall_seconds=time.monotonic() - started)
     (ROOT / 'reports/setup' / f'live_h1_{slug}_{variant}.json').write_text(json.dumps(receipt, indent=2) + '\n',
