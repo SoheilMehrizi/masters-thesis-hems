@@ -17,7 +17,7 @@ import pandas as pd
 
 from hems_sim.paths import ROOT
 
-CONFIGS = ('k05', 'k1', 'k1_nobias')
+CONFIGS = ('k05', 'k1', 'k1_nobias', 'k1_nobias_cap02', 'k1_nobias_cap015')
 RESAMPLES, SEED = 4000, 20261206
 
 

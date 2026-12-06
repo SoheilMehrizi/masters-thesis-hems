@@ -33,6 +33,10 @@ CONFIGS = {
     'k1': dict(k=1., bias=True),
     'k2': dict(k=2., bias=True),
     'k1_nobias': dict(k=1., bias=False),
+    # Narrower margin caps (2026-12-06): the 0.3 C cap left a 0.4 C target band in which the one-step
+    # planner oscillated between the band edges in a high-gain winter window.
+    'k1_nobias_cap02': dict(k=1., bias=False, margin_cap_c=.2),
+    'k1_nobias_cap015': dict(k=1., bias=False, margin_cap_c=.15),
 }
 SELECTION = {('main', 'clean'), ('realistic', 'realistic'), ('robustness', 'noise_low'), ('robustness', 'noise_high'),
              ('robustness', 'realistic'), ('robustness', 'thermal_mismatch_plant'), ('robustness', 'twin_mismatch'),

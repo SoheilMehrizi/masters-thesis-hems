@@ -265,5 +265,185 @@
     "relaxed_hours": 0
    }
   }
+ },
+ "k1_nobias_cap02": {
+  "handler": {
+   "k": 1.0,
+   "bias": false,
+   "margin_cap_c": 0.2
+  },
+  "by_cohort": {
+   "handover_v3/clean": {
+    "episodes": 210,
+    "failed": 0,
+    "recovery_handler": 0.9809523809523809,
+    "recovery_full": 0.9857142857142858,
+    "comfort_dh_handler": 1.1879401252383277,
+    "comfort_dh_full": 1.2133991423107329,
+    "relaxed_hours": 0
+   },
+   "handover_v3/realistic": {
+    "episodes": 92,
+    "failed": 0,
+    "recovery_handler": 1.0,
+    "recovery_full": 0.9891304347826086,
+    "comfort_dh_handler": 4.047731959301492,
+    "comfort_dh_full": 4.486583917037301,
+    "relaxed_hours": 0
+   },
+   "main/clean": {
+    "episodes": 250,
+    "failed": 0,
+    "recovery_handler": 0.992,
+    "recovery_full": 1.0,
+    "comfort_dh_handler": 1.3366743011474609,
+    "comfort_dh_full": 1.3919358825683594,
+    "relaxed_hours": 0
+   },
+   "realistic/realistic": {
+    "episodes": 142,
+    "failed": 0,
+    "recovery_handler": 0.971830985915493,
+    "recovery_full": 0.8309859154929577,
+    "comfort_dh_handler": 2.209056894544145,
+    "comfort_dh_full": 2.9358369666086115,
+    "relaxed_hours": 0
+   },
+   "robustness/noise_high": {
+    "episodes": 84,
+    "failed": 0,
+    "recovery_handler": 0.7976190476190477,
+    "recovery_full": 0.9047619047619048,
+    "comfort_dh_handler": 6.209007399422782,
+    "comfort_dh_full": 7.051448799314953,
+    "relaxed_hours": 0
+   },
+   "robustness/noise_low": {
+    "episodes": 154,
+    "failed": 0,
+    "recovery_handler": 0.9090909090909091,
+    "recovery_full": 0.9090909090909091,
+    "comfort_dh_handler": 2.912793122328721,
+    "comfort_dh_full": 3.7330747455745548,
+    "relaxed_hours": 0
+   },
+   "robustness/realistic": {
+    "episodes": 122,
+    "failed": 0,
+    "recovery_handler": 0.9754098360655737,
+    "recovery_full": 0.8114754098360656,
+    "comfort_dh_handler": 2.2877871247588613,
+    "comfort_dh_full": 3.0138087663494173,
+    "relaxed_hours": 0
+   },
+   "robustness/thermal_mismatch_plant": {
+    "episodes": 224,
+    "failed": 0,
+    "recovery_handler": 1.0,
+    "recovery_full": 1.0,
+    "comfort_dh_handler": 1.182798947606768,
+    "comfort_dh_full": 1.2412659781319755,
+    "relaxed_hours": 0
+   },
+   "robustness/twin_mismatch": {
+    "episodes": 28,
+    "failed": 0,
+    "recovery_handler": 1.0,
+    "recovery_full": 1.0,
+    "comfort_dh_handler": 1.6825230462210519,
+    "comfort_dh_full": 2.7207118443080356,
+    "relaxed_hours": 0
+   }
+  }
+ },
+ "k1_nobias_cap015": {
+  "handler": {
+   "k": 1.0,
+   "bias": false,
+   "margin_cap_c": 0.15
+  },
+  "by_cohort": {
+   "handover_v3/clean": {
+    "episodes": 210,
+    "failed": 0,
+    "recovery_handler": 0.9809523809523809,
+    "recovery_full": 0.9857142857142858,
+    "comfort_dh_handler": 1.199581291562035,
+    "comfort_dh_full": 1.2133991423107329,
+    "relaxed_hours": 0
+   },
+   "handover_v3/realistic": {
+    "episodes": 92,
+    "failed": 0,
+    "recovery_handler": 0.967391304347826,
+    "recovery_full": 0.9891304347826086,
+    "comfort_dh_handler": 3.9909835069075874,
+    "comfort_dh_full": 4.486583917037301,
+    "relaxed_hours": 0
+   },
+   "main/clean": {
+    "episodes": 250,
+    "failed": 0,
+    "recovery_handler": 0.992,
+    "recovery_full": 1.0,
+    "comfort_dh_handler": 1.345833740234375,
+    "comfort_dh_full": 1.3919358825683594,
+    "relaxed_hours": 0
+   },
+   "realistic/realistic": {
+    "episodes": 142,
+    "failed": 0,
+    "recovery_handler": 0.9577464788732394,
+    "recovery_full": 0.8309859154929577,
+    "comfort_dh_handler": 2.329098540292659,
+    "comfort_dh_full": 2.9358369666086115,
+    "relaxed_hours": 0
+   },
+   "robustness/noise_high": {
+    "episodes": 84,
+    "failed": 0,
+    "recovery_handler": 0.7976190476190477,
+    "recovery_full": 0.9047619047619048,
+    "comfort_dh_handler": 6.286002000172933,
+    "comfort_dh_full": 7.051448799314953,
+    "relaxed_hours": 0
+   },
+   "robustness/noise_low": {
+    "episodes": 154,
+    "failed": 0,
+    "recovery_handler": 0.8636363636363636,
+    "recovery_full": 0.9090909090909091,
+    "comfort_dh_handler": 3.0728936009592824,
+    "comfort_dh_full": 3.7330747455745548,
+    "relaxed_hours": 0
+   },
+   "robustness/realistic": {
+    "episodes": 122,
+    "failed": 0,
+    "recovery_handler": 0.9590163934426229,
+    "recovery_full": 0.8114754098360656,
+    "comfort_dh_handler": 2.41327950211822,
+    "comfort_dh_full": 3.0138087663494173,
+    "relaxed_hours": 0
+   },
+   "robustness/thermal_mismatch_plant": {
+    "episodes": 224,
+    "failed": 0,
+    "recovery_handler": 1.0,
+    "recovery_full": 1.0,
+    "comfort_dh_handler": 1.1861396176474435,
+    "comfort_dh_full": 1.2412659781319755,
+    "relaxed_hours": 0
+   },
+   "robustness/twin_mismatch": {
+    "episodes": 28,
+    "failed": 0,
+    "recovery_handler": 1.0,
+    "recovery_full": 1.0,
+    "comfort_dh_handler": 1.7339171000889368,
+    "comfort_dh_full": 2.7207118443080356,
+    "relaxed_hours": 0
+   }
+  }
  }
 }
