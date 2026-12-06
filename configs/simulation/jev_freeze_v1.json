@@ -1,0 +1,89 @@
+{
+ "freeze_id": "jev_freeze_v1",
+ "status": "frozen",
+ "approval": {
+  "reviewer": "researcher",
+  "date": "2026-12-06",
+  "instruction": "Freeze Jev at D1",
+  "scope": "P7.9 / H5 final combination test on fresh seeds of the held-out test windows"
+ },
+ "code_commit": "5dbaa9b1ae735f3841847b9f97c27b44d299acf2",
+ "protocol": "docs/research/JEV_STUDY_PLAN.md (Decisions; Final combination test)",
+ "design": {
+  "combination": "Jev Replace at D1 (no gate: D1 fails the gate limits), LLM at D5",
+  "llm": "gpt-6-luna",
+  "jev": "typesafe/jev-1.14",
+  "jev_points": [
+   "D1"
+  ],
+  "gate_version": "e284a3ad39cfd99e20a763096373bbc40353eeec562a4ab86cefe020ada6d818",
+  "comparator": "llm_only: the same LLM answers D1 and D5",
+  "method": "full",
+  "topology": "hierarchical",
+  "decision_points": [
+   "D1",
+   "D5"
+  ],
+  "condition": "clean",
+  "house": "reference (resstock-amy2018-2021-release-1-102040)",
+  "workflow_prompt_version": "d1-explicit-routes-v2",
+  "run_options": {
+   "tariff": "tou",
+   "onset_step": 16,
+   "ev_profile": "varied",
+   "transitions": 32
+  },
+  "selection_rationale": "Development comparison (live_jev_dev.json): both delegation modes kept verified recovery at 1.00 on 32 recoverable episodes; Jev at D1 saved the most LLM tokens per episode (17,976 vs 15,365 for Jev at D5)."
+ },
+ "held_out": {
+  "split": "test",
+  "windows": [
+   1224,
+   1896,
+   2016,
+   4104,
+   4224,
+   6744,
+   6912,
+   8016
+  ],
+  "seeds": [
+   2024,
+   2025
+  ],
+  "construction": "neutral fixed-time handover (build_handover_cohort_v3.build, shared_fallback prefix, handover at onset + 3 h) over the 17 handover faults",
+  "episodes": 64,
+  "sample": "seeded, scenario-stratified (run_live_h1.sample)",
+  "sample_seed": 2024,
+  "disclosure": "Fresh seeds (new EV contracts and noise draws) on windows used once by the P8 confirmatory test."
+ },
+ "analysis_plan": {
+  "script": "scripts/simulation/analyze_jev_heldout.py",
+  "endpoint": "verified recovery (W = 3 h, eps_T = 0) on oracle-recoverable episodes",
+  "h5": "supported iff (a) 2.5% quantile of the paired recovery difference jev_D1 - llm_only > -5 points and (b) mean LLM tokens per episode lower in jev_D1",
+  "estimator": "window-cluster bootstrap, episodes nested, 10000 resamples, seed 20261206; episode bootstrap secondary",
+  "missing": "failed runs count as not restored; no verdict while any sampled episode lacks a run in either arm"
+ },
+ "commands": [
+  "python scripts/simulation/run_jev_heldout.py --stage prepare",
+  "python scripts/simulation/run_jev_heldout.py --stage live --confirm-live",
+  "python scripts/simulation/analyze_jev_heldout.py"
+ ],
+ "digest_note": "SHA-256 of each file with CRLF normalised to LF",
+ "frozen_files": {
+  "configs/simulation/jev_gates_v1.json": "cf69968fa24e36faa7e3b9aa65094a1be2e9a6f228eaf5a9a99392b952781f78",
+  "configs/simulation/protocol_freeze_v1.json": "c6da53fde70ff681a8910999d7628a2bde98c4c0472ac424366db2697da20d65",
+  "src/hems_sim/experiments/jev_freeze.py": "16791d6a30cba7635f206187a0b6fc9fbb1183096774f9c76f358c8bf6c061cf",
+  "src/hems_sim/experiments/home_runtime.py": "660032aad0b8b8597443897ce560d67d1308c69c1dac992a64f0049f27c3df9c",
+  "src/hems_sim/controllers/agent_workflow.py": "4586725dc200cc5ffc8d48d28230ba225bb81164489448a6d453922aee9e33ff",
+  "src/hems_sim/controllers/jev_endpoint.py": "94d05f26e27fbf93f6662dace9e573ada8a62cf461f4d287b21ff071faada035",
+  "src/hems_sim/controllers/chat_endpoint.py": "2dd02669be5e2d0802f0554b68676ddc959ec1a0b3b37d30c7f7509b8c3a19a2",
+  "scripts/simulation/run_jev_heldout.py": "48f24d319c066969ed9284b05638cbcabec5328135aad931e4a89669efb36a33",
+  "scripts/simulation/analyze_jev_heldout.py": "c41da8f788f57b5b133887a2e679bfbc5ed876585ad2dc6a4aee57628be89c6c",
+  "scripts/simulation/run_live_jev.py": "57157095630d355edd1fc539eb962b6b92da075435dbcc285b61a22fb19b0786",
+  "scripts/simulation/run_live_h1.py": "1d26dd3031914525b771c376ae878c216a86a3fbc59e5e39197b028e7e0bc8dc",
+  "scripts/simulation/summarize_live_jev.py": "8027ab85c01a3766eccace861e2d73dedb32fc54b42cdf0e5f7d984767bcc6be",
+  "scripts/simulation/build_handover_cohort_v3.py": "ca656412a15c966cbebc5461cf1a310276fe0d005c9c2135ec31857536f708dd",
+  "docs/research/JEV_STUDY_PLAN.md": "e4e803b61a77469bfdb5cd47346b593dc11315153a3c235076526f6df3cb9e3c"
+ }
+}
