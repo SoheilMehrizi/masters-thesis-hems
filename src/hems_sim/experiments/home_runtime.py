@@ -127,7 +127,8 @@ PROBE_POLICY_CONFIG = 'configs/simulation/notebook_study_candidate_v1.json'  # a
 PLAN_CONFIG = 'configs/simulation/conditional_plan_candidate_v1.json'
 METHODS = ('oracle_witness', 'full', 'full_active', 'full_map', 'full_robust', 'rule_based_tuned', 'diagnosis_free', 'optimizer_only', 'rule_based', 'no_twin_ranking',
            'rule_diagnosis', 'bayesian_diagnosis', 'full_lookahead', 'full_conditional', 'adaptive_model',
-           'shared_fallback', 'dbn_diagnosis', 'eecl_diagnosis', 'agentic_fdd_diagnosis', 'el_makroum', 'la_upahem')
+           'shared_fallback', 'dbn_diagnosis', 'eecl_diagnosis', 'agentic_fdd_diagnosis', 'el_makroum', 'la_upahem',
+           'direct_llm')
 # Supplementary reference controllers, whole-home adapters (approved 2026-12-04):
 # controllers.whole_home_baselines. Not diagnosis methods.
 PAPER_CONTROLLERS = ('el_makroum', 'la_upahem')
@@ -682,6 +683,41 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                 action = HomeAction(hvac, 0., ev)
                 selection = 'shared_fallback'
                 decision['diagnosis'] = {'status': 'disabled_by_method'}
+            elif scored and method == 'direct_llm':
+                # P8.7 (2026-12-06): the model itself chooses the normalized commands from the same
+                # public information (no optimizer candidates); the gate below is unchanged.
+                from hems_sim.controllers import direct_home
+                decision['diagnosis'] = diagnosis.latest
+                latest = diagnosis.latest or {}
+                options = thermal_actions(twin, opening, contract, HomeHypothesis()) if 'hvac' in allowed_actions else {}
+                best_hvac = min(options, key=lambda a: (contract.comfort_loss(options[a]), abs(a))) if options else 0.
+                best_effort = (best_hvac, 0., 1. if 'ev' in allowed_actions and opening.ev_connected
+                               and opening.ev_soc < contract.ev_target_soc else 0.)
+                response = [(a, twin.predict(opening, HomeAction(a, 0., 0.), HomeHypothesis(), pv_kwh=pv,
+                                             load_kwh=load).temperature_c) for a in direct_home.HVAC_GRID] \
+                    if 'hvac' in allowed_actions else []
+                ev_full = twin.predict(opening, HomeAction(0., 0., 1.), HomeHypothesis(), pv_kwh=pv, load_kwh=load)
+                prices = hour_prices or [declared_price(tariff, (int(hour_label) - 1 + k) % 24 + 1) for k in range(24)]
+                request = direct_home.build_request(
+                    opening=opening, contract=contract, local=local, transitions=transitions, prices=prices,
+                    pv_kwh=pv, load_kwh=load, outdoor_c=dict(opening.thermal_features)[OUTDOOR],
+                    allowed_actions=allowed_actions, nominal=nominal,
+                    ev_capacity_kwh=nominal['ev_battery']['capacity'], thermal_response=response,
+                    ev_energy_per_hour_kwh=max(0., ev_full.ev_kwh - opening.ev_soc * nominal['ev_battery']['capacity'])
+                    if opening.ev_connected else 0.,
+                    diagnosis=({'status': 'withheld'} if ablation['payload_ablation'] == 'no_diagnosis' else
+                               dict(status=latest.get('status'), causes=list(latest.get('causes') or ()))))
+                commands, event = direct_home.decide(
+                    request, model_provider or direct_home.scripted_provider(best_effort), allowed_actions)
+                decision['model_events'] = [event]
+                selection = 'direct_llm'
+                if commands is None:
+                    fallback = 'direct_' + event['status']
+                    gate.append('model_fallback:' + fallback)
+                    action = HomeAction(*best_effort)
+                    decision['requires_clarification'] = True
+                else:
+                    action = HomeAction(*commands)
             elif scored and not continuing:
                 free = method in ('diagnosis_free', 'optimizer_only', 'oracle_witness', 'adaptive_model')
                 rank_hypotheses = HYPOTHESES
