@@ -1,0 +1,71 @@
+{
+ "freeze_id": "backbone_freeze_v1",
+ "status": "frozen",
+ "approval": {
+  "reviewer": "researcher",
+  "date": "2026-12-06",
+  "instruction": "fix the issues, and complete these still open tasks: 2, 3 (3 = P8.11 held-out backbone comparison)",
+  "scope": "P8.11 fixed-workflow backbone comparison on fresh held-out episodes"
+ },
+ "code_commit": "3961158004d677b98cc6451a911c480be7cc6b2b",
+ "design": {
+  "reference_backbone": "gpt-6-luna (the Jev held-out LLM-only arm, outputs/jev_heldout/llm_only, reused unchanged)",
+  "run_backbones": [
+   "gapgpt-qwen-3.6",
+   "claude-sonnet-5-5",
+   "gapgpt-deepseek-v4.1-flash",
+   "gemini-3.8-flash"
+  ],
+  "excluded": "gemini-3.8-flash-tts (text-to-speech, registry exclusion); typesafe/jev-1.14 (not a chat backbone; tested in H5)",
+  "method": "full",
+  "topology": "hierarchical",
+  "decision_points": [
+   "D1",
+   "D5"
+  ],
+  "condition": "clean",
+  "house": "reference",
+  "workflow_prompt_version": "d1-explicit-routes-v2",
+  "run_options": {
+   "tariff": "tou",
+   "onset_step": 16,
+   "ev_profile": "varied",
+   "transitions": 32
+  }
+ },
+ "held_out": {
+  "split": "test",
+  "cohort": "outputs/jev_heldout/cohort.json (64 episodes, jev_freeze_v1 sample)",
+  "cohort_sha256": "22ee2a00593e2e2c1801f42eefc0ef19c81fee3aac6d6904a2886e47dd9d9032",
+  "seeds": [
+   2024,
+   2025
+  ],
+  "disclosure": "Same episodes as the Jev held-out test; the gpt-6-luna arm was observed before this freeze (it is the reference, not a compared backbone)."
+ },
+ "analysis_plan": {
+  "script": "scripts/simulation/analyze_backbone_heldout.py",
+  "endpoint": "verified recovery (W = 3 h, eps_T = 0) on oracle-recoverable episodes; failed runs not restored",
+  "contrasts": "each backbone minus gpt-6-luna, paired; window-cluster bootstrap, episodes nested, 10000 resamples, seed 20261207",
+  "decision": "non-inferior at -5 points (p = share of bootstrap means <= -0.05), Holm over the 4 contrasts at alpha 0.05; robust iff all non-inferior",
+  "secondary": "comfort, cost, LLM calls, tokens, provider seconds, invalid replies per episode (descriptive)"
+ },
+ "commands": [
+  "python scripts/simulation/run_backbone_heldout.py --confirm-live",
+  "python scripts/simulation/analyze_backbone_heldout.py"
+ ],
+ "digest_note": "SHA-256 of each file with CRLF normalised to LF",
+ "frozen_files": {
+  "scripts/simulation/run_backbone_heldout.py": "64ce1bdbdd589ab094376f06536f9e53e086e1e451b7d50082dd42a3fd586b17",
+  "scripts/simulation/analyze_backbone_heldout.py": "9c8e47e192eeab57b24f8d0670e70ac007991a2092756cd59d0c91eddb24938e",
+  "scripts/simulation/analyze_jev_heldout.py": "c41da8f788f57b5b133887a2e679bfbc5ed876585ad2dc6a4aee57628be89c6c",
+  "scripts/simulation/run_live_h1.py": "1d26dd3031914525b771c376ae878c216a86a3fbc59e5e39197b028e7e0bc8dc",
+  "scripts/simulation/summarize_live_jev.py": "8027ab85c01a3766eccace861e2d73dedb32fc54b42cdf0e5f7d984767bcc6be",
+  "src/hems_sim/experiments/home_runtime.py": "660032aad0b8b8597443897ce560d67d1308c69c1dac992a64f0049f27c3df9c",
+  "src/hems_sim/controllers/agent_workflow.py": "4586725dc200cc5ffc8d48d28230ba225bb81164489448a6d453922aee9e33ff",
+  "src/hems_sim/controllers/chat_endpoint.py": "2dd02669be5e2d0802f0554b68676ddc959ec1a0b3b37d30c7f7509b8c3a19a2",
+  "configs/simulation/model_registry.json": "c79c08929c6fd8d0edda928296f933ab6f9c3ac1fb1036054fd0fb31b0bf8cca",
+  "reports/setup/model_connectivity.json": "7bf13a6ac9fe18bb4457c2655f5b17f86298a761a45cfb05e13b6e896e401d35",
+  "configs/simulation/jev_freeze_v1.json": "c92dbc3c389b33873ee1dd910f0f43a93619b35a95acfd0b08f35be527cb8537"
+ }
+}
