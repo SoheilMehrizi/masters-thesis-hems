@@ -20,7 +20,30 @@ Digital Twin tests can select effective interventions faster and with fewer
 constraint violations under changing preferences and operational degradation.
 These are research questions, not demonstrated results.
 
-**P0 design is complete**, confirmed on 2026-11-16. **Current work: finish the broader P5/P6 gates before starting P8**, as requested on 2026-11-29. Follow [the sequential acceptance register](../docs/planning/PHASE_5_6_COMPLETION_SEQUENCE.md). Online calibrated diagnosis/probe integration and meaningful whole-home ablations remain open; P7.9 is still independently unfinished.
+**P0 design is complete**, confirmed on 2026-11-16. **Status (2026-12-07): P1–P7 are done except the
+dashboard tasks P7.19/P7.20 (excluded for now); the P8 experiments are run.** The held-out confirmatory
+test, follow-up studies, Jev (H5), comfort handler, Kalman filter + uncertainty margin and the P8.11
+backbone comparison are reported in
+[campaign_v3_results_report.md](../reports/experiments/campaign_v3_results_report.md) and
+`notebooks/HEMS_Final_Results.ipynb` (built by [scripts/notebook](../scripts/notebook/README.md)). Open:
+P8.2, P8.3, P8.5, P8.14, P8.15 (closure/write-up), P9.
+
+**Freeze register.** Held-out data are touched only under a committed, hash-checked freeze in
+`configs/simulation/`. Do not edit a file listed in an *active* freeze. A *closed* freeze has finished
+and its results are committed; later code changes (the merge of `remedy-realistic`, 2026-12-07, changed
+`home_runtime.py`, `agent_workflow.py` and `filter_freeze.py`) make it fail its hash check on purpose,
+so its runner refuses to rerun. Reproducing a closed study exactly means checking out its `code_commit`.
+
+| Freeze | Study | Held-out seeds | State |
+|---|---|---|---|
+| `protocol_freeze_v1` | H1–H4 confirmatory test | 2022/2023 | active (its files are unchanged) |
+| `jev_freeze_v1` | H5, Jev at D1 | 2024/2025 | closed |
+| `backbone_freeze_v1` + `backbone_amendment1` | P8.11 backbones | 2024/2025 | closed |
+| `handler_freeze_v1` | comfort handler | 2024/2025 | closed |
+| `filter_freeze_v1` | Kalman filter alone | 2026/2027 | closed |
+| `filter_freeze_v2` | Kalman filter + margin | 2028/2029 | closed (validates now; keep its files unchanged) |
+
+Seeds 2022–2029 on the test windows are used; a new held-out test needs new seeds and a new freeze.
 The [research specification](../docs/research/RESEARCH_SPECIFICATION.md) records confirmed
 decisions separately from open questions. On 2026-11-16, the researcher confirmed
 causal diagnosis and corrective intervention as the central contribution, Jev as

@@ -95,5 +95,15 @@ class DiagnosisFixtures(unittest.TestCase):
         self.assertEqual(holm([.01, .012, .013, .014]), [True, True, True, True])
 
 
+    def test_empty_denominators_are_refused(self):
+        # An empty cohort or score set has no defined rate; the scorer refuses instead of returning 0 or NaN.
+        with self.assertRaises(ValueError):
+            recovery_rate([], P)
+        with self.assertRaises(ValueError):
+            diagnosis_scores([], [], ['heat'])
+        with self.assertRaises(ValueError):
+            brier([], [])
+
+
 if __name__ == '__main__':
     unittest.main()

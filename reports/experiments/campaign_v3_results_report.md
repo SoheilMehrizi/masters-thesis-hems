@@ -264,7 +264,7 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 | P8.6 | **Done** (live, development) — Section 10.4 |
 | P8.7 | **Done** (live, development) — Section 10.3 |
 | P8.11 | **Done** (reduced) — held-out backbone comparison, Claude and Gemini vs gpt-6-luna on 16 episodes (amendment 1): non-inferior, at the ceiling (Section 10.7) |
-| P8.12 | Implemented; used for every run |
+| P8.12 | **Done** — formula scorer used for every run; hand-calculated fixtures for every listed case, including empty denominators (`tests/simulation/test_scorer.py`) |
 | P9.x | Open; this report and the notebook feed P9.5/P9.6 |
 
 ## 10. Follow-up studies after the confirmatory test (development data, added 2026-12-06)
@@ -460,6 +460,12 @@ equivalent in general. Qwen 3.6 (33 of 64 episodes) and DeepSeek v4.1 Flash (7) 
 reported descriptively only (no recovery difference on their completed episodes).
 
 ## 11. Reproduce
+
+The held-out runners check their freeze's file hashes. The Jev, backbone, comfort-handler and filter-v1 freezes are
+*closed*: their studies are complete and committed, and the merge of the D2 fix and the Kalman filter (2026-12-07)
+changed files they lock, so their runners now refuse to start. Reproduce a closed study by checking out the
+`code_commit` recorded in its freeze; the protocol freeze and filter v2 still validate on the current code (register in
+`agent/agent.md`). The notebook is rebuilt with `scripts/notebook/` (see its README).
 
 ```
 .venv\Scripts\python.exe scripts\simulation\run_campaign.py --plan v2 --campaign campaign_v3 --studies main,robustness,sensor_aware,onset,tariff,hs1,h4,adaptive,ablation,realistic,paper_baselines,handover_v3,houses --workers 14

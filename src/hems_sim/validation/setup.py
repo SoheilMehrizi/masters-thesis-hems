@@ -60,7 +60,12 @@ def validate():
                     'requirements_sha256': sha(ROOT / 'environments/simulation/requirements.lock'),
                     'recorded_at_utc': datetime.now(timezone.utc).isoformat(),
                     'source_acquisition': 'Official GitHub clone of v3.2.0; upstream tag checked with git ls-remote.'}
-        save('environment_manifest.json', manifest)
+        previous = ROOT / 'reports/setup/environment_manifest.json'
+        stored = json.loads(previous.read_text()) if previous.exists() else None
+        if stored is None or {k: v for k, v in stored.items() if k != 'recorded_at_utc'} != json.loads(
+                json.dumps({k: v for k, v in manifest.items() if k != 'recorded_at_utc'},
+                           default=lambda x: x.item() if hasattr(x, 'item') else str(x))):
+            save('environment_manifest.json', manifest)  # rewrite only when the environment changed
         return {'commit': head, 'source_hashes_verified': len(original['source_hashes']), 'python': platform.python_version()}
 
     def artifacts():
