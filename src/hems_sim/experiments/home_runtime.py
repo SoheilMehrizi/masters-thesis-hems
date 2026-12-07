@@ -225,6 +225,9 @@ def _held_out_window(start, transitions, seed, expansion):
     from hems_sim.experiments import protocol_freeze
     freeze = protocol_freeze.load_freeze()
     seeds = list(expansion['seeds'])
+    if type(seed) is int and seed not in seeds:  # fresh Kalman-filter test seeds, only under a valid filter freeze
+        from hems_sim.experiments.filter_freeze import filter_test_seeds
+        seeds += filter_test_seeds()
     if type(seed) is int and seed not in seeds:  # fresh Jev test seeds (P7.9/H5), only under a valid Jev freeze
         from hems_sim.experiments.jev_freeze import jev_test_seeds
         seeds += jev_test_seeds()
@@ -340,7 +343,7 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
              ev_profile='fixed', probe_magnitudes=None, handover=None, building=None,
              allow_uncalibrated=False, plant_thermal_bias=None, decision_points=('D1', 'D5'),
              diagnosis_ablations=(), twin_sync=True, payload_ablation=None, gate_mode='flag', afdd_agent=None,
-             comfort_handler=None, d2_abstention=None):
+             comfort_handler=None, d2_abstention=None, observation_filter=None):
     """workflow: optional overrides of configs/simulation/causal_intervention_v1.json keys
     (support_mass, support_max, ranking_tolerances, scm_policy) for calibration sweeps.
     plant_thermal_bias: plant-Twin structural mismatch (decision 2026-12-04). A constant
@@ -357,6 +360,9 @@ def run_home(*, split='development', start=4344, transitions=32, seed=2022, scen
                     payload_ablation=payload_ablation, gate_mode=gate_mode)
     if comfort_handler is not None:
         ablation['comfort_handler'] = validate_comfort_handler(comfort_handler)
+    if observation_filter is not None:  # opt-in Kalman temperature estimate for planning (2026-12-07)
+        from hems_sim.simulation.observation_filter import validate_filter
+        ablation['observation_filter'] = validate_filter(observation_filter)
     if d2_abstention is not None:  # opt-in D2 policy (fix 2026-12-06; agent_workflow.D2_ABSTENTION_POLICIES)
         from hems_sim.controllers.agent_workflow import D2_ABSTENTION_POLICIES
         if d2_abstention not in D2_ABSTENTION_POLICIES:
@@ -478,6 +484,13 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
         # noise and missing-response draws whatever else it consumes.
         true_opening = observe_home(env, observations, start=start)
         opening = corrupt(true_opening, noise_stream(seed, start, 0, NOISE_SENSOR), observation_noise)
+        # Opt-in controller-side state estimator: the controller plans from the filtered
+        # temperature; diagnosis evidence keeps the raw readings (observation_filter.py).
+        temperature_filter = None
+        if ablation.get('observation_filter'):
+            from hems_sim.simulation.observation_filter import TemperatureFilter
+            temperature_filter = TemperatureFilter(ablation['observation_filter'])
+            temperature_filter.start(opening.temperature_c)  # active once the controller takes over
         reference = ReferenceTwin(house['twin_manifest'])
         thermal = RecurrentThermalTwin(reference, start)
         twin = HomeTwin(thermal)
@@ -604,6 +617,18 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
             checked = None
             # Noise-aware planning band (identity unless a comfort handler is enabled).
             plan_contract, handler_record = planning_contract(contract, residuals or (), comfort_handler)
+            if (temperature_filter is not None and temperature_filter.config['margin_k'] > 0
+                    and local >= (14 if handover is None else handover['step'])):
+                # Chance-constraint margin from the filter's own uncertainty (relaxed below,
+                # like the comfort handler, if it leaves no feasible candidate).
+                margin = min(temperature_filter.config['margin_k'] * temperature_filter.uncertainty(),
+                             temperature_filter.config['margin_cap_c'])
+                low, high = plan_contract.comfort_low_c + margin, plan_contract.comfort_high_c - margin
+                if high - low < .1:
+                    centre = (plan_contract.comfort_low_c + plan_contract.comfort_high_c) / 2
+                    low, high = centre - .05, centre + .05
+                if margin > 0:
+                    plan_contract = replace(plan_contract, comfort_low_c=low, comfort_high_c=high)
             action = HomeAction()
             selected_hypothesis = HomeHypothesis()
             decision = dict(step=opening.step, local_step=local, preference_version=contract.version,
@@ -1144,7 +1169,26 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
                 adaptive.update(twin, opening, action, settled, pv_kwh=pv, load_kwh=load,
                                 battery_capacity_kwh=nominal['stationary_battery']['capacity'],
                                 ev_capacity_kwh=nominal['ev_battery']['capacity'])
-            twin_settled = settled
+            settled_estimate = settled
+            if temperature_filter is not None:
+                # The controller reads indoor temperature twice (the observation and the
+                # settled-temperature meter the Twin assimilates); fuse both, then plan and
+                # sync the Twin from the estimate. Diagnosis keeps the raw `settled`.
+                change = (checked.temperature_c - opening.temperature_c
+                          if checked is not None and checked.temperature_c is not None else None)
+                meters = dict(settled.meters)
+                readings = [settled.temperature_c] + ([meters['settled_temperature_c']]
+                                                      if 'settled_temperature_c' in meters else [])
+                if local + 1 < (14 if handover is None else handover['step']):
+                    # Simulator warm-up, before the controller takes over: the readings are
+                    # passed through unchanged (they disagree by up to an hour of lag there,
+                    # which is not sensor noise) and the filter just tracks the raw reading.
+                    temperature_filter.start(settled.temperature_c)
+                else:
+                    estimate = temperature_filter.step(sum(readings) / len(readings), change, readings=readings)
+                    settled_estimate = replace(settled, temperature_c=estimate, meters=tuple(
+                        (key, estimate if key == 'settled_temperature_c' else value) for key, value in settled.meters))
+            twin_settled = settled_estimate
             if not ablation['twin_sync'] and scored and predictions and predictions[0].temperature_c is not None:
                 # Open-loop Twin: its thermal history takes its own nominal prediction
                 # for the dispatched action, not the measured temperature.
@@ -1160,6 +1204,8 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
             row = dict(local_step=local, step=start + local, scored=scored, action=asdict(action),
                        opening=asdict(opening), settled=asdict(settled_true), fallback=fallback,
                        controller_settled=asdict(settled) if observation_noise or scenario in SENSOR_BIAS_C else None,
+                       temperature_filter=temperature_filter.trace[-1] if temperature_filter is not None
+                       and temperature_filter.trace else None,
                        comfort_degree_hours=contract.comfort_loss(measured['settled_temperature_c']),
                        ev_shortfall_kwh=ev_shortfall, physical_ok=physical, authority_ok=True,
                        grid_kwh=measured['grid_kwh'], price=price, energy_cost=max(measured['grid_kwh'], 0) * price,
@@ -1191,7 +1237,7 @@ def _run_home(split, start, transitions, seed, scenario, method, topology, contr
             if scored:
                 decisions.append(decision)
             previous_public_temperature = opening.temperature_c
-            opening = settled
+            opening = settled_estimate
             true_opening = settled_true
         metrics = summarize_observed(rows, contract, end_step=transitions, handover_violated=handover_violated)
         # Terminal-state credit: a finite episode must not reward emptying, or
