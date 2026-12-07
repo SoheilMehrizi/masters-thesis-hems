@@ -37,6 +37,24 @@ CHOICE_DESCRIPTIONS = {
 }
 
 
+# D2 abstention policy (fix 2026-12-06, opt-in). Under 'fallback' (the original contract) an unusable
+# diagnosis -- D2 'abstain', or a queried diagnosis that abstains or reports an unknown cause -- sends
+# the hour to the deterministic fallback, which in noisy or mismatched homes blocks recovery for hours
+# (ablation: twin_mismatch 0.071 vs 1.000 without D2). Under 'replan' the hour replans WITHOUT relying
+# on the diagnosis: D5 still chooses among the Twin-ranked candidates, which the runtime ranks by
+# worst case when the diagnosis is uncertain, exactly as when D2 is not consulted.
+D2_ABSTENTION_POLICIES = ('fallback', 'replan')
+D2_REPLAN_DESCRIPTIONS = {
+    'D1': dict(CHOICE_DESCRIPTIONS['D1'], diagnose=(
+        'Check the causal diagnosis first (decision D2), then replan from the Twin-ranked candidates; if the '
+        'diagnosis is not usable, the candidates are ranked without relying on it.')),
+    'D2': dict(CHOICE_DESCRIPTIONS['D2'],
+               query_belief=('Use the current causal diagnosis (status, causes and probabilities in the snapshot). '
+                             'If it names no supported cause, replanning continues without relying on it.'),
+               abstain='Do not rely on the diagnosis this hour; replan from candidates ranked without it.'),
+}
+
+
 class Topology(str, Enum):
     CENTRALIZED = 'centralized'
     HIERARCHICAL = 'hierarchical'
@@ -136,11 +154,12 @@ def usage_summary(decision, *, call_budget, diagnostic_calls=0, twin_calls=0, so
                 provider_cost=provider_cost, delivery_retries=delivery_retries, training_seconds=training_seconds)
 
 
-def _consult(provider, snapshot, choices, point, role, diagnostic=None):
+def _consult(provider, snapshot, choices, point, role, diagnostic=None, descriptions_table=None):
     if point not in ROLE_TOOLS[role]:
         raise ValueError('Role cannot make this decision')
     body = dict(version=CONTRACT_VERSION, snapshot=asdict(snapshot), point=point, choices=choices)
-    descriptions = {c: CHOICE_DESCRIPTIONS[point][c] for c in choices if c in CHOICE_DESCRIPTIONS.get(point, {})}
+    table = descriptions_table or CHOICE_DESCRIPTIONS
+    descriptions = {c: table[point][c] for c in choices if c in table.get(point, {})}
     if descriptions:
         body['choice_descriptions'] = descriptions
     if diagnostic is not None:
@@ -189,10 +208,14 @@ def _consult(provider, snapshot, choices, point, role, diagnostic=None):
                  error_type=error_type, error_detail=error_detail, reply_excerpt=excerpt)
 
 
-def coordinate(topology, snapshot, candidates, providers, *, call_budget, diagnostic_tool=None):
+def coordinate(topology, snapshot, candidates, providers, *, call_budget, diagnostic_tool=None,
+               d2_abstention='fallback'):
     """Propose an offered intervention against fixed evidence with bounded calls."""
     if not isinstance(topology, Topology) or type(call_budget) is not int or call_budget < 0:
         raise ValueError('Invalid coordination topology or call budget')
+    if d2_abstention not in D2_ABSTENTION_POLICIES:
+        raise ValueError('Invalid D2 abstention policy')
+    table = D2_REPLAN_DESCRIPTIONS if d2_abstention == 'replan' else None
     events = []
     route = None
     diagnostic = None
@@ -217,7 +240,7 @@ def coordinate(topology, snapshot, candidates, providers, *, call_budget, diagno
         for role in roles:
             if role not in providers:
                 return finish('fallback', f'missing_{role}_provider')
-            event = _consult(providers[role], snapshot, choices, point, role, diagnostic)
+            event = _consult(providers[role], snapshot, choices, point, role, diagnostic, table)
             events.append(event)
             if event.status != 'chosen':
                 return finish('fallback', event.status)
@@ -232,7 +255,9 @@ def coordinate(topology, snapshot, candidates, providers, *, call_budget, diagno
             if route == KEEP_SCHEDULE:
                 return finish('fallback', 'model_kept_schedule')
         if point == 'D2' and choice == 'abstain':
-            return finish('fallback', 'diagnostic_abstention')
+            if d2_abstention == 'fallback':
+                return finish('fallback', 'diagnostic_abstention')
+            continue  # replan without the diagnosis (D5 next)
         if point == 'D2' and diagnostic_tool is not None:
             from hems_sim.diagnosis.disposition import Diagnosis
 
@@ -242,7 +267,7 @@ def coordinate(topology, snapshot, candidates, providers, *, call_budget, diagno
                 return finish('fallback', 'diagnostic_tool_failure')
             if not isinstance(diagnostic, Diagnosis) or diagnostic.step != snapshot.decision_step:
                 return finish('fallback', 'invalid_diagnostic_result')
-            if diagnostic.status in ('abstain', 'unknown'):
+            if diagnostic.status in ('abstain', 'unknown') and d2_abstention == 'fallback':
                 return finish('fallback', diagnostic.reason)
         if point == 'D5':
             return finish('proposal', 'independent_validation_required', choice)

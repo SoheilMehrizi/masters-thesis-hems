@@ -1,0 +1,126 @@
+{
+ "freeze_id": "filter_freeze_v2",
+ "runs": 4608,
+ "failed": 0,
+ "conditions": {
+  "clean": {
+   "recoverable_pairs": 256,
+   "windows": 8,
+   "recovery_full": 1.0,
+   "recovery_arm": 1.0,
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_below_margin": 0.0,
+   "p_not_above_zero": 1.0,
+   "comfort_dh_full": 6.795395344495773,
+   "comfort_dh_difference": -0.01234110196431478,
+   "comfort_ci95": [
+    -0.033942954242229456,
+    -0.0032689958189924557
+   ],
+   "changed_window_seeds": {}
+  },
+  "noise_high": {
+   "recoverable_pairs": 202,
+   "windows": 8,
+   "recovery_full": 0.46534653465346537,
+   "recovery_arm": 0.7722772277227723,
+   "difference": 0.3069306930693069,
+   "ci95": [
+    0.056121256913980545,
+    0.6132596685082873
+   ],
+   "p_below_margin": 0.002,
+   "p_not_above_zero": 0.0077,
+   "comfort_dh_full": 12.808338329195976,
+   "comfort_dh_difference": -0.9999590367078781,
+   "comfort_ci95": [
+    -1.599833034661909,
+    -0.510367185994983
+   ],
+   "changed_window_seeds": {
+    "1224/2028": 12,
+    "1224/2029": 11,
+    "1896/2029": 1,
+    "2016/2028": 7,
+    "2016/2029": 4,
+    "4104/2029": 3,
+    "4224/2028": -10,
+    "4224/2029": 2,
+    "6744/2028": 13,
+    "6912/2029": 11,
+    "8016/2028": 3,
+    "8016/2029": 5
+   }
+  },
+  "noise_low": {
+   "recoverable_pairs": 214,
+   "windows": 8,
+   "recovery_full": 0.9065420560747663,
+   "recovery_arm": 0.9018691588785047,
+   "difference": -0.004672897196261682,
+   "ci95": [
+    -0.028037383177570093,
+    0.017316017316017316
+   ],
+   "p_below_margin": 0.0001,
+   "p_not_above_zero": 0.7583,
+   "comfort_dh_full": 8.180485337972641,
+   "comfort_dh_difference": -0.518058160940806,
+   "comfort_ci95": [
+    -0.6697900932903091,
+    -0.3653214564546944
+   ],
+   "changed_window_seeds": {
+    "1896/2029": -1,
+    "2016/2028": 1,
+    "8016/2028": -1
+   }
+  },
+  "realistic": {
+   "recoverable_pairs": 190,
+   "windows": 8,
+   "recovery_full": 0.9526315789473684,
+   "recovery_arm": 0.9842105263157894,
+   "difference": 0.031578947368421054,
+   "ci95": [
+    0.0,
+    0.10378341194968539
+   ],
+   "p_below_margin": 0.0,
+   "p_not_above_zero": 0.3437,
+   "comfort_dh_full": 6.852540751298268,
+   "comfort_dh_difference": -0.4623296558856964,
+   "comfort_ci95": [
+    -0.6705855593085288,
+    -0.2814829948668679
+   ],
+   "changed_window_seeds": {
+    "6912/2028": 3,
+    "6912/2029": 3
+   }
+  }
+ },
+ "primary": {
+  "condition": "noise_high",
+  "supported": true
+ },
+ "secondary": {
+  "clean": {
+   "holm_threshold": 0.016666666666666666,
+   "non_inferior": true
+  },
+  "realistic": {
+   "holm_threshold": 0.025,
+   "non_inferior": true
+  },
+  "noise_low": {
+   "holm_threshold": 0.05,
+   "non_inferior": true
+  }
+ },
+ "verdict": "adopt-ready: gain under high sensor noise, non-inferior elsewhere"
+}

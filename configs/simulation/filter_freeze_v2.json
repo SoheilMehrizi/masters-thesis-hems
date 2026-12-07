@@ -1,0 +1,92 @@
+{
+ "freeze_id": "filter_freeze_v2",
+ "status": "frozen",
+ "approval": {
+  "reviewer": "researcher",
+  "date": "2026-12-07",
+  "instruction": "add the kalman filter, and at the end just provide another comparison experiment to show improvement caused by this new modification",
+  "scope": "confirmatory held-out test of the filter + uncertainty margin (exploratory arm of filter_freeze_v1)"
+ },
+ "code_commit": "6f30a5d43a45fd738a232ae5164daef7a39f6acd",
+ "branch": "remedy-realistic",
+ "follows": {
+  "freeze": "filter_freeze_v1",
+  "result": "not supported",
+  "why": "v1 primary (filter alone, realistic) was not supported (+0.000) and high-noise non-inferiority was not shown. Its exploratory arm, filter + uncertainty margin, gained under noise_high +0.129 [+0.034, +0.242] and noise_low +0.113; that arm is now tested as primary on new seeds. The arm setting is unchanged from v1 (selected on development data before v1)."
+ },
+ "design": {
+  "method": "full (scripted model stand-in, no LLM calls)",
+  "house": "reference",
+  "cohort": "onset at local step 16, 32 transitions, tou tariff, varied EV profile (campaign realistic-study construction)",
+  "arms": {
+   "full_filter_margin": {
+    "adaptive_sensor": true,
+    "process_std_c": 0.3,
+    "bias": true,
+    "gate_sigma": 10.0,
+    "max_rejections": 0,
+    "margin_k": 2.0,
+    "margin_cap_c": 0.3
+   }
+  },
+  "arm_roles": {
+   "full": "reference (filter off)",
+   "full_filter_margin": "tested method (kfa2_m2: adaptive Kalman filter + margin k=2 x posterior std, cap 0.3 C)",
+   "oracle_witness": "recoverability label only"
+  },
+  "development_disclosure": "On development data the selected filter raised realistic recovery (0.831 -> 0.930, 0.811 -> 0.918) and kept clean unchanged, but LOST under pure sensor noise (noise_high 0.905 -> 0.810, noise_low 0.909 -> 0.877), driven by 2-4 window-seed pairs. The secondary non-inferiority tests may therefore fail.",
+  "selection": "Selected on the 1,306 reference-house development episodes (reports/experiments/observation_filter_dev.json) by a rule fixed after the sweep: no clean-data loss, then the highest mean recovery over realistic (x2), handover-realistic, noise_low and noise_high cohorts. kfa2_nogate 0.907 vs full 0.889 (kfa2_m2 0.903, kfa2_m1 0.881; fixed-noise and gated variants lost clean data). 9 configurations were tried; two code fixes were made during development (Twin temperature meter not filtered; warm-up hours polluted the noise estimate)."
+ },
+ "held_out": {
+  "split": "test",
+  "windows": [
+   1224,
+   1896,
+   2016,
+   4104,
+   4224,
+   6744,
+   6912,
+   8016
+  ],
+  "seeds": [
+   2028,
+   2029
+  ],
+  "seeds_note": "fresh: never used by any earlier test (2022/2023 campaign, 2024/2025 Jev/backbone/handler, 2026/2027 filter v1)",
+  "conditions": [
+   "realistic",
+   "clean",
+   "noise_low",
+   "noise_high"
+  ],
+  "scenarios": "the 24 campaign scenarios (run_campaign.ALL_SCENARIOS)"
+ },
+ "analysis_plan": {
+  "script": "scripts/simulation/analyze_filter_heldout_v2.py",
+  "endpoint": "verified recovery (W = 3 h, eps_T = 0) on oracle-recoverable episodes; failed runs not restored",
+  "primary": "noise_high: full_filter_margin minus full, one-sided, supported iff 2.5% quantile of the window-cluster bootstrap (episodes nested, 10,000, seed 20261209) > 0",
+  "secondary": "non-inferiority at -5 points under clean, realistic, noise_low; Holm at family alpha 0.05",
+  "descriptive": "comfort degree-hours differences with intervals"
+ },
+ "disclosure": [
+  "The tested arm was chosen for v2 after seeing v1 held-out results (it was the exploratory arm there); v2 uses new seeds so its result is not influenced by that choice, but the 8 test windows are the same as in v1.",
+  "Primary is noise_high because the robustness problem is the high-noise loss (held-out full 0.753 on seeds 2024/2025, 0.579 on 2026/2027)."
+ ],
+ "commands": [
+  "set WORKERS=11 && python scripts/simulation/run_filter_heldout_v2.py",
+  "python scripts/simulation/analyze_filter_heldout_v2.py"
+ ],
+ "digest_note": "SHA-256 of each file with CRLF normalised to LF",
+ "frozen_files": {
+  "src/hems_sim/simulation/observation_filter.py": "4f053c3555d22b70048a5b1f1c141c6b0bf502180897a6fd79d2b840c59d1cce",
+  "src/hems_sim/experiments/filter_freeze.py": "a5612aaafb0393398e2cc9f29ee8d992c2b0cbc11a4a6bdc0d1af73e11ae35ea",
+  "src/hems_sim/experiments/home_runtime.py": "a18af7ceabb60eac0282b0d1d2b10d2b38c3f16be47e82aa74bef362bcc6d3b4",
+  "src/hems_sim/controllers/agent_workflow.py": "55e83df8b27db46f9c094965936b15e8246c2e88dfb31e448d9277b4eafc2411",
+  "scripts/simulation/run_filter_heldout_v2.py": "779236f334bfb0e863d15e5630e7200fab9affbaecfc07a92f97886440dcde30",
+  "scripts/simulation/analyze_filter_heldout_v2.py": "865ec38b4c94356b92814faf78d96de1486cb61eff8837cb8d63414364807168",
+  "scripts/simulation/analyze_jev_heldout.py": "c41da8f788f57b5b133887a2e679bfbc5ed876585ad2dc6a4aee57628be89c6c",
+  "configs/simulation/filter_freeze_v1.json": "3d0e2cc34a6675b98963fd2e2936d347927ad47de4ddfc5e0b065c8f7550e2b3",
+  "reports/experiments/filter_heldout.json": "513dd55d489cae6d23a5c6ae28b04b8f477302a203038d04e4eff6e5f6709c57"
+ }
+}

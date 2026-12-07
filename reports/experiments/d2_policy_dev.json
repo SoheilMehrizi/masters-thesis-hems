@@ -1,0 +1,138 @@
+{
+ "ablation/clean": {
+  "episodes": 250,
+  "failed": 0,
+  "recovery_d2_original": 0.992,
+  "recovery_d2_replan": 1.0,
+  "recovery_full_without_d2": 1.0,
+  "replan_minus_original": 0.008,
+  "ci95_vs_original": [
+   0.0,
+   0.03125
+  ],
+  "replan_minus_full": 0.0,
+  "ci95_vs_full": [
+   0.0,
+   0.0
+  ]
+ },
+ "ablation/realistic": {
+  "episodes": 142,
+  "failed": 0,
+  "recovery_d2_original": 0.7816901408450704,
+  "recovery_d2_replan": 0.8309859154929577,
+  "recovery_full_without_d2": 0.8309859154929577,
+  "replan_minus_original": 0.04929577464788732,
+  "ci95_vs_original": [
+   0.0,
+   0.10810810810810811
+  ],
+  "replan_minus_full": 0.0,
+  "ci95_vs_full": [
+   0.0,
+   0.0
+  ]
+ },
+ "ablation_handover/clean": {
+  "episodes": 210,
+  "failed": 0,
+  "recovery_d2_original": 0.9809523809523809,
+  "recovery_d2_replan": 1.0,
+  "recovery_full_without_d2": 0.9857142857142858,
+  "replan_minus_original": 0.01904761904761905,
+  "ci95_vs_original": [
+   0.0,
+   0.05392156862745098
+  ],
+  "replan_minus_full": 0.014285714285714285,
+  "ci95_vs_full": [
+   0.0,
+   0.04411764705882353
+  ]
+ },
+ "ablation_handover/realistic": {
+  "episodes": 92,
+  "failed": 0,
+  "recovery_d2_original": 0.9891304347826086,
+  "recovery_d2_replan": 1.0,
+  "recovery_full_without_d2": 0.9891304347826086,
+  "replan_minus_original": 0.010869565217391304,
+  "ci95_vs_original": [
+   0.0,
+   0.043478260869565216
+  ],
+  "replan_minus_full": 0.010869565217391304,
+  "ci95_vs_full": [
+   0.0,
+   0.043859649122807015
+  ]
+ },
+ "ablation_robustness/noise_high": {
+  "episodes": 84,
+  "failed": 0,
+  "recovery_d2_original": 0.5357142857142857,
+  "recovery_d2_replan": 0.9047619047619048,
+  "recovery_full_without_d2": 0.9047619047619048,
+  "replan_minus_original": 0.36904761904761907,
+  "ci95_vs_original": [
+   0.07142857142857142,
+   0.8214285714285714
+  ],
+  "replan_minus_full": 0.0,
+  "ci95_vs_full": [
+   0.0,
+   0.0
+  ]
+ },
+ "ablation_robustness/noise_low": {
+  "episodes": 154,
+  "failed": 0,
+  "recovery_d2_original": 0.8571428571428571,
+  "recovery_d2_replan": 0.9090909090909091,
+  "recovery_full_without_d2": 0.9090909090909091,
+  "replan_minus_original": 0.05194805194805195,
+  "ci95_vs_original": [
+   -0.2273051948051948,
+   0.317478354978355
+  ],
+  "replan_minus_full": 0.0,
+  "ci95_vs_full": [
+   0.0,
+   0.0
+  ]
+ },
+ "ablation_robustness/thermal_mismatch_plant": {
+  "episodes": 224,
+  "failed": 0,
+  "recovery_d2_original": 0.9910714285714286,
+  "recovery_d2_replan": 1.0,
+  "recovery_full_without_d2": 1.0,
+  "replan_minus_original": 0.008928571428571428,
+  "ci95_vs_original": [
+   0.0,
+   0.03571428571428571
+  ],
+  "replan_minus_full": 0.0,
+  "ci95_vs_full": [
+   0.0,
+   0.0
+  ]
+ },
+ "ablation_robustness/twin_mismatch": {
+  "episodes": 28,
+  "failed": 0,
+  "recovery_d2_original": 0.07142857142857142,
+  "recovery_d2_replan": 1.0,
+  "recovery_full_without_d2": 1.0,
+  "replan_minus_original": 0.9285714285714286,
+  "ci95_vs_original": [
+   0.8214285714285714,
+   1.0
+  ],
+  "replan_minus_full": 0.0,
+  "ci95_vs_full": [
+   0.0,
+   0.0
+  ]
+ }
+}
