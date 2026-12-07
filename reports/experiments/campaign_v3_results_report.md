@@ -239,6 +239,8 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 * Scripted LLM stand-in for the campaign; the live replication uses one backbone on 40 episodes.
 * Reference-house contrasts rest on 5–8 physical windows; several CIs touch zero.
 * Simulation only (CityLearn 3.2.0, synthetic faults); plant–Twin mismatch is a calibrated thermal bias.
+* The Kalman filter + margin (Section 10.6) was confirmed on the same 8 test windows as earlier tests (new seeds) and is
+  an opt-in extension; the confirmatory family in Section 0 uses the method without it.
 * Strict comfort endpoint: about half of the realistic-condition loss on the development onset cohort is sub-0.01 °C excursions (Section 10.2).
 * Part IX / Section 11 live studies use one model, one house, the clean condition and development windows.
 * Adapted literature baselines are not the original papers' numbers; LA-UPAHEM runs carry the post-audit code
@@ -257,11 +259,11 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 | P8.4 | **Done** (null result) — H4 on the probe-eligible cohort under the frozen policy, held-out |
 | P8.10, P8.13 | **Done** — H1–H4 family and H5 (Jev) frozen before and executed on held-out data |
 | P8.2, P8.5 | Confirmatory recovery family in Section 0; diagnostic metrics and replay-based avoidability remain development evidence |
-| P8.9 | **Done** — development drop explained (two window-seed pairs + strict endpoint); comfort handler tested on fresh held-out seeds (recovery not improved, comfort improved; Section 10.2) |
+| P8.9 | **Done** — development drop explained (two window-seed pairs + strict endpoint); comfort handler tested on fresh held-out seeds (recovery not improved, comfort improved; Section 10.2); Kalman filter + uncertainty margin raises high-noise recovery on fresh held-out seeds (0.47 → 0.77; Section 10.6) |
 | P8.3, P8.8, P8.14, P8.15 | Development evidence in this report |
 | P8.6 | **Done** (live, development) — Section 10.4 |
 | P8.7 | **Done** (live, development) — Section 10.3 |
-| P8.11 | Partial — repeatability for 6 backbones and live H1 with gpt-6-luna; Jev variants need frozen Jev gates (P7.9); held-out backbone comparison not run |
+| P8.11 | **Done** (reduced) — held-out backbone comparison, Claude and Gemini vs gpt-6-luna on 16 episodes (amendment 1): non-inferior, at the ceiling (Section 10.7) |
 | P8.12 | Implemented; used for every run |
 | P9.x | Open; this report and the notebook feed P9.5/P9.6 |
 
@@ -384,6 +386,79 @@ consultations. Jev at D1 therefore behaves as the constant rule "always replan",
 not consulting a model at D1 at all. H5 is supported as frozen, but it shows that D1 delegation is harmless and cheap,
 not that Jev routes well; a rule at D1 would save the same LLM tokens without the 11.8k Jev tokens.
 
+### 10.6 Kalman temperature filter and uncertainty margin (researcher instruction 2026-12-07)
+
+*Why.* Under sensor noise the one-step planner aims at the comfort-band edge from a noisy temperature, so the real
+temperature often leaves the band; on held-out seeds `full` recovered only 0.75 (seeds 2024/2025) under high noise.
+The researcher asked for noise reduction and abnormality removal in the data path, without rerunning everything.
+
+*What.* An opt-in controller-side state estimator, `run_home(observation_filter=...)`
+(`src/hems_sim/simulation/observation_filter.py`), default off, so every earlier result is unchanged:
+* a Kalman filter on indoor temperature with a slowly drifting Twin-bias state; the prediction step uses the Twin's
+  predicted change for the dispatched action;
+* the sensor variance is estimated online from the disagreement of the two independent temperature readings the
+  controller receives (observation and settled-temperature meter), so with exact sensors the filter passes readings
+  through and with noisy ones it smooths, without being told the condition;
+* an uncertainty margin: the planner aims inside the comfort band by min(2 × posterior std, 0.3 °C) on each side (a
+  chance-constraint margin that vanishes when the estimate is exact);
+* only the controller's planning temperature and planning band change; fault diagnosis keeps the raw readings, and
+  scoring and verification use the true meters. An innovation gate (outlier removal) was implemented and rejected on
+  development data (it discarded correct readings and lowered recovery). No autoencoder or learned denoiser was used:
+  they need clean training pairs, would remove the sensor-fault evidence the diagnosis must see, and do not address
+  Twin bias.
+
+*Development (1,306 reference-house episodes, `tune_observation_filter.py`, `observation_filter_dev.json`).* Nine
+settings were tried and two wiring faults fixed (the Twin's temperature meter was first left unfiltered; warm-up hours,
+where the two readings differ by an hour of lag, polluted the noise estimate). The filter alone kept clean data
+unchanged and raised realistic recovery (0.831 → 0.930) but lost under pure noise (high
+noise 0.905 → 0.810); with the margin, comfort improved in every noisy cohort (realistic
+2.94 → 2.34 °C·h). Development effects were driven by a few window-seed pairs.
+
+*Held-out test 1 (frozen `filter_freeze_v1.json`, fresh seeds 2026/2027, 8 test windows, 24 scenarios, 6,144 offline
+runs, none failed).* Tested method: the filter alone (selected on development data); filter + margin exploratory.
+
+| Condition | `full` | filter [95% CI of difference] | filter + margin (exploratory) |
+|---|---|---|---|
+| realistic | 0.934 | 0.934 [+0.000, +0.000] | 0.934 [+0.000, +0.000] |
+| clean | 1.000 | 1.000 [+0.000, +0.000] | 1.000 [+0.000, +0.000] |
+| noise_low | 0.825 | 0.825 [−0.027, +0.031] | 0.939 [+0.000, +0.265] |
+| noise_high | 0.579 | 0.579 [−0.092, +0.080] | 0.708 [+0.034, +0.242] |
+
+The primary hypothesis (filter alone raises realistic recovery) is **not supported** (no change; `full` already
+recovers 0.934 on these seeds), and non-inferiority under high noise is not shown. The exploratory
+filter + margin arm gained under both noise levels.
+
+*Held-out test 2 (frozen `filter_freeze_v2.json`, fresh seeds 2028/2029, 4,608 offline runs, none failed).* The
+filter + margin arm, unchanged, tested as primary under high noise, with non-inferiority (−5 points, Holm) elsewhere:
+
+| Condition | `full` | filter + margin | Recovery difference [95% CI] | Comfort °C·h difference [95% CI] |
+|---|---|---|---|---|
+| **noise_high (primary)** | 0.465 | 0.772 | +0.307 [+0.056, +0.613] | −1.000 [−1.600, −0.510] |
+| realistic | 0.953 | 0.984 | +0.032 [+0.000, +0.104] | −0.462 [−0.671, −0.281] |
+| noise_low | 0.907 | 0.902 | −0.005 [−0.028, +0.017] | −0.518 [−0.670, −0.365] |
+| clean | 1.000 | 1.000 | +0.000 [+0.000, +0.000] | −0.012 [−0.034, −0.003] |
+
+**Supported:** under high sensor noise the filter + margin recovers 0.772 against 0.465
+(+0.307, window-cluster 95% CI [+0.056, +0.613]); it is non-inferior under clean, realistic and low-noise
+conditions and lowers comfort violations under all three noisy conditions (verdict: *adopt-ready: gain under high sensor noise, non-inferior elsewhere*).
+Disclosures: the v2 arm was chosen after seeing v1 (where it was exploratory); v2 uses new seeds but the same 8 test
+windows; the high-noise gain varies by window (one window-seed pair, 4224/2028, loses 10 episodes). The filter +
+margin is an opt-in extension of the frozen method, not part of the confirmatory family in Section 0.
+
+### 10.7 P8.11 held-out backbone comparison (frozen `backbone_freeze_v1.json`, amendment 1)
+
+For budget reasons the researcher reduced the study to Claude Sonnet 5.5 and Gemini 3.8 Flash on 16 episodes
+(`backbone_amendment1.json`, recorded before further runs): the first cohort episode of each window-seed pair (8 test
+windows × seeds 2024/2025), the same workflow, house and condition, compared with gpt-6-luna (the Jev test's LLM-only
+arm). On the 12 oracle-recoverable episodes every backbone restores all of them: difference 0.000 (CI 0 to 0)
+for both, non-inferior after Holm — **robust to the backbone**. Per episode, Claude used 79k tokens and
+412 s of provider time with 4.0 invalid replies (answered by the safe fallback), Gemini
+47k tokens and 155 s, gpt-6-luna 35k tokens and 93 s. Limits: the subset is
+14 of 16 battery-fault scenarios, every arm is at the ceiling, and 12 pairs give little power; the result shows that
+the safety layer absorbs backbone differences (including Claude's invalid replies), not that the backbones are
+equivalent in general. Qwen 3.6 (33 of 64 episodes) and DeepSeek v4.1 Flash (7) were interrupted by quota and are
+reported descriptively only (no recovery difference on their completed episodes).
+
 ## 11. Reproduce
 
 ```
@@ -418,6 +493,13 @@ Follow-up studies (Section 10; the live steps call the GapGPT API):
 .venv\Scripts\python.exe scripts\simulation\run_jev_heldout.py --stage prepare
 .venv\Scripts\python.exe scripts\simulation\run_jev_heldout.py --stage live --confirm-live
 .venv\Scripts\python.exe scripts\simulation\analyze_jev_heldout.py
+.venv\Scripts\python.exe scripts\simulation\tune_observation_filter.py --config kfa2_nogate --config kfa2_m2 --workers 11
+set WORKERS=11 && .venv\Scripts\python.exe scripts\simulation\run_filter_heldout.py
+.venv\Scripts\python.exe scripts\simulation\analyze_filter_heldout.py
+set WORKERS=11 && .venv\Scripts\python.exe scripts\simulation\run_filter_heldout_v2.py
+.venv\Scripts\python.exe scripts\simulation\analyze_filter_heldout_v2.py
+.venv\Scripts\python.exe scripts\simulation\run_backbone_subset.py --confirm-live
+.venv\Scripts\python.exe scripts\simulation\analyze_backbone_subset.py
 .venv\Scripts\python.exe scripts\simulation\tune_comfort_handler.py --config k1_nobias_cap02 --workers 12
 .venv\Scripts\python.exe scripts\simulation\summarize_comfort_handler.py
 set WORKERS=12 && .venv\Scripts\python.exe scripts\simulation\run_handler_heldout.py

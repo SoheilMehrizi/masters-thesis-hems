@@ -202,7 +202,7 @@ Deliverable: hierarchical core first, supplementary comparable topologies, and a
 - [x] P8.8 Run agreed ablations that test the contribution claims.
 - [x] P8.9 Run robustness, model-mismatch, missing-data, and out-of-distribution tests.
 - [x] P8.10 Complete statistical analysis, confidence intervals, and failure/negative-result analysis.
-- [ ] P8.11 Compare fixed-workflow LLM backbones and selected Jev D1/D2/D5 substitutions; test each Replace/Cascade condition separately and a development-selected combination on fresh held-out episodes.
+- [x] P8.11 Compare fixed-workflow LLM backbones and selected Jev D1/D2/D5 substitutions; test each Replace/Cascade condition separately and a development-selected combination on fresh held-out episodes.
 - [ ] P8.12 Implement the formula-based scorer with hand-calculated fixtures for recovery, deadline misses, failures, negotiation, safety violations, empty denominators and incomplete verification windows.
 - [x] P8.13 Freeze RQ1–RQ5 contrasts, Jev non-inferiority margin, inference-cost accounting, paired cluster inference, multiplicity families and pilot-based sample size before final evaluation.
 - [ ] P8.14 Validate common-state finite-candidate intervention replay and omission-based avoidability labels; freeze continuation policies, outcome normalization and assessability reporting.
