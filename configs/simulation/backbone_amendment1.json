@@ -1,0 +1,56 @@
+{
+ "amendment_id": "amendment1",
+ "amends": "backbone_freeze_v1",
+ "status": "frozen",
+ "approval": {
+  "reviewer": "researcher",
+  "date": "2026-12-07",
+  "instruction": "run on Claude and Gemini only for 16 episodes, i don't have enough budget for this much runs",
+  "scope": "P8.11 reduced to two backbones and 16 episodes for budget reasons"
+ },
+ "code_commit": "f73ee8fa09aced3392307e38ab4c018fd9ec33a9",
+ "run_backbones": [
+  "gemini-3.8-flash",
+  "claude-sonnet-5-5"
+ ],
+ "subset_rule": "first entry of every (window, seed) pair in the frozen cohort order (outputs/jev_heldout/cohort.json); 8 test windows x seeds 2024/2025",
+ "episodes": [
+  "2016-2024-battery_capacity",
+  "4224-2024-battery_capacity",
+  "6912-2024-battery_capacity",
+  "8016-2025-battery_capacity",
+  "1224-2025-battery_discharge",
+  "4104-2025-battery_discharge",
+  "8016-2024-battery_discharge",
+  "4104-2024-battery_discharge_040",
+  "6744-2024-battery_discharge_040",
+  "6744-2025-battery_efficiency",
+  "6912-2025-battery_efficiency",
+  "1224-2024-battery_efficiency_090",
+  "1896-2025-battery_efficiency_090",
+  "2016-2025-battery_efficiency_090",
+  "1896-2024-ev_power",
+  "4224-2025-heating_capacity"
+ ],
+ "unchanged": "workflow, house, condition, run options, scoring, estimator, margin, Holm (now over 2 contrasts) and the gpt-6-luna reference arm",
+ "disclosure": [
+  "The rule was chosen after the interrupted run, knowing which episodes were finished; it reuses 14 finished Gemini and 5 finished Claude runs (all finished runs, in cohort order, before any outcome analysis). Results of finished runs were not inspected before choosing it.",
+  "The cohort is ordered by scenario, so the subset is mostly battery-fault scenarios (14 of 16; plus ev_power and heating_capacity). Thermal faults are under-represented; conclusions are limited to this mix.",
+  "16 episodes give low power for a -5 point non-inferiority test; a non-inferior verdict is weak evidence, an inconclusive one is expected.",
+  "Qwen (33/64) and DeepSeek (7/64) interrupted runs are reported descriptively, outside the decision rule."
+ ],
+ "analysis_plan": "scripts/simulation/analyze_backbone_subset.py -> reports/experiments/backbone_subset16.json",
+ "commands": [
+  "python scripts/simulation/run_backbone_subset.py --confirm-live",
+  "python scripts/simulation/analyze_backbone_subset.py"
+ ],
+ "digest_note": "SHA-256 of each file with CRLF normalised to LF",
+ "frozen_files": {
+  "scripts/simulation/run_backbone_subset.py": "69914488c9dac4ec0b890079ae4aeb8f8c6717d78ab4c626537c67d775a5a814",
+  "scripts/simulation/analyze_backbone_subset.py": "e343e60af3941ccc0c9c2747446a8efc616ae21f08e88c246464425d1c193396",
+  "scripts/simulation/run_backbone_heldout.py": "64ce1bdbdd589ab094376f06536f9e53e086e1e451b7d50082dd42a3fd586b17",
+  "scripts/simulation/analyze_backbone_heldout.py": "9c8e47e192eeab57b24f8d0670e70ac007991a2092756cd59d0c91eddb24938e",
+  "configs/simulation/backbone_freeze_v1.json": "57ea8fb046dfc2d77c1039269e3c0b34d065ee26fc3cd440ea9a1a94d00b1900"
+ },
+ "run_order_note": "Gemini first (2 episodes left, cheap), then Claude (11 left)"
+}
