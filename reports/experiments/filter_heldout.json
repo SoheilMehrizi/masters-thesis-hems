@@ -1,0 +1,213 @@
+{
+ "freeze_id": "filter_freeze_v1",
+ "runs": 6144,
+ "failed": 0,
+ "conditions": {
+  "clean": {
+   "recoverable_pairs": 256,
+   "windows": 8,
+   "recovery_full": 1.0,
+   "recovery_arm": 1.0,
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_below_margin": 0.0,
+   "p_not_above_zero": 1.0,
+   "comfort_dh_full": 6.795395344495773,
+   "comfort_dh_difference": -0.007088532050450643,
+   "comfort_ci95": [
+    -0.028135652591784795,
+    5.950530370076497e-06
+   ],
+   "changed_window_seeds": {}
+  },
+  "noise_high": {
+   "recoverable_pairs": 178,
+   "windows": 8,
+   "recovery_full": 0.5786516853932584,
+   "recovery_arm": 0.5786516853932584,
+   "difference": 0.0,
+   "ci95": [
+    -0.09189722617354196,
+    0.08
+   ],
+   "p_below_margin": 0.1289,
+   "p_not_above_zero": 0.473,
+   "comfort_dh_full": 12.530039250850677,
+   "comfort_dh_difference": 0.45784526069959003,
+   "comfort_ci95": [
+    0.05062510917584102,
+    0.8879865527153015
+   ],
+   "changed_window_seeds": {
+    "1896/2027": 1,
+    "2016/2027": 3,
+    "4104/2026": 1,
+    "6744/2026": 2,
+    "6744/2027": -8,
+    "8016/2027": 1
+   }
+  },
+  "noise_low": {
+   "recoverable_pairs": 212,
+   "windows": 8,
+   "recovery_full": 0.8254716981132075,
+   "recovery_arm": 0.8254716981132075,
+   "difference": 0.0,
+   "ci95": [
+    -0.02666666666666667,
+    0.03056768558951965
+   ],
+   "p_below_margin": 0.0001,
+   "p_not_above_zero": 0.62,
+   "comfort_dh_full": 8.461166044076284,
+   "comfort_dh_difference": 0.10844007631142934,
+   "comfort_ci95": [
+    0.005671770249803862,
+    0.2051863276089231
+   ],
+   "changed_window_seeds": {
+    "4224/2027": 2,
+    "6744/2027": -1,
+    "6912/2026": -1
+   }
+  },
+  "realistic": {
+   "recoverable_pairs": 229,
+   "windows": 8,
+   "recovery_full": 0.9344978165938864,
+   "recovery_arm": 0.9344978165938864,
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_below_margin": 0.0,
+   "p_not_above_zero": 1.0,
+   "comfort_dh_full": 7.24848044415315,
+   "comfort_dh_difference": 0.03686285515626272,
+   "comfort_ci95": [
+    -0.030234261974692343,
+    0.1087499152868986
+   ],
+   "changed_window_seeds": {}
+  }
+ },
+ "exploratory": {
+  "clean": {
+   "recoverable_pairs": 256,
+   "windows": 8,
+   "recovery_full": 1.0,
+   "recovery_arm": 1.0,
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_below_margin": 0.0,
+   "p_not_above_zero": 1.0,
+   "comfort_dh_full": 6.795395344495773,
+   "comfort_dh_difference": -0.01234110196431478,
+   "comfort_ci95": [
+    -0.03380285849173864,
+    -0.0032624614735444397
+   ],
+   "changed_window_seeds": {}
+  },
+  "noise_high": {
+   "recoverable_pairs": 178,
+   "windows": 8,
+   "recovery_full": 0.5786516853932584,
+   "recovery_arm": 0.7078651685393258,
+   "difference": 0.12921348314606743,
+   "ci95": [
+    0.03400219148061911,
+    0.24203821656050956
+   ],
+   "p_below_margin": 0.0001,
+   "p_not_above_zero": 0.0041,
+   "comfort_dh_full": 12.530039250850677,
+   "comfort_dh_difference": -0.5541259944438934,
+   "comfort_ci95": [
+    -1.4186859652400017,
+    0.2205848706886172
+   ],
+   "changed_window_seeds": {
+    "1224/2026": -1,
+    "1896/2027": 7,
+    "2016/2027": 3,
+    "4104/2026": 1,
+    "4104/2027": 2,
+    "6744/2026": 2,
+    "6744/2027": 3,
+    "6912/2026": 6
+   }
+  },
+  "noise_low": {
+   "recoverable_pairs": 212,
+   "windows": 8,
+   "recovery_full": 0.8254716981132075,
+   "recovery_arm": 0.9386792452830188,
+   "difference": 0.11320754716981132,
+   "ci95": [
+    0.0,
+    0.26519618897282665
+   ],
+   "p_below_margin": 0.0,
+   "p_not_above_zero": 0.0313,
+   "comfort_dh_full": 8.461166044076284,
+   "comfort_dh_difference": -0.4875829021135966,
+   "comfort_ci95": [
+    -0.6691543598969777,
+    -0.317242936603725
+   ],
+   "changed_window_seeds": {
+    "1224/2026": 11,
+    "2016/2026": 4,
+    "4224/2027": 10,
+    "8016/2027": -1
+   }
+  },
+  "realistic": {
+   "recoverable_pairs": 229,
+   "windows": 8,
+   "recovery_full": 0.9344978165938864,
+   "recovery_arm": 0.9344978165938864,
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_below_margin": 0.0,
+   "p_not_above_zero": 1.0,
+   "comfort_dh_full": 7.24848044415315,
+   "comfort_dh_difference": -0.6318953235944113,
+   "comfort_ci95": [
+    -0.8527987382685145,
+    -0.4198464742551248
+   ],
+   "changed_window_seeds": {}
+  }
+ },
+ "primary": {
+  "condition": "realistic",
+  "supported": false
+ },
+ "secondary": {
+  "clean": {
+   "holm_threshold": 0.016666666666666666,
+   "non_inferior": true
+  },
+  "noise_low": {
+   "holm_threshold": 0.025,
+   "non_inferior": true
+  },
+  "noise_high": {
+   "holm_threshold": 0.05,
+   "non_inferior": false
+  }
+ },
+ "verdict": "not supported"
+}
