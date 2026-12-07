@@ -1,0 +1,138 @@
+{
+ "amendment_id": "amendment1",
+ "reference": "gpt-6-luna",
+ "margin_points": -5.0,
+ "episodes": 16,
+ "missing_runs": 0,
+ "arms": {
+  "claude-sonnet-5-5": {
+   "runs": 16,
+   "failed": 0,
+   "recoverable": 12,
+   "verified_recovery": 1.0,
+   "comfort_dh": 0.0,
+   "cost": 16.02126368468441,
+   "llm_calls": 23.5625,
+   "llm_tokens": 79269.0625,
+   "provider_seconds": 411.78125000000455,
+   "invalid_replies_per_episode": 4.0
+  },
+  "gemini-3.8-flash": {
+   "runs": 16,
+   "failed": 0,
+   "recoverable": 12,
+   "verified_recovery": 1.0,
+   "comfort_dh": 0.0,
+   "cost": 15.404353556003421,
+   "llm_calls": 25.9375,
+   "llm_tokens": 47233.0,
+   "provider_seconds": 154.54037499999686,
+   "invalid_replies_per_episode": 0.125
+  },
+  "gpt-6-luna": {
+   "runs": 16,
+   "failed": 0,
+   "recoverable": 12,
+   "verified_recovery": 1.0,
+   "comfort_dh": 0.0,
+   "cost": 15.514239477623253,
+   "llm_calls": 25.625,
+   "llm_tokens": 35204.125,
+   "provider_seconds": 92.84518750000188,
+   "invalid_replies_per_episode": 0.4375
+  }
+ },
+ "contrasts": {
+  "gemini-3.8-flash": {
+   "pairs": 12,
+   "windows": 8,
+   "estimate": 0.0,
+   "ci95_window_cluster": [
+    0.0,
+    0.0
+   ],
+   "p_inferior": 0.0,
+   "holm_threshold": 0.025,
+   "non_inferior_holm": true
+  },
+  "claude-sonnet-5-5": {
+   "pairs": 12,
+   "windows": 8,
+   "estimate": 0.0,
+   "ci95_window_cluster": [
+    0.0,
+    0.0
+   ],
+   "p_inferior": 0.0,
+   "holm_threshold": 0.05,
+   "non_inferior_holm": true
+  }
+ },
+ "verdict": "robust to the backbone",
+ "partial_descriptive": {
+  "gapgpt-qwen-3.6": {
+   "episodes": 33,
+   "arms": {
+    "gapgpt-qwen-3.6": {
+     "runs": 33,
+     "failed": 0,
+     "recoverable": 29,
+     "verified_recovery": 1.0,
+     "comfort_dh": 0.39625242984656134,
+     "cost": 16.46031277009935,
+     "llm_calls": 25.393939393939394,
+     "llm_tokens": 37653.878787878784,
+     "provider_seconds": 104.83148484848061,
+     "invalid_replies_per_episode": 0.12121212121212122
+    },
+    "gpt-6-luna": {
+     "runs": 33,
+     "failed": 0,
+     "recoverable": 29,
+     "verified_recovery": 1.0,
+     "comfort_dh": 0.39625242984656134,
+     "cost": 16.42321769851446,
+     "llm_calls": 25.242424242424242,
+     "llm_tokens": 34379.93939393939,
+     "provider_seconds": 106.13766666666837,
+     "invalid_replies_per_episode": 0.7878787878787878
+    }
+   },
+   "paired_recoverable": 29,
+   "difference": 0.0,
+   "note": "descriptive; not part of the decision rule"
+  },
+  "gapgpt-deepseek-v4.1-flash": {
+   "episodes": 7,
+   "arms": {
+    "gapgpt-deepseek-v4.1-flash": {
+     "runs": 7,
+     "failed": 0,
+     "recoverable": 3,
+     "verified_recovery": 1.0,
+     "comfort_dh": 0.0,
+     "cost": 17.017907701347557,
+     "llm_calls": 22.714285714285715,
+     "llm_tokens": 32583.714285714286,
+     "provider_seconds": 478.44057142857804,
+     "invalid_replies_per_episode": 3.2857142857142856
+    },
+    "gpt-6-luna": {
+     "runs": 7,
+     "failed": 0,
+     "recoverable": 3,
+     "verified_recovery": 1.0,
+     "comfort_dh": 0.0,
+     "cost": 16.253448352958475,
+     "llm_calls": 25.857142857142858,
+     "llm_tokens": 35780.0,
+     "provider_seconds": 92.76428571428654,
+     "invalid_replies_per_episode": 0.2857142857142857
+    }
+   },
+   "paired_recoverable": 3,
+   "difference": 0.0,
+   "note": "descriptive; not part of the decision rule"
+  }
+ }
+}

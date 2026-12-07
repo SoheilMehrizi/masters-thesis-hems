@@ -1,0 +1,557 @@
+{
+ "sessions": [
+  {
+   "started_at_utc": "2026-12-06T20:19:15.883140+00:00",
+   "freeze_id": "backbone_freeze_v1",
+   "workflow_prompt_version": "d1-explicit-routes-v2",
+   "backbones": {
+    "gapgpt-deepseek-v4.1-flash": {
+     "calls": 36,
+     "refused": 0,
+     "runs": [
+      {
+       "episode": "2016-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\2016-2024-battery_capacity.json",
+       "status": "completed",
+       "sha256": "d90c74aabb7b1f33b3cbf390ffd321bb057e5f78790f8efec2ea9e41d7efc509",
+       "calls": 22
+      },
+      {
+       "episode": "4224-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\4224-2024-battery_capacity.json",
+       "status": "stopped"
+      }
+     ]
+    }
+   },
+   "stopped": "gapgpt-deepseek-v4.1-flash: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000156, required pre-consume quota: \uff040.000532 (request id: 202612062028209724835348268d9d6PqyShRfd)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}",
+   "wall_seconds": 571.2660000000033
+  },
+  {
+   "started_at_utc": "2026-12-07T07:12:45.013767+00:00",
+   "freeze_id": "backbone_freeze_v1",
+   "workflow_prompt_version": "d1-explicit-routes-v2",
+   "backbones": {
+    "gapgpt-deepseek-v4.1-flash": {
+     "calls": 80,
+     "refused": 0,
+     "runs": [
+      {
+       "episode": "2016-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\2016-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4224-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\4224-2024-battery_capacity.json",
+       "status": "completed",
+       "sha256": "5f95223796a4008a909712a8c4d3e42756159693fc3b1f0516cc97fe9fef743d",
+       "calls": 23
+      },
+      {
+       "episode": "6912-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\6912-2024-battery_capacity.json",
+       "status": "completed",
+       "sha256": "1bec59e4af87e8a3ef0cf7bbbb0b76fb9f75e18eddd1557af39b5b5decdab64a",
+       "calls": 20
+      },
+      {
+       "episode": "8016-2025-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\8016-2025-battery_capacity.json",
+       "status": "completed",
+       "sha256": "86077f99a5861aba443b19653089aa610fea856dc03e4fe3a14b751a8a14615a",
+       "calls": 24
+      },
+      {
+       "episode": "1224-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\1224-2025-battery_discharge.json",
+       "status": "stopped"
+      }
+     ]
+    }
+   },
+   "stopped": "gapgpt-deepseek-v4.1-flash: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000196, required pre-consume quota: \uff040.000552 (request id: 202612070737077756947748268d9d68lISIGZA)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}",
+   "wall_seconds": 1491.3119999999908
+  },
+  {
+   "started_at_utc": "2026-12-07T07:43:25.845430+00:00",
+   "freeze_id": "backbone_freeze_v1",
+   "workflow_prompt_version": "d1-explicit-routes-v2",
+   "backbones": {
+    "gapgpt-deepseek-v4.1-flash": {
+     "calls": 84,
+     "refused": 0,
+     "runs": [
+      {
+       "episode": "2016-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\2016-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4224-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\4224-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6912-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\6912-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "8016-2025-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\8016-2025-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1224-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\1224-2025-battery_discharge.json",
+       "status": "completed",
+       "sha256": "47129c3a185ac64bca9a1afedb9143444ce495fa67e69bd031626499913dafc6",
+       "calls": 23
+      },
+      {
+       "episode": "4104-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\4104-2025-battery_discharge.json",
+       "status": "completed",
+       "sha256": "dbd2f0cfc78ba0efe631c2145a45225bca6e49ee538991d928021159e299b699",
+       "calls": 22
+      },
+      {
+       "episode": "8016-2024-battery_discharge",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\8016-2024-battery_discharge.json",
+       "status": "completed",
+       "sha256": "fefba97e7567b2f8f5072db42d09b90229973d0a481c353e59ed23f4dae92cd4",
+       "calls": 25
+      },
+      {
+       "episode": "8016-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\gapgpt-deepseek-v4-1-flash\\8016-2025-battery_discharge.json",
+       "status": "stopped"
+      }
+     ]
+    }
+   },
+   "stopped": "gapgpt-deepseek-v4.1-flash: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"pre-consume quota failed, remaining user quota: \uff040.000096, required pre-consume quota: \uff040.000534 (request id: 202612070807509715280228268d9d6IkkvIIfs)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}",
+   "wall_seconds": 1510.3439999999973
+  },
+  {
+   "started_at_utc": "2026-12-07T10:57:33.751157+00:00",
+   "freeze_id": "backbone_freeze_v1+amendment1",
+   "workflow_prompt_version": "d1-explicit-routes-v2",
+   "backbones": {
+    "gemini-3.8-flash": {
+     "calls": 51,
+     "refused": 0,
+     "runs": [
+      {
+       "episode": "2016-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\2016-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4224-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\4224-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6912-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\6912-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "8016-2025-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\8016-2025-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1224-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\1224-2025-battery_discharge.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4104-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\4104-2025-battery_discharge.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "8016-2024-battery_discharge",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\8016-2024-battery_discharge.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4104-2024-battery_discharge_040",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\4104-2024-battery_discharge_040.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6744-2024-battery_discharge_040",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\6744-2024-battery_discharge_040.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6744-2025-battery_efficiency",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\6744-2025-battery_efficiency.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6912-2025-battery_efficiency",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\6912-2025-battery_efficiency.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1224-2024-battery_efficiency_090",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\1224-2024-battery_efficiency_090.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1896-2025-battery_efficiency_090",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\1896-2025-battery_efficiency_090.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "2016-2025-battery_efficiency_090",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\2016-2025-battery_efficiency_090.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1896-2024-ev_power",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\1896-2024-ev_power.json",
+       "status": "completed",
+       "sha256": "3e17818733454ac207ba4a75262067af964c6ded5e2e5a3825c93c3a75b90f82",
+       "calls": 26
+      },
+      {
+       "episode": "4224-2025-heating_capacity",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\4224-2025-heating_capacity.json",
+       "status": "completed",
+       "sha256": "4c3424849b25376c1f2415cea91589e4b486f71a6a19ee2bdd4daa8c7576b9bf",
+       "calls": 25
+      }
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "calls": 141,
+     "refused": 0,
+     "runs": [
+      {
+       "episode": "2016-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\2016-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4224-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\4224-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6912-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\6912-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "8016-2025-battery_capacity",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\8016-2025-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1224-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\1224-2025-battery_discharge.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4104-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\4104-2025-battery_discharge.json",
+       "status": "completed",
+       "sha256": "8979070c4a98e567b7fda00b3011a5f293cf533c1189d6d10b3002ac6c3162a4",
+       "calls": 20
+      },
+      {
+       "episode": "8016-2024-battery_discharge",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\8016-2024-battery_discharge.json",
+       "status": "completed",
+       "sha256": "6e5f2dc57565681ef14cdc93c2507ae1a53a257d9ed528efb76888631aba5795",
+       "calls": 21
+      },
+      {
+       "episode": "4104-2024-battery_discharge_040",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\4104-2024-battery_discharge_040.json",
+       "status": "completed",
+       "sha256": "280b80126b877791fb2a2ff3e71a016797a721a498f6ff81b5faf8bd4179286f",
+       "calls": 19
+      },
+      {
+       "episode": "6744-2024-battery_discharge_040",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\6744-2024-battery_discharge_040.json",
+       "status": "completed",
+       "sha256": "d1db8e8725113f1639abe98002e1908356f8c97e9ce907a6b1dc55d6dcf1d74f",
+       "calls": 22
+      },
+      {
+       "episode": "6744-2025-battery_efficiency",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\6744-2025-battery_efficiency.json",
+       "status": "completed",
+       "sha256": "a4855bf98bc5e67abd7aed8d497381d81daa3aa795bf1da97e536ff670885a3d",
+       "calls": 22
+      },
+      {
+       "episode": "6912-2025-battery_efficiency",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\6912-2025-battery_efficiency.json",
+       "status": "completed",
+       "sha256": "e282057d82e7235a1a467bf9b6d88e6607016302d424054a997013917259f8d1",
+       "calls": 22
+      },
+      {
+       "episode": "1224-2024-battery_efficiency_090",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\1224-2024-battery_efficiency_090.json",
+       "status": "stopped"
+      }
+     ]
+    }
+   },
+   "stopped": "claude-sonnet-5-5: Model endpoint returned HTTP 403: {\"error\":{\"message\":\"insufficient wallet quota (request id: 202612071159283852046838268d9d67iLaRacU)\",\"type\":\"gap_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}",
+   "wall_seconds": 3749.2339999999967
+  },
+  {
+   "started_at_utc": "2026-12-07T18:31:39.610764+00:00",
+   "freeze_id": "backbone_freeze_v1+amendment1",
+   "workflow_prompt_version": "d1-explicit-routes-v2",
+   "backbones": {
+    "gemini-3.8-flash": {
+     "calls": 0,
+     "refused": 0,
+     "runs": [
+      {
+       "episode": "2016-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\2016-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4224-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\4224-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6912-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\6912-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "8016-2025-battery_capacity",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\8016-2025-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1224-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\1224-2025-battery_discharge.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4104-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\4104-2025-battery_discharge.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "8016-2024-battery_discharge",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\8016-2024-battery_discharge.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4104-2024-battery_discharge_040",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\4104-2024-battery_discharge_040.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6744-2024-battery_discharge_040",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\6744-2024-battery_discharge_040.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6744-2025-battery_efficiency",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\6744-2025-battery_efficiency.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6912-2025-battery_efficiency",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\6912-2025-battery_efficiency.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1224-2024-battery_efficiency_090",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\1224-2024-battery_efficiency_090.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1896-2025-battery_efficiency_090",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\1896-2025-battery_efficiency_090.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "2016-2025-battery_efficiency_090",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\2016-2025-battery_efficiency_090.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1896-2024-ev_power",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\1896-2024-ev_power.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4224-2025-heating_capacity",
+       "path": "outputs\\backbone_heldout\\gemini-3-8-flash\\4224-2025-heating_capacity.json",
+       "status": "completed",
+       "resumed": true
+      }
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "calls": 127,
+     "refused": 0,
+     "runs": [
+      {
+       "episode": "2016-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\2016-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4224-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\4224-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6912-2024-battery_capacity",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\6912-2024-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "8016-2025-battery_capacity",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\8016-2025-battery_capacity.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1224-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\1224-2025-battery_discharge.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4104-2025-battery_discharge",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\4104-2025-battery_discharge.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "8016-2024-battery_discharge",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\8016-2024-battery_discharge.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "4104-2024-battery_discharge_040",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\4104-2024-battery_discharge_040.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6744-2024-battery_discharge_040",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\6744-2024-battery_discharge_040.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6744-2025-battery_efficiency",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\6744-2025-battery_efficiency.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "6912-2025-battery_efficiency",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\6912-2025-battery_efficiency.json",
+       "status": "completed",
+       "resumed": true
+      },
+      {
+       "episode": "1224-2024-battery_efficiency_090",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\1224-2024-battery_efficiency_090.json",
+       "status": "completed",
+       "sha256": "a5712124d0a09d542a18a0eae86520f87deb685b78a0d42456932819da1ac2fc",
+       "calls": 25
+      },
+      {
+       "episode": "1896-2025-battery_efficiency_090",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\1896-2025-battery_efficiency_090.json",
+       "status": "completed",
+       "sha256": "10139db476fa192ae28efe0c41dc6fc521bcb53098dc4196bbd1d990e49687dc",
+       "calls": 25
+      },
+      {
+       "episode": "2016-2025-battery_efficiency_090",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\2016-2025-battery_efficiency_090.json",
+       "status": "completed",
+       "sha256": "811dd3aba04c0cb23da5c755c33f3c430dccc09421ec4829c55cd782a11f2938",
+       "calls": 25
+      },
+      {
+       "episode": "1896-2024-ev_power",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\1896-2024-ev_power.json",
+       "status": "completed",
+       "sha256": "ba443acade53b90d12c2c824892627c47864e3affd4ec72e3635c2c284120896",
+       "calls": 26
+      },
+      {
+       "episode": "4224-2025-heating_capacity",
+       "path": "outputs\\backbone_heldout\\claude-sonnet-5-5\\4224-2025-heating_capacity.json",
+       "status": "completed",
+       "sha256": "dd667413abf99b158bb3787d66a592e076f332fea5c3d967153d9e34867babf7",
+       "calls": 26
+      }
+     ]
+    }
+   },
+   "stopped": null,
+   "wall_seconds": 1384.422000000006
+  }
+ ]
+}
