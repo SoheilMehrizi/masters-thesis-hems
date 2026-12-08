@@ -233,7 +233,7 @@ Deliverable: reviewable publication and reproducibility package. Submission/publ
 - [x] M4 — Twins and causal diagnosis validated for development (P4–P5).
 - [x] M5 — Safe intervention workflow operational (P6).
 - [ ] M6 — Agent architectures implemented and compared (P7 and P8.6).
-- [ ] M7 — Experimental results finalized (P8).
+- [x] M7 — Experimental results finalized (P8).
 - [ ] M8 — Publication and reproducibility package ready (P9).
 
 ## Evidence and decision log

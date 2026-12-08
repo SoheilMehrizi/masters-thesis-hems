@@ -7,6 +7,8 @@ This folder contains dependency specifications, not installed Python environment
 | `simulation/requirements.lock` | Pinned Python 3.11.9 simulator dependencies |
 | `simulation/requirements-ui.in` | Optional dashboard dependency inputs |
 | `simulation/requirements-ui.lock` | Pinned optional UI dependencies in the simulator environment |
+| `notebook/requirements.lock` | Full lock of the Phase 5-7 notebook kernel |
+| `notebook/requirements-results.txt` | Pinned direct dependencies of the final results notebook (Python 3.14.2) |
 | `agent-tools/requirements.txt` | Existing literature-tool Python dependencies |
 
 The active simulator environment remains at `.venv/`. Local runtimes and caches

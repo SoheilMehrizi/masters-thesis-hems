@@ -1,0 +1,16 @@
+# Direct dependencies of the final results notebook (notebooks/HEMS_Final_Results.ipynb),
+# pinned to the interpreter that built and executed it: Python 3.14.2 (py -3.14).
+# requirements.lock in this folder is the older full lock of the Phase 5-7 notebook kernel;
+# it does not include pandas or pyarrow, which the results notebook needs.
+# The notebook also imports hems_sim (src/, added to sys.path by the notebook itself).
+#   py -3.14 -m pip install -r environments/notebook/requirements-results.txt
+#   py -3.14 scripts/notebook/build_final_results.py
+#   py -3.14 scripts/notebook/execute_notebook.py notebooks/HEMS_Final_Results.ipynb
+nbformat==5.10.4
+nbclient==0.10.4
+ipykernel==7.1.0
+jupyter_client==8.8.0
+numpy==2.4.1
+pandas==2.3.3
+pyarrow==24.0.0
+matplotlib==3.10.9

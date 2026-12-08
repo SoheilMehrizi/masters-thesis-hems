@@ -16,7 +16,8 @@ python scripts/notebook/build_final_results.py
 python scripts/notebook/execute_notebook.py notebooks/HEMS_Final_Results.ipynb
 ```
 
-Requirements: a Python with `nbformat`, `nbclient`, `ipykernel` (a `python3` kernel), `pandas`, `numpy` and
-`matplotlib`. The project `.venv` does not include the notebook packages; the committed notebook was built and executed
-with the system Python 3.14 (`py -3.14`). The notebook finds the repository root from its own folder and reads
+Requirements: pinned in `environments/notebook/requirements-results.txt` (`nbformat`, `nbclient`, `ipykernel`,
+`jupyter_client`, `numpy`, `pandas`, `pyarrow`, `matplotlib`). The project `.venv` does not include the notebook
+packages; the committed notebook was built and executed with the system Python 3.14.2 (`py -3.14`):
+`py -3.14 -m pip install -r environments/notebook/requirements-results.txt`. The notebook finds the repository root from its own folder and reads
 `reports/experiments/` (override with `HEMS_RESULTS_DIR` for testing only).

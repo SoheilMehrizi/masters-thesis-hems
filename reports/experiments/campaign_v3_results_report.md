@@ -239,6 +239,14 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 * Scripted LLM stand-in for the campaign; the live replication uses one backbone on 40 episodes.
 * Reference-house contrasts rest on 5–8 physical windows; several CIs touch zero.
 * Simulation only (CityLearn 3.2.0, synthetic faults); plant–Twin mismatch is a calibrated thermal bias.
+* Ceiling results: the Jev held-out test (H5) and the P8.11 backbone comparison have every arm at or near full
+  recovery, so they exclude a loss larger than the 5-point margin but cannot show that no small loss exists. The P8.11
+  subset is 14 of 16 battery-fault episodes with 12 recoverable pairs (low power).
+* High-noise recovery of `full` varies strongly between held-out seed sets on the same 8 windows (0.75, 0.58 and 0.47 for
+  seeds 2024/2025, 2026/2027 and 2028/2029), so single-seed-set noise results are imprecise; the filter + margin gain
+  (Section 10.6) was confirmed on one seed set.
+* Per-house SCM calibrations were fitted on clean calibration windows only; under noise they trade abstention for false
+  alarms (Section 10.8).
 * Not evaluated (out of scope, Section 10.8): the end-to-end language interface (experiments start from confirmed
   contracts) and prevention before a fault causes a violation.
 * The Kalman filter + margin (Section 10.6) was confirmed on the same 8 test windows as earlier tests (new seeds) and is
@@ -499,7 +507,13 @@ The development pattern holds on unseen windows: on clean data the SCM is as acc
 cause (0.78 vs 0.79) at much higher coverage (0.79 vs 0.52), with no false alarms and the lowest calibration error; under the realistic condition it withholds a cause in almost
 every hour of the reference house (coverage 0.01) and so is uncalibrated as a cause classifier, while the Bayesian
 diagnoser keeps naming causes (coverage 0.62, accuracy 0.54). Pooled over the four houses the SCM's realistic coverage is
-0.48 with accuracy 0.50 (`heldout_p82_p83.json`). Recovery does not depend on named causes (H1, Section 0).
+0.48 with accuracy 0.50 (`heldout_p82_p83.json`). The difference is per-house calibration, not chance: the
+reference house uses the global SCM residual-scale multiplier 1.0, while each test house's frozen per-house
+calibration (`calibrate_house.py`: zero false alarms on clean calibration windows) selected 5.0. With five times wider
+residual scales, sensor noise no longer rules out every hypothesis, so the test houses name causes in 59–72% of
+realistic hours (accuracy when emitted 0.29–0.70), but, calibrated on clean data only, they also raise false alarms
+on healthy episodes (7–56% of hours). Verified recovery stays 0.97–1.00 in every house, so the abstaining and the
+naming SCM lead to the same recovery. Recovery does not depend on named causes (H1, Section 0).
 
 *P8.3 — cause structure on held-out data* (same source; oracle-recoverable reactive episodes, verified recovery;
 interval = cluster bootstrap over house × window, episodes nested):
@@ -563,6 +577,14 @@ The held-out runners check their freeze's file hashes. The Jev, backbone, comfor
 changed files they lock, so their runners now refuse to start. Reproduce a closed study by checking out the
 `code_commit` recorded in its freeze; the protocol freeze and filter v2 still validate on the current code (register in
 `agent/agent.md`). The notebook is rebuilt with `scripts/notebook/` (see its README).
+
+Raw outputs. The per-episode run files (about 725k files, 19 GB) stay in the git-ignored `outputs/` folder on the
+researcher machine and are not uploaded anywhere. `reports/setup/outputs_manifest.json` (written by
+`scripts/setup/build_outputs_manifest.py`) lists, per folder, the file count, size and date, the committed results it
+feeds, the command that regenerates it and the governing freeze. The committed tables in `reports/experiments/` are the
+inputs of every number in this report and the notebook, so neither needs `outputs/`. Simulated runs are deterministic
+given the freeze commit and seeds; live (LLM) runs cost API credit and are not bit-reproducible. `outputs/home_dispatch/`
+(11 GB) is runtime scratch and feeds no result.
 
 ```
 .venv\Scripts\python.exe scripts\simulation\run_campaign.py --plan v2 --campaign campaign_v3 --studies main,robustness,sensor_aware,onset,tariff,hs1,h4,adaptive,ablation,realistic,paper_baselines,handover_v3,houses --workers 14

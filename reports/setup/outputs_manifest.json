@@ -1,0 +1,293 @@
+{
+ "note": "outputs/ is git-ignored and kept only on the researcher machine; nothing is uploaded. Committed results in reports/experiments/ are the analysis inputs of the report and notebook. Rerunning a closed freeze needs that freeze's commit (see agent/agent.md freeze register and report section 11). Live (LLM) runs cost API credit and are not bit-reproducible.",
+ "folders": {
+  "backbone_heldout": {
+   "files": 79,
+   "megabytes": 14.5,
+   "newest_utc": "2026-12-07",
+   "feeds": [
+    "reports/experiments/backbone_heldout.json",
+    "reports/experiments/backbone_subset16.*"
+   ],
+   "regenerate": "python scripts/simulation/run_backbone_subset.py --confirm-live",
+   "freeze": "backbone freeze v1 + backbone_amendment1 (closed)"
+  },
+  "benchmark": {
+   "files": 8,
+   "megabytes": 1.3,
+   "newest_utc": "2026-11-24"
+  },
+  "campaign": {
+   "files": 336863,
+   "megabytes": 7331.3,
+   "newest_utc": "2026-12-06",
+   "feeds": [
+    "reports/experiments/campaign_v3_*",
+    "reports/experiments/heldout_v1_*"
+   ],
+   "regenerate": "python scripts/simulation/run_campaign.py (development and --split test, see report section 11)",
+   "freeze": "protocol_freeze_v1"
+  },
+  "comfort_handler": {
+   "files": 6530,
+   "megabytes": 1.5,
+   "newest_utc": "2026-12-06",
+   "feeds": [
+    "reports/experiments/handler_heldout.json"
+   ],
+   "regenerate": "development runs of the comfort handler",
+   "freeze": null
+  },
+  "commit-simulator": {
+   "files": 3,
+   "megabytes": 0.1,
+   "newest_utc": "2026-11-22"
+  },
+  "d2_policy": {
+   "files": 1184,
+   "megabytes": 0.2,
+   "newest_utc": "2026-12-06"
+  },
+  "dashboard-redesign": {
+   "files": 3,
+   "megabytes": 0.0,
+   "newest_utc": "2026-11-26"
+  },
+  "document_previews": {
+   "files": 25,
+   "megabytes": 7.6,
+   "newest_utc": "2026-11-16"
+  },
+  "experiments": {
+   "files": 124,
+   "megabytes": 1.8,
+   "newest_utc": "2026-11-21"
+  },
+  "filter_heldout": {
+   "files": 6144,
+   "megabytes": 139.4,
+   "newest_utc": "2026-12-07",
+   "feeds": [
+    "reports/experiments/filter_heldout.json",
+    "reports/experiments/filter_heldout.csv.gz"
+   ],
+   "regenerate": "python scripts/simulation/run_filter_heldout.py",
+   "freeze": "filter_freeze_v1 (closed)"
+  },
+  "filter_heldout_v2": {
+   "files": 4608,
+   "megabytes": 103.0,
+   "newest_utc": "2026-12-07",
+   "feeds": [
+    "reports/experiments/filter_heldout_v2.json",
+    "reports/experiments/filter_heldout_v2.csv.gz"
+   ],
+   "regenerate": "python scripts/simulation/run_filter_heldout_v2.py",
+   "freeze": "filter_freeze_v2"
+  },
+  "handler_heldout": {
+   "files": 4608,
+   "megabytes": 103.1,
+   "newest_utc": "2026-12-06",
+   "feeds": [
+    "reports/experiments/handler_heldout.json"
+   ],
+   "regenerate": "python scripts/simulation/run_handler_heldout.py",
+   "freeze": "handler freeze (closed)"
+  },
+  "heldout_logs": {
+   "files": 16,
+   "megabytes": 1.8,
+   "newest_utc": "2026-12-06",
+   "feeds": [
+    "reports/experiments/heldout_v1_*"
+   ],
+   "regenerate": "console logs of the held-out run",
+   "freeze": "protocol_freeze_v1"
+  },
+  "home_calibration": {
+   "files": 289,
+   "megabytes": 7.9,
+   "newest_utc": "2026-11-28"
+  },
+  "home_dispatch": {
+   "files": 350793,
+   "megabytes": 10961.8,
+   "newest_utc": "2026-12-08",
+   "role": "scratch",
+   "note": "per-run dispatch databases written by home_runtime; no committed result reads them"
+  },
+  "home_online": {
+   "files": 217,
+   "megabytes": 47.9,
+   "newest_utc": "2026-11-30"
+  },
+  "jev_heldout": {
+   "files": 193,
+   "megabytes": 33.6,
+   "newest_utc": "2026-12-06",
+   "feeds": [
+    "reports/experiments/jev_heldout_gpt-6-luna.json"
+   ],
+   "regenerate": "python scripts/simulation/run_jev_heldout.py --confirm-live",
+   "freeze": "jev freeze (closed)"
+  },
+  "jev_traces": {
+   "files": 124,
+   "megabytes": 27.1,
+   "newest_utc": "2026-12-06",
+   "feeds": [
+    "reports/experiments/jev_traces_*"
+   ],
+   "regenerate": "Jev trace collection",
+   "freeze": null
+  },
+  "la_upahem": {
+   "files": 20,
+   "megabytes": 0.2,
+   "newest_utc": "2026-12-04"
+  },
+  "literature_inventory": {
+   "files": 25,
+   "megabytes": 2.9,
+   "newest_utc": "2026-11-13"
+  },
+  "literature_previews": {
+   "files": 12,
+   "megabytes": 2.3,
+   "newest_utc": "2026-11-15"
+  },
+  "live_h1": {
+   "files": 240,
+   "megabytes": 41.6,
+   "newest_utc": "2026-12-06",
+   "feeds": [
+    "reports/experiments/live_h1_*"
+   ],
+   "regenerate": "live H1 coordination runs",
+   "freeze": null
+  },
+  "live_h1_quota_exhausted_20261205": {
+   "files": 26,
+   "megabytes": 4.1,
+   "newest_utc": "2026-12-04"
+  },
+  "live_home_pilot": {
+   "files": 12,
+   "megabytes": 2.3,
+   "newest_utc": "2026-12-01"
+  },
+  "live_home_pilot_audit": {
+   "files": 6,
+   "megabytes": 0.1,
+   "newest_utc": "2026-12-01"
+  },
+  "live_home_pilot_v2": {
+   "files": 12,
+   "megabytes": 2.4,
+   "newest_utc": "2026-12-02"
+  },
+  "live_jev": {
+   "files": 80,
+   "megabytes": 14.9,
+   "newest_utc": "2026-12-06",
+   "feeds": [
+    "reports/experiments/live_jev_*"
+   ],
+   "regenerate": "live Jev development runs",
+   "freeze": null
+  },
+  "live_p87": {
+   "files": 40,
+   "megabytes": 5.6,
+   "newest_utc": "2026-12-06",
+   "feeds": [
+    "reports/experiments/live_p87_gpt-6-luna.json"
+   ],
+   "regenerate": "live P8.7 runs",
+   "freeze": null
+  },
+  "live_pilot": {
+   "files": 72,
+   "megabytes": 14.5,
+   "newest_utc": "2026-12-05",
+   "feeds": [
+    "reports/experiments/live_pilot_*"
+   ],
+   "regenerate": "live model pilot runs",
+   "freeze": null
+  },
+  "observation_filter": {
+   "files": 11754,
+   "megabytes": 2.8,
+   "newest_utc": "2026-12-07",
+   "feeds": [
+    "reports/experiments/observation_filter_dev.json"
+   ],
+   "regenerate": "python scripts/simulation/tune_observation_filter.py",
+   "freeze": null
+  },
+  "p19": {
+   "files": 288,
+   "megabytes": 5.2,
+   "newest_utc": "2026-11-24"
+  },
+  "p2-records": {
+   "files": 3,
+   "megabytes": 0.0,
+   "newest_utc": "2026-11-24"
+  },
+  "platform": {
+   "files": 1,
+   "megabytes": 0.1,
+   "newest_utc": "2026-11-25"
+  },
+  "preview": {
+   "files": 2,
+   "megabytes": 0.0,
+   "newest_utc": "2026-11-17"
+  },
+  "sizing": {
+   "files": 33,
+   "megabytes": 5.4,
+   "newest_utc": "2026-11-24"
+  },
+  "skill-validation": {
+   "files": 35,
+   "megabytes": 0.1,
+   "newest_utc": "2026-12-02"
+  },
+  "whole_home_runs": {
+   "files": 141,
+   "megabytes": 38.5,
+   "newest_utc": "2026-11-30"
+  }
+ },
+ "loose_files": [
+  "_audit_code.tar.gz",
+  "add_visual_details.py",
+  "analysis-metrics-preview.jpg",
+  "annotate_visual_charts.py",
+  "articles-analytical-dashboard-skill.zip",
+  "build_claude_gemini_recheck_report.py",
+  "build_execution_reports_v2.py",
+  "build_live_models_report.py",
+  "campaign_v3_console.txt",
+  "create_visual_data.py",
+  "dashboard-preview.jpg",
+  "dashboard.stderr.log",
+  "dashboard.stdout.log",
+  "home_cooling.json",
+  "home_first.json",
+  "live_home_pilot_files.zip",
+  "mpc-matched-fit-samples.json",
+  "p2-replay-1.log",
+  "p2-replay-extracted.log",
+  "p2-tooling.log",
+  "p2-unittest.log",
+  "p2-verify-extracted.py",
+  "patch_interventional.py",
+  "replica_bundle.tgz",
+  "visual-build.log"
+ ]
+}

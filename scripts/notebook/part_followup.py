@@ -473,8 +473,11 @@ md(r"""
 **Reading (P8.2).** The development pattern holds on unseen windows. On clean data the SCM is as accurate as the rule
 diagnoser when it names a cause (0.78 vs 0.79) at much higher coverage, with no false alarms and the lowest calibration
 error. Under the realistic condition it withholds a cause in almost every hour of the reference house (coverage 0.01),
-while the Bayesian diagnoser keeps naming causes (0.62 coverage, 0.54 accuracy). Recovery does not depend on named
-causes (H1, Part VII).
+while the Bayesian diagnoser keeps naming causes (0.62 coverage, 0.54 accuracy). In the three test houses the SCM
+names causes in 59–72% of realistic hours because their frozen per-house calibration (zero false alarms on clean
+calibration windows) chose a five times wider residual scale than the reference house; calibrated on clean data only,
+they also raise false alarms on healthy episodes (7–56%). Recovery stays 0.97–1.00 in every house, so it does not
+depend on named causes (H1, Part VII).
 """)
 code(r"""
 rows = []
