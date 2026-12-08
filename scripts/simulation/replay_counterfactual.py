@@ -1,4 +1,8 @@
-"""Finite-candidate replay regret and omission-based avoidability (P8.14), development windows only.
+"""Finite-candidate replay regret and omission-based avoidability (P8.14).
+
+Development windows by default. --split test replays the 8 held-out test windows with the SAME settings, only
+under the committed replay freeze (configs/simulation/replay_freeze_v1.json, researcher decision 2026-12-08)
+and the protocol freeze that unlocks the test windows; output counterfactual_replay_test.json.
 
 For each assessed decision hour k after onset of a full-workflow episode:
   * every candidate plan the planner offered at k is replayed on the plant from
@@ -8,8 +12,10 @@ For each assessed decision hour k after onset of a full-workflow episode:
     intervention"). An executed action that CHANGED the command is labelled
     avoidable when the omission branch still meets every requirement over the
     horizon; otherwise necessary. Branches the plant rejects are unassessable.
-Horizon H is a development parameter (--horizon), to be frozen in the P8 manifest.
-Writes reports/experiments/counterfactual_replay.json.
+Frozen settings (replay_freeze_v1): H = 3 h; continuation = the method's own recorded actions; omission = repeat
+the previous hour's action; loss = lexicographic (EV shortfall kWh, comfort degree-hours, energy cost); a branch the
+plant rejects (action outside the action space, early termination) is unassessable and reported as such.
+Writes reports/experiments/counterfactual_replay.json (development) or counterfactual_replay_test.json (test).
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -27,8 +33,8 @@ def assess(job):
     from hems_sim.experiments.counterfactual import (contract_from_record, lexicographic_regret,
                                                      meets_requirements, replay_branch)
     from hems_sim.experiments.home_runtime import RECIPES, run_home
-    start, scenario, horizon = job
-    run = run_home(split='development', start=start, seed=2022, scenario=scenario, method='full', transitions=32,
+    start, scenario, horizon, split = job if len(job) == 4 else (*job, 'development')
+    run = run_home(split=split, start=start, seed=2022, scenario=scenario, method='full', transitions=32,
                    tariff='tou')
     actions = [row['action'] for row in run['rows']]
     decisions = {d['local_step']: d for d in run['decisions']}
@@ -68,11 +74,23 @@ def assess(job):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--horizon', type=int, default=3)
+    parser.add_argument('--split', choices=('development', 'test'), default='development')
+    parser.add_argument('--workers', type=int, default=2)
     args = parser.parse_args()
+    if args.split == 'test':
+        from hems_sim.experiments.protocol_freeze import file_digest
+        freeze = json.loads((ROOT / 'configs/simulation/replay_freeze_v1.json').read_text())
+        if freeze.get('status') != 'frozen' or not (freeze.get('approval') or {}).get('reviewer'):
+            raise SystemExit('Replay freeze is not an approved frozen design')
+        for relative, expected in freeze['frozen_files'].items():
+            if file_digest(relative) != expected:
+                raise SystemExit(f'Replay frozen file changed after the freeze: {relative}')
+        if args.horizon != freeze['settings']['horizon_hours']:
+            raise SystemExit('Horizon differs from the frozen replay setting')
     split = json.loads((ROOT / 'configs/simulation/stratified_split_v2.json').read_text())
-    jobs = [(start, scenario, args.horizon) for start in split['physical_group_starts']['development']
+    jobs = [(start, scenario, args.horizon, args.split) for start in split['physical_group_starts'][args.split]
             for scenario in SCENARIOS]
-    with ProcessPoolExecutor(2) as pool:
+    with ProcessPoolExecutor(args.workers) as pool:
         episodes = list(pool.map(assess, jobs))
     hours = [h for e in episodes for h in e['hours']]
     assessable = [h for h in hours if h.get('assessable')]
@@ -90,10 +108,11 @@ def main():
             / max(1, sum(1 for h in regrets if h['regret_component'] == 2))),
         changed_commands=len(changed), omission_assessable=len(omission),
         avoidable_rate=(sum(h['avoidable'] for h in omission) / len(omission)) if omission else None,
-        scope='full workflow (v3), development windows, seed 2022, plant replay; finite-candidate regret, '
+        scope=f'full workflow (v3), {args.split} windows, seed 2022, plant replay; finite-candidate regret, '
               'not global optimality')
     (ROOT / 'reports/experiments').mkdir(parents=True, exist_ok=True)
-    (ROOT / 'reports/experiments/counterfactual_replay.json').write_text(
+    name = 'counterfactual_replay.json' if args.split == 'development' else 'counterfactual_replay_test.json'
+    (ROOT / 'reports/experiments' / name).write_text(
         json.dumps(dict(summary=summary, episodes=episodes), indent=1) + '\n')
     print(json.dumps(summary, indent=1))
 
