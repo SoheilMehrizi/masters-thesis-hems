@@ -1,0 +1,65 @@
+{
+ "freeze_id": "replay_freeze_v1",
+ "status": "frozen",
+ "approval": {
+  "reviewer": "researcher",
+  "date": "2026-12-08",
+  "instruction": "P8.14 / P8.5: Freeze + held-out replay",
+  "scope": "freeze the finite-candidate replay and omission-based avoidability settings as used in development, then run them once on the held-out test windows"
+ },
+ "code_commit": "16e46650043f6a343df309b4aa7981fc1dd685a4",
+ "settings": {
+  "horizon_hours": 3,
+  "decision_hours": "local steps 16 .. 32 - H after onset at 16, hours with offered candidates",
+  "continuation": "the method's own recorded actions after the decision hour",
+  "omission_branch": "repeat the previous hour's action at the decision hour ('no new intervention')",
+  "loss": "lexicographic (EV shortfall kWh, comfort degree-hours, energy cost at the declared tou price)",
+  "regret": "lexicographic regret of the executed action against the best offered candidate (finite-candidate, not global optimality)",
+  "avoidable": "a command change whose omission branch still meets every requirement over the horizon (shortfall and comfort <= 1e-6)",
+  "unassessable": "a branch the plant rejects (action outside the action space, early termination); reported as assessable_fraction and omission_assessable",
+  "normalization": "none beyond the lexicographic order; costs in currency units of the declared tariff"
+ },
+ "episodes": {
+  "method": "full",
+  "house": "reference",
+  "condition": "clean",
+  "tariff": "tou",
+  "seed": 2022,
+  "transitions": 32,
+  "scenarios": [
+   "heating_capacity",
+   "cooling_capacity",
+   "ev_power",
+   "battery_discharge",
+   "battery_efficiency",
+   "cooling_and_battery",
+   "heating_capacity_065",
+   "cooling_capacity_035"
+  ]
+ },
+ "development_result": {
+  "episodes": 64,
+  "decision_hours": 856,
+  "zero_regret_share": 0.9158878504672897,
+  "avoidable_rate": 0.17743830787309048
+ },
+ "held_out": {
+  "split": "test",
+  "windows": "the 8 test windows (stratified_split_v2 physical_group_starts.test)",
+  "seed": 2022,
+  "access": "protocol_freeze_v1 (seed 2022 is a protocol held-out seed); evaluator-side replay of the frozen workflow"
+ },
+ "analysis": "descriptive: same summary as development (zero-regret share, regret by component, avoidable rate, assessable fractions); no hypothesis test",
+ "disclosure": "The settings were chosen in development (P8.14 development evidence, 856 decision hours) before this freeze; the held-out run is a single replication. The development replay ran on an earlier code version; the changes since (comfort handler, D2 policy, Kalman filter) are opt-in and off here.",
+ "commands": [
+  "python scripts/simulation/replay_counterfactual.py --split test --horizon 3 --workers 8"
+ ],
+ "digest_note": "SHA-256 of each file with CRLF normalised to LF",
+ "frozen_files": {
+  "scripts/simulation/replay_counterfactual.py": "3c43b60a661626ccb798023f3b884709c449b7bd610b4129bbbeae13ec6741d8",
+  "src/hems_sim/experiments/counterfactual.py": "2feca278ac334482de3adf519e1b15cd5f508aba52709c2e241e70d1c71e018c",
+  "src/hems_sim/experiments/home_runtime.py": "a18af7ceabb60eac0282b0d1d2b10d2b38c3f16be47e82aa74bef362bcc6d3b4",
+  "src/hems_sim/controllers/agent_workflow.py": "55e83df8b27db46f9c094965936b15e8246c2e88dfb31e448d9277b4eafc2411",
+  "reports/experiments/counterfactual_replay.json": "a0241520c67b4027e65d36683611ddca6fa4b5e74d872216b4d81c7c85c4579e"
+ }
+}
