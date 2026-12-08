@@ -25,8 +25,7 @@ dashboard tasks P7.19/P7.20 (excluded for now); the P8 experiments are run.** Th
 test, follow-up studies, Jev (H5), comfort handler, Kalman filter + uncertainty margin and the P8.11
 backbone comparison are reported in
 [campaign_v3_results_report.md](../reports/experiments/campaign_v3_results_report.md) and
-`notebooks/HEMS_Final_Results.ipynb` (built by [scripts/notebook](../scripts/notebook/README.md)). Open:
-P8.2, P8.3, P8.5, P8.14, P8.15 (closure/write-up), P9.
+`notebooks/HEMS_Final_Results.ipynb` (built by [scripts/notebook](../scripts/notebook/README.md)). Open: P9 (paper and reproducibility package); P8 is closed (P8.15 scoped: language interface end-to-end and prevention out of scope).
 
 **Freeze register.** Held-out data are touched only under a committed, hash-checked freeze in
 `configs/simulation/`. Do not edit a file listed in an *active* freeze. A *closed* freeze has finished
@@ -42,6 +41,7 @@ so its runner refuses to rerun. Reproducing a closed study exactly means checkin
 | `handler_freeze_v1` | comfort handler | 2024/2025 | closed |
 | `filter_freeze_v1` | Kalman filter alone | 2026/2027 | closed |
 | `filter_freeze_v2` | Kalman filter + margin | 2028/2029 | closed (validates now; keep its files unchanged) |
+| `replay_freeze_v1` | P8.14 replay on the test windows | 2022 (protocol seed) | closed (validates now; keep its files unchanged) |
 
 Seeds 2022–2029 on the test windows are used; a new held-out test needs new seeds and a new freeze.
 The [research specification](../docs/research/RESEARCH_SPECIFICATION.md) records confirmed

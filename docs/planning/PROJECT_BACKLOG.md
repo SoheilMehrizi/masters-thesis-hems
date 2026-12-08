@@ -193,10 +193,10 @@ Deliverable: hierarchical core first, supplementary comparable topologies, and a
 ## P8 — Experiments
 
 - [x] P8.1 Freeze scenario definitions, seeds, train/validation/test splits, and evaluation protocol. (Frozen and approved 2026-12-05: `configs/simulation/protocol_freeze_v1.json`, committed before held-out execution.)
-- [ ] P8.2 Evaluate diagnostic performance, uncertainty calibration, and abstention.
-- [ ] P8.3 Evaluate single, simultaneous, and cascading causes.
+- [x] P8.2 Evaluate diagnostic performance, uncertainty calibration, and abstention.
+- [x] P8.3 Evaluate single, simultaneous, and cascading causes.
 - [x] P8.4 Compare passive diagnosis with selective active diagnosis. (Held-out H4 on the probe-eligible cohort, 2026-12-06: null result.)
-- [ ] P8.5 Measure observed recovery, safety, cost, comfort, and unnecessary interventions.
+- [x] P8.5 Measure observed recovery, safety, cost, comfort, and unnecessary interventions.
 - [x] P8.6 Compare the three agent topologies under matched conditions.
 - [x] P8.7 Compare direct LLM scheduling and LLM-orchestrated optimization.
 - [x] P8.8 Run agreed ablations that test the contribution claims.
@@ -205,8 +205,8 @@ Deliverable: hierarchical core first, supplementary comparable topologies, and a
 - [x] P8.11 Compare fixed-workflow LLM backbones and selected Jev D1/D2/D5 substitutions; test each Replace/Cascade condition separately and a development-selected combination on fresh held-out episodes.
 - [x] P8.12 Implement the formula-based scorer with hand-calculated fixtures for recovery, deadline misses, failures, negotiation, safety violations, empty denominators and incomplete verification windows.
 - [x] P8.13 Freeze RQ1–RQ5 contrasts, Jev non-inferiority margin, inference-cost accounting, paired cluster inference, multiplicity families and pilot-based sample size before final evaluation.
-- [ ] P8.14 Validate common-state finite-candidate intervention replay and omission-based avoidability labels; freeze continuation policies, outcome normalization and assessability reporting.
-- [ ] P8.15 Produce separate end-to-end language-interface, reactive recovery, prevention, infeasibility, healthy-control and unknown-cause results with all assigned controller failures retained.
+- [x] P8.14 Validate common-state finite-candidate intervention replay and omission-based avoidability labels; freeze continuation policies, outcome normalization and assessability reporting.
+- [x] P8.15 Produce separate end-to-end language-interface, reactive recovery, prevention, infeasibility, healthy-control and unknown-cause results with all assigned controller failures retained.
 
 P05-D011 clarification (2026-11-17): compare Gemini/GPT/Qwen-family candidates with exact versions selected later. Preserve architecture, memory policy and initial evidence, tools and output schemas. Closed-loop generated memories and trajectories may differ; use separate fixed-evidence replay to compare identical decision inputs. The 2026-11-20 decision selects D1/D2/D5 and LLM-only/Replace/Cascade; freeze exact models, thresholds and budgets later. Jev experiments follow the working core. See the [controlled comparison protocol](../research/EVALUATION_SPECIFICATION.md#controlled-model-and-module-comparisons).
 

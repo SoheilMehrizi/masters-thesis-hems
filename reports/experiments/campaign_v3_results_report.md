@@ -239,6 +239,8 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 * Scripted LLM stand-in for the campaign; the live replication uses one backbone on 40 episodes.
 * Reference-house contrasts rest on 5–8 physical windows; several CIs touch zero.
 * Simulation only (CityLearn 3.2.0, synthetic faults); plant–Twin mismatch is a calibrated thermal bias.
+* Not evaluated (out of scope, Section 10.8): the end-to-end language interface (experiments start from confirmed
+  contracts) and prevention before a fault causes a violation.
 * The Kalman filter + margin (Section 10.6) was confirmed on the same 8 test windows as earlier tests (new seeds) and is
   an opt-in extension; the confirmatory family in Section 0 uses the method without it.
 * Strict comfort endpoint: about half of the realistic-condition loss on the development onset cohort is sub-0.01 °C excursions (Section 10.2).
@@ -258,9 +260,13 @@ Sensor-aware SCM calibration: full workflow 0.909 → 0.955 (low noise), 0.905 �
 | P8.1 | **Done** — protocol frozen, approved and committed before held-out execution (Section 0) |
 | P8.4 | **Done** (null result) — H4 on the probe-eligible cohort under the frozen policy, held-out |
 | P8.10, P8.13 | **Done** — H1–H4 family and H5 (Jev) frozen before and executed on held-out data |
-| P8.2, P8.5 | Confirmatory recovery family in Section 0; diagnostic metrics and replay-based avoidability remain development evidence |
+| P8.2 | **Done** — confirmatory H2 recovery family (Section 0); held-out diagnostic accuracy, coverage, false alarms and calibration (Section 10.8) |
+| P8.5 | **Done** — recovery, safety, cost and comfort held-out (Section 0); unnecessary interventions by frozen replay, held-out 17.5% avoidable (Section 10.8) |
 | P8.9 | **Done** — development drop explained (two window-seed pairs + strict endpoint); comfort handler tested on fresh held-out seeds (recovery not improved, comfort improved; Section 10.2); Kalman filter + uncertainty margin raises high-noise recovery on fresh held-out seeds (0.47 → 0.77; Section 10.6) |
-| P8.3, P8.8, P8.14, P8.15 | Development evidence in this report |
+| P8.3 | **Done** — single, simultaneous, cascading and intermittent causes on held-out data (Section 10.8) |
+| P8.14 | **Done** — replay settings frozen (`replay_freeze_v1.json`) and replicated on held-out windows (Section 10.8) |
+| P8.15 | **Done** (scoped) — cohorts reported separately with failures retained; language interface end-to-end and prevention out of scope (Section 10.8) |
+| P8.8 | Development evidence in this report |
 | P8.6 | **Done** (live, development) — Section 10.4 |
 | P8.7 | **Done** (live, development) — Section 10.3 |
 | P8.11 | **Done** (reduced) — held-out backbone comparison, Claude and Gemini vs gpt-6-luna on 16 episodes (amendment 1): non-inferior, at the ceiling (Section 10.7) |
@@ -459,6 +465,97 @@ the safety layer absorbs backbone differences (including Claude's invalid replie
 equivalent in general. Qwen 3.6 (33 of 64 episodes) and DeepSeek v4.1 Flash (7) were interrupted by quota and are
 reported descriptively only (no recovery difference on their completed episodes).
 
+### 10.8 Closing P8.2, P8.3, P8.5, P8.14 and P8.15 (researcher decisions 2026-12-08)
+
+*P8.2 — diagnosis on held-out data* (`summarize_heldout_p82_p83.py`, `heldout_p82_p83.json`; computed from the existing
+held-out runs, no new simulation; descriptive, the confirmatory family stays H1–H4). Hour-level after onset, reference
+house, 8 test windows × seeds 2022/2023; ECE = expected calibration error of the top-hypothesis probability:
+
+*reference house / clean*
+
+| Diagnoser | Coverage | Accuracy when emitted | Correct or withheld | False-alarm rate | ECE |
+|---|---|---|---|---|---|
+| full (SCM) | 0.79 | 0.78 | 0.65 | 0.00 | 0.22 |
+| full_robust | 0.79 | 0.78 | 0.66 | 0.00 | 0.21 |
+| Bayesian | 0.79 | 0.55 | 0.51 | 0.00 | 0.33 |
+| rule | 0.52 | 0.79 | 0.49 | 0.00 | 0.24 |
+| DBN | 0.98 | 0.58 | 0.61 | 0.07 | 0.40 |
+| EECL | 1.00 | 0.42 | 0.45 | 0.00 | 0.50 |
+| agentic FDD | 0.89 | 0.48 | 0.47 | 0.06 | 0.47 |
+
+*reference house / realistic*
+
+| Diagnoser | Coverage | Accuracy when emitted | Correct or withheld | False-alarm rate | ECE |
+|---|---|---|---|---|---|
+| full (SCM) | 0.01 | 0.13 | 0.12 | 0.01 | 0.95 |
+| full_robust | 0.02 | 0.05 | 0.12 | 0.02 | 0.96 |
+| Bayesian | 0.62 | 0.54 | 0.41 | 0.06 | 0.34 |
+| rule | 0.00 | 0.00 | 0.12 | 0.00 | 1.00 |
+| DBN | 0.00 | — | 0.12 | 0.00 | 0.64 |
+| EECL | 0.93 | 0.11 | 0.10 | 0.93 | 0.81 |
+| agentic FDD | 0.28 | 0.21 | 0.13 | 0.31 | 0.64 |
+
+The development pattern holds on unseen windows: on clean data the SCM is as accurate as the rule diagnoser when it names a
+cause (0.78 vs 0.79) at much higher coverage (0.79 vs 0.52), with no false alarms and the lowest calibration error; under the realistic condition it withholds a cause in almost
+every hour of the reference house (coverage 0.01) and so is uncalibrated as a cause classifier, while the Bayesian
+diagnoser keeps naming causes (coverage 0.62, accuracy 0.54). Pooled over the four houses the SCM's realistic coverage is
+0.48 with accuracy 0.50 (`heldout_p82_p83.json`). Recovery does not depend on named causes (H1, Section 0).
+
+*P8.3 — cause structure on held-out data* (same source; oracle-recoverable reactive episodes, verified recovery;
+interval = cluster bootstrap over house × window, episodes nested):
+
+*onset cohort, clean (4 houses)*
+
+| Family | Episodes | full | full_robust | diagnosis-free | Bayesian | full − diagnosis-free [95% CI] |
+|---|---|---|---|---|---|---|
+| equipment, catalogue | 320 | 1.00 | 1.00 | 0.69 | 0.99 | +0.31 [+0.25, +0.37] |
+| equipment, off-catalogue severity | 320 | 0.98 | 0.98 | 0.90 | 0.98 | +0.08 [+0.04, +0.13] |
+| simultaneous, catalogue | 128 | 1.00 | 1.00 | 0.47 | 0.98 | +0.53 [+0.44, +0.62] |
+| cascading, catalogue | 64 | 1.00 | 1.00 | 0.00 | 0.97 | +1.00 [+1.00, +1.00] |
+| intermittent, catalogue | 64 | 1.00 | 1.00 | 1.00 | 1.00 | +0.00 [+0.00, +0.00] |
+
+*onset cohort, realistic (4 houses)*
+
+| Family | Episodes | full | full_robust | diagnosis-free | Bayesian | full − diagnosis-free [95% CI] |
+|---|---|---|---|---|---|---|
+| equipment, catalogue | 216 | 0.97 | 0.99 | 0.80 | 0.94 | +0.18 [+0.10, +0.25] |
+| equipment, off-catalogue severity | 221 | 0.99 | 1.00 | 0.87 | 0.97 | +0.12 [+0.06, +0.19] |
+| simultaneous, catalogue | 85 | 0.95 | 0.99 | 0.62 | 0.92 | +0.33 [+0.20, +0.45] |
+| cascading, catalogue | 41 | 0.95 | 0.98 | 0.22 | 0.85 | +0.73 [+0.57, +0.88] |
+| intermittent, catalogue | 40 | 1.00 | 1.00 | 1.00 | 0.97 | +0.00 [+0.00, +0.00] |
+
+The advantage of the causal workflow over diagnosis-free replanning grows with cause complexity on unseen windows, as
+in development: about +0.3 for single catalogue faults (clean), +0.5 for simultaneous and +1.0 for cascading faults on
+clean data (+0.33 and +0.73 under the realistic condition); intermittent faults and forecast errors are recovered by
+every method shown (the adaptive-model baseline loses some forecast-error episodes under the realistic condition). Descriptive, not a new hypothesis test.
+
+*P8.14 and the unnecessary-intervention part of P8.5 — replay frozen and replicated on held-out windows.* The finite-
+candidate replay and omission-based avoidability settings were frozen as used in development
+(`configs/simulation/replay_freeze_v1.json`: horizon 3 h, continuation = the method's recorded actions, omission =
+repeat the previous action, lexicographic loss EV shortfall → comfort → cost, rejected branches reported as
+unassessable) and run once on the 8 test windows (`replay_counterfactual.py --split test`, same 8 scenarios, seed 2022):
+
+| | Development | Held-out |
+|---|---|---|
+| Episodes / decision hours | 64 / 856 | 64 / 855 |
+| Assessable | 100% | 100% |
+| Zero lexicographic regret | 91.6% | 90.2% |
+| Regret on comfort / on cost | 57 / 15 hours | 47 / 37 hours |
+| Avoidable command changes | 17.7% | 17.5% |
+
+The held-out replication matches development; the weakest scenario is again the 65%-capacity heating fault (65% zero
+regret, 28% avoidable, `counterfactual_replay_test.json`). Regret is relative to the offered candidates, not global
+optimality, and no hypothesis was attached.
+
+*P8.15 — cohort-separated reporting.* Reactive recovery (oracle-recoverable), infeasible, healthy-control, unknown-cause,
+preference-change and controller-independent delivery-failure episodes are labelled separately (`add_cohorts`) and
+reported separately throughout, with every assigned controller failure kept in its denominator. Two streams are
+**out of scope by researcher decision (2026-12-08)**: (1) the *end-to-end language interface* — every experiment starts
+from a confirmed structured contract; translating English/Persian requests into contracts exists as a platform feature
+(`src/hems_sim/platform/preferences.py`) but is not evaluated, so no claim is made about request understanding; (2)
+*prevention* — the thesis evaluates reactive recovery after a fault; acting before a predictable fault causes a
+violation is future work.
+
 ## 11. Reproduce
 
 The held-out runners check their freeze's file hashes. The Jev, backbone, comfort-handler and filter-v1 freezes are
@@ -506,6 +603,8 @@ set WORKERS=11 && .venv\Scripts\python.exe scripts\simulation\run_filter_heldout
 .venv\Scripts\python.exe scripts\simulation\analyze_filter_heldout_v2.py
 .venv\Scripts\python.exe scripts\simulation\run_backbone_subset.py --confirm-live
 .venv\Scripts\python.exe scripts\simulation\analyze_backbone_subset.py
+.venv\Scripts\python.exe scripts\simulation\summarize_heldout_p82_p83.py
+.venv\Scripts\python.exe scripts\simulation\replay_counterfactual.py --split test --horizon 3 --workers 8
 .venv\Scripts\python.exe scripts\simulation\tune_comfort_handler.py --config k1_nobias_cap02 --workers 12
 .venv\Scripts\python.exe scripts\simulation\summarize_comfort_handler.py
 set WORKERS=12 && .venv\Scripts\python.exe scripts\simulation\run_handler_heldout.py

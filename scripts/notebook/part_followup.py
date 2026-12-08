@@ -15,6 +15,7 @@ development, fit or calibration windows; none touches a test window or a test ho
 | IX.5 | Jev decision delegation: replay-labelled traces, frozen gates, live development comparison | P7.9, H5 |
 | IX.6 | Kalman temperature filter and uncertainty margin: development sweep and two frozen held-out tests | P8.9 |
 | IX.7 | Held-out backbone comparison (Claude, Gemini vs gpt-6-luna; amendment 1) | P8.11 |
+| IX.8 | Closing P8.2, P8.3, P8.5, P8.14, P8.15: held-out diagnosis and cause-structure tables, frozen replay on held-out windows, scope | P8.2, P8.3, P8.5, P8.14, P8.15 |
 ''')
 
 # ------------------------------------------------------------------ IX.1 ablations
@@ -451,4 +452,60 @@ Claude used about twice gpt-6-luna's tokens and four times its provider time and
 episode, all absorbed by the safe fallback. Limits: 14 of the 16 episodes are battery faults, every arm is at the
 ceiling and 12 pairs give little power. Qwen (33 of 64) and DeepSeek (7 of 64) runs were interrupted by quota and are
 descriptive only.
+""")
+
+
+# ------------------------------------------------------------------ IX.8 closing P8.x
+md(r"""
+## IX.8 Closing P8.2, P8.3, P8.5, P8.14 and P8.15 (researcher decisions 2026-12-08)
+
+The diagnosis and cause-structure tables below are computed from the **existing held-out runs** of the confirmatory test
+(Part VII; 8 test windows, seeds 2022/2023, four houses); nothing is rerun and no new hypothesis is tested.
+""")
+code(r"""
+h = json.loads((DATA / 'heldout_p82_p83.json').read_text())
+for key in ('reference house / clean', 'reference house / realistic', 'all four houses / realistic'):
+    print(key)
+    display(pd.DataFrame(h['p82'][key]).T[['coverage', 'accuracy_when_emitted', 'correct_or_withheld',
+                                           'false_alarm_rate', 'ece']].astype(float).round(3))
+""")
+md(r"""
+**Reading (P8.2).** The development pattern holds on unseen windows. On clean data the SCM is as accurate as the rule
+diagnoser when it names a cause (0.78 vs 0.79) at much higher coverage, with no false alarms and the lowest calibration
+error. Under the realistic condition it withholds a cause in almost every hour of the reference house (coverage 0.01),
+while the Bayesian diagnoser keeps naming causes (0.62 coverage, 0.54 accuracy). Recovery does not depend on named
+causes (H1, Part VII).
+""")
+code(r"""
+rows = []
+for key, table in h['p83'].items():
+    for family, v in table.items():
+        rows.append(dict(cohort=key, family=family, episodes=v['episodes'], full=v['full'], full_robust=v['full_robust'],
+                         diagnosis_free=v['diagnosis_free'], bayesian=v['bayesian_diagnosis'],
+                         difference=v.get('full_minus_diagnosis_free'), ci_low=(v.get('ci95') or [None])[0],
+                         ci_high=(v.get('ci95') or [None, None])[1]))
+pd.DataFrame(rows).set_index(['cohort', 'family']).astype(float).round(3)
+""")
+md(r"""
+**Reading (P8.3).** The causal workflow's advantage over diagnosis-free replanning grows with cause complexity on unseen
+windows: about +0.3 for single catalogue faults, +0.5 for simultaneous and +1.0 for cascading faults on clean data
+(+0.33 and +0.73 under the realistic condition). Intermittent faults and forecast errors are recovered by every method
+shown.
+""")
+code(r"""
+rd = json.loads((DATA / 'counterfactual_replay.json').read_text())['summary']
+rt = json.loads((DATA / 'counterfactual_replay_test.json').read_text())['summary']
+keys = ['episodes', 'decision_hours', 'assessable_fraction', 'zero_regret_share', 'changed_commands', 'avoidable_rate']
+pd.DataFrame({'development': {k: rd[k] for k in keys}, 'held-out (frozen replay)': {k: rt[k] for k in keys}}).round(3)
+""")
+md(r"""
+**Reading (P8.14, P8.5).** The replay settings were frozen as used in development (`replay_freeze_v1.json`: horizon
+3 h, the method's own continuation, omission = repeat the previous action, lexicographic loss) and run once on the 8 test
+windows. The result replicates: zero regret in 90.2% of 855 held-out decision hours (91.6% development) and 17.5% of
+command changes avoidable (17.7%), every hour assessable; the 65%-capacity heating fault is again the weakest scenario.
+
+**P8.15 (scope).** Reactive recovery, infeasible, healthy, unknown-cause, preference-change and delivery-failure cohorts
+are reported separately throughout with every assigned failure kept. By researcher decision two streams are out of
+scope: the end-to-end language interface (experiments start from confirmed structured contracts; the English/Persian
+request translation is a platform feature, not evaluated) and prevention before a fault causes a violation.
 """)
